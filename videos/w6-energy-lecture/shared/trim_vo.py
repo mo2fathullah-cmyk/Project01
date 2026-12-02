@@ -20,8 +20,10 @@ for l in json.load(open(lines_p)):
     last = norm(l['text'].split()[-1]); last = num.get(last, last)
     n_script = len(l['text'].split())
     hits = [(k, w) for k, w in enumerate(ws) if norm(w.word) == last or (len(last) > 4 and norm(w.word)[:4] == last[:4])]
-    late = [w for k, w in hits if k >= n_script - 4]          # the line's own last word, not an earlier repeat of it
-    cut = late[0].end if late else (hits[-1][1].end if hits else (ws[-1].end if ws else len(a) / sr))
+    # the line's own last word = the hit nearest its expected position (skips an earlier use of the same word,
+    # and a repeated phrase after it: "Preventing waste beats recycling waste" / "But be careful. Be careful.")
+    best = min(hits, key=lambda kw: (abs(kw[0] - (n_script - 1)), kw[0])) if hits else None
+    cut = best[1].end if best else (ws[-1].end if ws else len(a) / sr)
     hits = [w for k, w in hits]
     b = a[:min(len(a), int((cut + .2) * sr))].copy(); f = int(.04 * sr); b[-f:] *= np.linspace(1, 0, f)
     sf.write(f'{out}/{i}.wav', b, sr)
