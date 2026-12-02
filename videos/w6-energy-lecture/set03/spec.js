@@ -28,7 +28,7 @@ window.SPEC = {
     {id: '18', text: "A: zero point one kilowatts, times twenty five thousand hours, is two thousand five hundred kilowatt hours.", cap: 'A: 0.1 kW × 25,000 h = *2,500 kWh*', pause: .6},
     {id: '19', text: "B: zero point zero four, times twenty five thousand, is one thousand.", cap: 'B: 0.04 kW × 25,000 h = *1,000 kWh*', pause: .8},
     {id: '20', text: "Next, add the energy to make them.", cap: 'Step 2: add the energy to *make* the lamps.', pause: .3},
-    {id: '21', text: "A lasts only ten thousand hours, so we need three units: one hundred and fifty kilowatt hours.", cap: 'A lasts 10,000 h, so we need *3 units*: 3 × 50 = 150 kWh', pause: .6},
+    {id: '21', text: "System A lasts only ten thousand hours, so we need three units: one hundred and fifty kilowatt hours.", cap: 'A lasts 10,000 h, so we need *3 units*: 3 × 50 = 150 kWh', pause: .6},
     {id: '22', text: "A total: two thousand six hundred and fifty.", cap: 'A total = 2,500 + 150 = *2,650 kWh*', pause: .6},
     {id: '23', text: "B needs one unit. One thousand plus eighty is one thousand and eighty.", cap: 'B total = 1,000 + 80 = *1,080 kWh*', pause: .8},
     {id: '24', text: "B saves about fifty nine percent of the life cycle energy!", cap: 'B saves about *59%* of the life-cycle energy!', pause: 1.6, emo: .9},
