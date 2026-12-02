@@ -6,3 +6,4 @@ __pycache__/
 videos/**/audio/cues.json
 !videos/**/final/*.mp4
 *.skill
+*.mp3
