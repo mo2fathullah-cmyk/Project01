@@ -1,0 +1,38 @@
+01 5.28s In set one, we saw an idle machine wasting money and learned five energy words. || In Set One, we saw an idle machine wasting money, and learned five energy words. 
+02 3.38s Now, let's learn to calculate the waste. || Now, let's learn to calculate the waste. 
+03 3.34s This is set to energy, power and efficiency. || This is Set Two: energy, power and efficiency. 
+04 1.84s think about an electric car. || Think about an electric car. 
+05 4.16s power in kilowatts is how fast the car uses energy. || Power, in kilowatts, is how fast the car uses energy. 
+06 4.18s Energy in kilowatt hours is the total used for the whole trip. || Energy, in kilowatt hours, is the total used for the whole trip. 
+07 3.34s So power is a rate, energy is an amount. || So, power is a rate. Energy is an amount. 
+08 4.12s They are linked. Energy equals power times time. || They are linked: energy equals power, times time. 
+09 3.70s 8 kilowatts for 5 hours is 40 kilowatt hours. || Eight kilowatts, for five hours, is forty kilowatt hours. 
+10 5.56s Watch your units, kilowatt is power, kilowatt hour is energy, never mix them. || Watch your units. Kilowatt is power. Kilowatt hour is energy. Never mix them. 
+11 1.86s Now efficiency, || Now, efficiency. 
+12 5.34s A motor takes in electrical energy and gives out mechanical energy. || A motor takes in electrical energy, and gives out mechanical energy. 
+13 3.06s but not all of the input becomes useful output. || But not all of the input becomes useful output. 
+14 3.26s some is lost, as heat, sound and friction. || Some is lost as heat, sound and friction. 
+15 6.48s efficiency or eta is the useful output divided by the input times 100%. || Efficiency, or eta, is the useful output divided by the input, times one hundred percent.   <-- CHECK
+16 4.90s 10 kilowatts in, 9 kilowatts out, gives 90%. || Ten kilowatts in, nine kilowatts out, gives ninety percent.   <-- CHECK
+17 4.98s So 10 % is lost. Energy lost equals 100 minus the efficiency. || So ten percent is lost. Energy lost equals one hundred, minus the efficiency. 
+18 3.36s Every machine has losses. Look at this furnace. || Every machine has losses. Look at this furnace. 
+19 4.32s some heat goes into the metal. That is the useful part. || Some heat goes into the metal. That is the useful part. 
+20 4.16s But heat also escapes through the flue, the walls, and the door. || But heat also escapes through the flue, the walls and the door. 
+21 4.52s Find where the energy is lost and fix the losses worth fixing. || Find where the energy is lost, and fix the losses worth fixing. 
+22 2.40s and energy audit has six steps. || An energy audit has six steps. 
+23 9.46s Measure the input. Find the useful output, the losses and their causes. Improve. Then measure again to verify. || Measure the input. Find the useful output, the losses, and their causes. Improve. Then measure again, to verify. 
+24 2.20s Now a worked example, || Now, a worked example. 
+25 4.38s A conveyor motor gives 7 .5kW, 8 hours a day. || A conveyor motor gives seven point five kilowatts, eight hours a day. 
+26 6.36s The old motor is 75 % efficient, the new one is 90%. || The old motor is seventy five percent efficient. The new one is ninety percent.   <-- CHECK
+27 8.98s Step 1, input equals output divided by efficiency 7 .5 divided by 0 .75 is 10 kilowatts. || Step one. Input equals output, divided by efficiency. Seven point five, divided by zero point seven five, is ten kilowatts.   <-- CHECK
+28 8.04s Step 2, the new motor needs 7 .5 divided by 0 .9 which is 8 .33 kilowatts. || Step two. The new motor needs seven point five, divided by zero point nine, which is eight point three three kilowatts.   <-- CHECK
+29 4.98s Step three, old energy, 10 times 8, 80 kilowatt hours a day. || Step three. Old energy: ten times eight, eighty kilowatt hours a day. 
+30 6.20s Step 4. New Energy. 8 .33 x 8, about 66 .7. || Step four. New energy: eight point three three times eight, about sixty six point seven.   <-- CHECK
+31 4.36s We save 13 .3 kilowatt hours every day. || We save thirteen point three kilowatt hours, every day. 
+32 9.86s over 250 days, that is about 3 ,300 kilowatt hours, or 1 ,667 ringgit. || Over two hundred and fifty days, that is about three thousand three hundred kilowatt hours, or one thousand six hundred and sixty seven ringgit.   <-- CHECK
+33 2.68s Your turn. Try these two questions. || Your turn. Try these two questions. 
+34 2.38s pause and use your calculator. || Pause, and use your calculator. 
+35 3.80s A 720 over 900 is 80%. || A. Seven hundred and twenty, over nine hundred, is eighty percent.   <-- CHECK
+36 7.26s B 78, over 120 is 65%, so 35 % is lost. || B. Seventy eight over one hundred and twenty is sixty five percent, so thirty five percent is lost.   <-- CHECK
+37 6.38s Remember, efficiency is output over input. More than 100%, you divide it the wrong way. || Remember. Efficiency is output over input. More than one hundred percent? You divided the wrong way. 
+38 4.62s In set three, we look at the whole lifecycle of a product. See you there. || In Set Three, we look at the whole life cycle of a product. See you there! 
