@@ -1,0 +1,39 @@
+01 3.78s In set two, we calculated efficiency for one machine. || In Set Two, we calculated efficiency, for one machine. 
+02 4.62s but a product uses energy before we switch it on and after we throw it away. || But a product uses energy before we switch it on, and after we throw it away. 
+03 4.28s This is set three. Think life cycle, not just use. || This is Set Three: think life cycle, not just use. 
+04 3.40s A product uses energy in five stages of its life. || A product uses energy in five stages of its life. 
+05 3.10s One, raw material, like mining and refining. || One. Raw material, like mining and refining. 
+06 4.56s to manufacturing like melting, casting and machining. || Two. Manufacturing, like melting, casting and machining. 
+07 1.44s 3. Transport || Three. Transport. 
+08 3.96s for use when it needs electricity or fuel. || Four. Use, when it needs electricity or fuel. 
+09 3.58s 5. End of Life, Recycling or Disposal || Five. End of life: recycling, or disposal. 
+10 4.52s The total life cycle energy is the sum of all five. || The total life cycle energy is the sum of all five. 
+11 2.50s Let's test this with a real decision. || Let's test this with a real decision. 
+12 3.12s factory needs lighting with two options || A factory needs lighting, with two options. 
+13 7.84s System A is a conventional lamp, 100 watts, 10 ,000 hours of life and 50 kilowatt hours to make. || System A is a conventional lamp: one hundred watts, ten thousand hours of life, and fifty kilowatt hours to make. 
+14 5.92s System B is an LED, 40 watts, 25 ,000 hours, but 80 kilowatt hours to make. || System B is an L E D: forty watts, twenty five thousand hours, but eighty kilowatt hours to make.   <-- CHECK
+15 3.34s B needs more energy to make. Is it still better? || B needs more energy to make. Is it still better? 
+16 2.88s Let's compare them over 25 ,000 hours. || Let's compare them over twenty five thousand hours. 
+17 2.40s First, the energy to run them. || First, the energy to run them. 
+18 7.86s a 0 .1 kilowatts times 25 ,000 hours is 2 ,500 kilowatt hours. || A: zero point one kilowatts, times twenty five thousand hours, is two thousand five hundred kilowatt hours.   <-- CHECK
+19 5.70s B, 0 .04 times 25 ,000 is 1 ,000. || B: zero point zero four, times twenty five thousand, is one thousand.   <-- CHECK
+20 2.76s Next, add the energy to make them. || Next, add the energy to make them. 
+21 6.94s System lasts only 10 ,000 hours, so we need three units, 150 kilowatt hours. || System A lasts only ten thousand hours, so we need three units: one hundred and fifty kilowatt hours.   <-- CHECK
+22 3.96s a total 2 ,650. || A total: two thousand six hundred and fifty.   <-- CHECK
+23 4.66s B needs one unit. 1000 plus 80 is 1080. || B needs one unit. One thousand plus eighty is one thousand and eighty.   <-- CHECK
+24 4.68s B saves about 59 % of the life cycle energy. || B saves about fifty nine percent of the life cycle energy! 
+25 1.44s Notice something, || Notice something. 
+26 4.34s Both systems do the same job, the same light, for the same hours. || Both systems do the same job: the same light, for the same hours. 
+27 4.92s This is the functional unit, always compare the same function. || This is the functional unit. Always compare the same function. 
+28 3.58s Does saving energy always save the same carbon? || Does saving energy always save the same carbon? 
+29 5.62s not always. It depends on the source, coal, gas, solar or hydro. || Not always. It depends on the source: coal, gas, solar or hydro. 
+30 3.32s Carbon equals energy times the emission factor. || Carbon equals energy, times the emission factor. 
+31 6.48s 10 ,000 kilowatt hours times 0 .6 is 6 ,000 kilograms of CO2. || Ten thousand kilowatt hours, times zero point six, is six thousand kilograms of C O two.   <-- CHECK
+32 4.00s Save 20 % and it becomes 4 ,800. || Save twenty percent, and it becomes four thousand eight hundred.   <-- CHECK
+33 4.32s So we avoid 1 ,200 kilograms of CO2. || So we avoid one thousand two hundred kilograms of C O two.   <-- CHECK
+34 4.52s Your turn, what if the LED lasted only 5000 hours? || Your turn. What if the L E D lasted only five thousand hours?   <-- CHECK
+35 3.64s would be still win, pause and calculate. || Would B still win? Pause, and calculate. 
+36 7.80s Now B needs 5 units, 400 plus 1000 is 1400 kilowatt hours. || Now B needs five units: four hundred, plus one thousand, is one thousand four hundred kilowatt hours.   <-- CHECK
+37 4.68s B still wins, but the gap is smaller, so always calculate, never guess. || B still wins, but the gap is smaller. So always calculate. Never guess. 
+38 5.36s Remember, judge the whole life cycle for the same function, not just the power rating. || Remember. Judge the whole life cycle, for the same function. Not just the power rating. 
+39 4.90s in set four, design strategies that save energy. See you there. || In Set Four: design strategies that save energy. See you there! 
