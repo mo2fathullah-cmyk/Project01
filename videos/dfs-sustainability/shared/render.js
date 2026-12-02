@@ -10,13 +10,14 @@ const fs = require('fs');
 
 const FPS = 30;
 // Output size: OUT_W=720 gives 720x1280 (captured at SCALE x 1080 then Lanczos-downscaled; SCALE=1.3334 = 2x supersampling for 720p)
-const OUT_W = Number(process.env.OUT_W || 720), OUT_H = Math.round(OUT_W * 16 / 9);
-const SCALE = Number(process.env.SCALE || (OUT_W <= 720 ? 1.3334 : 2));
+const PAGE_W = Number(process.env.PAGE_W || 1080), PAGE_H = Number(process.env.PAGE_H || 1920);   // landscape: PAGE_W=1920 PAGE_H=1080
+const OUT_W = Number(process.env.OUT_W || 720), OUT_H = Math.round(OUT_W * PAGE_H / PAGE_W);
+const SCALE = Number(process.env.SCALE || (OUT_W * 2 / PAGE_W));
 const [, , html, mode, out, arg4, arg5] = process.argv;
 const url = 'file://' + path.resolve(html);
 
 async function openPage(browser, scale) {
-  const p = await browser.newPage({viewport: {width: 1080, height: 1920}, deviceScaleFactor: scale});
+  const p = await browser.newPage({viewport: {width: PAGE_W, height: PAGE_H}, deviceScaleFactor: scale});
   p.on('pageerror', e => console.error('PAGE ERROR:', e.message));
   await p.goto(url);
   const dur = await p.evaluate(() => window.ready);
