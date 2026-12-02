@@ -23,7 +23,7 @@ placed = []
 for i, ln in enumerate(lines):
     d = len(clips[i]) / SR
     seg_old = starts[i + 1] - ln['t']
-    tail = 0.6 if i == len(lines) - 1 else float(__import__('os').environ.get('GAP', '0.35'))
+    tail = (0.6 if i == len(lines) - 1 else float(__import__('os').environ.get('GAP', '0.35'))) + ln.get('pause', 0)
     seg_new = max(seg_old, d + tail)
     placed.append((new_t, clips[i]))
     new_t += seg_new
