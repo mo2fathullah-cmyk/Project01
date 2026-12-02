@@ -213,8 +213,8 @@ html,body{background:#EEF1F5}
 .hd .o{color:#D2692A} .hd .g{color:#1E8A4C} .hd .r{color:#D23F44}
 #stage ellipse{opacity:.18}
 #cap .w{color:#0B1F35;text-shadow:0 0 2px #fff,0 3px 0 #fff,2px 2px 0 #fff,-2px 2px 0 #fff,2px -2px 0 #fff,-2px -2px 0 #fff,0 6px 14px rgba(11,31,53,.18)}
-#cap .w.k{color:#C4561C}
-#cap .w.on{background:#E07B39;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+#cap .w.k{color:#B04512}
+#cap .w.on{background:#BF4F16;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
 .row .nm{color:#0B1F35} .row .tr{border-color:#0B1F35;background:rgba(11,31,53,.06)}
 #colA{background:#FFFFFF;border-color:#B8C7D9;box-shadow:0 10px 26px rgba(11,31,53,.10)}
 #colB{background:#EFFAF3;border-color:#2E9D5B;box-shadow:0 10px 26px rgba(11,31,53,.10)}
@@ -235,6 +235,20 @@ html,body{background:#EEF1F5}
 #r6{background:#FFF1E4 !important}
 #outro .o1{color:#0B1F35} #outro .o3{background:#0B1F35;color:#fff} #outro .o3 b{color:#F7A04B}
 #route .a{white-space:nowrap}
+
+/* ===== LIGHT THEME contrast pass ===== */
+#frame{background:radial-gradient(ellipse 110% 90% at 50% 35%,#F7F8FA 0%,#E9EDF2 55%,#D5DCE5 100%)}
+#def,#route,#key,#bL,#bR,#colA,.st,.dv,#quiz{border:2px solid #B9C6D4 !important;box-shadow:0 14px 30px rgba(11,31,53,.18),0 2px 6px rgba(11,31,53,.10) !important}
+#colB{border:3px solid #1E8A4C !important;box-shadow:0 14px 30px rgba(11,31,53,.18) !important}
+.dv{border:3px solid #2F8FC4 !important}
+.qa{background:#FFFFFF;border-color:#7C8EA3}
+.qa .h{color:#3E4F63}
+#key{border:4px solid #2E7D6B !important}
+#quiz svg rect[fill="#F3E9D2"],#quiz svg path{fill:#8A99AA}
+#stage ellipse{opacity:.35}
+#q7 .t,#tag span{color:#3E4F63}
+.row .tr{background:rgba(11,31,53,.10)}
+#rpath{stroke:#D2692A}
 </style>
 </head>
 <body>
@@ -263,17 +277,17 @@ html,body{background:#EEF1F5}
   <div id="stage" class="abs">
     <svg viewBox="0 0 1080 750" width="1080" height="750">
       <ellipse cx="540" cy="640" rx="330" ry="34" fill="#04101F" opacity=".55"/>
-      <g id="br2d">
+      <g id="br2d" stroke="#22364D" stroke-width="3" stroke-linejoin="round">
         <!-- base plate -->
-        <path d="M300 560 L780 560 L820 530 L340 530 Z" fill="#C9D5E2"/>
-        <rect x="300" y="560" width="480" height="56" fill="#9FB3C8"/>
-        <path d="M780 560 L820 530 L820 586 L780 616 Z" fill="#7D90A5"/>
+        <path d="M300 560 L780 560 L820 530 L340 530 Z" fill="#A9B8C8"/>
+        <rect x="300" y="560" width="480" height="56" fill="#7F93A8"/>
+        <path d="M780 560 L820 530 L820 586 L780 616 Z" fill="#5F738A"/>
         <!-- vertical plate -->
-        <path d="M300 170 L356 170 L396 140 L340 140 Z" fill="#DDE5EE"/>
-        <rect x="300" y="170" width="56" height="390" fill="#B4C4D4"/>
-        <path d="M356 170 L396 140 L396 530 L356 560 Z" fill="#8FA3B8"/>
+        <path d="M300 170 L356 170 L396 140 L340 140 Z" fill="#B9C6D4"/>
+        <rect x="300" y="170" width="56" height="390" fill="#8CA0B5"/>
+        <path d="M356 170 L396 140 L396 530 L356 560 Z" fill="#6E8399"/>
         <!-- gusset -->
-        <path d="M376 520 L640 520 L376 260 Z" fill="#AFC0D1" stroke="#7D90A5" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M376 520 L640 520 L376 260 Z" fill="#9AAABC" stroke="#22364D" stroke-width="5" stroke-linejoin="round"/>
         <!-- holes -->
         <ellipse cx="690" cy="545" rx="38" ry="12" fill="#0B1F35"/>
         <ellipse cx="560" cy="545" rx="38" ry="12" fill="#0B1F35" opacity="0"/>
@@ -496,7 +510,7 @@ function build(){
   // S5 drivers
   hd('#h6',35.3,44.8);
   $$('.dv').forEach((d,i)=>pop(d,36.9+i*.62,.5));
-  tl.to('.dv',{opacity:.35,duration:.4},41.5);
+  tl.to('.dv',{opacity:.5,duration:.4},41.5);
   inn('#route',41.6,{opacity:0,y:60});
   tl.fromTo('#ship',{left:315},{left:440,duration:1.6,ease:'power1.inOut',immediateRender:false},41.9);
   pop('#proof',43.4,2);
@@ -545,17 +559,18 @@ function mountOrbit(){
     target:[0.1,1.45,0],focusFrom:[1.0,0.3,0.75],
     build:(T,s,k)=>{
       const g=new T.Group(); s.add(g); s.userData.g=g;
-      g.add(k.cyl(4.2,.06,'#D5DCE4',0.3,-.03,0));                       // floor disc
-      g.add(k.box(4,.36,2.4,'steel',0,.18,0));                         // base plate
-      g.add(k.box(.36,3.2,2.4,'#B4C4D4',-1.82,1.6,0));                // vertical plate
+      s.children.forEach(o=>{if(o.isHemisphereLight)o.intensity=.62;if(o.isDirectionalLight)o.intensity=.55;});  // light theme: keep the steel from washing out
+      g.add(k.cyl(4.2,.06,'#AEB9C6',0.3,-.03,0));                       // floor disc
+      g.add(k.box(4,.36,2.4,'#7F93A8',0,.18,0));                         // base plate
+      g.add(k.box(.36,3.2,2.4,'#8CA0B5',-1.82,1.6,0));                // vertical plate
       const sh=new T.Shape(); sh.moveTo(-1.64,.36); sh.lineTo(1.0,.36); sh.lineTo(-1.64,2.75); sh.closePath();
       const gm=new T.ExtrudeGeometry(sh,{depth:.3,bevelEnabled:false}); gm.translate(0,0,-.15);
-      const gu=new T.Mesh(gm,k.mat('#AFC0D1')); gu.add(new T.LineSegments(new T.EdgesGeometry(gm),new T.LineBasicMaterial({color:'#0B1F35',transparent:true,opacity:.35}))); g.add(gu);
+      const gu=new T.Mesh(gm,k.mat('#71869C')); gu.add(new T.LineSegments(new T.EdgesGeometry(gm),new T.LineBasicMaterial({color:'#0B1F35',transparent:true,opacity:.7}))); g.add(gu);
       [[1.1,.75],[1.1,-.75]].forEach(([x,z])=>g.add(k.cyl(.24,.38,'ink',x,.18,z)));              // base holes
       [[2.35,.75],[2.35,-.75]].forEach(([y,z])=>g.add(k.cyl(.24,.38,'ink',-1.82,y,z,0,Math.PI/2))); // wall holes
       // machining chips (scrap)
       for(let i=0;i<14;i++){const a=i*2.4,r=.25+(i%4)*.12;
-        const c=k.box(.16,.06,.1,'#7D90A5',2.75+Math.cos(a)*r,.03+(i%3)*.04,1.15+Math.sin(a)*r); c.rotation.y=a; g.add(c);}
+        const c=k.box(.16,.06,.1,'#4E6177',2.75+Math.cos(a)*r,.03+(i%3)*.04,1.15+Math.sin(a)*r); c.rotation.y=a; g.add(c);}
       const L=[['Material',-2.3,3.9,.6,'#1F5A96',14.5],['Scrap',3.5,.45,1.7,'#8A5A2B',15.9],
                ['Energy',1.7,2.3,-1.0,'#C9611F',17.3],['Worker safety',-.3,1.6,2.0,'#2E7D6B',18.4],
                ['Durability',-3.4,.6,-1.6,'#6B4FB0',19.9],['Repair & recycle',1.6,1.0,-2.1,'#1E8A4C',21.3],
