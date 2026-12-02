@@ -12,3 +12,4 @@ videos/*/*/audio/*.log
 videos/*/*/audio/clips_raw_v1/
 videos/*/*/audio/clips_v1/
 videos/*/*/stills/
+videos/*/*/stills_light/
