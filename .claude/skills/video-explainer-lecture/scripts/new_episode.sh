@@ -9,7 +9,8 @@ mkdir -p "$SER/shared" "$SER/$EP/audio"
 for f in render.js tts.py tts_chatterbox.py build_vo.py music.py produce.sh; do cp -n "$SK/scripts/$f" "$SER/shared/"; done
 for f in gsap.min.js logo-unimap.png three.min.js orbit.js; do cp -n "$SK/assets/$f" "$SER/shared/"; done
 chmod +x "$SER/shared/produce.sh"
-mkdir -p "$SER/source" && cp -n "$SK/assets/drfath_ref_15s.wav" "$SER/source/drfath_ref_15s.wav"   # lecturer voice reference
+mkdir -p "$SER/source"   # lecturer voice reference: bundled asset, else the copy already in this repo
+[ -f "$SER/source/drfath_ref_15s.wav" ] || cp "$SK/assets/drfath_ref_15s.wav" "$SER/source/" 2>/dev/null || cp "$SK/../../../videos/w6-every-kwh/source/drfath_ref_15s.wav" "$SER/source/"
 cp -n "$SK/templates/episode.html" "$SER/$EP/index.html"
 cp -n "$SK/templates/lines.json" "$SER/$EP/audio/lines.json"
 cp -n "$SK/templates/cues_base.json" "$SER/$EP/audio/cues_base.json"
