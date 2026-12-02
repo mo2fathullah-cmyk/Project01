@@ -26,7 +26,7 @@
  {"id":"25","t":0.24,"end":0.25,"text":"If a design needs more energy to make, but saves energy in use, find the energy payback.","pause":0.4},
  {"id":"26","t":0.25,"end":0.26,"text":"Payback is the extra energy, divided by the yearly saving.","pause":0.5},
  {"id":"27","t":0.26,"end":0.27,"text":"Five hundred, divided by one hundred a year, is five years.","pause":1.6},
- {"id":"28","t":0.27,"end":0.28,"text":"And remember: safety comes first.","pause":0.4,"emo":0.6},
+ {"id":"28","t":0.27,"end":0.28,"text":"And remember: safety comes first.","pause":0.4,"emo":0.85},
  {"id":"29","t":0.28,"end":0.29,"text":"A part that saves energy, but fails from fatigue, is not sustainable.","pause":0.5},
  {"id":"30","t":0.29,"end":0.3,"text":"Check strength, stiffness and fatigue first. Then compare energy, carbon and cost.","pause":1.6},
  {"id":"31","t":0.3,"end":0.31,"text":"Your turn. All three designs are equally strong. A is conventional. B is lighter, with new aluminium. C is lighter, recycled, and cast near net shape."},

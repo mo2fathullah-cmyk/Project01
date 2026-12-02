@@ -9,3 +9,4 @@ Rule: upload each set only after Dr Fathullah approves it; unlisted; category Ed
 | 2 | Energy, Power & Efficiency | final/W6-EE_Set2_Energy-Power-Efficiency_1280x720.mp4 | https://youtu.be/twNSo5bIjxM |
 | 3 | Think Life Cycle, Not Just Use | final/W6-EE_Set3_Think-Life-Cycle_1280x720.mp4 | https://youtu.be/TMJ1PxJ030M |
 | 4 | Design Strategies that Save Energy | final/W6-EE_Set4_Design-Strategies_1280x720.mp4 | https://youtu.be/FItzhJ-c-Dc |
+| 5 | Energy in the Workshop | final/W6-EE_Set5_Energy-in-the-Workshop_1280x720.mp4 | https://youtu.be/3ny6tPZEaWk |
