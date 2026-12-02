@@ -8,7 +8,7 @@ import torchaudio
 from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 
 lines_path, out, ref = sys.argv[1:4]
-emo_default = float(sys.argv[4]) if len(sys.argv) > 4 else 0.55
+emo_default = float(sys.argv[4]) if len(sys.argv) > 4 else 0.75
 # Lower cfg_weight = follow the reference speaker's own accent and rhythm more closely.
 # 0.3 keeps Dr Fathullah's natural Malaysian English instead of drifting to a neutral US/UK accent.
 CFG = float(os.environ.get('CFG', '0.3'))

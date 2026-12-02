@@ -1,5 +1,5 @@
 // Render a GSAP video page (exposes window.ready -> duration, window.seek(t)) to a sharp MP4.
-// Anti-blur settings: capture at 2x (2160x3840), Lanczos downscale to 1080x1920, x264 CRF 16, tune animation, 30 fps.
+// Anti-blur: supersample 2x (720p default: 1440x2560 capture; OUT_W=1080: 2160x3840), Lanczos downscale, x264 CRF 16, tune animation, 30 fps.
 //
 //   node render.js <page.html> stills <outdir> <t1,t2,...>     -> PNG stills at 1x for review
 //   node render.js <page.html> video  <out.mp4> [workers=4] [audio.wav]
@@ -10,8 +10,8 @@ const fs = require('fs');
 
 const FPS = 30;
 // Output size: OUT_W=720 gives 720x1280 (captured at SCALE x 1080 then Lanczos-downscaled; SCALE=1.3334 = 2x supersampling for 720p)
-const OUT_W = Number(process.env.OUT_W || 1080), OUT_H = Math.round(OUT_W * 16 / 9);
-const SCALE = Number(process.env.SCALE || 2);
+const OUT_W = Number(process.env.OUT_W || 720), OUT_H = Math.round(OUT_W * 16 / 9);
+const SCALE = Number(process.env.SCALE || (OUT_W <= 720 ? 1.3334 : 2));
 const [, , html, mode, out, arg4, arg5] = process.argv;
 const url = 'file://' + path.resolve(html);
 
