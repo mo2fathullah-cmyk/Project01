@@ -1,1 +1,8 @@
 *.mp4
+videos/*/*/audio/clips/
+videos/*/*/audio/*.wav
+videos/*/*/stills/
+videos/*/source/face/
+videos/*/source/*.wav
+videos/*/*/audio/clips/
+videos/*/*/audio/tts.log
