@@ -13,6 +13,7 @@ GAP=${GAP:-0.6} python3 "$HERE/build_vo.py" "$A/lines.json" "$A/clips" "$BASE" "
 node "$HERE/dump_cues.js" "$SET/index.html" > "$A/sfx_cues.json"
 DUR=$(python3 -c "import json;print(json.load(open('$A/sfx_cues.json'))['duration'])")
 printf 'window.WARP=[[0,0],[%s,%s]];window.NEW_DUR=%s;\n' "$DUR" "$DUR" "$DUR" > "$A/sfx_timing.js"
+printf '{"duration": %s}' "$DUR" > "$A/cues.json"   # mix_bg.sh reads the duration (and optional break) from here
 python3 -c "import json;d=json.load(open('$A/sfx_cues.json'));d.pop('duration');json.dump(d,open('$A/sfx_cues.json','w'))"
 python3 "$HERE/sfx.py" "$A/sfx_timing.js" "$A/sfx_cues.json" "$A/sfx.wav"
 TEND=$(python3 "$HERE/extend_music.py" "$HERE/../source/bg-music.mp3" "$A/music_src.wav" "$DUR" | tee /dev/stderr | awk '/^TEND/{print $2}')

@@ -1,0 +1,42 @@
+01 2.84s Look at this CNC machine. || Look at this C N C machine. 
+02 4.52s It is on, the spindle, the coolant pump and the fans are all running. || It is ON. The spindle, the coolant pump and the fans are all running. 
+03 3.62s but it is not cutting anything. We call this idle. || But it is not cutting anything. We call this, idle. 
+04 2.84s and an idle machine still burns money || And an idle machine still burns money! 
+05 4.74s Welcome to week six. Our topic is energy efficiency. || Welcome to Week Six. Our topic is energy efficiency. 
+06 3.38s This is set one of six why energy efficiency matters. || This is Set One of six: why energy efficiency matters. 
+07 3.80s Let's count how much this idle machine really costs. || Let's count how much this idle machine really costs. 
+08 3.56s The idle power is about 1 .2 kilowatts. || The idle power is about one point two kilowatts. 
+09 3.70s It stays idle for three hours a day. || It stays idle for three hours a day. 
+10 3.30s and the lab works 250 days a year. || And the lab works two hundred and fifty days a year.   <-- CHECK
+11 3.44s Energy equals power, times time. || Energy equals power, times time. 
+12 5.94s 1 .2 times 3 times 250 gives 900 kilowatt hours a year. || One point two, times three, times two hundred and fifty, gives nine hundred kilowatt hours a year.   <-- CHECK
+13 7.30s at 50 cent per kilowatt hour. That is 450 ringgit a year. || At fifty sen per kilowatt hour, that is four hundred and fifty ringgit a year.   <-- CHECK
+14 7.90s and at 0 .4 kilograms per kilowatt hour. That is 360 kilograms of CO2. || And at zero point four kilograms per kilowatt hour, that is three hundred and sixty kilograms of C O two.   <-- CHECK
+15 3.60s Remember, this is only one machine doing nothing. || Remember, this is only one machine, doing nothing. 
+16 6.06s A workshop with 20 idle machines would waste about 9 ,000 ringgit every year. || A workshop with twenty idle machines would waste about nine thousand ringgit, every year. 
+17 3.94s So what exactly is energy efficiency || So, what exactly is energy efficiency? 
+18 4.14s energy efficiency is not simply using less energy. || Energy efficiency is not simply using less energy. 
+19 3.46s It means we deliver the same function with the least energy. || It means we deliver the same function, with the least energy. 
+20 5.30s and at the same time we keep the performance, the reliability and the safety. || And at the same time, we keep the performance, the reliability, and the safety. 
+21 2.74s Now, let me show you a common mistake. || Now, let me show you a common mistake. 
+22 3.98s a factory slows down its production line and the energy bill goes down. || A factory slows down its production line, and the energy bill goes down. 
+23 2.22s But the line also makes fewer parts. || But the line also makes fewer parts. 
+24 4.36s so the factory did not become more efficient. It just did less work. || So the factory did not become more efficient. It just did less work. 
+25 3.82s True efficiency means the same output with less energy. || True efficiency means the same output, with less energy. 
+26 5.02s industry. There are five energy words that students often mix up. || In industry, there are five energy words that students often mix up. 
+27 7.04s energy efficiency means less energy for the same output, like a high efficiency motor or LED lighting. || Energy efficiency means less energy for the same output, like a high efficiency motor, or L E D lighting. 
+28 6.28s Energy conservation means we avoid energy that we do not need, like switching off idle machines. || Energy conservation means we avoid energy that we do not need, like switching off idle machines. 
+29 7.48s Energy management means we plan, measure, and control energy use like an energy audit or smart meters. || Energy management means we plan, measure and control energy use, like an energy audit, or smart meters. 
+30 6.10s Energy recovery means we capture wasted energy and use it again like the hot air from a compressor. || Energy recovery means we capture wasted energy and use it again, like the hot air from a compressor. 
+31 6.20s and renewable energy is about the source, like solar panels on the factory roof. || And renewable energy is about the source, like solar panels on the factory roof. 
+32 4.52s Now, your turn. Match each action to one of the five words. || Now, your turn. Match each action to one of the five words. 
+33 2.62s Pause the video if you need more time. || Pause the video if you need more time. 
+34 1.84s Here are the answers. || Here are the answers. 
+35 4.62s a new high efficiency motor is efficiency. || A, a new high efficiency motor, is efficiency. 
+36 4.94s B. Switching off at lunchtime is conservation. The machine itself did not change. || B, switching off at lunch time, is conservation. The machine itself did not change. 
+37 3.72s See smart meters and monthly targets is management. || C, smart meters and monthly targets, is management. 
+38 3.98s D, using compressor heat to warm the water, is recovery. || D, using compressor heat to warm the water, is recovery. 
+39 2.98s and E solar panels is renewable. || And E, solar panels, is renewable. 
+40 5.10s Remember this, a good energy plan uses all five words, together. || Remember this. A good energy plan uses all five words, together. 
+41 6.92s but we always start by measuring. If we do not measure, we do not know where the waste is. || But we always start by measuring. If we do not measure, we do not know where the waste is. 
+42 8.32s In Set 2, we will learn the difference between energy and power and how to calculate efficiency. See you there! || In Set Two, we will learn the difference between energy and power, and how to calculate efficiency. See you there! 
