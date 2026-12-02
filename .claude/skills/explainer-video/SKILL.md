@@ -37,6 +37,20 @@ sentences); he does not read code, so describe results in plain words and send t
   Deliver every finished MP4 with SendUserFile (he cannot find files in the repo; MP4s are
   git-ignored except `final/`). Commit sources and push after each step.
 
+## Voice (current decision, 2 Dec 2026)
+
+**All episodes use Dr Fathullah's own cloned voice** (Chatterbox Multilingual, offline, free, MIT):
+`REF=<ref.wav> shared/produce.sh <ep> drfath none EN-drfath`. The reference WAV is
+`videos/w6-every-kwh/source/voice/drfath_ref_15s.wav` (he uploads it himself; never copy his voice
+anywhere else or use it for anything but his lecture videos). Emotion is automatic per line in
+`tts_chatterbox.py` (`!` excited, `?` curious, "Remember/But/Never" calm); override with `"emo": 0.3-0.9`.
+Setup in a fresh session (about 10 min, ~6 GB):
+`uv venv -p /usr/bin/python3.12 ~/.venvs/tts && VIRTUAL_ENV=~/.venvs/tts uv pip install chatterbox-tts "setuptools<81"`.
+Hugging Face hosts (incl. `us.aws.cdn.hf.co`) are allowed in the Project01 environment.
+Other engines kept as backups: ElevenLabs connector (voice "Zain", `eleven_v4` with emotion tags,
+free tier ~10k chars/month), Malaya-Speech (`~/.venvs/malaya`, Python 3.11 + tensorflow-cpu 2.15),
+Kokoro (`af_heart`, `bm_george`).
+
 ## Scheduled daily mode (weekday mornings)
 
 A scheduled task starts a fresh session each weekday morning to make the next 2 episodes of the
@@ -45,7 +59,7 @@ current series without asking for approval. In that mode:
 - Work out what is next from `references/w6-series-plan.md` (status column) and `<series>/final/`.
   If an episode folder already has a built `index.html` (e.g. ep06), check stills and produce it.
 - Write the script yourself following the approved fixed flow - no approval step.
-- Voice for the Week 6 series from EP2 on: British male narrator `bm_george` with `SPEED=0.92`.
+- Voice: Dr Fathullah's cloned voice (`drfath`, see Voice). If the reference WAV is missing, stop and say so.
 - Commit + push each finished episode (MP4 into `final/`), update the plan's status lines,
   then SendUserFile the MP4s and end with a short Malay summary listing the files to download.
 - Stop after 2 episodes. If the series is finished, say so and make nothing.

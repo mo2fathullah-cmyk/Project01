@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # One command to voice, score, mix and render an episode.
 #   shared/produce.sh <episode_dir> <voice> [accent: none|my] [output_suffix]
-# Optional env: SPEED=0.92 (calmer narration)
+# Optional env: SPEED=0.92 (calmer narration, Kokoro only)
+# Voice "drfath" = Dr Fathullah's cloned voice via Chatterbox (env REF=<ref.wav>, EMO=0.55 default emotion)
 # Voices (Kokoro): female  af_heart (young, warm) | af_bella | bf_emma (British)
 #                  male    am_michael | am_fenrir | bm_lewis (British)
 # Needs <episode_dir>/audio/lines.json and audio/cues_base.json ({"base": <seconds>, "lift", "break", "riser", "drop"}).
@@ -17,7 +18,14 @@ if [ ! -f "$KDIR/kokoro-v1.0.onnx" ]; then
 fi
 CLIPS=$(mktemp -d)
 BASE=$(python3 -c "import json;print(json.load(open('$EP/audio/cues_base.json'))['base'])")
-python3 "$HERE/tts.py" "$EP/audio/lines.json" "$CLIPS" "$KDIR" "$VOICE" "${SPEED:-1.0}" "$ACCENT" 2>&1 | grep -v -i warn
+if [ "$VOICE" = "drfath" ]; then
+  # Dr Fathullah's cloned voice (Chatterbox, offline, free). REF = his reference WAV.
+  REF=${REF:-$HERE/../source/voice/drfath_ref_15s.wav}
+  [ -f "$REF" ] || { echo "missing voice reference: $REF"; exit 1; }
+  "${TTS_PY:-$HOME/.venvs/tts/bin/python}" "$HERE/tts_chatterbox.py" "$EP/audio/lines.json" "$CLIPS" "$REF" "${EMO:-0.55}" 2>&1 | grep -E "^[0-9]"
+else
+  python3 "$HERE/tts.py" "$EP/audio/lines.json" "$CLIPS" "$KDIR" "$VOICE" "${SPEED:-1.0}" "$ACCENT" 2>&1 | grep -v -i warn
+fi
 python3 "$HERE/build_vo.py" "$EP/audio/lines.json" "$CLIPS" "$BASE" "$EP/timing.js" "$EP/audio/voice.wav" \
   "$EP/audio/cues_base.json" "$EP/audio/cues.json" | tail -1
 DUR=$(python3 -c "import json;print(json.load(open('$EP/audio/cues.json'))['duration'])")
