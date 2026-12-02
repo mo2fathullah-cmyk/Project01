@@ -18,8 +18,11 @@ if [ ! -f "$KDIR/kokoro-v1.0.onnx" ]; then
 fi
 CLIPS=$(mktemp -d)
 BASE=$(python3 -c "import json;print(json.load(open('$EP/audio/cues_base.json'))['base'])")
-if [ "$VOICE" = "drfath" ]; then
+if [ "$VOICE" = "drfath" ] || [ "$VOICE" = "drfath-bm" ]; then
   # Dr Fathullah's cloned voice (Chatterbox, offline, free). REF = his reference WAV.
+  # drfath    = English mode (English reference)
+  # drfath-bm = casual Malay mode (his casual-Malay teaching reference, Malay phonetics)
+  if [ "$VOICE" = "drfath-bm" ]; then export TTS_LANG=ms; REF=${REF:-$HERE/../source/drfath_ref_bm_15s.wav}; fi
   REF=${REF:-$HERE/../source/drfath_ref_15s.wav}
   [ -f "$REF" ] || { echo "missing voice reference: $REF"; exit 1; }
   "${TTS_PY:-$HOME/.venvs/tts/bin/python}" "$HERE/tts_chatterbox.py" "$EP/audio/lines.json" "$CLIPS" "$REF" "${EMO:-0.55}" 2>&1 | grep -E "^[0-9]"

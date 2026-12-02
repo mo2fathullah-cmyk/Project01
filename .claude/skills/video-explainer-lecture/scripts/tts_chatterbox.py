@@ -29,7 +29,8 @@ def auto_emo(text):
     return emo_default
 
 for ln in json.load(open(lines_path)):
-    lang = {'en-us': 'en', 'en-gb': 'en'}.get(ln.get('lang', 'en'), ln.get('lang', 'en'))
+    l0 = ln.get('lang', os.environ.get('TTS_LANG', 'en'))   # TTS_LANG=ms for the casual-Malay mode
+    lang = {'en-us': 'en', 'en-gb': 'en'}.get(l0, l0)
     t = time.time()
     w = m.generate(plain(ln['text']), language_id=lang, audio_prompt_path=ref,
                    exaggeration=ln.get('emo', auto_emo(ln['text'])), cfg_weight=CFG)

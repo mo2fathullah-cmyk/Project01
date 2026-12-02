@@ -1,6 +1,6 @@
 ---
 name: video-explainer-lecture
-description: Make short vertical (9:16, 1080x1920) animated lecture explainer videos for Dr Fathullah (UniMAP) that are narrated automatically in HIS OWN cloned voice (Chatterbox, standard Malaysian English, with emotion) - flat illustration + kinetic typography, original bass-heavy music, burned-in subtitles, UniMAP logo and "DrFath" watermark, rendered sharp for Reels/TikTok. Use whenever he asks for a video explainer, video pengajaran, lecture reel/TikTok, "video macam EP1/Every kWh Counts" from slides (PPTX/PDF) or a topic, to split a lecture into a video series, or to continue or fine-tune an episode - even if he does not name the skill or the voice.
+description: Make short vertical (9:16, 1080x1920) animated lecture explainer videos for Dr Fathullah (UniMAP) that are narrated automatically in HIS OWN cloned voice (Chatterbox, with emotion) - standard Malaysian English by default, or casual spoken Malay mixed with English technical terms when he asks for BM - flat illustration + kinetic typography, original bass-heavy music, burned-in subtitles, UniMAP logo and "DrFath" watermark, rendered sharp for Reels/TikTok. Use whenever he asks for a video explainer, video pengajaran, lecture reel/TikTok, "video macam EP1/Every kWh Counts" from slides (PPTX/PDF) or a topic, to split a lecture into a video series, or to continue or fine-tune an episode - even if he does not name the skill or the voice.
 ---
 
 # Video explainer lecture (in Dr Fathullah's own voice)
@@ -47,6 +47,19 @@ The reference WAV ships with this skill (`assets/drfath_ref_15s.wav`); `new_epis
 `<series>/source/`. `produce.sh <ep>` now defaults to this voice (`drfath`, output suffix `EN-drfath`).
 Write the script in simple Malaysian-classroom English (short sentences, everyday words); avoid
 Britishisms/Americanisms and idioms. Kokoro/ElevenLabs remain only as backups if he asks.
+
+## Casual-Malay mode ("versi BM", "BM santai")
+
+When he asks for BM, run `shared/produce.sh <ep> drfath-bm none BM-drfath`. It clones his casual-Malay
+teaching recording (`assets/drfath_ref_bm_15s.wav`, he picked this take) with Malay phonetics.
+Write the script the way he teaches, NOT formal/baku Malay:
+- relaxed spoken Malay: "dah", "je", "jom", "tak", "dengan" (not "dan" every time), "korang", "kita tengok",
+  short sentences, a question now and then ("Rugi tak? Mestilah rugi!").
+- keep technical terms in English: idle, energy efficiency, kWh, power, spindle, smart meter, payback,
+  VSD, KEY POINT... (students sit the exam in English).
+- numbers in Malay words in lines.json ("sembilan ratus kilowatt-hour"), digits on screen.
+- subtitles (CAPS) in the same casual Malay with the English terms highlighted.
+If a word sounds wrong he will say so: respell it in lines.json only (subtitles keep the right spelling).
 
 ## Voice details (2 Dec 2026)
 
