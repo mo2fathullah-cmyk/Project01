@@ -1,0 +1,39 @@
+01 3.68s in set four, we saw four design strategies. || In Set Four, we saw four design strategies. 
+02 3.30s Now, let's measure a real machine, just like your case study. || Now, let's measure a real machine, just like your case study. 
+03 3.12s This is set five, energy in the workshop. || This is Set Five: energy in the workshop. 
+04 2.94s ACNC machine has three modes. || A C N C machine has three modes.   <-- CHECK
+05 5.00s Standby, the controller is on, nothing moves, low power. || Standby: the controller is on, nothing moves. Low power. 
+06 4.54s Idols, spindle, pumps and fans on, but no cutting, wasted power. || Idle: spindle, pumps and fans on, but no cutting. Wasted power. 
+07 2.68s cutting, removing metal, useful power. || Cutting: removing metal. Useful power. 
+08 5.58s So, cut the idle time, use short tool paths and sharp tools and group the jobs. || So, cut the idle time, use short tool paths and sharp tools, and group the jobs. 
+09 5.70s to find the power. First read the nameplate, 415 volts, 3 phase. || To find the power, first read the nameplate: four hundred and fifteen volts, three phase.   <-- CHECK
+10 5.78s Then the technician measures the current with a clamp meter, 12 amps cutting, 2 amps idle. || Then the technician measures the current with a clamp meter: twelve amps cutting, two amps idle. 
+11 3.06s Never open the electrical cabinet yourself. || Never open the electrical cabinet yourself. 
+12 3.40s assume a power factor of 0 .85. || Assume a power factor of zero point eight five.   <-- CHECK
+13 5.90s for 3 phase, power equals root 3 times volts times amps times power factor. || For three phase, power equals root three, times volts, times amps, times power factor. 
+14 3.78s Cutting power is about 7 .33 kilowatts. || Cutting power is about seven point three three kilowatts. 
+15 3.28s idle power is about 1 .22 kilowatts. || Idle power is about one point two two kilowatts. 
+16 4.68s It cuts four hours and idles three hours a day for 250 days. || It cuts four hours, and idles three hours a day, for two hundred and fifty days.   <-- CHECK
+17 4.38s Cutting energy is about 29 .3kWh a day. || Cutting energy is about twenty nine point three kilowatt hours a day.   <-- CHECK
+18 3.16s Idle energy is about 3 .7. || Idle energy is about three point seven.   <-- CHECK
+19 4.14s Together, that is 8 ,250 kilowatt hours a year. || Together, that is eight thousand two hundred and fifty kilowatt hours a year.   <-- CHECK
+20 7.80s 4 ,125 ringgit and 3 ,300 kg of CO2. || Four thousand one hundred and twenty five ringgit, and three thousand three hundred kilograms of C O two.   <-- CHECK
+21 4.28s an automatic power off cuts the idle time to one hour. || An automatic power off cuts the idle time to one hour. 
+22 5.00s that saves 610 kWh and 305 Ringgit every year. || That saves six hundred and ten kilowatt hours, and three hundred and five ringgit, every year.   <-- CHECK
+23 6.02s to compare processes, use specific energy consumption or SEC. || To compare processes, use specific energy consumption, or S E C.   <-- CHECK
+24 4.08s sec is energy divided by the number of good parts. || S E C is energy, divided by the number of good parts. 
+25 5.96s Process A, 12kWh for 100 parts, 0 .12 per part. || Process A: twelve kilowatt hours for one hundred parts, zero point one two per part.   <-- CHECK
+26 6.26s process B9, so 0 .09 per part, 25 % less. || Process B: nine, so zero point zero nine per part. Twenty five percent less.   <-- CHECK
+27 5.52s but check, same quality, all the pumps and air included and count good parts only. || But check: same quality? All the pumps and air included? And count good parts only. 
+28 2.92s Compressed air is very expensive energy. || Compressed air is very expensive energy. 
+29 3.60s one leak waste 3kW for 4000 hours a year. || One leak wastes three kilowatts, for four thousand hours a year. 
+30 5.12s That is 12 ,000 kilowatt hours or 6 ,000 ringgit. || That is twelve thousand kilowatt hours, or six thousand ringgit. 
+31 4.30s The repair costs 1 ,500 Ringgit. || The repair costs one thousand five hundred ringgit. 
+32 7.40s Payback is investment divided by saving $1 ,500 over $6 ,000, just three months. || Payback is investment divided by saving: one thousand five hundred over six thousand. Just three months! 
+33 4.12s Also, before buying a heater, check if heat is already thrown away. || Also, before buying a heater, check if heat is already thrown away. 
+34 8.48s A factory in Portugal recovered 165kW of compressor heat with a payback of about 1 .7 years. || A factory in Portugal recovered one hundred and sixty five kilowatts of compressor heat, with a payback of about one point seven years.   <-- CHECK
+35 7.92s Your turn. ACNC, idols at 1 .2 kilowatts, three hours a day, auto off cuts it to one hour. || Your turn. A C N C idles at one point two kilowatts, three hours a day. Auto off cuts it to one hour.   <-- CHECK
+36 6.00s for 250 days. At 50 cent, what is the saving? Pause and calculate. || For two hundred and fifty days, at fifty sen, what is the saving? Pause and calculate.   <-- CHECK
+37 7.90s 2 hours saved x 1 .2 x 250 is 600kWh or 300 Ringgit || Two hours saved, times one point two, times two hundred and fifty, is six hundred kilowatt hours, or three hundred ringgit.   <-- CHECK
+38 4.84s Remember, measure first, count good parts, and fix the cheapest waste first. || Remember. Measure first, count good parts, and fix the cheapest waste first. 
+39 4.76s in the final set, an electric vehicle design challenge. See you there! || In the final set: an electric vehicle design challenge. See you there! 
