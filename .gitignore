@@ -6,3 +6,6 @@ videos/*/source/face/
 videos/*/source/*.wav
 videos/*/*/audio/clips/
 videos/*/*/audio/tts.log
+videos/*/*/audio/clips_raw/
+videos/*/*/audio/clips_fast/
+videos/*/*/audio/*.log
