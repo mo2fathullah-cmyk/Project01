@@ -1,0 +1,8 @@
+# W6 Energy Efficiency lecture: published sets
+
+YouTube playlist (unlisted): **Project Video Explainer**: https://www.youtube.com/playlist?list=PLJKLy7g0VNQY
+Rule: upload each set only after Dr Fathullah approves it; unlisted; category Education.
+
+| Set | Title | File | YouTube (unlisted) |
+|---|---|---|---|
+| 1 | Why Energy Efficiency Matters | final/W6-EE_Set1_Why-Energy-Efficiency-Matters_1280x720.mp4 | https://youtu.be/ILCuyoo5qGY |

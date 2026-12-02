@@ -32,7 +32,7 @@
  {"id":"31","t":0.3,"end":0.31,"text":"We save thirteen point three kilowatt hours, every day.","pause":1,"emo":0.85},
  {"id":"32","t":0.31,"end":0.32,"text":"Over two hundred and fifty days, that is about three thousand three hundred kilowatt hours, or one thousand six hundred and sixty seven ringgit.","pause":1.6},
  {"id":"33","t":0.32,"end":0.33,"text":"Your turn. Try these two questions."},
- {"id":"34","t":0.33,"end":0.34,"text":"Pause, and use your calculator.","pause":12},
+ {"id":"34","t":0.33,"end":0.34,"text":"Pause, and use your calculator.","pause":10},
  {"id":"35","t":0.34,"end":0.35,"text":"A. Seven hundred and twenty, over nine hundred, is eighty percent.","pause":0.8},
  {"id":"36","t":0.35,"end":0.36,"text":"B. Seventy eight over one hundred and twenty is sixty five percent, so thirty five percent is lost.","pause":1.6},
  {"id":"37","t":0.36,"end":0.37,"text":"Remember. Efficiency is output over input. More than one hundred percent? You divided the wrong way.","pause":1.6,"emo":0.6},
