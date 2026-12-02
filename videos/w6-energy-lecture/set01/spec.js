@@ -9,7 +9,7 @@ window.SPEC = {
   theme: {bg1: '#FFFFFF', bg2: '#E4E9F0', ink: '#0B1F35', muted: '#44556A', acc: '#C4561C', acc2: '#1F6FA8',
           card: '#FFFFFF', border: '#B9C6D4', hl: '#FFE2C7', capbg: 'rgba(255,255,255,.94)', chip: '#0B1F35', chipink: '#FFFFFF'},
   lines: [
-    {id: '01', text: 'Look at this CNC machine.', cap: 'Look at this *CNC* machine.'},
+    {id: '01', text: 'Look at this C N C machine.', cap: 'Look at this *CNC* machine.'},
     {id: '02', text: 'It is ON. The spindle, the coolant pump and the fans are all running.', cap: 'It is *ON*. The spindle, the coolant pump and the fans are all running.'},
     {id: '03', text: 'But it is not cutting anything. We call this, idle.', cap: 'But it is not cutting anything. We call this *idle*.'},
     {id: '04', text: 'And an idle machine still burns money!', cap: 'And an idle machine still *burns money*!', pause: 1.6, emo: .9},

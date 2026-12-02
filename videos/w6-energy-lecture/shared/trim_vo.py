@@ -18,10 +18,13 @@ for l in json.load(open(lines_p)):
     segs, _ = m.transcribe(a16, word_timestamps=True, language='en')
     ws = [w for s in segs for w in s.words]
     last = norm(l['text'].split()[-1]); last = num.get(last, last)
-    hits = [w for w in ws if norm(w.word) == last or (len(last) > 4 and norm(w.word)[:4] == last[:4])]
-    cut = hits[0].end if hits else (ws[-1].end if ws else len(a) / sr)
+    n_script = len(l['text'].split())
+    hits = [(k, w) for k, w in enumerate(ws) if norm(w.word) == last or (len(last) > 4 and norm(w.word)[:4] == last[:4])]
+    late = [w for k, w in hits if k >= n_script - 4]          # the line's own last word, not an earlier repeat of it
+    cut = late[0].end if late else (hits[-1][1].end if hits else (ws[-1].end if ws else len(a) / sr))
+    hits = [w for k, w in hits]
     b = a[:min(len(a), int((cut + .2) * sr))].copy(); f = int(.04 * sr); b[-f:] *= np.linspace(1, 0, f)
     sf.write(f'{out}/{i}.wav', b, sr)
     heard = ' '.join(w.word.strip() for w in ws if w.end <= cut + .01)
-    n_script = len(l['text'].split()); flag = '' if hits and abs(len(heard.split()) - n_script) <= 2 else '  <-- CHECK'
+    flag = '' if hits and abs(len(heard.split()) - n_script) <= 2 else '  <-- CHECK'
     print(i, f'{len(b) / sr:.2f}s', heard, '||', l['text'], flag, flush=True)

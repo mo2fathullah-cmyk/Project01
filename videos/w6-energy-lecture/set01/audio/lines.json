@@ -1,5 +1,5 @@
 [
- {"id":"01","t":0,"end":0.01,"text":"Look at this CNC machine."},
+ {"id":"01","t":0,"end":0.01,"text":"Look at this C N C machine."},
  {"id":"02","t":0.01,"end":0.02,"text":"It is ON. The spindle, the coolant pump and the fans are all running."},
  {"id":"03","t":0.02,"end":0.03,"text":"But it is not cutting anything. We call this, idle."},
  {"id":"04","t":0.03,"end":0.04,"text":"And an idle machine still burns money!","pause":1.6,"emo":0.9},
