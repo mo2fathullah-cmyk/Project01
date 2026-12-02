@@ -41,7 +41,7 @@ sentences); he does not read code, so describe results in plain words and send t
 
 **All episodes use Dr Fathullah's own cloned voice** (Chatterbox Multilingual, offline, free, MIT):
 `REF=<ref.wav> shared/produce.sh <ep> drfath none EN-drfath`. The reference WAV is
-`videos/w6-every-kwh/source/voice/drfath_ref_15s.wav` (he uploads it himself; never copy his voice
+`videos/w6-every-kwh/source/drfath_ref_15s.wav` (he uploads it himself; never copy his voice
 anywhere else or use it for anything but his lecture videos). Emotion is automatic per line in
 `tts_chatterbox.py` (`!` excited, `?` curious, "Remember/But/Never" calm); override with `"emo": 0.3-0.9`.
 Setup in a fresh session (about 10 min, ~6 GB):

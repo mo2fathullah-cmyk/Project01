@@ -20,7 +20,7 @@ CLIPS=$(mktemp -d)
 BASE=$(python3 -c "import json;print(json.load(open('$EP/audio/cues_base.json'))['base'])")
 if [ "$VOICE" = "drfath" ]; then
   # Dr Fathullah's cloned voice (Chatterbox, offline, free). REF = his reference WAV.
-  REF=${REF:-$HERE/../source/voice/drfath_ref_15s.wav}
+  REF=${REF:-$HERE/../source/drfath_ref_15s.wav}
   [ -f "$REF" ] || { echo "missing voice reference: $REF"; exit 1; }
   "${TTS_PY:-$HOME/.venvs/tts/bin/python}" "$HERE/tts_chatterbox.py" "$EP/audio/lines.json" "$CLIPS" "$REF" "${EMO:-0.55}" 2>&1 | grep -E "^[0-9]"
 else
