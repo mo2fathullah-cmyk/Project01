@@ -10,3 +10,6 @@ Rule: upload each set only after Dr Fathullah approves it; unlisted; category Ed
 | 3 | Think Life Cycle, Not Just Use | final/W6-EE_Set3_Think-Life-Cycle_1280x720.mp4 | https://youtu.be/TMJ1PxJ030M |
 | 4 | Design Strategies that Save Energy | final/W6-EE_Set4_Design-Strategies_1280x720.mp4 | https://youtu.be/FItzhJ-c-Dc |
 | 5 | Energy in the Workshop | final/W6-EE_Set5_Energy-in-the-Workshop_1280x720.mp4 | https://youtu.be/3ny6tPZEaWk |
+| 6 | Case Challenge: EV Component | final/W6-EE_Set6_Case-Challenge-EV_1280x720.mp4 | https://youtu.be/EzBEm_59p4k |
+
+Total length of Sets 1-6: 23 min 58 s.
