@@ -9,7 +9,7 @@ node "$HERE/spec2lines.js" "$SET"
 "${TTS_PY:-$HOME/.venvs/tts/bin/python}" "$HERE/trim_vo.py" "$A/lines.json" "$A/clips_raw" "$A/clips" 2>&1 | grep -E "^[0-9]" > "$A/whisper_check.txt"
 grep -c CHECK "$A/whisper_check.txt" || true
 BASE=$(python3 -c "import json;print(json.load(open('$A/cues_base.json'))['base'])")
-GAP=${GAP:-0.6} python3 "$HERE/build_vo.py" "$A/lines.json" "$A/clips" "$BASE" "$SET/timing.js" "$A/voice.wav" | head -1
+GAP=${GAP:-0.6} python3 "$HERE/build_vo.py" "$A/lines.json" "$A/clips" "$BASE" "$SET/timing.js" "$A/voice.wav" > "$A/build_vo.log"; head -1 "$A/build_vo.log"
 node "$HERE/dump_cues.js" "$SET/index.html" > "$A/sfx_cues.json"
 DUR=$(python3 -c "import json;print(json.load(open('$A/sfx_cues.json'))['duration'])")
 printf 'window.WARP=[[0,0],[%s,%s]];window.NEW_DUR=%s;\n' "$DUR" "$DUR" "$DUR" > "$A/sfx_timing.js"
