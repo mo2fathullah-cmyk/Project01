@@ -18,7 +18,7 @@ window.SPEC = {
     {id: '08', text: "So, cut the idle time, use short tool paths and sharp tools, and group the jobs.", cap: "So, cut the *idle* time, use short tool paths and sharp tools, and group the jobs.", pause: 1.6},
     {id: '09', text: "To find the power, first read the nameplate: four hundred and fifteen volts, three phase.", cap: 'Step 1: read the *nameplate*: 415 V, 3-phase.', pause: .6},
     {id: '10', text: "Then the technician measures the current with a clamp meter: twelve amps cutting, two amps idle.", cap: "Then the technician measures the current with a *clamp meter*: 12 A cutting, 2 A idle.", pause: .5},
-    {id: '11', text: "Never open the electrical cabinet yourself.", cap: "*Never* open the electrical cabinet yourself.", pause: .6, emo: .6},
+    {id: '11', text: "Never open the electrical cabinet yourself.", cap: "*Never* open the electrical cabinet yourself.", pause: .6, emo: .85},
     {id: '12', text: "Assume a power factor of zero point eight five.", cap: 'Step 3: assume power factor *PF = 0.85*', pause: .4},
     {id: '13', text: "For three phase, power equals root three, times volts, times amps, times power factor.", cap: '3-phase: *P = √3 × V × I × PF*', pause: .6},
     {id: '14', text: 'Cutting power is about seven point three three kilowatts.', cap: 'Cutting: √3 × 415 × 12 × 0.85 = *7.33 kW*', pause: .5},
@@ -45,7 +45,7 @@ window.SPEC = {
     {id: '35', text: "Your turn. A C N C idles at one point two kilowatts, three hours a day. Auto off cuts it to one hour.", cap: 'Your turn. CNC idles at *1.2 kW*, *3 h* a day. Auto-off cuts it to *1 h*.'},
     {id: '36', text: "For two hundred and fifty days, at fifty sen, what is the saving? Pause and calculate.", cap: "For 250 days, at 50 sen, what is the *saving*? *Pause* and calculate.", pause: 10},
     {id: '37', text: "Two hours saved, times one point two, times two hundred and fifty, is six hundred kilowatt hours, or three hundred ringgit.", cap: '1.2 × 2 × 250 = *600 kWh* = *RM300* a year', pause: 1.6},
-    {id: '38', text: "Remember. Measure first, count good parts, and fix the cheapest waste first.", cap: '*Measure* first, divide by *good parts*, fix the *cheapest waste* first.', pause: 1.6, emo: .6},
+    {id: '38', text: "Remember. Measure first, count good parts, and fix the cheapest waste first.", cap: '*Measure* first, divide by *good parts*, fix the *cheapest waste* first.', pause: 1.6, emo: .85},
     {id: '39', text: "In the final set: an electric vehicle design challenge. See you there!", cap: 'Next, in *Set 6*: the electric vehicle *design challenge*. See you there!', pause: .8},
   ],
   scenes: [

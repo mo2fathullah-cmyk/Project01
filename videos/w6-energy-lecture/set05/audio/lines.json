@@ -9,7 +9,7 @@
  {"id":"08","t":0.07,"end":0.08,"text":"So, cut the idle time, use short tool paths and sharp tools, and group the jobs.","pause":1.6},
  {"id":"09","t":0.08,"end":0.09,"text":"To find the power, first read the nameplate: four hundred and fifteen volts, three phase.","pause":0.6},
  {"id":"10","t":0.09,"end":0.1,"text":"Then the technician measures the current with a clamp meter: twelve amps cutting, two amps idle.","pause":0.5},
- {"id":"11","t":0.1,"end":0.11,"text":"Never open the electrical cabinet yourself.","pause":0.6,"emo":0.6},
+ {"id":"11","t":0.1,"end":0.11,"text":"Never open the electrical cabinet yourself.","pause":0.6,"emo":0.85},
  {"id":"12","t":0.11,"end":0.12,"text":"Assume a power factor of zero point eight five.","pause":0.4},
  {"id":"13","t":0.12,"end":0.13,"text":"For three phase, power equals root three, times volts, times amps, times power factor.","pause":0.6},
  {"id":"14","t":0.13,"end":0.14,"text":"Cutting power is about seven point three three kilowatts.","pause":0.5},
@@ -36,6 +36,6 @@
  {"id":"35","t":0.34,"end":0.35,"text":"Your turn. A C N C idles at one point two kilowatts, three hours a day. Auto off cuts it to one hour."},
  {"id":"36","t":0.35,"end":0.36,"text":"For two hundred and fifty days, at fifty sen, what is the saving? Pause and calculate.","pause":10},
  {"id":"37","t":0.36,"end":0.37,"text":"Two hours saved, times one point two, times two hundred and fifty, is six hundred kilowatt hours, or three hundred ringgit.","pause":1.6},
- {"id":"38","t":0.37,"end":0.38,"text":"Remember. Measure first, count good parts, and fix the cheapest waste first.","pause":1.6,"emo":0.6},
+ {"id":"38","t":0.37,"end":0.38,"text":"Remember. Measure first, count good parts, and fix the cheapest waste first.","pause":1.6,"emo":0.85},
  {"id":"39","t":0.38,"end":0.39,"text":"In the final set: an electric vehicle design challenge. See you there!","pause":0.8}
 ]

@@ -35,7 +35,7 @@ window.SPEC = {
     {id: '25', text: "If a design needs more energy to make, but saves energy in use, find the energy payback.", cap: 'More energy to make, less in use? Find the *energy payback*.', pause: .4},
     {id: '26', text: "Payback is the extra energy, divided by the yearly saving.", cap: '*Payback = extra energy ÷ yearly saving*', pause: .5},
     {id: '27', text: "Five hundred, divided by one hundred a year, is five years.", cap: '500 kWh ÷ 100 kWh/year = *5 years*', pause: 1.6},
-    {id: '28', text: "And remember: safety comes first.", cap: "And remember: *safety* comes first.", pause: .4, emo: .6},
+    {id: '28', text: "And remember: safety comes first.", cap: "And remember: *safety* comes first.", pause: .4, emo: .85},
     {id: '29', text: "A part that saves energy, but fails from fatigue, is not sustainable.", cap: 'Saves 20% energy but fails from *fatigue*? *Not* sustainable.', pause: .5},
     {id: '30', text: "Check strength, stiffness and fatigue first. Then compare energy, carbon and cost.", cap: 'Check *strength, stiffness, fatigue* first. Then compare *energy, carbon, cost* together.', pause: 1.6},
     {id: '31', text: "Your turn. All three designs are equally strong. A is conventional. B is lighter, with new aluminium. C is lighter, recycled, and cast near net shape.", cap: 'A: conventional. B: lighter, new aluminium. C: lighter, *recycled*, *near-net-shape*.'},
