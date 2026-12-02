@@ -11,4 +11,4 @@ YouTube playlist (unlisted): **Project Video Explainer**: https://www.youtube.co
 - Privacy **unlisted** (anyone with the link can watch), category Education (27).
 - Title: `<Episode title> | Design for Sustainability EP<n> (MMJ46102) | UniMAP`; description = topics + key point +
   next episode + "Narration uses an AI clone of the lecturer's own voice."
-- Upload only when he asks for that episode; record the link in the table above.
+- **Always ask him first and wait for a clear yes before every upload** (show title, description, privacy, playlist). Never publish automatically. Record the link in the table above.
