@@ -13,3 +13,7 @@ videos/*/*/audio/clips_raw_v1/
 videos/*/*/audio/clips_v1/
 videos/*/*/stills/
 videos/*/*/stills_light/
+videos/w6-energy-lecture/*/audio/clips*/
+videos/w6-energy-lecture/*/audio/*.wav
+videos/w6-energy-lecture/*/stills/
+videos/w6-energy-lecture/source/*.wav
