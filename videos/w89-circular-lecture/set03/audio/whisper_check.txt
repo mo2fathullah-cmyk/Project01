@@ -1,0 +1,52 @@
+01 4.06s Imagine your factory makes electric kettles here in Malaysia. || Imagine your factory makes electric kettles, here in Malaysia. 
+02 5.60s from 2030, you may have to pay to collect your packaging back after use. || From twenty thirty, you may have to pay to collect your packaging back after use. 
+03 6.54s And if you sell to Europe, your kettle may need a digital passport with data on its materials and repair. || And if you sell to Europe, your kettle may need a digital passport, with data on its materials and repair. 
+04 6.78s Circular economy is no longer just a nice idea, it is becoming policy and law. || Circular economy is no longer just a nice idea. It is becoming policy, and law! 
+05 4.84s In the last set, we climbed the value ladder from 6R to 9A. || In the last set, we climbed the value ladder, from six R to nine R.   <-- CHECK
+06 4.08s Now we look at the rules that push our factories up that ladder. || Now we look at the rules that push our factories up that ladder. 
+07 4.52s This is set 3 circular economy in Malaysia and beyond. || This is Set Three: circular economy in Malaysia, and beyond. 
+08 3.78s thus put the key rules on one timeline. || Let us put the key rules on one timeline. 
+09 6.10s In July 2024, the European Union eco -design regulation came into force. || In July twenty twenty four, the European Union ecodesign regulation came into force. 
+10 4.12s In the same year, the EU passed the right to repair directive. || In the same year, the E U passed the Right to Repair directive. 
+11 6.46s In Malaysia, the circular economy blueprint covers 2025 to 2035. || In Malaysia, the Circular Economy Blueprint covers twenty twenty five to twenty thirty five.   <-- CHECK
+12 7.02s extended producer responsibility for packaging starts as voluntary in 2026. || Extended producer responsibility for packaging starts as voluntary in twenty twenty six,   <-- CHECK
+13 3.54s and is planned to be mandatory from 2030. || and is planned to be mandatory from twenty thirty.   <-- CHECK
+14 6.12s and the Midi Circular Framework supports the new Industrial Master Plan 2030. || And the MITI circular framework supports the New Industrial Master Plan, twenty thirty.   <-- CHECK
+15 7.28s First, the circular economy blueprint for solid waste from the Housing and Local Government Ministry, KPKT. || First, the Circular Economy Blueprint for solid waste, from the housing and local government ministry, K P K T.   <-- CHECK
+16 3.84s It is a national plan with 20 key initiatives. || It is a national plan with twenty key initiatives. 
+17 4.56s It aims to cut waste going to landfill and to grow recycling and reuse. || It aims to cut waste going to landfill, and to grow recycling and reuse. 
+18 5.18s For engineers, this means more pressure to reduce, sort and recover factory waste. || For engineers, this means more pressure to reduce, sort and recover factory waste. 
+19 4.70s Second, Extended Producer Responsibility, or EPR. || Second, extended producer responsibility, or E P R.   <-- CHECK
+20 6.70s The idea is simple. If you put packaging on the market, you pay for collecting and recovering it after use. || The idea is simple. If you put packaging on the market, you pay for collecting and recovering it after use. 
+21 6.52s The first phase covers plastic, paper, aluminium, glass, metal and cartons. || The first phase covers plastic, paper, aluminium, glass, metal and cartons. 
+22 7.00s So engineers should design packaging that is easy to recycle and track how much they sell. || So engineers should design packaging that is easy to recycle, and track how much they sell. 
+23 4.06s Third, the meaty circular economy policy framework for manufacturing. || Third, the MITI circular economy policy framework for manufacturing. 
+24 3.22s It encourages three things in our factories. || It encourages three things in our factories. 
+25 4.68s resource efficiency, which means less material and energy per product. || Resource efficiency, which means less material and energy per product. 
+26 2.20s remanufacturing of used parts. || Remanufacturing of used parts. 
+27 6.82s and industrial symbiosis. This means the waste of one factory becomes the raw material of another. || And industrial symbiosis. This means the waste of one factory becomes the raw material of another. 
+28 2.08s Now, what about our exports? || Now, what about our exports? 
+29 7.90s under the EU Eco Design Regulation. Products must meet rules on durability, repairability, and recycle content. || Under the E U ecodesign regulation, products must meet rules on durability, repairability and recycled content. 
+30 5.82s Many products will need a digital product passport with data on their materials. || Many products will need a digital product passport, with data on their materials. 
+31 4.80s And the right to repair makes repair easier and more attractive for customers. || And the Right to Repair makes repair easier and more attractive for customers. 
+32 5.56s So, Malaysian exporters must design for spare parts, repair access and repair information. || So Malaysian exporters must design for spare parts, repair access, and repair information. 
+33 7.32s Now, a Malaysian company that closes the loop hang high -up industries in Pasir Gudang, Johor. || Now, a Malaysian company that closes the loop: Heng Hiap Industries, in Pasir Gudang, Johor. 
+34 3.86s Founded in 2002, it is a plastic recycler. || Founded in two thousand and two, it is a plastic recycler.   <-- CHECK
+35 3.92s It collects plastic waste, including ocean -bound plastic. || It collects plastic waste, including ocean bound plastic. 
+36 5.56s It sorts, washes and melts the plastic. This is mechanical recycling. || It sorts, washes and melts the plastic. This is mechanical recycling. 
+37 5.14s It can also break plastic down into basic chemicals and fuel. This is chemical recycling. || It can also break plastic down into basic chemicals and fuel. This is chemical recycling. 
+38 7.16s The result is for cycle pellets, called RPP, RPE and our PET. || The result is recycled pellets, called r P P, r P E and r PET.   <-- CHECK
+39 5.18s and brands use these pellets to make new packaging, clothes and furniture. || And brands use these pellets to make new packaging, clothes and furniture. 
+40 5.90s Hengheap was the first company in the world to be audited under the ocean -bound plastic standard. || Heng Hiap was the first company in the world to be audited under the Ocean Bound Plastic standard! 
+41 9.82s And in 2026, it became the first integrated mechanical and chemical recycler in Southeast Asia with B Corp certification. || And in twenty twenty six, it became the first integrated mechanical and chemical recycler in Southeast Asia with B Corp certification. 
+42 6.46s The Lesson. Recycling words best when products use clean, single materials that are easy to sort. || The lesson? Recycling works best when products use clean, single materials that are easy to sort. 
+43 3.80s Now, your turn. Match each statement to the right policy. || Now, your turn. Match each statement to the right policy. 
+44 2.50s Pause the video if you need more time. || Pause the video if you need more time. 
+45 1.36s Here are the answers. || Here are the answers. 
+46 4.12s a producer's pay to collect their packaging. That is EPR. || A. Producers pay to collect their packaging. That is E P R.   <-- CHECK
+47 8.00s be a digital passport for products sold in Europe. That is the EU eco -design regulation. || B. A digital passport for products sold in Europe. That is the E U ecodesign regulation. 
+48 6.68s C. A national plan with 20 initiatives. That is the circular economy blueprint. || C. A national plan with twenty initiatives. That is the Circular Economy Blueprint. 
+49 6.06s the industrial symbiosis and remanufacturing in factories, that is the MITI framework. || D. Industrial symbiosis and remanufacturing in factories. That is the MITI framework. 
+50 4.98s and E, easier repair for customers. That is the right to repair. || And E. Easier repair for customers. That is the Right to Repair. 
+51 7.34s Remember this, circular rules are moving from nice to have to must have, designed for repair and recycling now. || Remember this. Circular rules are moving from nice to have, to must have. Design for repair and recycling, now. 
+52 7.38s In Set 4, we learn how engineers actually design products for a circular economy, starting with our cordless drill. See you there! || In Set Four, we learn how engineers actually design products for a circular economy, starting with our cordless drill. See you there! 
