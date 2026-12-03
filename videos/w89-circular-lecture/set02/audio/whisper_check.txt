@@ -1,0 +1,54 @@
+01 3.50s Three factories all say we are circular. || Three factories all say, we are circular. 
+02 3.18s factory burns its waste to make energy. || Factory A burns its waste to make energy. 
+03 3.78s Battery B recycles its scrap metal. || Factory B recycles its scrap metal. 
+04 4.04s Factory C repairs its old parts and uses them again. || Factory C repairs its old parts, and uses them again. 
+05 2.64s Are they all equally circular? No. || Are they all equally circular? No! 
+06 7.66s In the last set, we learned that the linear model wastes value and that circular is more than recycling. || In the last set, we learned that the linear model wastes value, and that circular is more than recycling. 
+07 4.52s Now, in set 2, we climb the value ladder, from 6R to 9R. || Now, in Set Two, we climb the value ladder, from six R to nine R.   <-- CHECK
+08 4.98s Here is the one rule to remember. The smaller the loop, the more value we keep. || Here is the one rule to remember. The smaller the loop, the more value we keep. 
+09 3.28s Your course notes use six R strategies. || Your course notes use six R strategies. 
+10 6.50s Redesign, change the product so it is easy to repair and recover like using standard screws instead of glue || Redesign. Change the product so it is easy to repair and recover, like using standard screws instead of glue. 
+11 6.04s Reduce, use less material, energy and water for each product, like a lighter bracket. || Reduce. Use less material, energy and water for each product, like a lighter bracket. 
+12 5.06s Reuse. Use the same item again for the same job, like returnable steel pallets. || Reuse. Use the same item again for the same job, like returnable steel pallets. 
+13 6.24s Remefactor, rebuild a used product to light new with a warranty like a Remefactured engine. || Remanufacture. Rebuild a used product to like new, with a warranty, like a remanufactured engine. 
+14 5.96s recycle, turn waste back into raw material like remelting aluminium off -cuts. || Recycle. Turn waste back into raw material, like remelting aluminium offcuts.   <-- CHECK
+15 4.84s and recover. Get energy from waste that cannot be recycled. || And recover. Get energy from waste that cannot be recycled. 
+16 5.10s Many textbooks and governments now use a more detailed version than 9R ladder. || Many textbooks and governments now use a more detailed version: the nine R ladder. 
+17 8.02s It has 10 rungs. From R0, refuse at the top, down to R9, recover at the bottom. || It has ten rungs, from R zero, refuse, at the top, down to R nine, recover, at the bottom. 
+18 3.76s The top band is smarter use and making. || The top band is smarter use and making. 
+19 7.92s refuse a product we do not need. We think and use it more intensively like renting machines and reduce the material we use. || Refuse a product we do not need. Rethink, and use it more intensively, like renting machines. And reduce the material we use. 
+20 2.96s The middle band makes products and parts last longer, || The middle band makes products and parts last longer. 
+21 8.00s reuse, repair, refurbish, remanufacture and repurpose like an old EV battery used for solar storage. || Reuse, repair, refurbish, remanufacture, and repurpose, like an old E V battery used for solar storage. 
+22 5.28s The bottom band gets value back from materials, recycle and recover energy. || The bottom band gets value back from materials. Recycle, and recover energy. 
+23 3.16s These are the last options, not the first. || These are the last options, not the first. 
+24 5.24s So always try the highest rung that is safe, practical and affordable. || So always try the highest rung that is safe, practical, and affordable. 
+25 3.50s Now a local case, from our own state, Perles. || Now, a local case, from our own state, Perlis. 
+26 5.18s Polis has many paddy fields, and rice milling produces a lot of rice husk. || Perlis has many paddy fields, and rice milling produces a lot of rice husk. 
+27 7.26s Since 2007, the Simasament plant at Bukit Khetri has used rice husk as a fuel in its kiln. || Since two thousand and seven, the CIMA cement plant at Bukit Ketri has used rice husk as a fuel in its kiln.   <-- CHECK
+28 5.92s The plant can use up to 60 % alternative fuels depending on supply. || The plant can use up to sixty percent alternative fuels, depending on supply. 
+29 3.36s So a farm waste replaces part of the coal. || So a farm waste replaces part of the coal. 
+30 3.04s On the latter, this is R9 recover. || On the ladder, this is R nine, recover. 
+31 5.08s It is much better than open burning or landfill, but the husk is burnt only once. || It is much better than open burning, or landfill. But the husk is burnt only once. 
+32 5.04s A higher rung, like using the husk ash as a material, could keep even more value. || A higher rung, like using the husk ash as a material, could keep even more value. 
+33 7.92s There is another simple way to think about circular strategies. There are only three ways to need less new material. || There is another simple way to think about circular strategies. There are only three ways to need less new material! 
+34 2.92s narrow, slow, and close the loop. || Narrow, slow, and close the loop. 
+35 8.30s Narrow means use less, less material and energy for each product, like a lighter part or an efficient motor. || Narrow means use less. Less material and energy for each product, like a lighter part, or an efficient motor. 
+36 4.18s This is the same efficiency idea from weeks 6 and 7. || This is the same efficiency idea from Weeks Six and Seven.   <-- CHECK
+37 7.10s Slow means use longer, durable design, repair, and refurbish, so we need fewer new products. || Slow means use longer. Durable design, repair, and refurbish, so we need fewer new products. 
+38 7.18s Close means loop back, take back, remanufacture and recycle, so less new raw material is mined. || Close means loop back. Take back, remanufacture and recycle, so less new raw material is mined. 
+39 4.56s But here is a warning, efficiency alone is not enough. || But here is a warning. Efficiency alone is not enough. 
+40 6.30s A super efficient product that breaks after one year and cannot be repaired still ends up as waste. || A super efficient product that breaks after one year, and cannot be repaired, still ends up as waste. 
+41 3.34s A good circular design combines all three. || A good circular design combines all three. 
+42 5.06s Now, your turn. Place each action on the 9R ladder. Write the R number. || Now, your turn. Place each action on the nine R ladder. Write the R number. 
+43 3.70s A. A factory stops printing a paper manual and puts it online. || A. A factory stops printing a paper manual, and puts it online. 
+44 6.52s B. A worn water pump is rebuilt to original specification with a new warranty. || B. A worn water pump is rebuilt to original specification, with a new warranty. 
+45 4.24s Sea wooden pallets from a supplier are used again to ship finished goods. || C. Wooden pallets from a supplier are used again to ship finished goods. 
+46 4.36s The used PET bottles are shredded and washed into flakes. || D. Used P E T bottles are shredded and washed into flakes. 
+47 5.18s and E, a company rents out power tools by the day instead of selling them. || And E. A company rents out power tools by the day, instead of selling them. 
+48 2.40s Pause the video if you need more time. || Pause the video if you need more time. 
+49 1.80s Here are the answers. || Here are the answers. 
+50 5.68s R is air, zero, refuse. The paper manual is not needed at all. || A is R zero, refuse. The paper manual is not needed at all. 
+51 5.12s B is R6, remanufacture, C is R3, reuse. || B is R six, remanufacture. C is R three, reuse. 
+52 7.92s D is R8, Recycle, and E is R1, Rethink, the tools are used more intensively as a service. || D is R eight, recycle. And E is R one, rethink. The tools are used more intensively, as a service. 
+53 7.16s Remember this, climb as high as you can on the ladder, recycling and energy recovery come last. || Remember this. Climb as high as you can on the ladder. Recycling and energy recovery come last. 
+54 7.90s In set 3, we look at circular economy in Malaysia and beyond the new policies and rules for our factories. See you there! || In Set Three, we look at circular economy in Malaysia and beyond: the new policies and rules for our factories. See you there! 
