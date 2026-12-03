@@ -1,0 +1,56 @@
+01 1.50s Look at this cordless drill || Look at this cordless drill. 
+02 3.72s The motor, the gearbox and the battery all still work. || The motor, the gearbox and the battery all still work. 
+03 5.52s but one small part has worn out. A carbon brush that costs about 15 Ringgit. || But one small part has worn out. A carbon brush that costs about fifteen ringgit. 
+04 3.88s Tasting is glue shut, so nobody can open it to fix it. || The casing is glued shut, so nobody can open it to fix it. 
+05 4.12s So the whole drill goes into the rubbish bin. || So the whole drill goes into the rubbish bin! 
+06 4.20s Welcome to week 8. Our topic is the circular economy. || Welcome to Week Eight. Our topic is the circular economy. 
+07 3.32s This is set 1 of 5, why the linear model fails. || This is Set One of five: why the linear model fails. 
+08 2.58s that drill followed the linear model. || That drill followed the linear model. 
+09 4.30s Take raw materials, make a product, use it, then throw it away. || Take raw materials. Make a product. Use it. Then, throw it away. 
+10 4.16s industry has worked like this for more than 100 years. || Industry has worked like this for more than one hundred years. 
+11 4.06s Now, look inside the scrap bins at almost any factory. || Now, look inside the scrap bins at almost any factory. 
+12 5.76s You will find aluminum off -guts, plastic runners, parts that could be repaired, and packaging used only once. || You will find aluminium offcuts, plastic runners, parts that could be repaired, and packaging used only once. 
+13 2.96s The linear model has three big problems. || The linear model has three big problems. 
+14 6.30s Thus, it wastes value. A product holds materials, energy, labor, and machine time. || First, it wastes value. A product holds materials, energy, labour and machine time. 
+15 4.58s When we throw it away, we lose all of that, not just the material. || When we throw it away, we lose all of that, not just the material. 
+16 8.58s Second, it depends on new raw materials. Mining and processing them uses a lot of energy and creates a lot of emissions. || Second, it depends on new raw materials. Mining and processing them uses a lot of energy, and creates a lot of emissions. 
+17 5.84s heard, it creates waste and pollution, landfills fill up, and burning waste releases more emissions. || Third, it creates waste and pollution. Landfills fill up, and burning waste releases more emissions. 
+18 2.26s So, how big is the problem? || So, how big is the problem? 
+19 10.40s The Circularity Gap Report, 2025, found that only 6 .9 % of the materials used by the world come from secondary sources. || The Circularity Gap Report, twenty twenty five, found that only six point nine percent of the materials used by the world come from secondary sources.   <-- CHECK
+20 3.24s Secondary means recycled or recovered. || Secondary means recycled or recovered. 
+21 4.78s So more than 93 % of what we use is still new material. || So more than ninety three percent of what we use is still new material! 
+22 2.42s So, what is a circular economy? || So, what is a circular economy? 
+23 7.32s A circular economy keeps products, parts and materials in use for as long as possible at their highest value. || A circular economy keeps products, parts and materials in use for as long as possible, at their highest value. 
+24 4.04s and it reduces waste from the start at the design stage. || And it reduces waste from the start, at the design stage. 
+25 9.82s The standard ISO 59004 says the same thing, keep the value of resources circulating and reduce their use and their impact. || The standard I S O five nine zero zero four says the same thing. Keep the value of resources circulating, and reduce their use and their impact.   <-- CHECK
+26 2.12s Let us compare the two models. || Let us compare the two models. 
+27 7.08s In the linear model, the arrow goes one way, and it ends in the bin. Most of the value is lost after one short life. || In the linear model, the arrow goes one way, and it ends in the bin. Most of the value is lost after one short life. 
+28 4.06s in the circular model. The product is designed for a long life. || In the circular model, the product is designed for a long life, 
+29 1.84s and made with little waste. || and made with little waste. 
+30 2.82s It is used carefully and looked after. || It is used carefully, and looked after. 
+31 3.28s When it breaks, it is repaired and reused. || When it breaks, it is repaired and reused. 
+32 3.66s Later it is re -manufactured into a like new product. || Later, it is remanufactured into a like new product. 
+33 4.18s And finally, its materials are recycled back into the loop. || And finally, its materials are recycled back into the loop. 
+34 6.04s A little new material still comes in and a little waste still goes out. || A little new material still comes in, and a little waste still goes out. 
+35 4.32s So circular does not mean perfect, it means much better. || So circular does not mean perfect. It means much better! 
+36 2.48s Why should the manufacturing engineer care? || Why should a manufacturing engineer care? 
+37 5.24s because most of the environmental impact of a product is decided at the design stage. || Because most of the environmental impact of a product is decided at the design stage. 
+38 3.26s engineers choose the design and the materials. || Engineers choose the design and the materials. 
+39 3.80s They plan the process and they reduce and recover scrap. || They plan the process, and they reduce and recover scrap. 
+40 2.40s they build and test prototypes. || They build and test prototypes. 
+41 3.90s They set up repair, remanufacturing and take back. || They set up repair, remanufacturing and take back. 
+42 5.90s and they manage wastewater and water reuse, we will cover that in week nine. || And they manage wastewater and water reuse. We will cover that in Week Nine. 
+43 2.20s Now, a common mistake. || Now, a common mistake. 
+44 4.20s Many people think that circular economy simply means recycling. || Many people think that circular economy simply means recycling. 
+45 5.12s but recycling is only one part of it and it sits near the bottom of the value ladder. || But recycling is only one part of it, and it sits near the bottom of the value ladder. 
+46 5.70s When we shred a product, the work and the energy used to shape it are lost. || When we shred a product, the work and the energy used to shape it are lost. 
+47 4.24s repairing or remanufacturing it usually keeps much more value. || Repairing or remanufacturing it usually keeps much more value. 
+48 4.22s Now, your turn. For each pair, which option keeps more value? || Now, your turn. For each pair, which option keeps more value? 
+49 2.74s Pause the video if you need more time. || Pause the video if you need more time. 
+50 1.52s Here are the answers. || Here are the answers. 
+51 3.94s A. Replacing the brush keeps the whole drill working. || A. Replacing the brush keeps the whole drill working. 
+52 3.66s B. Reusing the palettes keeps them in their original form. || B. Reusing the pallets keeps them in their original form. 
+53 4.92s The remanufacturing keeps the gearbox body and most of its parts. || C. Remanufacturing keeps the gearbox body, and most of its parts. 
+54 5.64s and de -recycling keeps the material. Burning it gives only a little energy, one time. || And D. Recycling keeps the material. Burning it gives only a little energy, one time. 
+55 5.48s Remember this, before you ask, can we recycle it? Ask first, can we keep it in use? || Remember this. Before you ask, can we recycle it, ask first, can we keep it in use? 
+56 7.76s In set 2, we will climb the value ladder, from 6R to 9R, with a local case from Perlis. See you there! || In Set Two, we will climb the value ladder, from six R to nine R, with a local case from Perlis. See you there! 
