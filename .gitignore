@@ -7,3 +7,4 @@ tasnim/rakaman/**/*
 !tasnim/rakaman/**/.gitkeep
 tasnim/keluaran/
 __pycache__/
+tasnim/bahan/
