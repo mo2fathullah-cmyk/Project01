@@ -587,9 +587,21 @@ def read_audio(path, start, dur):
 
 
 def build_audio(scenes, total, path):
-    print("· menggubah muzik…", flush=True)
-    mus = muzik.build(muzik.sections_from_project(CFG))
     n = int(total * SR)
+    if CFG.get("lagu"):
+        print(f"· guna lagu: {CFG['lagu']}", flush=True)
+        mus = read_audio(ROOT / CFG["lagu"], float(CFG.get("lagu_mula", 0)), total + 1)
+        # senyapkan lagu pada babak "senyap" (contoh: bacaan Al-Quran)
+        gate = np.ones(n)
+        for s in scenes:
+            if s.c.get("muzik") == "senyap":
+                gate[int(s.t0 * SR):int((s.t0 + s.dur) * SR)] = 0
+        k = int(1.2 * SR)
+        gate = np.convolve(gate, np.ones(k) / k, mode="same")
+        mus = np.pad(mus, ((0, max(0, n - len(mus))), (0, 0)))[:n] * gate[:, None]
+    else:
+        print("· menggubah muzik…", flush=True)
+        mus = muzik.build(muzik.sections_from_project(CFG))
     mus = np.pad(mus, ((0, max(0, n - len(mus))), (0, 0)))[:n]
     fade = int(2.2 * SR)
     mus[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 1.5
