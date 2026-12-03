@@ -228,3 +228,70 @@ Sumber: [EMF MCI](https://ellenmacarthurfoundation.org/material-circularity-indi
 3. Rajah: saya lukis sendiri (cadangan), atau gabungan dengan foto daripada Dr.
 4. Setuju menambah rangka kerja 9R, Bocken, MCI dan konteks Malaysia seperti di atas?
 5. Ada data atau kes UniMAP/Perlis sendiri (contohnya projek pelajar, loji air kampus, kilang di Kuala Perlis/Chuping) yang mahu dimasukkan?
+
+---
+
+## 10. Input tambahan: *MMJ46102_Week8_9_Topic5_Textbook_Module-v3.docx*
+
+Diterima 3 Disember 2026. Kira-kira 3,500 patah perkataan, 3 rajah foto/3D, 3 jadual, 6 persamaan, 2 worked example, 1 kajian kes, 1 penanda aras industri. Tajuk: *Chapter 5: Circular Economy, Sustainable Prototyping & Industrial Wastewater Management* (4 jam).
+
+### 10.1 Kekuatan: kekalkan sebagai asas
+
+| Elemen | Kenapa bagus |
+|---|---|
+| Gaya naratif ("hidden thermodynamics of waste", "waste is a design flaw created at the CAD workstation") | Gaya buku teks yang hidup; sesuai dengan falsafah "keep the value" dalam laporan ini |
+| Learning objectives dipetakan ke CO1/CO2 | Selari dengan cara deck W6 |
+| Jadual 5.1: 6R disusun ikut nilai, dengan Redesign sebagai *enabler* | Menyelesaikan masalah 6R nota asal yang tiada hierarki; boleh dikembangkan ke 9R |
+| Rajah 5.1: gerudi linear vs gerudi modular | Visual yang sangat kuat untuk Design for Disassembly; satu imej sudah bercerita |
+| 7 strategi reka bentuk dengan contoh teknikal (Torx T20, kod ISO polimer, elaun ketebalan dinding untuk remanufacture, Rolls-Royce "Power-by-the-Hour") | Lebih "kejuruteraan" berbanding nota asal |
+| Kajian Kes 5.1: enclosure CNC | Menjadikan kes 5.6 nota asal lebih konkrit dan memberi trade-off yang jelas |
+| Rajah 5.2 dan Jadual 5.2: lima kaedah prototaip | Visual yang baik; menyusun trade-off bahan, ketepatan dan kelajuan |
+| Protokol Audit Circularity (4 soalan, dengan jam randik) | Sangat praktikal; boleh dijadikan aktiviti makmal atau tugasan |
+| Hierarki air sisa 7 langkah dan konsep **Fit-for-Purpose** | Konsisten dengan nota 5.4.3; UF untuk coolant vs RO untuk semikonduktor ialah mesej yang bagus |
+| Rajah 5.3 dan Jadual 5.3: loji CNC gelung tertutup | Visual 3D yang menerangkan treatment train dengan jelas; jadual trade-off termasuk enap cemar dan brine (mengelakkan burden shifting) |
+| 6 persamaan dan kotak "accounting discipline" | Sama dengan nota 5.5; amaran normalisasi output adalah baik |
+
+### 10.2 Isu yang perlu dibetulkan sebelum diedar kepada pelajar
+
+| # | Lokasi | Isu | Cadangan pembetulan |
+|---|---|---|---|
+| 1 | **Worked Example 5.1 (a)** | Persamaan (1) ialah *bahan dipulihkan ÷ **sisa** dijana*, tetapi contoh membahagi dengan **output kelompok** (500 kg panel). 200 kg sisa potongan bukan "sisa" daripada 500 kg output. | Nyatakan sisa dijana. Contoh: 250 kg sisa potongan, 200 kg dipulihkan, jadi 80%. Atau tukar label kepada "nisbah sisa dipulihkan per output". |
+| 2 | **Worked Example 5.1 (b)** | Dilabel "*net* carbon avoided" tetapi hanya mengira 200 × 2.4 = 480 kg (kasar). Peleburan semula sisa juga mengeluarkan CO₂. | Net = 200 × (2.4 − faktor peleburan semula). Contoh dengan faktor ilustrasi 0.6: 200 × 1.8 = **360 kg CO₂e**. Labelkan semua faktor sebagai ilustrasi. |
+| 3 | 5.1.2 | "Melting down a precision-milled 6061 aluminium housing consumes **thousands of kWh**" terlalu tinggi lebih kurang 1,000 kali. Aluminium sekunder ≈ 8.3 GJ/t ≈ 2.3 kWh/kg, jadi perumah 2 kg memerlukan ~5 kWh. | Tukar kepada perbandingan per tan, atau "an energy-intensive remelt plus re-machining from scratch". Buang "retains nearly 100%". |
+| 4 | 5.1.1 | "over 80% of embodied manufacturing value is permanently lost" tidak bersumber | Buang angka, atau gantikan dengan fakta bersumber (contohnya CGR 2025: 6.9% bahan sekunder) |
+| 5 | 5.2.1 | "over 80% of life-cycle impact locked in at the design stage" | Angka ini dipetik oleh Suruhanjaya Eropah (latar ESPR). Tambah rujukan. |
+| 6 | **Kajian Kes 5.1** | Angka 12% / 70% / 98% dibentangkan seperti kes sebenar ("A machine-tool manufacturer…") tetapi tiada sumber. Nota asal 5.6 tiada angka. | Labelkan sebagai **"hypothetical teaching case / illustrative values"** untuk integriti akademik |
+| 7 | **Jadual 5.2** | Skor 9.8/10, 4.2/10 dan sebagainya kelihatan kuantitatif tetapi tiada sumber. Tiada lajur tenaga. Literatur (Faludi 2015; Mecheter 2023) menunjukkan tenaga dan utilisasi mesin ialah faktor utama. | Tukar kepada penarafan kualitatif (●●●○○) berlabel "indicative", dan tambah lajur "energy per part" dengan nota daripada kajian LCA |
+| 8 | Rajah 5.1 vs teks | Teks menyebut "**six identical M4 Torx screws**", tetapi rajah menunjukkan 9 skru | Tukar kepada "a small set of identical Torx screws", atau edit imej |
+| 9 | Penanda aras Solvay | Modul menulis "integrating UF and RO polishing reduced COD by 98.3%" dan "proving… economic value". Nota asal (dan abstrak kertas) menyebut ini ialah teknologi rawatan termaju WAPEREUSE yang dinilai melalui **pemodelan dan LCA**, bukan bukti ekonomi. | Selaraskan dengan ayat nota asal 5.4.13, termasuk kaveat "modelled, not proof for every configuration" |
+| 10 | Jadual 5.3 | "Biological Oxygen Demand" | Istilah piawai: **Biochemical** Oxygen Demand |
+| 11 | Rujukan silang | "Design for Durability (Section 5.2.2)", "Case Study 5.1 (Section 5.6)", "Solvay (Section 5.4.13)" merujuk nombor seksyen **nota asal**, bukan modul ini. Contohnya 5.2.2 dalam modul ialah "Seven Core Strategies". | Buang atau selaraskan semua rujukan seksyen |
+| 12 | Keseluruhan | **Tiada senarai rujukan.** Hanya Karkou disebut. | Tambah rujukan: Karkou 2024, Bocken 2016, Faludi 2015, Mecheter 2023, KPKT Blueprint, Regulations 2009 dan lain-lain |
+| 13 | Rajah 5.1–5.3 | Imej kelihatan dijana AI (fotorealistik) | Tambah kapsyen "Illustrative image" supaya pelajar tidak menganggapnya foto produk sebenar |
+
+### 10.3 Jurang berbanding nota asal dan tinjauan ini
+
+- **Bahagian yang tiada dalam modul v3:**
+  - Design for Material Efficiency (5.2.8), workflow reka bentuk kitaran (5.2.10), kes Rossi 2024 dan Vacchi 2021;
+  - jenis prototaip (5.3.3), proses konsep→validasi (5.3.13), kes circular kitchen (Dokter 2023);
+  - constructed wetlands, cabaran air sisa (5.4.14), industrial symbiosis;
+  - key takeaways.
+- **Daripada tinjauan:**
+  - tangga 9R; slowing/closing/narrowing;
+  - konteks Malaysia: Blueprint 2025–2035, EPR, MITI CE Framework/NIMP 2030, NAP remanufacturing, Regulations 2009 Standard A/B, IWK/Air Selangor;
+  - EU ESPR/DPP;
+  - contoh Caterpillar Reman, Fairphone dan Signify;
+  - bukti LCA prototaip; ZLD vs MLD; MCI.
+- **Elemen pedagogi:** belum ada Pause & Try, soalan hujung bab dengan jawapan, kotak "common mistake", atau pembahagian jelas Minggu 8 dan Minggu 9.
+
+### 10.4 Cadangan penggabungan
+
+Jadikan **modul v3 sebagai rangka dan gaya utama** (naratif, rajah, jadual), kerana ia lebih menarik daripada nota asal.
+
+- **Betulkan** 13 isu dalam 10.2.
+- **Masukkan semula** bahagian nota asal yang tertinggal (10.3).
+- **Tambah** konteks Malaysia dan rangka kerja daripada tinjauan.
+- **Tambah elemen pedagogi:** Pause & Try setiap subtopik dan soalan hujung bab dengan jawapan.
+- **Bahagikan** kepada Minggu 8 (5.1–5.2) dan Minggu 9 (5.3–5.5).
+
+Anggaran panjang akhir: ~7,000–8,000 patah perkataan, termasuk 3 rajah sedia ada dan 3–4 rajah ringkas baharu (tangga 9R, slowing/closing/narrowing, gelung air fit-for-purpose).
