@@ -315,7 +315,7 @@ S['s1mistake'] = s
 
 # Set 2: energy vs power (replaces original slide 9)
 s = new('CONTENT', 'CH 4  ›  4.5.1 Energy vs power', 'Energy vs power: think of an electric car')
-pic(s, 'ev_chassis.jpg', 0.6, 1.65, 5.2, 3.0, frame=WHITE)
+pic(s, 'ev_car.png', 0.6, 1.65, 5.2, 3.05, frame=WHITE, pad=0.2)
 card(s, 6.1, 1.65, 6.6, 1.45, GT)
 tb(s, 6.35, 1.75, 6.1, 1.25, [[('Power (kW)', {'b': True, 'c': DKGREEN})],
                              [('A ', {}), ('rate', {'b': True}), (': how fast the car uses energy right now. Like the speed of the car.', {})]], size=16, spacing=6)
@@ -642,7 +642,8 @@ rows(s, 0.6, 1.75, 7.6, [[('Part: ', {'b': True}), ('50 → 35 kg = ', {}), ('30
                          [('Car: ', {'b': True}), ('1,800 → 1,785 kg', {})],
                          [('Car mass reduction = 15 ÷ 1,800 × 100 = ', {}), ('0.83%', {'b': True, 'c': RED})],
                          [('Energy saved in use: ', {'b': True}), ('real, but small for one part', {})]], gap=0.8)
-pic(s, 'design_b.jpg', 8.6, 1.65, 4.1, 3.3, frame=WHITE)
+pic(s, 'ev_car.png', 8.6, 1.65, 4.1, 3.3, frame=WHITE, pad=0.2)
+
 card(s, 0.6, 5.15, 12.1, 1.55, RT)
 tb(s, 0.9, 5.2, 11.5, 1.45, [[('Why? ', {'b': True, 'c': RED}), ('Vehicle energy depends on the WHOLE car mass, driving conditions and powertrain efficiency. ', {}),
                              ('A small part can show an impressive percentage but only a modest vehicle-level saving.', {'b': True})]], size=16, anchor='m')

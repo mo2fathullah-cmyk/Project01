@@ -1,0 +1,46 @@
+<html><body style="margin:0;background:transparent">
+<svg id="c" width="1240" height="500" viewBox="40 200 1240 500" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2E4A7D"/><stop offset="1" stop-color="#18233F"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#CFE3F7"/><stop offset="1" stop-color="#7FA7D9"/></linearGradient>
+ <linearGradient id="hub" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8A97A8"/><stop offset=".5" stop-color="#E6EBF2"/><stop offset="1" stop-color="#7B8796"/></linearGradient>
+ <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-opacity=".18"/></filter>
+</defs>
+<ellipse cx="640" cy="642" rx="580" ry="28" fill="#E0E0E0"/>
+<!-- charger post -->
+<g filter="url(#sh)" transform="translate(130,0)">
+ <rect x="985" y="300" width="110" height="330" rx="18" fill="#F3F6FA" stroke="#C9D1DB" stroke-width="4"/>
+ <rect x="1005" y="330" width="70" height="80" rx="10" fill="#1E9E6A"/>
+ <path d="M1046 340 l-22 38 h18 l-8 26 l26 -40 h-18 z" fill="#F2B705"/>
+ <rect x="1015" y="430" width="50" height="12" rx="6" fill="#C9D1DB"/>
+ <rect x="1015" y="452" width="50" height="12" rx="6" fill="#C9D1DB"/>
+</g>
+<!-- cable -->
+
+<g filter="url(#sh)">
+ <!-- body -->
+ <path d="M90 520 C 80 470, 95 430, 140 418 L 300 392 C 360 330, 430 270, 520 262 L 690 262 C 760 266, 820 320, 880 392 L 960 410 C 1000 420, 1010 470, 1000 520 C 995 545, 980 555, 960 555 L 120 555 C 100 555, 92 540, 90 520 Z" fill="url(#body)"/>
+ <!-- windows -->
+ <path d="M335 395 C 385 345, 440 300, 520 294 L 590 294 L 590 395 Z" fill="url(#glass)"/>
+ <path d="M612 294 L 685 294 C 740 298, 790 345, 835 395 L 612 395 Z" fill="url(#glass)"/>
+ <!-- belt line + door -->
+ <rect x="150" y="420" width="800" height="8" rx="4" fill="#3E5C93"/>
+ <line x1="600" y1="300" x2="600" y2="540" stroke="#14213D" stroke-width="5"/>
+ <rect x="470" y="448" width="50" height="10" rx="5" fill="#9AA6B2"/>
+ <rect x="700" y="448" width="50" height="10" rx="5" fill="#9AA6B2"/>
+ <!-- lights -->
+ <path d="M955 430 L 995 440 C 1000 455, 1000 465, 995 470 L 950 465 Z" fill="#F2B705"/>
+ <rect x="92" y="440" width="34" height="28" rx="8" fill="#E4572E"/>
+ <!-- charge port + EV badge -->
+ <rect x="860" y="440" width="34" height="34" rx="8" fill="#1E9E6A"/>
+ <circle cx="877" cy="457" r="8" fill="#14213D"/>
+ <rect x="385" y="482" width="110" height="42" rx="21" fill="#1E9E6A"/>
+ <text x="440" y="512" font-family="Arial" font-weight="bold" font-size="26" fill="#fff" text-anchor="middle">EV</text>
+</g>
+<path d="M1125 560 C 1060 650, 960 640, 930 560 C 915 515, 900 470, 885 460" fill="none" stroke="#1F2937" stroke-width="12" stroke-linecap="round"/>
+<!-- wheels -->
+<g>
+ <circle cx="270" cy="560" r="78" fill="#1F2937"/><circle cx="270" cy="560" r="44" fill="url(#hub)"/><circle cx="270" cy="560" r="12" fill="#5B6676"/>
+ <circle cx="810" cy="560" r="78" fill="#1F2937"/><circle cx="810" cy="560" r="44" fill="url(#hub)"/><circle cx="810" cy="560" r="12" fill="#5B6676"/>
+</g>
+</svg></body></html>
