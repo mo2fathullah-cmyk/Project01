@@ -1,10 +1,14 @@
 # W8–9 Circular Economy, Prototyping & Wastewater: lecture video masterplan (MMJ46102 Design for Sustainability, Chapter 5)
 
 Approved by Dr Fathullah (3 Dec 2026). Target: 10 sets, about 24 minutes for Week 8 and about 24 minutes for Week 9
-(about 4.8 minutes per set). Same format as W6: landscape 1280×720, a different light theme per set, calm captions,
+(about 4.8 minutes per set). Same format as W6: landscape 1280×720, calm captions,
 Dr Fathullah's cloned voice, simple English, one Pause & Try per set, every set opens with a short recap of the previous one.
 Source: textbook notes v4 (`w8-9-circular-economy/MMJ46102_Week8_9_Topic5_Textbook_Module-v4.docx`) and its figures (`w8-9-circular-economy/img/`).
 SULIT rule: no numbers, products, figures or questions from the final exam paper. Use only the notes' own examples.
+Theme (approved 3 Dec 2026): energetic pop-art style (bold navy outlines, hard shadows, spin/zoom/camera-tour motion,
+rotating loop wheel). **Week 8: all five sets keep the SAME bright yellow-orange background** (set01 `theme`, copy it unchanged).
+**Week 9: change to a new energetic colour** (propose it before building W9-1).
+Music: the documentary track is the bed; the energy track crossfades in only at peak or happy moments (`energy` windows in spec.js).
 YouTube: a NEW playlist for W8–9 only (not the W6/W7 playlist). Ask before every upload.
 
 | Set | Title | Hook | Main content (notes section) | Example / case | Pause & Try | ≈ Min | Status |
