@@ -11,3 +11,4 @@ Rule: upload each set only after Dr Fathullah approves it; ask first every time;
 | W8-1 | Week 8 - Part 01: Why the Linear Model Fails | final/W8-CE_Set1_Why-the-Linear-Model-Fails_1280x720.mp4 | https://youtu.be/fe6b4KEgm8E |
 | W8-2 | Week 8 - Part 02: The Value Ladder: 6R to 9R | final/W8-CE_Set2_The-Value-Ladder-6R-to-9R_1280x720.mp4 | https://youtu.be/6o1t_shtYWM |
 | W8-3 | Week 8 - Part 03: Circular Economy in Malaysia | final/W8-CE_Set3_Circular-Economy-in-Malaysia_1280x720.mp4 | https://youtu.be/8jbpBPsQRGM |
+| W8-3 | Week 8 - Part 03: Circular Economy in Malaysia | final/W8-CE_Set3_Circular-Economy-in-Malaysia_1280x720.mp4 | https://youtu.be/8jbpBPsQRGM |
