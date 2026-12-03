@@ -540,10 +540,11 @@ class Scene:
                  fade_win(t, 0.3, min(3.2, D - 0.6), 0.7, 0.6))
         if c.get("kapsyen"):
             caps = c["kapsyen"] if isinstance(c["kapsyen"], list) else [c["kapsyen"]]
-            seg = (D - 0.4) / len(caps)
+            wts = np.cumsum([0] + [len(x) + 18 for x in caps], dtype=float)
+            edges = 0.2 + (D - 0.4) * wts / wts[-1]  # baris panjang dapat masa lebih
             for ci, cap in enumerate(caps):
-                t_in = 0.6 if ci == 0 else 0.2 + ci * seg
-                t_out = D - 0.6 if ci == len(caps) - 1 else 0.1 + (ci + 1) * seg
+                t_in = 0.6 if ci == 0 else edges[ci]
+                t_out = D - 0.6 if ci == len(caps) - 1 else edges[ci + 1] - 0.1
                 a = fade_win(t, t_in, t_out, 0.8, 0.5)
                 lines = wrap_lines(cap, 30)
                 for k, ln in enumerate(lines):
