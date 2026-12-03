@@ -41,6 +41,7 @@ GOLD8 = (236, 194, 116)
 FONT_SERIF = ROOT / "fon" / "CormorantGaramond[wght].ttf"
 FONT_ITAL = ROOT / "fon" / "CormorantGaramond-Italic[wght].ttf"
 FONT_SANS = ROOT / "fon" / "Montserrat[wght].ttf"
+FONT_ARAB = ROOT / "fon" / "Amiri-Bold.ttf"
 
 
 # ---------------------------------------------------------------- teks
@@ -87,6 +88,24 @@ def text_img(text, path, size, wght=500, fill=CREAM, track=0, shadow=True):
         out = np.concatenate([rgb, alpha], 2)
     else:
         out = np.concatenate([arr[..., :3] * arr[..., 3:], arr[..., 3:]], 2)
+    _tcache[key] = out
+    return out
+
+
+def arab_img(text, size, fill=CREAM):
+    """Teks Arab (dibentuk dengan libraqm, kanan-ke-kiri) dengan bayang lembut."""
+    key = ("ar", text, size, fill)
+    if key in _tcache:
+        return _tcache[key]
+    f = ImageFont.truetype(str(FONT_ARAB), size)
+    l, t, r, b = f.getbbox(text, direction="rtl")
+    pad = 40
+    img = Image.new("RGBA", (r - l + pad * 2, b - t + pad * 2), (0, 0, 0, 0))
+    ImageDraw.Draw(img).text((pad - l, pad - t), text, font=f, fill=fill + (255,), direction="rtl")
+    arr = np.asarray(img).astype(np.float32) / 255
+    sh = np.asarray(img.split()[3].filter(ImageFilter.GaussianBlur(10))).astype(np.float32)[..., None] / 255 * 0.6
+    a = arr[..., 3:]
+    out = np.concatenate([arr[..., :3] * a, a + sh * (1 - a)], 2)
     _tcache[key] = out
     return out
 
@@ -238,13 +257,13 @@ def probe(path):
     return dict(w=w, h=h, fps=fps, dur=dur, audio=has_audio, hdr=hdr)
 
 
-def layout_filter(info):
+def layout_filter(info, penuh=False):
     """Rangka penapis ffmpeg: isi penuh untuk menegak, latar kabur untuk melintang."""
     pre = ""
     if info["hdr"]:
         pre = ("zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,"
                "tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,")
-    if info["w"] / max(info["h"], 1) > 0.8:  # melintang / segi empat
+    if info["w"] / max(info["h"], 1) > 0.8 and not penuh:  # melintang / segi empat
         return (f"[0:v]{pre}{{speed}}split[a][b];"
                 f"[a]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
                 f"boxblur=24:2,eq=brightness=-0.12:saturation=0.8[bg];"
@@ -274,13 +293,13 @@ class Shot:
             self.speed = min(self.info["fps"] / FPS, 4.0) if slow_ok else 1.0
         self.skip = min(0.4, self.info["dur"] * 0.1)  # elak goncang awal rakaman
         self.avail = int((self.info["dur"] - self.skip) * self.speed * FPS)
-        self.keep_audio = self.speed == 1.0 and self.info["audio"] and bool(scene.get("audio_asal"))
+        self.keep_audio = self.speed == 1.0 and self.info["audio"] and (bool(scene.get("audio_asal")) or forced_real)
 
     def frames(self, n, idx):
         if self.is_img:
             yield from kenburns(self.path, n, idx)
             return
-        vf = layout_filter(self.info).replace(
+        vf = layout_filter(self.info, "_penuh" in self.path.stem.lower()).replace(
             "{speed}", f"setpts={self.speed:.4f}*PTS,fps={FPS}," if self.speed != 1 else f"fps={FPS},")
         cmd = ["ffmpeg", "-v", "error", "-ss", f"{self.skip:.3f}", "-i", str(self.path), "-an",
                "-filter_complex", vf, "-frames:v", str(n), "-f", "rawvideo", "-"]
@@ -461,11 +480,18 @@ class Scene:
             a = fade_win(t, 0.3, 2.8, 0.7, 0.6)
             blit(f, text_img(c["label"].upper(), FONT_SANS, 19, 600, GOLD8, track=6), W / 2, 150, a)
         if c.get("kapsyen"):
-            a = fade_win(t, 0.9, D - 0.7, 1.0, 0.6)
-            lines = wrap_lines(c["kapsyen"], 30)
-            for k, ln in enumerate(lines):
-                y = 1035 + k * 58 - len(lines) * 29 - 8 * ease((t - 0.9) / 1.6)
-                blit(f, text_img(ln, FONT_ITAL, 54, 500), W / 2, y, a)
+            caps = c["kapsyen"] if isinstance(c["kapsyen"], list) else [c["kapsyen"]]
+            seg = (D - 0.6) / len(caps)
+            for ci, cap in enumerate(caps):
+                t_in = 0.9 if ci == 0 else 0.3 + ci * seg
+                t_out = D - 0.7 if ci == len(caps) - 1 else 0.2 + (ci + 1) * seg
+                a = fade_win(t, t_in, t_out, 1.0, 0.6)
+                lines = wrap_lines(cap, 30)
+                for k, ln in enumerate(lines):
+                    y = 1035 + k * 58 - len(lines) * 29 - 8 * ease((t - t_in) / 1.6)
+                    blit(f, text_img(ln, FONT_ITAL, 54, 500), W / 2, y, a)
+        if c.get("tilawah"):
+            self._tilawah(f, t)
         if c.get("lower_third"):
             self._lower_third(f, t)
         if c.get("sarikata"):
@@ -478,7 +504,7 @@ class Scene:
         a = fade_win(t, 0.1, self.dur - 0.1, 0.5, 0.4) * 0.92
         blit(f, text_img("RAKAMAN " + c["id"].split("_")[0], FONT_SANS, 17, 600, GOLD8, track=6),
              W / 2, 470, a)
-        blit(f, text_img(pretty(c["id"]), FONT_SERIF, 64, 600), W / 2, 530, a)
+        blit(f, text_img(pretty(c["id"]), FONT_SERIF, 54 if len(c["id"]) > 16 else 64, 600), W / 2, 530, a)
         for k, ln in enumerate(wrap_lines(c.get("cadangan", ""), 34)):
             blit(f, text_img(ln, FONT_SANS, 22, 400, (205, 200, 190), shadow=False), W / 2, 610 + k * 34, a * 0.85)
 
@@ -517,16 +543,33 @@ class Scene:
             blit(f, text_img(CFG["tarikh"], FONT_ITAL, 34, 500, (210, 204, 194)), W / 2, 920,
                  fade_win(t, 2.5, out, 1.0))
 
+    def _tilawah(self, f, t):
+        tl = self.c["tilawah"]
+        a = fade_win(t, 0.8, 7.0, 1.4, 1.2)
+        blit(f, arab_img(tl["arab"], 96), W / 2, 250 - 8 * ease((t - 0.8) / 2), a)
+        blit(f, text_img(tl["ayat"].upper(), FONT_SANS, 20, 600, GOLD8, track=6), W / 2, 345, a)
+        blit(f, text_img(tl["oleh"], FONT_ITAL, 40, 500), W / 2, 1080, fade_win(t, 1.6, 7.0, 1.2, 1.2))
+        # label kecil kekal selepas tajuk hilang
+        small = f"SURAH AL-MULK · {tl['ayat'].upper().replace('AYAT ', '')}"
+        blit(f, text_img(small, FONT_SANS, 16, 600, GOLD8, track=5), W / 2, 120, fade_win(t, 7.6, self.dur - 0.8, 1.0))
+
     def _ending(self, f, t):
         D = self.dur
-        msg = self.c["teks"][0]
-        blit(f, text_img(msg, FONT_ITAL, 54, 500), W / 2, H * 0.47 - 8 * ease(t / 3), fade_win(t, 0.4, 3.6, 1.1, 0.8))
+        msgs = self.c["teks"]
+        seg = 3.6
+        for i, msg in enumerate(msgs):
+            t_in = 0.4 + i * seg
+            lines = msg.split("|")
+            for k, ln in enumerate(lines):
+                y = H * 0.47 + (k - (len(lines) - 1) / 2) * 62 - 8 * ease((t - t_in) / 3)
+                blit(f, text_img(ln, FONT_ITAL, 54, 500), W / 2, y, fade_win(t, t_in, t_in + seg - 0.6, 1.1, 0.8))
+        e = 0.4 + len(msgs) * seg + 0.2
         out = D + 5
-        blit(f, logo_img(120), W / 2, 450, fade_win(t, 4.2, out, 1.0))
-        blit(f, text_img(CFG["nama"], FONT_ITAL, 96, 500), W / 2, 600, fade_win(t, 4.5, out, 1.1))
-        blit(f, text_img(CFG["gelaran"].upper(), FONT_SANS, 21, 600, GOLD8, track=6), W / 2, 680, fade_win(t, 4.9, out, 1.0))
-        blit(f, text_img(CFG["tadika"], FONT_SANS, 21, 400, (210, 204, 194), track=2), W / 2, 716, fade_win(t, 4.9, out, 1.0))
-        blit(f, text_img(CFG["dari"], FONT_ITAL, 36, 500), W / 2, 1060, fade_win(t, 5.6, out, 1.2))
+        blit(f, logo_img(120), W / 2, 450, fade_win(t, e, out, 1.0))
+        blit(f, text_img(CFG["nama"], FONT_ITAL, 96, 500), W / 2, 600, fade_win(t, e + 0.3, out, 1.1))
+        blit(f, text_img(CFG["gelaran"].upper(), FONT_SANS, 21, 600, GOLD8, track=6), W / 2, 680, fade_win(t, e + 0.7, out, 1.0))
+        blit(f, text_img(CFG["tadika"], FONT_SANS, 21, 400, (210, 204, 194), track=2), W / 2, 716, fade_win(t, e + 0.7, out, 1.0))
+        blit(f, text_img(CFG["dari"], FONT_ITAL, 36, 500), W / 2, 1060, fade_win(t, e + 1.3, out, 1.2))
         fo = ease((t - (D - 1.3)) / 1.3)
         if fo > 0:
             f *= 1 - fo
@@ -545,7 +588,7 @@ def read_audio(path, start, dur):
 
 def build_audio(scenes, total, path):
     print("· menggubah muzik…", flush=True)
-    mus = muzik.build()
+    mus = muzik.build(muzik.sections_from_project(CFG))
     n = int(total * SR)
     mus = np.pad(mus, ((0, max(0, n - len(mus))), (0, 0)))[:n]
     fade = int(2.2 * SR)
@@ -559,11 +602,13 @@ def build_audio(scenes, total, path):
             a = a[: n - i0]
             if not len(a):
                 continue
-            r = min(int(0.12 * SR), len(a) // 2)
+            rms = np.sqrt(np.mean(a ** 2)) + 1e-9
+            a = a * min(0.1 / rms, 4.0)  # sasaran ~ -20 dBFS, had +12 dB
+            r = min(int(0.15 * SR), len(a) // 2)
             env = np.ones(len(a))
             env[:r] = np.linspace(0, 1, r)
             env[-r:] = np.linspace(1, 0, r)
-            voice[i0:i0 + len(a)] += a * env[:, None] * 1.6
+            voice[i0:i0 + len(a)] += a * env[:, None]
             duck[i0:i0 + len(a)] = 0.22
     k = int(0.4 * SR)
     duck = np.convolve(duck, np.ones(k) / k, mode="same")

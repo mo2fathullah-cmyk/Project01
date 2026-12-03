@@ -10,44 +10,65 @@
   "keluaran": {"lebar": 720, "tinggi": 1280, "fps": 30, "fail": "Tasnim_Konvokesyen_720p.mp4"},
 
   "babak": [
-    {"id": "00_pembukaan", "jenis": "kad_pembukaan", "bar": 2,
+    {"id": "00_pembukaan", "jenis": "kad_pembukaan", "bar": 2, "muzik": "intro",
      "teks": ["Dia mungkin tak ingat hari ini…", "…tapi kami akan ingat, selamanya."]},
 
-    {"id": "01_bersiap", "jenis": "rakaman", "bar": 2,
+    {"id": "01_bersiap", "jenis": "rakaman", "bar": 2, "muzik": "tenang",
      "label": "Pagi itu",
      "kapsyen": "Jubah kecil, impian besar.",
      "cadangan": "Close-up jubah, topi graduan, tudung dibetulkan ibu, kasut, pantulan cermin"},
 
-    {"id": "02_langkah", "jenis": "rakaman", "bar": 2,
+    {"id": "02_langkah", "jenis": "rakaman", "bar": 2, "muzik": "tenang",
      "kapsyen": "Langkah kecil, menuju hari besar.",
-     "cadangan": "Tangan kecil dipimpin, kaki melangkah (sudut rendah), masuk ke dewan dari belakang"},
+     "cadangan": "Tangan kecil dipimpin, kaki melangkah (sudut rendah), masuk ke dewan"},
 
-    {"id": "03_judul", "jenis": "kad_judul", "bar": 2},
+    {"id": "03_judul", "jenis": "kad_judul", "bar": 2, "muzik": "judul"},
 
-    {"id": "04_majlis", "jenis": "rakaman", "bar": 2,
-     "label": "Suasana majlis",
+    {"id": "04_si_ceria", "jenis": "rakaman", "bar": 3, "muzik": "ceria",
+     "label": "Tentang Tasnim · I",
+     "kapsyen": ["Si ceria di dalam kelas…", "…yang menceriakan rakan-rakannya."],
+     "cadangan": "Tasnim ketawa dengan kawan, angkat tangan jawab soalan, bermain. Klip lama dari kelas/telefon cikgu pun boleh"},
+
+    {"id": "05_bersungguh", "jenis": "rakaman", "bar": 2, "muzik": "bina",
+     "label": "Tentang Tasnim · II",
+     "kapsyen": "Sentiasa bersungguh menuntut ilmu.",
+     "cadangan": "Tasnim menulis, membaca Iqra'/Al-Quran, mengulang hafalan di rumah. Close-up tangan dan jari pada mushaf"},
+
+    {"id": "06_hadith", "jenis": "rakaman", "bar": 3, "muzik": "pad", "audio_asal": true,
+     "label": "Tentang Tasnim · III",
+     "kapsyen": ["Hadith yang dihafal, diamalkan setiap hari…", "…dan dialah yang selalu menegur kami."],
+     "sarikata": "",
+     "cadangan": "Tasnim baca satu hadith yang dia hafal, kemudian lakonan semula dia menegur Ayah/Ibu. Rakam 30fps dengan suara"},
+
+    {"id": "07_majlis", "jenis": "rakaman", "bar": 2, "muzik": "tenang",
+     "label": "Majlis Anugerah Prestasi",
      "kapsyen": "Bersama sahabat dan guru tercinta.",
-     "cadangan": "Wide dewan, barisan graduan, cikgu tersenyum, kawan-kawan bergurau"},
+     "cadangan": "Wide dewan, barisan graduan bertopi, cikgu tersenyum, ibu bapa"},
 
-    {"id": "05_persembahan", "jenis": "rakaman", "bar": 2,
-     "kapsyen": "Pentas pertamanya.",
-     "cadangan": "Tasnim di pentas: nasyid, sajak atau tarian. Kalau tiada, guna reaksi dia menonton"},
+    {"id": "08_tilawah", "jenis": "rakaman", "bar": 6, "muzik": "senyap", "audio_asal": true,
+     "tilawah": {"arab": "سُورَةُ الْمُلْك", "ayat": "Ayat 11 – 20", "oleh": "Bacaan oleh Tasnim"},
+     "cadangan": "Bacaan Al-Mulk 11-20 di pentas. Rakam PENUH tanpa henti (30fps, dekat pembesar suara). Tiada muzik di babak ini"},
 
-    {"id": "06_nama_dipanggil", "jenis": "rakaman", "bar": 4, "audio_asal": true,
+    {"id": "09_nama_dipanggil", "jenis": "rakaman", "bar": 4, "muzik": "pad", "audio_asal": true,
      "lower_third": true,
-     "cadangan": "PUNCAK: suara pengacara panggil nama (audio asal), jalan ke pentas (slow-mo), terima sijil, salam cikgu, pandang kamera"},
+     "cadangan": "PUNCAK: suara pengacara panggil nama (audio asal), jalan ke pentas (slow-mo), terima sijil, salam cikgu"},
 
-    {"id": "07_keluarga", "jenis": "rakaman", "bar": 3,
+    {"id": "10_terima_kasih_cikgu", "jenis": "rakaman", "bar": 3, "muzik": "bina",
+     "label": "Terima kasih, cikgu",
+     "kapsyen": ["Kepada guru-guru PASTI Al-Huda Lembah Palas…", "…terima kasih mendidik Tasnim dengan ilmu dan kasih sayang."],
+     "cadangan": "Tasnim salam dan peluk cikgu, gambar bersama cikgu. Pilihan: Tasnim sebut 'Terima kasih cikgu!' (namakan fail *_asal)"},
+
+    {"id": "11_keluarga", "jenis": "rakaman", "bar": 3, "muzik": "penuh",
      "kapsyen": "Kebanggaan kami, selamanya.",
      "cadangan": "Pelukan ibu ayah, tunjuk sijil, gelak, lempar topi (slow-mo 60fps)"},
 
-    {"id": "08_impian", "jenis": "rakaman", "bar": 2, "audio_asal": true,
+    {"id": "12_impian", "jenis": "rakaman", "bar": 2, "muzik": "reda", "audio_asal": true,
      "kapsyen": "“Bila besar, Tasnim nak jadi…”",
      "sarikata": "",
      "cadangan": "Temubual ringkas: tanya 'Bila besar nak jadi apa?' Rakam dekat, latar kabur"},
 
-    {"id": "09_penutup", "jenis": "kad_penutup", "bar": 3,
-     "teks": ["Ini baru langkah pertama, sayang."],
+    {"id": "13_penutup", "jenis": "kad_penutup", "bar": 4, "muzik": "outro",
+     "teks": ["Ini baru langkah pertama, sayang.", "Semoga menjadi anak solehah,|penyejuk mata kami."],
      "cadangan": "Satu foto/klip terbaik untuk latar penutup (pilihan)"}
   ]
 }
