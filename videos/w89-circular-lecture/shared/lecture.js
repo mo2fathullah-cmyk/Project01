@@ -82,7 +82,7 @@
       });
     },
     grid(s, r, t0) {
-      const g = H('div', 'grid' + (s.big ? ' big' : '') + (s.type === 'quiz' ? ' qz' : ''), null, box(s.gridBox || s.box || [120, 250, 1680]) + `grid-template-columns:repeat(${s.cols || 3},1fr)`); r.appendChild(g);
+      const g = H('div', 'grid' + (s.big ? ' big' : '') + (s.mid ? ' mid' : '') + (s.type === 'quiz' ? ' qz' : ''), null, box(s.gridBox || s.box || [120, 250, 1680]) + `grid-template-columns:repeat(${s.cols || 3},1fr)`); r.appendChild(g);
       if (s.banner) { const bn = H('div', 'banner', s.banner.t, box(s.banner.box)); r.appendChild(bn); rev(bn, when(s.banner, t0 + .3), 'stamp', true); }
       s.items.forEach((p, i) => {
         const ic = p.img ? `<div class="ic"><img src="${IMG(p.img)}"></div>` : p.ic ? `<div class="ic">${p.ic}</div>` : '';
@@ -196,6 +196,7 @@
     },
     flow(s, r, t0) {
       const f = H('div', 'flow', null, box(s.flowBox || s.box || [100, 300, 1720])); r.appendChild(f);
+      if (s.banner && !(Array.isArray(s.type) && s.type.includes('grid'))) { const bn = H('div', 'banner', s.banner.t, box(s.banner.box)); r.appendChild(bn); rev(bn, when(s.banner, t0 + .3), 'stamp', true); }
       s.steps.forEach((p, i) => { const d = H('div', 'fs card' + (p.bad ? ' bad' : ''), `<div class="ic">${p.ic || ''}</div>` + (s.nums ? `<div class="n">STEP ${i + 1}</div>` : '') + `<div class="h">${p.h}</div>`); f.appendChild(d); rev(d, when(p, t0 + .3 + i * .2), p.bad ? 'stamp' : 'slide', p.bad); });
     },
   };

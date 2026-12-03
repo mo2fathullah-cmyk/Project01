@@ -135,3 +135,7 @@
 .tlab .h{font-family:"Inter Display","Inter";font-weight:900;font-size:30px;line-height:1.1;color:var(--ink)}
 .tlab .d{font-weight:700;font-size:24px;line-height:1.2;color:var(--muted);margin-top:4px}
 .tlab .d b{color:var(--acc)}
+.grid.mid .gc{padding:26px 26px;min-height:250px;gap:10px}
+.grid.mid .gc .ic{font-size:66px}
+.grid.mid .gc .h{font-size:42px}
+.grid.mid .gc .d{font-size:32px;line-height:1.28}
