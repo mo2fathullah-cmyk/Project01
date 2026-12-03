@@ -134,10 +134,10 @@
       tl.fromTo(w, {opacity: 0, scale: .3, rotation: -180}, {opacity: 1, scale: 1, rotation: 0, duration: 1, ease: 'back.out(1.3)', immediateRender: false}, t0 + .2);
       const o = {v: 0}, ve = w.querySelector('.v');
       tl.fromTo(o, {v: 0}, {v: n.v, duration: 1.8, ease: 'power2.out', immediateRender: false, onUpdate: () => { ve.textContent = o.v.toFixed(n.dec || 0) + n.suf; }}, tn);
-      tl.fromTo(w.querySelector('.arc'), {attr: {'stroke-dashoffset': C}}, {attr: {'stroke-dashoffset': C * (1 - n.v / 100)}, duration: 1.8, ease: 'power2.out', immediateRender: false}, tn);
+      tl.fromTo(w.querySelector('.arc'), {attr: {'stroke-dashoffset': C}}, {attr: {'stroke-dashoffset': n.full ? 0 : C * (1 - n.v / 100)}, duration: 1.8, ease: 'power2.out', immediateRender: false}, tn);
       tl.fromTo(ve, {scale: 1}, {scale: 1.18, duration: .25, yoyo: true, repeat: 1, ease: 'power2.out', immediateRender: false}, tn + 1.8);
       SFXX.boom.push(+(tn + 1.8).toFixed(3));
-      const sd = H('div', 'pts', null, box([830, 340, 950])); r.appendChild(sd);
+      const sd = H('div', 'pts', null, box(s.sideBox || [830, 340, 950])); r.appendChild(sd);
       (s.side || []).forEach((p, i) => { const d = H('div', 'pt big card' + (p.hl ? ' hl' : ''), `<div>${p.t}</div>`); sd.appendChild(d); rev(d, when(p, tn + 1 + i), 'slide', p.hl); });
     },
     loop(s, r, t0) {
@@ -177,6 +177,22 @@
         nodes.forEach(nd => { tl.to(nd.querySelector('.in'), {rotation: (N - 1) * step + 360, duration: 2.4, ease: 'power2.inOut'}, ts); 
           tl.to(nd.querySelector('.disc'), {backgroundColor: '#FF4F12', duration: .3}, ts + .3); });
         tl.to(nodes[N - 1], {scale: 1, duration: .4}, ts); }
+    },
+    timeline(s, r, t0) {
+      const b = s.tlBox || [120, 520, 1680], E = s.events, gap = b[2] / E.length;
+      const ln = H('div', 'tline', '<i></i>', box([b[0], b[1], b[2]])); r.appendChild(ln);
+      tl.fromTo(ln.querySelector('i'), {scaleX: 0}, {scaleX: 1, duration: 1.6, ease: 'power2.inOut', immediateRender: false}, t0 + .3);
+      E.forEach((e, i) => {
+        const x = b[0] + gap * (i + .5), ti = when(e, t0 + .8 + i * .3), up = i % 2 === 0;
+        const dot = H('div', 'tdot', e.yr, `left:${x - 66}px;top:${b[1] - 40}px`); r.appendChild(dot);
+        const lab = H('div', 'tlab card', `<div class="ic">${e.ic || ''}</div><div class="h">${e.h}</div>` + (e.d ? `<div class="d">${md(e.d)}</div>` : ''),
+          `left:${x - gap / 2 + 8}px;width:${gap - 16}px;` + (up ? `bottom:${1080 - b[1] + 66}px` : `top:${b[1] + 66}px`));
+        r.appendChild(lab);
+        tl.fromTo(dot, {opacity: 0, scale: 0, rotation: -180}, {opacity: 1, scale: 1, rotation: 0, duration: .6, ease: 'back.out(2)', immediateRender: false}, ti);
+        tl.fromTo(lab, {opacity: 0, y: up ? 60 : -60, rotation: up ? -4 : 4}, {opacity: 1, y: 0, rotation: 0, duration: .6, ease: 'back.out(1.6)', immediateRender: false}, ti + .15);
+        if (e.hl) tl.to(lab, {backgroundColor: '#FFE34D', duration: .3}, ti + .8);
+        SFXX.boom.push(+(ti + .2).toFixed(3));
+      });
     },
     flow(s, r, t0) {
       const f = H('div', 'flow', null, box(s.flowBox || s.box || [100, 300, 1720])); r.appendChild(f);
