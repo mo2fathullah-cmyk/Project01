@@ -185,7 +185,7 @@ def grade(f):
 def finish(f, i):
     f = f * VIGNETTE
     lum = f.mean(2, keepdims=True)
-    f = f + GRAIN[i % len(GRAIN)] * (0.018 + 0.02 * (1 - lum))
+    f = f + GRAIN[i % len(GRAIN)] * (0.011 + 0.014 * (1 - lum))
     return (np.clip(f, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 
@@ -490,10 +490,12 @@ class Scene:
             yield f
 
     def _media(self):
+        g = float(self.c.get("gelap_atas", 0))
+        mask = SCRIM * (1 - g * np.clip((0.45 - _sy) / 0.45, 0, 1) ** 0.6)[:, None, None] if g else SCRIM
         for s, k in zip(self.shots, self.alloc):
             if k > 0:
                 for f in s.frames(k):
-                    yield grade(f) * SCRIM
+                    yield grade(f) * mask
 
     def _card(self):
         kind = self.c["jenis"]
@@ -507,8 +509,8 @@ class Scene:
                 self.bokeh.strength = 0.18 * ease(lt / 3)
                 self.bokeh.draw(f, lt)
             elif src is not None:
-                dim = {"kad_penutup": 0.45, "kad_judul": 0.85}.get(kind, 1.0)
-                f = grade(next(src)) * dim
+                dim = {"kad_penutup": 0.62, "kad_judul": 0.85}.get(kind, 1.0)
+                f = grade(next(src)) * dim * (SCRIM if kind == "kad_penutup" else 1)
             elif kind == "rakaman":
                 f = gradient((0.06, 0.07, 0.09), (0.16, 0.14, 0.13))
                 self.bokeh.strength = 0.35
@@ -587,18 +589,23 @@ class Scene:
 
     def _ending(self, f, t):
         D, msgs, seg = self.dur, self.c["teks"], self.c.get("saat_teks", 3.2)
+        dy = 400 if self.shots else 0  # ada foto di belakang: teks di bawah muka
         for i, msg in enumerate(msgs):
             t_in = 0.4 + i * seg
             lines = msg.split("|")
             for k, ln in enumerate(lines):
-                y = H * 0.47 + (k - (len(lines) - 1) / 2) * 62 - 8 * ease((t - t_in) / 3)
+                y = H * 0.47 + dy * 1.1 + (k - (len(lines) - 1) / 2) * 62 - 8 * ease((t - t_in) / 3)
                 blit(f, text_img(ln, FONT_ITAL, 54, 500), W / 2, y, fade_win(t, t_in, t_in + seg - 0.6, 1.0, 0.7))
         e, out = 0.4 + len(msgs) * seg + 0.1, D + 5
-        blit(f, logo_img(120), W / 2, 450, fade_win(t, e, out, 1.0))
-        blit(f, text_img(CFG["nama"], FONT_ITAL, 96, 500), W / 2, 600, fade_win(t, e + 0.3, out, 1.1))
-        blit(f, text_img(CFG["gelaran"].upper(), FONT_SANS, 21, 600, GOLD8, track=6), W / 2, 680, fade_win(t, e + 0.7, out, 1.0))
-        blit(f, text_img(CFG["tadika"], FONT_SANS, 21, 400, SOFT8, track=2), W / 2, 716, fade_win(t, e + 0.7, out, 1.0))
-        blit(f, text_img(CFG["dari"], FONT_ITAL, 36, 500), W / 2, 1060, fade_win(t, e + 1.3, out, 1.2))
+        if dy:
+            dy = 360
+            blit(f, text_img(CFG["nama"], FONT_ITAL, 96, 500), W / 2, 600 + dy, fade_win(t, e, out, 1.1))
+        else:
+            blit(f, logo_img(120), W / 2, 450, fade_win(t, e, out, 1.0))
+            blit(f, text_img(CFG["nama"], FONT_ITAL, 96, 500), W / 2, 600, fade_win(t, e + 0.3, out, 1.1))
+        blit(f, text_img(CFG["gelaran"].upper(), FONT_SANS, 21, 600, GOLD8, track=6), W / 2, 680 + dy, fade_win(t, e + 0.7, out, 1.0))
+        blit(f, text_img(CFG["tadika"], FONT_SANS, 21, 400, SOFT8, track=2), W / 2, 716 + dy, fade_win(t, e + 0.7, out, 1.0))
+        blit(f, text_img(CFG["dari"], FONT_ITAL, 36, 500), W / 2, 1060 + (150 if dy else 0), fade_win(t, e + 1.3, out, 1.2))
         fo = ease((t - (D - 1.4)) / 1.4)
         if fo > 0:
             f *= 1 - fo
@@ -705,7 +712,8 @@ def main():
     mp4 = outdir / OUT["fail"]
     enc = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-i", str(wav), "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
-           "-c:v", "libx264", "-preset", "veryfast" if fast else "slow", "-crf", "20" if fast else "17",
+           "-c:v", "libx264", "-preset", "veryfast" if fast else "slow", "-crf", "21",
+           "-maxrate", "7M", "-bufsize", "14M",
            "-profile:v", "high", "-pix_fmt", "yuv420p", "-color_primaries", "bt709", "-color_trc", "bt709",
            "-colorspace", "bt709", "-g", str(FPS * 2), "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
            "-movflags", "+faststart", "-shortest", str(mp4)]
