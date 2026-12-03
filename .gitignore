@@ -1,1 +1,9 @@
 *.mp4
+*.mov
+*.MOV
+*.wav
+tasnim/rakaman/**/*
+!tasnim/rakaman/**/
+!tasnim/rakaman/**/.gitkeep
+tasnim/keluaran/
+__pycache__/

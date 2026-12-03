@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="ms">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Langkah Pertama Tasnim · Papan Cerita</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;600&display=swap">
+<style>
+/* Papan cerita menegak: satu lajur garis masa, bingkai 9:16 per babak. Rupa gelap + emas, sepadan dengan gred video. */
+:root{
+  --bg:#110d0b; --panel:#1b1512; --fg:#f2ebe0; --muted:#a89d90;
+  --gold:#ecc274; --line:#2f2620;
+  --display:"Cormorant Garamond",Georgia,serif; --body:"Montserrat",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.6}
+.wrap{max-width:960px;margin:0 auto;padding:40px max(16px,env(safe-area-inset-left,0px)) 72px max(16px,env(safe-area-inset-right,0px))}
+header{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-bottom:24px}
+header img{width:76px;height:76px;background:#fff;border-radius:50%;padding:4px;box-shadow:0 0 24px #ecc27444}
+.eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,6vw,50px);line-height:1.05;margin:4px 0}
+.lede{color:var(--muted);max-width:62ch;margin:0}
+.specs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 34px}
+.specs span{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;color:var(--muted)}
+h2.sec{font-family:var(--display);font-size:30px;font-weight:600;margin:48px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px}
+.bar{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:0 0 6px}
+.bar i{display:block}
+.barlbl{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:22px}
+.scene{display:grid;grid-template-columns:140px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.frame{aspect-ratio:9/16;border-radius:10px;position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;padding:12px;text-align:center;box-shadow:0 10px 30px #0009}
+.frame::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#000a 100%);pointer-events:none}
+.frame p{position:relative;z-index:1;font-family:var(--display);font-style:italic;font-size:14px;line-height:1.25;color:#fff;text-shadow:0 1px 6px #000;margin:0}
+.frame .ic{position:absolute;top:36%;left:0;right:0;font-size:30px;z-index:1}
+.time{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.06em}
+.scene h3{font-family:var(--display);font-size:25px;margin:0 0 6px;font-weight:600}
+.scene .body{min-width:0}
+.scene p{margin:0 0 8px}
+.scene ul{margin:6px 0 0;padding-left:18px}
+.scene li{margin:3px 0}
+.folder{font-size:12px;color:var(--muted)}
+code{font-size:12px;background:#ffffff12;border-radius:4px;padding:1px 6px;color:var(--fg)}
+.tag{display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bg);background:var(--gold);border-radius:4px;padding:2px 7px;margin-right:6px}
+.music{font-size:12px;color:var(--muted);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h4{font-family:var(--display);font-size:21px;margin:0 0 8px;font-weight:600}
+.card ul{margin:0;padding-left:18px}
+.card li{margin:5px 0}
+.card b{color:var(--gold);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.note{background:var(--panel);border:1px solid var(--gold);border-radius:12px;padding:20px 22px;margin-top:40px}
+.note h3{font-family:var(--display);font-size:24px;margin:0 0 8px}
+@media (max-width:560px){.scene{grid-template-columns:100px 1fr;gap:16px}.scene h3{font-size:21px}th:nth-child(3),td:nth-child(3){display:none}}
+</style>
+
+<div class="wrap">
+<header>
+  <img src="logo.png" alt="Logo PASTI">
+  <div>
+    <div class="eyebrow">Papan cerita & panduan rakaman · draf 1</div>
+    <h1>Langkah Pertama Tasnim</h1>
+    <p class="lede">Video kenangan Majlis Anugerah Prestasi (konvokesyen) PASTI Al-Huda Lembah Palas. Dirakam gaya sinematik, untuk ditonton semula bila Tasnim dah besar nanti.</p>
+  </div>
+</header>
+
+<div class="specs">
+  <span>Instagram Reels · 9:16</span><span>720 × 1280 HD · 30fps</span><span>± 77 saat</span><span>Piano + strings asli</span><span>Gred: emas hangat, hitam lembut</span><span>Teks serif italik</span>
+</div>
+
+<div class="bar" aria-hidden="true">
+  <i style="flex:2;background:#2b2420"></i><i style="flex:2;background:#5a4636"></i><i style="flex:2;background:#6e5843"></i><i style="flex:2;background:#ecc274"></i><i style="flex:2;background:#7d6650"></i><i style="flex:2;background:#94785a"></i><i style="flex:4;background:#f0d49a"></i><i style="flex:3;background:#c99a5a"></i><i style="flex:2;background:#7d6650"></i><i style="flex:3;background:#3a2d25"></i>
+</div>
+<div class="barlbl"><span>0:00 · tenang</span><span>bina emosi</span><span>puncak: nama dipanggil</span><span>reda · 1:17</span></div>
+
+<h2 class="sec">Papan cerita</h2>
+<p class="sub">Setiap babak ada folder sendiri. Letak klip ikut folder, enjin render akan potong, gred dan susun ikut rentak muzik.</p>
+
+<section class="scene">
+  <div class="frame" style="background:#050403"><p>“Dia mungkin tak ingat hari ini…”</p></div>
+  <div class="body"><div class="time">0:00 – 0:06</div><h3>Pembukaan dalam gelap</h3>
+  <p>Skrin hitam, cahaya emas kabur muncul perlahan. Dua baris muncul satu-satu:<br><i>“Dia mungkin tak ingat hari ini… …tapi kami akan ingat, selamanya.”</i></p>
+  <div class="music">♪ Piano solo, not jarang</div></div>
+</section>
+
+<section class="scene">
+  <div class="frame" style="background:linear-gradient(#3b2f27,#8c6a4c)"><span class="ic">🎓</span><p>Jubah kecil, impian besar.</p></div>
+  <div class="body"><div class="time">0:06 – 0:13</div><h3>Pagi itu: bersiap</h3>
+  <p>Syot detail di rumah. Inilah syot yang paling “nostalgia” bila ditonton 15 tahun lagi.</p>
+  <ul><li>Jubah tergantung dekat tingkap (cahaya pagi)</li><li>Ibu betulkan tudung / topi graduan, close-up tangan</li><li>Kaki kecil sarung kasut</li><li>Tasnim tengok cermin (rakam pantulan)</li></ul>
+  <div class="folder">Folder: <code>rakaman/01_bersiap</code> · 60fps</div></div>
+</section>
+
+<section class="scene">
+  <div class="frame" style="background:linear-gradient(#2e2a26,#6b5a48)"><span class="ic">👣</span><p>Langkah kecil, menuju hari besar.</p></div>
+  <div class="body"><div class="time">0:13 – 0:19</div><h3>Langkah kecil</h3>
+  <ul><li>Tangan kecil dalam genggaman Ayah (close-up, ikut dari belakang)</li><li>Kaki melangkah, sudut rendah paras lantai</li><li>Tasnim masuk dewan dari belakang, siluet ke arah cahaya</li></ul>
+  <div class="folder">Folder: <code>rakaman/02_langkah</code> · 60fps</div></div>
+</section>
+
+<section class="scene">
+  <div class="frame" style="background:radial-gradient(circle at 50% 40%,#3a2a1c,#0e0a08)"><img src="logo.png" alt="" style="position:absolute;top:22%;left:34%;width:32%;background:#fff;border-radius:50%;padding:3px"><p style="font-style:normal;letter-spacing:.2em;font-size:13px">TASNIM</p></div>
+  <div class="body"><div class="time">0:19 – 0:26</div><h3>Kad judul</h3>
+  <p>Logo PASTI, <b>TASNIM</b> huruf besar berjarak, <i>Graduan Cilik 2026</i>, Majlis Anugerah Prestasi · PASTI Al-Huda Lembah Palas, dan tarikh. Dijana automatik.</p>
+  <div class="music">♪ Strings masuk perlahan</div></div>
+</section>
+
+<section class="scene">
+  <div class="frame" style="background:linear-gradient(#3e3428,#9b7a52)"><p>Bersama sahabat dan guru tercinta.</p></div>
+  <div class="body"><div class="time">0:26 – 0:32</div><h3>Suasana majlis</h3>
+  <ul><li>Wide dewan / pentas yang dihias (tahan 5 saat, jangan goyang)</li><li>Barisan graduan bertopi, kawan-kawan bergurau</li><li>Cikgu-cikgu tersenyum, ibu bapa angkat telefon</li></ul>
+  <div class="folder">Folder: <code>rakaman/04_majlis</code></div></div>
+</section>
+
+<section class="scene">
+  <div class="frame" style="background:linear-gradient(#2a2420,#7a5e44)"><span class="ic">🎤</span><p>Pentas pertamanya.</p></div>
+  <div class="body"><div class="time">0:32 – 0:38</div><h3>Persembahan</h3>
+  <p>Kalau Tasnim ada nasyid, sajak atau tarian: rakam dekat dengan pentas. Kalau tiada, rakam reaksi dia menonton kawan (ketawa, tepuk tangan).</p>
+  <div class="folder">Folder: <code>rakaman/05_persembahan</code></div></div>
+</section>
+
+<section class="scene">
+  <div class="frame" style="background:linear-gradient(#f3d79f,#b98a4b 55%,#3b2a1e)"><p>Tasnim<br><span style="font-size:10px;font-style:normal;letter-spacing:.15em">GRADUAN CILIK 2026</span></p></div>
+  <div class="body"><div class="time">0:38 – 0:51</div><h3>Nama dipanggil · puncak emosi</h3>
+  <p>Muzik turun hampir senyap. Yang kedengaran hanya <b>suara pengacara memanggil nama Tasnim</b> dan tepukan dewan. Kemudian slow-mo: dia berjalan ke pentas, terima sijil, salam cikgu, toleh cari Ayah Ibu. Nama dan anugerah muncul sebagai <i>lower third</i>.</p>
+  <span class="tag">Penting</span>Dua kamera untuk momen ini (lihat pembahagian tugas)
+  <ul><li><code>…_asal.mp4</code>: klip 30fps dengan bunyi nama dipanggil</li><li><code>…_slow.mp4</code>: klip 60fps jalan ke pentas / terima sijil</li></ul>
+  <div class="folder">Folder: <code>rakaman/06_nama_dipanggil</code></div>
+  <div class="music">♪ Pad strings sahaja + bunyi asal dewan</div></div>
+</section>
+
+<section class="scene">
+  <div class="frame" style="background:linear-gradient(#f0c987,#c07c45 50%,#3d2a20)"><span class="ic">🤍</span><p>Kebanggaan kami, selamanya.</p></div>
+  <div class="body"><div class="time">0:51 – 1:01</div><h3>Bersama keluarga</h3>
+  <ul><li>Pelukan pertama selepas turun pentas (slow-mo)</li><li>Tasnim tunjuk sijil / trofi ke kamera</li><li>Ketawa, cium pipi, gambar keluarga</li><li>Lempar topi ke udara (60fps, sudut rendah ke langit)</li></ul>
+  <div class="folder">Folder: <code>rakaman/07_keluarga</code> · 60fps</div>
+  <div class="music">♪ Melodi penuh, kemuncak muzik</div></div>
+</section>
+
+<section class="scene">
+  <div class="frame" style="background:linear-gradient(#5a4a3c,#2a211b)"><p>“Bila besar, Tasnim nak jadi…”</p></div>
+  <div class="body"><div class="time">1:01 – 1:07</div><h3>Impian Tasnim</h3>
+  <p>Temubual 10 saat: tanya <i>“Bila besar Tasnim nak jadi apa?”</i> Jawapan dia, dengan suara asal, akan jadi harta paling berharga dalam video ini.</p>
+  <span class="tag">Tak dijangka</span>Kapsul masa: tonton semula masa dia graduasi universiti
+  <div class="folder">Folder: <code>rakaman/08_impian</code> · 30fps, rakam dekat</div></div>
+</section>
+
+<section class="scene">
+  <div class="frame" style="background:radial-gradient(circle at 50% 40%,#3a2a1c,#070504)"><p>Ini baru langkah pertama, sayang.</p></div>
+  <div class="body"><div class="time">1:07 – 1:17</div><h3>Penutup</h3>
+  <p><i>“Ini baru langkah pertama, sayang.”</i> Kemudian logo, <b>Tasnim</b>, Graduan Cilik 2026, PASTI Al-Huda Lembah Palas, dan <i>Dengan kasih sayang, Ayah & Ibu</i>. Pudar ke hitam.</p>
+  <div class="folder">Folder: <code>rakaman/09_penutup</code> (pilihan: satu foto terbaik sebagai latar)</div>
+  <div class="music">♪ Kord akhir piano, pudar</div></div>
+</section>
+
+<h2 class="sec">Panduan rakam ala sinematik</h2>
+<p class="sub">Semua boleh buat dengan telefon. Yang membezakan video sinematik dengan video biasa ialah kestabilan, cahaya dan syot detail.</p>
+
+<div class="grid">
+  <div class="card"><h4>Tetapan telefon</h4><ul>
+    <li>Rakam <b>menegak</b> (9:16)</li>
+    <li><b>1080p 60fps</b> untuk syot slow-mo (bersiap, langkah, pentas, keluarga)</li>
+    <li><b>1080p 30fps</b> untuk klip bersuara (nama dipanggil, temubual)</li>
+    <li><b>Matikan HDR video</b> (iPhone: Settings › Camera › Record Video › HDR Video). Warna HDR sering lari bila naik Instagram</li>
+    <li>Tekan lama skrin untuk <b>kunci fokus & cahaya</b>, kemudian turunkan sedikit (−0.3 hingga −0.7)</li>
+    <li>Lap kanta sebelum mula</li>
+  </ul></div>
+  <div class="card"><h4>Teknik kamera</h4><ul>
+    <li><b>Gerak perlahan.</b> Siku rapat ke badan, langkah lembut. Gimbal lagi bagus</li>
+    <li><b>Paras mata Tasnim:</b> mencangkung, jangan rakam dari atas</li>
+    <li><b>Jangan zoom digital.</b> Guna 1x atau 2x, dan dekati subjek</li>
+    <li>Setiap syot <b>5–10 saat</b>. Mula rakam 2 saat sebelum aksi</li>
+    <li>Rakam melalui <b>lapisan depan</b> (bunga, bahu orang, kerusi) untuk rupa filem</li>
+  </ul></div>
+  <div class="card"><h4>Cahaya</h4><ul>
+    <li>Subjek <b>menghadap tingkap</b> atau sumber cahaya</li>
+    <li>Cahaya dari belakang hanya untuk <b>siluet</b> yang disengajakan</li>
+    <li>Dalam dewan: elak lampu kalimantang terus atas kepala, cari sudut lampu pentas</li>
+    <li>Pagi di rumah: buka langsir, matikan lampu siling</li>
+  </ul></div>
+</div>
+
+<h2 class="sec">Pembahagian tugas hari majlis</h2>
+<table>
+  <tr><th>Siapa</th><th>Rakam apa</th><th>Tetapan</th></tr>
+  <tr><td><b>Kamera A</b><br>Ayah</td><td>Close-up Tasnim sepanjang hari, detail, jalan ke pentas, pelukan, lempar topi</td><td>1080p 60fps</td></tr>
+  <tr><td><b>Kamera B</b><br>Ibu / saudara</td><td>Wide dewan. Masa giliran Tasnim: rakam <b>tanpa henti</b> dari nama dipanggil hingga turun pentas, dekat pembesar suara</td><td>1080p 30fps</td></tr>
+  <tr><td><b>Sesiapa</b></td><td>Foto keluarga terbaik untuk penutup, dan temubual “Bila besar nak jadi apa?”</td><td>Foto biasa</td></tr>
+</table>
+
+<div class="note">
+  <h3>Untuk disahkan</h3>
+  <ul>
+    <li>Nama penuh Tasnim untuk lower third dan penutup, atau kekal “Tasnim” sahaja?</li>
+    <li>Tarikh majlis, dan nama anugerah yang Tasnim terima (contoh: Anugerah Pelajar Cemerlang)</li>
+    <li>Ayat-ayat kapsyen: setuju, atau ada yang nak ubah?</li>
+    <li>Saiz: 9:16 (Reels, skrin penuh) atau 4:5 (feed)? Draf ini 9:16.</li>
+    <li>Hantar fail asal (bukan versi WhatsApp): upload ke Google Drive dan kongsi folder, ikut nama folder di atas.</li>
+  </ul>
+</div>
+</div>
+</html>

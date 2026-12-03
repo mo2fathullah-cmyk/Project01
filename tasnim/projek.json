@@ -1,0 +1,53 @@
+{
+  "nama": "Tasnim",
+  "gelaran": "Graduan Cilik 2026",
+  "majlis": "Majlis Anugerah Prestasi",
+  "tadika": "PASTI Al-Huda Lembah Palas",
+  "tarikh": "",
+  "anugerah": "",
+  "dari": "Dengan kasih sayang, Ayah & Ibu",
+
+  "keluaran": {"lebar": 720, "tinggi": 1280, "fps": 30, "fail": "Tasnim_Konvokesyen_720p.mp4"},
+
+  "babak": [
+    {"id": "00_pembukaan", "jenis": "kad_pembukaan", "bar": 2,
+     "teks": ["Dia mungkin tak ingat hari ini…", "…tapi kami akan ingat, selamanya."]},
+
+    {"id": "01_bersiap", "jenis": "rakaman", "bar": 2,
+     "label": "Pagi itu",
+     "kapsyen": "Jubah kecil, impian besar.",
+     "cadangan": "Close-up jubah, topi graduan, tudung dibetulkan ibu, kasut, pantulan cermin"},
+
+    {"id": "02_langkah", "jenis": "rakaman", "bar": 2,
+     "kapsyen": "Langkah kecil, menuju hari besar.",
+     "cadangan": "Tangan kecil dipimpin, kaki melangkah (sudut rendah), masuk ke dewan dari belakang"},
+
+    {"id": "03_judul", "jenis": "kad_judul", "bar": 2},
+
+    {"id": "04_majlis", "jenis": "rakaman", "bar": 2,
+     "label": "Suasana majlis",
+     "kapsyen": "Bersama sahabat dan guru tercinta.",
+     "cadangan": "Wide dewan, barisan graduan, cikgu tersenyum, kawan-kawan bergurau"},
+
+    {"id": "05_persembahan", "jenis": "rakaman", "bar": 2,
+     "kapsyen": "Pentas pertamanya.",
+     "cadangan": "Tasnim di pentas: nasyid, sajak atau tarian. Kalau tiada, guna reaksi dia menonton"},
+
+    {"id": "06_nama_dipanggil", "jenis": "rakaman", "bar": 4, "audio_asal": true,
+     "lower_third": true,
+     "cadangan": "PUNCAK: suara pengacara panggil nama (audio asal), jalan ke pentas (slow-mo), terima sijil, salam cikgu, pandang kamera"},
+
+    {"id": "07_keluarga", "jenis": "rakaman", "bar": 3,
+     "kapsyen": "Kebanggaan kami, selamanya.",
+     "cadangan": "Pelukan ibu ayah, tunjuk sijil, gelak, lempar topi (slow-mo 60fps)"},
+
+    {"id": "08_impian", "jenis": "rakaman", "bar": 2, "audio_asal": true,
+     "kapsyen": "“Bila besar, Tasnim nak jadi…”",
+     "sarikata": "",
+     "cadangan": "Temubual ringkas: tanya 'Bila besar nak jadi apa?' Rakam dekat, latar kabur"},
+
+    {"id": "09_penutup", "jenis": "kad_penutup", "bar": 3,
+     "teks": ["Ini baru langkah pertama, sayang."],
+     "cadangan": "Satu foto/klip terbaik untuk latar penutup (pilihan)"}
+  ]
+}
