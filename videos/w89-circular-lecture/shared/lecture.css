@@ -1,0 +1,131 @@
+/* Lecture engine styles: 1920x1080 page, rendered to 1280x720. Light themes, high contrast.
+   Theme variables are set per set in spec.js (SPEC.theme). Minimum text size 28px (19px at 720p). */
+:root{
+  --bg1:#FFFFFF; --bg2:#E6EBF1; --ink:#0B1F35; --muted:#44556A; --acc:#C4561C; --acc2:#1F6FA8;
+  --card:#FFFFFF; --border:#B9C6D4; --hl:#FFE2C7; --capbg:rgba(255,255,255,.92); --chip:#0B1F35; --chipink:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg2)}
+body{font-family:"Inter","Noto Color Emoji",sans-serif;color:var(--ink)}
+#frame{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 115% 95% at 50% 32%,var(--bg1) 0%,var(--bg1) 30%,var(--bg2) 100%)}
+.abs{position:absolute}
+.emo{font-family:"Noto Color Emoji";font-weight:400}
+#grain{position:absolute;inset:0;opacity:.045;mix-blend-mode:multiply;pointer-events:none;z-index:60}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;z-index:59;pointer-events:none}
+
+/* chrome */
+#logo{left:40px;top:26px;height:80px;padding:9px 12px;background:#fff;border-radius:14px;border:2px solid var(--border);
+  box-shadow:0 4px 14px rgba(11,31,53,.14);z-index:40}
+#logo img{height:58px;display:block}
+#course{left:0;width:1920px;top:28px;text-align:center;z-index:40}
+#course span{display:inline-block;background:var(--chip);color:var(--chipink);font-weight:800;font-size:27px;padding:9px 26px;border-radius:999px}
+#setchip{left:0;width:1920px;top:84px;text-align:center;z-index:40}
+#setchip span{display:inline-block;background:var(--card);color:var(--ink);border:2px solid var(--border);font-weight:800;font-size:24px;
+  padding:6px 20px;border-radius:999px}
+#setchip b{color:var(--acc)}
+#prog{right:44px;top:34px;display:flex;gap:10px;z-index:40}
+#prog i{width:22px;height:22px;border-radius:50%;border:3px solid var(--ink);opacity:.5}
+#prog i.done{background:var(--ink);opacity:.5}
+#prog i.now{background:var(--acc);border-color:var(--acc);opacity:1;transform:scale(1.25)}
+#wm{right:46px;top:70px;font-family:"Inter Display","Inter";font-weight:800;font-style:italic;font-size:30px;color:var(--ink);opacity:.35;z-index:40}
+
+/* scenes */
+.scene{position:absolute;left:0;top:0;width:1920px;height:1080px;opacity:0;z-index:10}
+.shd{position:absolute;left:120px;width:1680px;top:138px;text-align:center;font-family:"Inter Display","Inter","Noto Color Emoji";
+  font-weight:800;font-size:58px;letter-spacing:-.015em;line-height:1.08;color:var(--ink)}
+.shd em{font-style:normal;color:var(--acc)}
+.card{background:var(--card);border:2px solid var(--border);border-radius:26px;box-shadow:0 14px 30px rgba(11,31,53,.14),0 2px 6px rgba(11,31,53,.08)}
+.pic{position:absolute;background:#fff;border:2px solid var(--border);border-radius:24px;overflow:hidden;
+  box-shadow:0 14px 30px rgba(11,31,53,.16);display:flex;align-items:center;justify-content:center}
+.pic img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.pic.cover img{width:100%;height:100%;object-fit:cover}
+.pic .tagline{position:absolute;left:16px;bottom:14px;background:var(--chip);color:var(--chipink);font-weight:800;font-size:24px;padding:6px 16px;border-radius:12px}
+
+/* title */
+.t-big{position:absolute;left:0;width:1920px;top:250px;text-align:center}
+.t-big .kick{font-weight:800;font-size:34px;letter-spacing:.14em;color:var(--acc)}
+.t-big .num{font-family:"Inter Display";font-weight:900;font-size:150px;line-height:1;margin-top:10px;color:var(--ink)}
+.t-big .ttl{font-family:"Inter Display";font-weight:800;font-size:78px;margin-top:14px;letter-spacing:-.02em}
+.t-big .sub{font-weight:700;font-size:34px;color:var(--muted);margin-top:18px}
+.t-row{position:absolute;left:0;width:1920px;top:770px;display:flex;justify-content:center;gap:16px}
+.t-row div{width:272px;text-align:center;font-weight:800;font-size:22px;padding:10px 12px;border-radius:14px;border:2px solid var(--border);background:var(--card);color:var(--muted)}
+.t-row div.now{background:var(--acc);border-color:var(--acc);color:#fff}
+
+/* points list next to a picture */
+.pts{position:absolute;display:flex;flex-direction:column;gap:20px}
+.pt{display:flex;align-items:flex-start;gap:18px;font-weight:700;font-size:36px;line-height:1.22;color:var(--ink);opacity:0}
+.pt .b{flex:0 0 auto;min-width:54px;height:54px;border-radius:16px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:"Inter Display","Noto Color Emoji";font-weight:900;font-size:30px;padding:0 8px}
+.pt .b.e{background:var(--card);border:2px solid var(--border);font-family:"Noto Color Emoji";font-weight:400}
+.pt b{color:var(--acc)} .pt i{font-style:normal;color:var(--acc2);font-weight:800}
+
+/* cards grid */
+.grid{position:absolute;display:grid;gap:24px}
+.gc{padding:22px 24px;opacity:0;display:flex;flex-direction:column;gap:8px}
+.gc .ic{font-family:"Noto Color Emoji";font-size:58px;line-height:1}
+.gc .ic img{height:110px;object-fit:contain}
+.gc .h{font-family:"Inter Display","Inter";font-weight:800;font-size:38px;line-height:1.08;color:var(--ink)}
+.gc .h em{font-style:normal;color:var(--acc)}
+.gc .d{font-weight:600;font-size:29px;line-height:1.25;color:var(--muted)}
+.gc .d b{color:var(--ink)}
+.gc .ans{align-self:flex-start;margin-top:4px;background:var(--acc2);color:#fff;font-weight:800;font-size:28px;padding:6px 16px;border-radius:12px;opacity:0}
+
+/* calculation */
+.given{position:absolute;display:flex;gap:18px;flex-wrap:wrap}
+.gv{padding:14px 22px;opacity:0;text-align:center;min-width:200px}
+.gv .v{font-family:"Inter Display";font-weight:900;font-size:46px;color:var(--acc);line-height:1.05}
+.gv .k{font-weight:700;font-size:26px;color:var(--muted);margin-top:4px}
+.steps{position:absolute;display:flex;flex-direction:column;gap:16px}
+.st{display:flex;align-items:center;gap:20px;padding:14px 22px;opacity:0}
+.st .n{flex:0 0 auto;width:50px;height:50px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:"Inter Display";font-weight:900;font-size:28px}
+.st .f{font-weight:700;font-size:35px;line-height:1.2;color:var(--ink)}
+.st .f b{color:var(--acc)} .st .f small{font-size:27px;color:var(--muted);font-weight:700}
+.st.hl{background:var(--hl);border-color:var(--acc)}
+.st.hl .n{background:var(--acc)}
+.note{position:absolute;font-weight:600;font-size:24px;color:var(--muted);opacity:0}
+
+/* compare + bars */
+.bars{position:absolute;padding:24px 30px;opacity:0}
+.bars .bt{font-weight:800;font-size:28px;color:var(--muted);margin-bottom:14px}
+.bar{display:flex;align-items:center;gap:18px;margin:14px 0}
+.bar .lb{width:auto;min-width:50px;max-width:250px;font-weight:800;font-size:30px;text-align:right;line-height:1.1}
+.bar .tr{flex:1;min-width:300px;height:50px;border-radius:12px;background:rgba(11,31,53,.08);overflow:hidden;display:flex}
+.bar .sg{height:100%;width:0}
+.bar .vl{width:130px;font-family:"Inter Display";font-weight:900;font-size:36px}
+.legend{display:flex;gap:26px;margin-top:8px;font-weight:700;font-size:24px;color:var(--muted)}
+.legend i{display:inline-block;width:20px;height:20px;border-radius:5px;margin-right:8px;vertical-align:-3px}
+
+/* quiz */
+.qcard{position:absolute;padding:26px 34px;opacity:0}
+.qcard .ql{font-weight:800;font-size:28px;letter-spacing:.12em;color:var(--acc)}
+.qcard .qq{font-family:"Inter Display","Inter","Noto Color Emoji";font-weight:800;font-size:44px;line-height:1.2;margin-top:10px}
+.ring{position:absolute;width:230px;height:230px;opacity:0}
+.ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Inter Display";font-weight:900;font-size:96px;color:var(--ink)}
+.ring .lb{position:absolute;left:0;width:230px;top:236px;text-align:center;font-weight:800;font-size:24px;color:var(--muted)}
+
+/* key point */
+.kcard{position:absolute;left:260px;width:1400px;top:290px;padding:50px 60px;text-align:center;opacity:0;border:4px solid var(--acc)!important}
+.kcard .kl{font-weight:900;font-size:34px;letter-spacing:.14em;color:var(--acc)}
+.kcard .kt{font-family:"Inter Display","Inter","Noto Color Emoji";font-weight:800;font-size:58px;line-height:1.22;margin-top:18px}
+.kcard .kt em{font-style:normal;color:var(--acc)}
+
+/* flow */
+.flow{position:absolute;display:flex;gap:16px;align-items:stretch}
+.fs{flex:1;padding:22px 16px;text-align:center;opacity:0;position:relative}
+.fs .ic{font-family:"Noto Color Emoji";font-size:52px}
+.fs .n{font-family:"Inter Display";font-weight:900;font-size:26px;color:var(--acc)}
+.fs .h{font-weight:800;font-size:30px;line-height:1.15;margin-top:6px}
+
+/* stamps */
+.stamp{position:absolute;font-family:"Inter Display","Inter";font-weight:900;border-radius:16px;padding:8px 24px;border:6px solid;opacity:0;
+  white-space:nowrap;text-transform:uppercase;letter-spacing:.03em;font-size:52px;background:var(--card)}
+
+/* captions: sentence at a time, calm highlight on the spoken word */
+#cap{left:150px;width:1620px;top:880px;height:160px;z-index:30;display:flex;align-items:center;justify-content:center}
+#cap .box{background:var(--capbg);border:2px solid var(--border);border-radius:22px;padding:14px 34px;max-width:1620px;text-align:center;
+  box-shadow:0 8px 22px rgba(11,31,53,.12)}
+#cap .w{display:inline-block;font-weight:700;font-size:44px;line-height:1.28;color:var(--ink);padding:0 4px;margin:0 1px;border-radius:8px}
+#cap .w.k{color:var(--acc);font-weight:800}
+#cap .w.on{background:var(--hl)}
+#cap .w.em{font-family:"Noto Color Emoji";font-weight:400}
