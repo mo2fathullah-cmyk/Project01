@@ -627,7 +627,18 @@ def build_timeline():
             dur = max(end - song, P)
             song = end
         s.t0, s.dur = t, dur
+        s.song0 = song - dur if (grid and c.get("muzik") != "senyap") else None
         t += dur
+    # lompat ke pengakhiran lagu supaya video tamat bersama nota terakhir
+    jump = next((k for k, s in enumerate(scenes) if s.c.get("lagu_lompat")), None)
+    if grid and jump is not None and CFG.get("lagu_tamat"):
+        P, ph = grid["tempoh"], grid["fasa"]
+        rem = sum(s.dur for s in scenes[jump:] if s.c.get("muzik") != "senyap")
+        clock = ph + round((float(CFG["lagu_tamat"]) - rem - ph) / P) * P
+        for s in scenes[jump:]:
+            if s.c.get("muzik") != "senyap":
+                s.song0 = clock
+                clock += s.dur
     return scenes, t
 
 
@@ -641,16 +652,23 @@ def build_audio(scenes, total, path):
     n = int(total * SR)
     mus = np.zeros((n, 2))
     if CFG.get("lagu"):
-        song = read_audio(BASE / CFG["lagu"], float(CFG.get("lagu_mula", 0)), 600)
-        clock = 0.0
+        song = read_audio(BASE / CFG["lagu"], float(CFG.get("lagu_mula", 0)), 900)
+        clock, prev_end, X = 0.0, None, int(1.5 * SR)
         for s in scenes:
             if s.c.get("muzik") == "senyap":
                 continue
-            i0, k = int(s.t0 * SR), int(s.dur * SR)
-            j0 = int(clock * SR)
+            s0 = s.song0 if s.song0 is not None else clock
+            i0, k, j0 = int(s.t0 * SR), int(s.dur * SR), int(s0 * SR)
             seg = song[j0:j0 + k]
             mus[i0:i0 + len(seg)] = seg
-            clock += s.dur
+            if prev_end is not None and abs(s0 - prev_end) > 0.05:  # lompatan: lintas-pudar kuasa-sama
+                pe, h = int(prev_end * SR), X // 2
+                out_t, in_t = song[pe - h:pe + h], song[j0 - h:j0 + h]
+                L = min(len(out_t), len(in_t), 2 * h)
+                th = np.linspace(0, np.pi / 2, L)[:, None]
+                mus[i0 - h:i0 - h + L] = out_t[:L] * np.cos(th) + in_t[:L] * np.sin(th)
+            prev_end = s0 + s.dur
+            clock = prev_end
         # pudar di sekitar babak senyap (lagu dijeda, kemudian bersambung)
         gate = np.ones(n)
         for s in scenes:
