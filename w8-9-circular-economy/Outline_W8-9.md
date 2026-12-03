@@ -1,6 +1,6 @@
 # Outline pembelajaran Minggu 8–9: Circular Economy, Prototyping and Wastewater Management (Bab 5)
 
-**Andaian:** 2 jam kuliah setiap minggu, iaitu 4 jam untuk bab ini seperti dalam modul v3. Tutorial dibuat di luar kuliah.
+**Masa kuliah:** 2 jam seminggu (disahkan oleh Dr), iaitu 4 jam untuk bab ini. Tutorial dibuat di luar kuliah.
 **Asas:** modul v3 sebagai rangka, dengan 13 pembetulan; nota kursus Bab 5; dapatan tinjauan.
 **Tanda:** † bermaksud fakta yang masih perlu disahkan sebelum nota v4 dimuktamadkan.
 **Kod latihan:** P8.x dan P9.x merujuk kepada latihan dalam nota v4.
