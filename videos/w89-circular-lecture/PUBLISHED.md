@@ -5,6 +5,7 @@ YouTube titles (Dr Fathullah, 3 Dec 2026): **Week 8 - Part 01**, Week 8 - Part 0
 (set W8-n = Week 8 - Part 0n; W9-n = Week 9 - Part 0n). Each title is followed by the set's topic title, e.g. **Week 8 - Part 01: Why the Linear Model Fails**,
 Week 8 - Part 02: The Value Ladder: 6R to 9R. Confirm the full title with him at each upload.
 Rule: upload each set only after Dr Fathullah approves it; ask first every time; unlisted; category Education.
+Exception (3 Dec 2026, his words: "siapkan sekali youtube automatik"): W8-4 and W8-5 are uploaded automatically once finished. Week 9 still needs his go-ahead.
 
 | Set | Title | File | YouTube |
 |---|---|---|---|
