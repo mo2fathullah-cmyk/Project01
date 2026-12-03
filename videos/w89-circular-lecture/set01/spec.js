@@ -9,6 +9,8 @@ window.SPEC = {
   theme: {bg1: '#FFF06A', bg2: '#FFB320', ink: '#0E1B4D', muted: '#34406B', acc: '#FF4F12', acc2: '#1F5BFF',
           card: '#FFFFFF', border: '#0E1B4D', hl: '#FFE34D', capbg: '#FFFFFF', chip: '#1F5BFF', chipink: '#FFFFFF',
           ray: 'rgba(255,255,255,.34)', deco: '#1F5BFF'},
+  // energy music windows (line ids): title, the "much better" payoff, quiz answers to the end
+  energy: [{from: '06', to: '07', lead: .3}, {from: '34', to: '35', lead: .6}, {from: '50', to: 'END'}],
   lines: [
     {id: '01', text: 'Look at this cordless drill.', cap: 'Look at this *cordless drill*.'},
     {id: '02', text: 'The motor, the gearbox and the battery all still work.', cap: 'The *motor*, the *gearbox* and the *battery* all still work.', pause: .3},

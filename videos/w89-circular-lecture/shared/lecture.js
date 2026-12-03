@@ -228,6 +228,8 @@
   RINGS.forEach(rg => { for (let k = 0; k < rg.secs; k++) tick.push(+(rg.t0 + k).toFixed(3)); });
   SFXX.boom.forEach(t => { if (!boom.some(b => Math.abs(b - t) < .3)) boom.push(t); }); boom.sort((a, b) => a - b);
   SFXX.whoosh.forEach(t => { if (!whoosh.some(b => Math.abs(b - t) < .4)) whoosh.push(t); }); whoosh.sort((a, b) => a - b);
+  // energetic music windows (voiced time): [{from, to}] line ids; the documentary bed plays everywhere else
+  window.MUSIC_ENERGY = (S.energy || []).map(w => [Math.max(0, T[IDX[w.from]][0] - (w.lead != null ? w.lead : .8)), w.to === 'END' ? DUR : T[IDX[w.to]][1] + (w.tail != null ? w.tail : 1.2)]);
   window.SFX_CUES = {boom, whoosh, thump: thump.filter(t => !boom.some(b => Math.abs(b - t) < .3)), tick, gain: {boom: .9, whoosh: .75, thump: .5, tick: .6}};
 
   // ---------- captions ----------
