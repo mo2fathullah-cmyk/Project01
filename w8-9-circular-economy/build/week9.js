@@ -158,13 +158,13 @@ B('Water reuse should be fit-for-purpose. Saving water can cost energy, so look 
 B('Industrial symbiosis can link compatible resources between organisations, such as rice husk to a cement kiln, fly ash to geopolymer, or reclaimed sewage water to factories.'),
 B('Support every sustainability claim with clear indicators and, where possible, life cycle assessment (Weeks 10–11).',{after:160}),
 H2('Week 9 Tutorial Questions'),
-...box('PRACTICE 9.1 (9 marks)',['Refer to Figure 5.8. Explain the function of **THREE (3)** treatment stages in the closed loop, and give **ONE (1)** engineering limitation for each stage.'],'pause'),
-...box('PRACTICE 9.2 (12 marks)',[
- 'A student team must prototype a repairable enclosure hatch with snap-fit clips. Using a table, compare desktop 3D printing and laser sheet-metal cutting across **FOUR (4)** aspects (2 marks each): material efficiency; energy per part; ability to test the snap-fit; and what happens to the process scrap. (8 marks)',
- 'Justify which method the team should use **first**, and when they should switch to the other method. (4 marks)'],'pause'),
-...box('PRACTICE 9.3 (8 marks)',[
+...box('PRACTICE 9.1',['Refer to Figure 5.8. Explain the function of **THREE (3)** treatment stages in the closed loop, and give **ONE (1)** engineering limitation for each stage.'],'pause'),
+...box('PRACTICE 9.2',[
+ 'A student team must prototype a repairable enclosure hatch with snap-fit clips. Using a table, compare desktop 3D printing and laser sheet-metal cutting across **FOUR (4)** aspects: material efficiency; energy per part; ability to test the snap-fit; and what happens to the process scrap.',
+ 'Justify which method the team should use **first**, and when they should switch to the other method.'],'pause'),
+...box('PRACTICE 9.3',[
  'An electroplating line uses **1,200 m³/month** of fresh water. A UF + RO unit is installed and reclaims **420 m³/month** for rinse water, so fresh water use falls to 780 m³/month. The RO unit recovers 75% of the water fed to it and uses **3 kWh per m³ of feed water**. The electricity tariff is **RM0.57/kWh**.',
- BX('(a) Calculate the water reuse rate (Equation 5.5). (2 marks)'),
- BX('(b) Calculate the freshwater reduction (Equation 5.6). (2 marks)'),
- BX('(c) Calculate the monthly RO electricity use and its cost, and comment on the result. (4 marks)')],'pause'),
+ BX('(a) Calculate the water reuse rate (Equation 5.5).'),
+ BX('(b) Calculate the freshwater reduction (Equation 5.6).'),
+ BX('(c) Calculate the monthly RO electricity use and its cost, and comment on the result.')],'pause'),
 ];

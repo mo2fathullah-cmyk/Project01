@@ -22,7 +22,7 @@ P('**Look out for these boxes:** *Malaysia Spotlight* (local cases), *Common Mis
 new Paragraph({children:[new PageBreak()]}),
 ];
 const marks=[
-H1('How to Score Full Marks'),
+H1('How to Answer Well'),
 P('Questions in this course use **command words**. Each one asks you to do something different:'),
 table(['Command word','What you need to do'],[
  ['Explain','What it is, plus **why** or **how** it works'],
@@ -32,7 +32,7 @@ table(['Command word','What you need to do'],[
  ['Evaluate / Justify','Benefit, plus limitation, plus your **judgement** (which is better, and why)'],
  ['Calculate','Formula, then numbers substituted, then answer **with units**, then one sentence explaining what it means']],[3,7]),
 P('',{after:60}),
-...box('RULE OF THUMB',['Marks are usually split between **naming** the idea and **linking** it to the product, figure or data in the question. A general answer that could apply to any product earns fewer marks. Always refer to the figure or the numbers given.'],'tip'),
+...box('RULE OF THUMB',['A good answer does two things: it **names** the idea and **links** it to the product, figure or data in the question. A general answer that could apply to any product is a weak answer. Always refer to the figure or the numbers given.'],'tip'),
 ];
 const answers=[
 H1('Answer Guide'),

@@ -158,14 +158,14 @@ B('Malaysia is moving towards circular economy policy: the CE Blueprint 2025–2
 B('Engineers make products circular through design: durability, repair, disassembly, recycling, remanufacturing, modularity, material efficiency and product-service systems.'),
 B('Always measure improvements, and always state your definitions clearly.',{after:160}),
 H2('Week 8 Tutorial Questions'),
-...box('PRACTICE 8.1 (9 marks)',[
+...box('PRACTICE 8.1',[
  'A household washing machine is often scrapped after about seven years when its drum bearing fails. Describe how the machine\'s journey differs under a linear model and a circular model at **THREE (3)** life-cycle stages: design, use and end of life. State **ONE (1)** way the manufacturer can still earn income under the circular model.'],'pause'),
-...box('PRACTICE 8.2 (15 marks)',[
+...box('PRACTICE 8.2',[
  'Refer to Figure 5.4.',
- BX('(i) Identify **THREE (3)** design features of the conventional drill (left) that block repair or material recovery. For each feature, propose a specific redesign. (9 marks)'),
- BX('(ii) Sketch a labelled flow diagram showing how the redesigned drill can pass through repair, remanufacture and recycling loops before final disposal. (6 marks)')],'pause'),
-...box('PRACTICE 8.3 (10 marks)',[
+ BX('(i) Identify **THREE (3)** design features of the conventional drill (left) that block repair or material recovery. For each feature, propose a specific redesign.'),
+ BX('(ii) Sketch a labelled flow diagram showing how the redesigned drill can pass through repair, remanufacture and recycling loops before final disposal.')],'pause'),
+...box('PRACTICE 8.3',[
  'A plastic injection-moulding shop processes **12 tonnes** of resin per month. Sprues and runners make up **15%** of the shot weight and are currently thrown away. The shop plans to grind them (regrind) and reuse **75%** of the regrind in non-cosmetic parts.',
- BX('(a) Calculate the monthly scrap generated and the waste reduction (%) after regrinding, using Equation 5.3. (4 marks)'),
- BX('(b) Propose **TWO (2)** further circular measures for the shop, one for packaging and one for cooling water, and state **ONE (1)** engineering limitation of using regrind. (6 marks)')],'pause'),
+ BX('(a) Calculate the monthly scrap generated and the waste reduction (%) after regrinding, using Equation 5.3.'),
+ BX('(b) Propose **TWO (2)** further circular measures for the shop, one for packaging and one for cooling water, and state **ONE (1)** engineering limitation of using regrind.')],'pause'),
 ];
