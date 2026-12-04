@@ -5,12 +5,11 @@ YouTube titles (Dr Fathullah, 3 Dec 2026): **Week 8 - Part 01**, Week 8 - Part 0
 (set W8-n = Week 8 - Part 0n; W9-n = Week 9 - Part 0n). Each title is followed by the set's topic title, e.g. **Week 8 - Part 01: Why the Linear Model Fails**,
 Week 8 - Part 02: The Value Ladder: 6R to 9R. Confirm the full title with him at each upload.
 Rule: upload each set only after Dr Fathullah approves it; ask first every time; unlisted; category Education.
-Exception (3 Dec 2026, his words: "siapkan sekali youtube automatik"): W8-4 and W8-5 are uploaded automatically once finished. Week 9 still needs his go-ahead.
+Exception (3 Dec 2026, his words: "siapkan sekali youtube automatik"): W8-4 and W8-5 are uploaded automatically once finished. Week 9: also auto-upload (his words, 4 Dec 2026: "Upload terus automatik macam week 8").
 
 | Set | Title | File | YouTube |
 |---|---|---|---|
 | W8-1 | Week 8 - Part 01: Why the Linear Model Fails | final/W8-CE_Set1_Why-the-Linear-Model-Fails_1280x720.mp4 | https://youtu.be/fe6b4KEgm8E |
 | W8-2 | Week 8 - Part 02: The Value Ladder: 6R to 9R | final/W8-CE_Set2_The-Value-Ladder-6R-to-9R_1280x720.mp4 | https://youtu.be/6o1t_shtYWM |
-| W8-3 | Week 8 - Part 03: Circular Economy in Malaysia | final/W8-CE_Set3_Circular-Economy-in-Malaysia_1280x720.mp4 | https://youtu.be/8jbpBPsQRGM |
 | W8-3 | Week 8 - Part 03: Circular Economy in Malaysia | final/W8-CE_Set3_Circular-Economy-in-Malaysia_1280x720.mp4 | https://youtu.be/8jbpBPsQRGM |
 | W8-4 | Week 8 - Part 04: Designing for a Circular Economy | final/W8-CE_Set4_Designing-for-a-Circular-Economy_1280x720.mp4 | https://youtu.be/96q0eIkXWkE (playlist add pending: YouTube daily quota) |
