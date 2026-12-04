@@ -1,0 +1,46 @@
+01 3.02s eco -friendly, green, recyclable. || Eco friendly. Green. Recyclable. 
+02 2.10s These words sound nice on a product label. || These words sound nice on a product label. 
+03 4.28s but an engineer must ask one question. Can you prove it with a number? || But an engineer must ask one question. Can you prove it, with a number? 
+04 4.38s Set 4, we learned how to design products for a circular economy. || In Set Four, we learned how to design products for a circular economy. 
+05 5.58s Now, in set 5, the last set of week 8, we learn to measure it. || Now, in Set Five, the last set of Week Eight, we learn to measure it. 
+06 4.34s We use four simple indicators, all four are percentages. || We use four simple indicators. All four are percentages. 
+07 4.06s One, material recovery rate. How much of our waste do we recover? || One. Material recovery rate. How much of our waste do we recover? 
+08 5.14s It is the mass recovered, divided by the mass of waste generated, times 100. || It is the mass recovered, divided by the mass of waste generated, times one hundred.   <-- CHECK
+09 6.74s 2. Product reuse rate. Of the products we collect back, how many are really reused? || Two. Product reuse rate. Of the products we collect back, how many are really reused? 
+10 4.96s products reused divided by products collected times 100. || Products reused, divided by products collected, times one hundred.   <-- CHECK
+11 4.00s Three, waste reduction. How much did the waste go down after an improvement? || Three. Waste reduction. How much did the waste go down after an improvement? 
+12 5.28s waste before minus waste after divided by waste before times 100. || Waste before, minus waste after, divided by waste before, times one hundred.   <-- CHECK
+13 5.52s 4. Disassembly time reduction. How much faster can we take the product apart? || And four. Disassembly time reduction. How much faster can we take the product apart? 
+14 5.68s time before minus time after divided by time before times 100 || Time before, minus time after, divided by time before, times one hundred.   <-- CHECK
+15 3.84s Now, watch the definition. Numbers are easy to miss you. || Now, watch the definition. Numbers are easy to misuse.   <-- CHECK
+16 6.36s First, check the denominator, the recovery rate devised by the waste generated, not by the total production. || First, check the denominator. The recovery rate divides by the waste generated, not by the total production. 
+17 6.80s Second, gross or net. The net carbon saving subtracts the energy needed to reprocess the scrap. || Second, gross or net? The net carbon saving subtracts the energy needed to reprocess the scrap. 
+18 6.14s Third, compare with like, the same output and the same time period. || Third, compare like with like. The same output, and the same time period. 
+19 5.84s And fourth, one number is not the whole story. Use several indicators together. || And fourth, one number is not the whole story. Use several indicators together. 
+20 6.80s Some companies also use a single score called the material circularity indicator or MCI. || Some companies also use a single score, called the Material Circularity Indicator, or M C I.   <-- CHECK
+21 4.94s that it goes from 0 fully linear to 1 fully circular. || It goes from zero, fully linear, to one, fully circular. 
+22 4.96s It combines recycled input, recovery at the end, and how long the product lasts. || It combines recycled input, recovery at the end, and how long the product lasts. 
+23 8.48s you do not need to calculate it in this course. Just know that it exists, together with the standard ISO 59020. || You do not need to calculate it in this course. Just know that it exists, together with the standard I S O five nine zero two zero.   <-- CHECK
+24 5.68s Now a worked example. Scrap recovery as an aluminium extrusion line. || Now, a worked example. Scrap recovery at an aluminium extrusion line. 
+25 4.58s The line produces 800 kilograms of profiles per shift. || The line produces eight hundred kilograms of profiles per shift. 
+26 3.86s It generates 180 kilograms of offcuts and chips. || It generates one hundred and eighty kilograms of offcuts and chips.   <-- CHECK
+27 5.24s and it recovers 135kg of clean, sorted scrap for remelting. || And it recovers one hundred and thirty five kilograms of clean, sorted scrap for remelting.   <-- CHECK
+28 8.82s Use these teaching carbon factors. New aluminium, 16kg of CO2E per kilogram. Remelting scrap, 0 .6. || Use these teaching carbon factors. New aluminium, sixteen kilograms of C O two e per kilogram. Remelting scrap, zero point six.   <-- CHECK
+29 3.38s Part A. The Material Recovery Rate || Part A. The material recovery rate. 
+30 6.64s 135 divided by 180 times 100 gives 75%. || One hundred and thirty five, divided by one hundred and eighty, times one hundred, gives seventy five percent.   <-- CHECK
+31 3.66s Part B, the recovered scrap as a share of the output. || Part B. The recovered scrap as a share of the output. 
+32 5.36s 135 divided by 800 gives 16 .9%. || One hundred and thirty five, divided by eight hundred, gives sixteen point nine percent.   <-- CHECK
+33 4.18s See, a different denominator gives a very different number. || See? A different denominator gives a very different number! 
+34 4.38s Part C. The carbon avoided if the scrap replaces new aluminum. || Part C. The carbon avoided, if the scrap replaces new aluminium. 
+35 7.78s Gross. 135 x 16 gives 2160 kilograms of CO2E. || Gross. One hundred and thirty five, times sixteen, gives two thousand one hundred and sixty kilograms of C O two e.   <-- CHECK
+36 8.88s net, 135 times 16 minus 0 .6, which is 15 .4, gives 2 ,079 kilograms. || Net. One hundred and thirty five, times sixteen minus zero point six, which is fifteen point four, gives two thousand and seventy nine kilograms.   <-- CHECK
+37 6.86s So, 3 quarters of the scrap is recovered, and recycling clean aluminium avoids a lot of carbon. || So, three quarters of the scrap is recovered. And recycling clean aluminium avoids a lot of carbon. 
+38 4.78s The remaining 45kg of scrap is the next target for improvement. || The remaining forty five kilograms of scrap is the next target for improvement. 
+39 6.98s Your turn. A stamping line makes 160kg of scrap per day and recovers 136kg. || Your turn. A stamping line makes one hundred and sixty kilograms of scrap per day, and recovers one hundred and thirty six kilograms.   <-- CHECK
+40 9.50s After a new nesting layout, the scrap falls to 112kg per day. Find the recovery rate before the change and the waste reduction. || After a new nesting layout, the scrap falls to one hundred and twelve kilograms per day. Find the recovery rate before the change, and the waste reduction.   <-- CHECK
+41 2.88s How's the video if you need more time? || Pause the video if you need more time. 
+42 1.40s Here are the answers. || Here are the answers. 
+43 6.20s recovery rate, 136 divided by 160 gives 85%. || Recovery rate. One hundred and thirty six, divided by one hundred and sixty, gives eighty five percent.   <-- CHECK
+44 9.10s Waste reduction, 160 minus 112 is 48, divided by 160 gives 30%. || Waste reduction. One hundred and sixty minus one hundred and twelve, is forty eight. Divided by one hundred and sixty, gives thirty percent.   <-- CHECK
+45 6.30s Remember this, always state your definition, which denominator and gross or net. || Remember this. Always state your definition: which denominator, and gross or net. 
+46 7.10s That is the end of week eight. In week nine, set one, we test circular ideas with prototypes. See you there. || That is the end of Week Eight! In Week Nine, Set One, we test circular ideas with prototypes. See you there! 
