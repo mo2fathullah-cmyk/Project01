@@ -1,0 +1,50 @@
+01 3.52s Would you wash the factory floor with bottled drinking water? || Would you wash the factory floor with bottled drinking water? 
+02 3.78s Of course not. That would be a waste of money and energy. || Of course not! That would be a waste of money and energy. 
+03 5.76s Yet many factories treat all their water to the highest level, whatever the next use. || Yet many factories treat all their water to the highest level, whatever the next use. 
+04 4.98s Welcome to Set 4 of Week 9, Water Reuse and Measuring Water. || Welcome to Set Four of Week Nine: water reuse, and measuring water. 
+05 6.62s The big idea is fit for purpose reuse, clean the water only as much as its next use needs. || The big idea is fit for purpose reuse. Clean the water only as much as its next use needs. 
+06 7.00s Look at this treatment chain, each step makes the water cleaner but costs more energy, chemicals and money. || Look at this treatment chain. Each step makes the water cleaner, but costs more energy, chemicals and money. 
+07 5.62s After biological treatment, the water is good enough for floor washing, toilet flushing and landscaping. || After biological treatment, the water is good enough for floor washing, toilet flushing and landscaping. 
+08 5.10s After ultra filtration, it can go to the cooling tower or be used for coolant makeup. || After ultrafiltration, it can go to the cooling tower, or be used for coolant make up.   <-- CHECK
+09 4.28s only bolifide, and the final product rinse need reverse osmosis. || Only boiler feed, and the final product rinse, need reverse osmosis. 
+10 6.84s More treatment means more energy. This is the water energy link from week 6. || More treatment means more energy. This is the water energy link from Week Six.   <-- CHECK
+11 6.24s A closed loop collects used water, treats it, checks its quality and sends it back to a suitable process. || A closed loop collects used water, treats it, checks its quality, and sends it back to a suitable process. 
+12 4.32s but in practice. A loop is rarely 100 % closed. || But in practice, a loop is rarely one hundred percent closed. 
+13 5.88s Salts and contaminants slowly build up, so a little water must be bled off and replaced. || Salts and contaminants slowly build up, so a little water must be bled off and replaced. 
+14 5.86s Some factories aim for zero liquid discharge. No liquid waste water leaves the site. || Some factories aim for zero liquid discharge. No liquid wastewater leaves the site. 
+15 4.00s but the final evaporation steps use a lot of energy. || But the final evaporation steps use a lot of energy. 
+16 7.38s Minimal liquid discharge recovers most of the water, with much less energy, saving water can cost energy. || Minimal liquid discharge recovers most of the water, with much less energy. Saving water can cost energy! 
+17 4.44s Now a Malaysia spotlight on reclaimed water for industry. || Now, a Malaysia spotlight on reclaimed water for industry. 
+18 8.78s Malaysia produces about 48 .5 million litres per day of reclaimed water and aims for 118 million by 2030. || Malaysia produces about forty eight point five million litres per day of reclaimed water, and aims for one hundred and eighteen million by twenty thirty.   <-- CHECK
+19 7.86s Indar Water's plant at Setia Alam produces about 4 million litres per day, from treated sewage for industrial users. || Indah Water's plant at Setia Alam produces about four million litres per day, from treated sewage, for industrial users. 
+20 9.20s In 2024, Top Glove in Clang became the first company in selling all licensed under the state's zero discharge policy. || In twenty twenty four, Top Glove in Klang became the first company in Selangor licensed under the state's zero discharge policy. 
+21 8.04s and a semiconductor plant reused more than 380 cubic meters per day as cooling tower make -up water. || And a semiconductor plant reused more than three hundred and eighty cubic metres per day as cooling tower make up water.   <-- CHECK
+22 5.26s In Europe, researchers modelled three options for a Solvay chemical plant. || In Europe, researchers modelled three options for a Solvay chemical plant. 
+23 7.12s Option 1, conventional treatment, then discharge to the C. Option 2, add advanced treatment, then discharge. || Option one, conventional treatment, then discharge to the sea. Option two, add advanced treatment, then discharge. 
+24 5.94s Option 3, Advanced treatment plus reuse through a network with the town and the water utility. || Option three, advanced treatment, plus reuse through a network with the town and the water utility. 
+25 6.08s option 3 had the lowest footprint, about 21 % lower than option 1. || Option three had the lowest footprint. About twenty one percent lower than option one.   <-- CHECK
+26 5.38s But remember, this is one modelled case, not proof that every system will do the same. || But remember, this is one modelled case, not proof that every system will do the same. 
+27 3.10s Treatment does not automatically make a factory sustainable, || Treatment does not automatically make a factory sustainable. 
+28 8.46s Engineers must also think about energy, chemicals, sludge and brine, fouling, cost, space and operator skills. || Engineers must also think about energy, chemicals, sludge and brine, fouling, cost, space, and operator skills. 
+29 3.42s always look at the whole system, not just the clean water coming out. || Always look at the whole system, not just the clean water coming out. 
+30 5.22s Now, how do we measure water circularity? Two simple indicators. || Now, how do we measure water circularity? Two simple indicators. 
+31 6.90s 1. Water reuse rate, reclaimed water reused, divided by total water demand x 100 || One. Water reuse rate. Reclaimed water reused, divided by total water demand, times one hundred.   <-- CHECK
+32 7.88s 2, fresh water reduction, fresh water before minus fresh water after divided by fresh water before times 100 || Two. Freshwater reduction. Freshwater before, minus freshwater after, divided by freshwater before, times one hundred.   <-- CHECK
+33 9.18s watched the definition. Some reporting standards divide by the water withdrawn instead, so the ratio can even go above 100%. || Watch the definition! Some reporting standards divide by the water withdrawn instead, so the ratio can even go above one hundred percent.   <-- CHECK
+34 3.08s So always state which definition you use. || So always state which definition you use. 
+35 6.98s a worked example. A machining plant needs 1 ,000 cubic metres of process water per month. || A worked example. A machining plant needs one thousand cubic metres of process water per month. 
+36 7.84s after installing an ultra -filtration loop. It reuses 300 cubic meters, so it buys only 700. || After installing an ultrafiltration loop, it reuses three hundred cubic metres, so it buys only seven hundred.   <-- CHECK
+37 5.16s and a redesigned drill cuts disassembly time from 20 minutes to 15. || And a redesigned drill cuts disassembly time from twenty minutes to fifteen.   <-- CHECK
+38 6.64s water reuse rate. 300 divided by 1000 gives 30%. || Water reuse rate. Three hundred divided by one thousand gives thirty percent.   <-- CHECK
+39 6.84s Freshwater reduction 1000 minus 700 divided by 1000 gives 30%. || Freshwater reduction. One thousand minus seven hundred, divided by one thousand, gives thirty percent.   <-- CHECK
+40 5.80s and disassembly time reduction. 20 minus 15 divided by 20 gives 25%. || And disassembly time reduction. Twenty minus fifteen, divided by twenty, gives twenty five percent.   <-- CHECK
+41 3.40s Almost a third of the water now comes from the plant's own loop. || Almost a third of the water now comes from the plant's own loop. 
+42 6.86s Your turn. A factory needs 2 ,400 cubic meters per month, all of it fresh. || Your turn. A factory needs two thousand four hundred cubic metres per month, all of it fresh. 
+43 8.08s it fixes leaks, so demand falls to 2200. Then it reuses 550 cubic meters of reclaimed water. || It fixes leaks, so demand falls to two thousand two hundred. Then it reuses five hundred and fifty cubic metres of reclaimed water.   <-- CHECK
+44 6.42s Find the water reuse rate and the freshwater reduction. Pause the video if you need more time. || Find the water reuse rate, and the freshwater reduction. Pause the video if you need more time. 
+45 6.72s Reuse rates 550 divided by 2200 gives 25 percent || Reuse rate. Five hundred and fifty divided by two thousand two hundred gives twenty five percent.   <-- CHECK
+46 7.68s Freshwater after is 2200 minus 550, which is 1650. || Fresh water after is two thousand two hundred minus five hundred and fifty, which is one thousand six hundred and fifty.   <-- CHECK
+47 9.62s So the freshwater reduction is 2 ,400, minus 1 ,650, divided by 2 ,400, about 31%. || So the freshwater reduction is two thousand four hundred minus one thousand six hundred and fifty, divided by two thousand four hundred. About thirty one percent.   <-- CHECK
+48 7.36s The two answers are different, because fixing leaks also saved water. Different denominators tell different stories. || The two answers are different, because fixing leaks also saved water. Different denominators tell different stories! 
+49 5.30s Remember this, clean the water only as much as it's next used needs and always state your definition. || Remember this. Clean the water only as much as its next use needs, and always state your definition. 
+50 7.74s In set 5, the final set, we bring everything together in one integrated case. See you there! || In Set Five, the final set, we bring everything together in one integrated case. See you there! 
