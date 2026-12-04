@@ -130,7 +130,7 @@ window.SPEC = {
      stamps: [{t: 'Prototype to LEARN', at: '47', fr: .4, x: 690, y: 720, rot: -4, color: '#6C2BD9'}]},
     {at: '48', type: 'quiz', q: 'Can a <b>hand + screwdriver</b> reach all the screws on a new service cover?',
      qBox: [110, 220, 1400], cd: {at: '50', secs: 10}, ringPos: [1590, 200], cols: 2, box: [260, 470, 1400],
-     items: [{h: '1', d: 'Which <b>type</b> of prototype is simplest?', ans: 'Form-and-fit', ansAt: '51', fr: .3, at: '49', fr: .1},
+     items: [{h: '1', d: 'Which <b>type</b> of prototype is simplest?', ans: 'Form-and-fit', ansAt: '51', ansFr: .3, at: '49', fr: .1},
              {h: '2', d: 'Which <b>method</b>?', ans: '3D print or cardboard mock-up', ansAt: '52', at: '49', fr: .6}]},
     {at: '53', type: 'key', burst: 1, t: '<em>Simulate</em> first.<br>Then build the <em>simplest</em> prototype<br>that answers your question.'},
     {at: '54', type: 'key', label: 'NEXT · SET 2', burst: 1, t: 'Industrial Wastewater &amp; the Rules<br><span style="font-size:40px;color:var(--muted)">BOD · COD · TSS · Standard A vs B</span>'},

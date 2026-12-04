@@ -130,7 +130,7 @@
       const n = s.num, C = 2 * Math.PI * 200, tn = when(n, t0 + .5);
       const w = H('div', 'bign', `<svg width="520" height="520" viewBox="0 0 520 520"><circle cx="260" cy="260" r="200" fill="#fff" stroke="rgba(14,27,77,.13)" stroke-width="56"/>` +
         `<circle class="arc" cx="260" cy="260" r="200" fill="none" stroke="var(--acc)" stroke-width="56" stroke-linecap="butt" transform="rotate(-90 260 260)" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>` +
-        `<div class="v">0${n.suf}</div><div class="lb">${n.label}</div>` + (n.src ? `<div class="src">${n.src}</div>` : ''), 'left:170px;top:215px'); r.appendChild(w);
+        `<div class="v"${n.vsize ? ` style="font-size:${n.vsize}px"` : ''}>0${n.suf}</div><div class="lb">${n.label}</div>` + (n.src ? `<div class="src">${n.src}</div>` : ''), 'left:170px;top:215px'); r.appendChild(w);
       tl.fromTo(w, {opacity: 0, scale: .3, rotation: -180}, {opacity: 1, scale: 1, rotation: 0, duration: 1, ease: 'back.out(1.3)', immediateRender: false}, t0 + .2);
       const o = {v: 0}, ve = w.querySelector('.v');
       tl.fromTo(o, {v: 0}, {v: n.v, duration: 1.8, ease: 'power2.out', immediateRender: false, onUpdate: () => { ve.textContent = o.v.toFixed(n.dec || 0) + n.suf; }}, tn);
