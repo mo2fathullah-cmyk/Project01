@@ -7,6 +7,6 @@ for S in "$@"; do
   node shared/spec2lines.js "$S"
   N=$(python3 -c "import json;print(len(json.load(open('$S/audio/lines.json'))))")
   [ "$(ls $S/audio/clips_raw 2>/dev/null | wc -l)" -ge "$N" ] && continue
-  ~/.venvs/tts/bin/python shared/tts_chatterbox.py "$S/audio/lines.json" "$S/audio/clips_raw" source/drfath_ref_15s.wav > "$S/audio/tts.log" 2>&1
+  SKIP_EXISTING=1 ~/.venvs/tts/bin/python shared/tts_chatterbox.py "$S/audio/lines.json" "$S/audio/clips_raw" source/drfath_ref_15s.wav > "$S/audio/tts.log" 2>&1
   touch "$S/audio/.tts_done"
 done

@@ -29,6 +29,7 @@ def auto_emo(text):
     return emo_default
 
 for ln in json.load(open(lines_path)):
+    if os.environ.get('SKIP_EXISTING') and os.path.exists(os.path.join(out, f"{ln['id']}.wav")): continue
     lang = {'en-us': 'en', 'en-gb': 'en'}.get(ln.get('lang', 'en'), ln.get('lang', 'en'))
     t = time.time()
     w = m.generate(plain(ln['text']), language_id=lang, audio_prompt_path=ref,
