@@ -18,3 +18,4 @@ Exception (3 Dec 2026, his words: "siapkan sekali youtube automatik"): W8-4 and 
 | W9-2 | Week 9 - Part 02: Industrial Wastewater & the Rules | final/W9-PW_Set2_Industrial-Wastewater-and-the-Rules_1280x720.mp4 | https://youtu.be/IFWv9HBqEEs (playlist add pending: YouTube daily quota) |
 | W9-3 | Week 9 - Part 03: Wastewater Treatment Technologies | final/W9-PW_Set3_Wastewater-Treatment-Technologies_1280x720.mp4 | https://youtu.be/VH1sX_nvZGY (playlist add pending: YouTube daily quota) |
 | W9-4 | Week 9 - Part 04: Water Reuse & Measuring Water | final/W9-PW_Set4_Water-Reuse-and-Measuring-Water_1280x720.mp4 | https://youtu.be/EKZVdiP1R7U (playlist add pending: YouTube daily quota) |
+| W9-5 | Week 9 - Part 05: Integrated Case: Redesign an Enclosure | final/W9-PW_Set5_Integrated-Case-Redesign-an-Enclosure_1280x720.mp4 | https://youtu.be/dyUcT1BYim4 (playlist add pending: YouTube daily quota) |

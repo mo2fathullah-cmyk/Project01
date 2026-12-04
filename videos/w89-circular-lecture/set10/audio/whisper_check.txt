@@ -1,0 +1,43 @@
+01 5.06s A company makes metal machine enclosures. Let us look at its current design. || A company makes metal machine enclosures. Let us look at its current design. 
+02 5.22s Several parts are permanently joined. A small dent means replacing a large assembly. || Several parts are permanently joined. A small dent means replacing a large assembly. 
+03 5.74s Different materials are joined together, maintenance access is difficult and a lot of material is cut away. || Different materials are joined together, maintenance access is difficult, and a lot of material is cut away. 
+04 7.36s and there is no plan at all for the end of its life. Can we make it circular without losing safety or performance? || And there is no plan at all for the end of its life. Can we make it circular, without losing safety or performance? 
+05 8.02s Welcome to the final set of Week 9, Set 5, an integrated case that brings Weeks 8 and 9 together. || Welcome to the final set of Week Nine. Set Five: an integrated case that brings Weeks Eight and Nine together. 
+06 5.24s we will work through it in four tasks, design, prototype, measure, and trade -offs. || We will work through it in four tasks: design, prototype, measure, and trade offs. 
+07 3.92s Task 1 from week 8, propose circular design. || Task one, from Week Eight: propose a circular design. 
+08 5.88s use replaceable panels, so a dent means one panel, not the whole assembly. || Use replaceable panels, so a dent means one panel, not the whole assembly. 
+09 5.16s Use standard fasteners and fewer mixed materials with material ID marks. || Use standard fasteners, and fewer mixed materials, with material I D marks. 
+10 3.44s give easy access to the parts that need maintenance. || Give easy access to the parts that need maintenance. 
+11 5.92s Remove less material during manufacturing and set up a take -back arrangement at the end of life. || Remove less material during manufacturing, and set up a take back arrangement at the end of life. 
+12 4.42s Task 2. From Week 9, choose the prototyping methods. || Task two, from Week Nine: choose the prototyping methods. 
+13 5.44s Start with a CAD model and a digital assembly check, no material used at all. || Start with a CAD model, and a digital assembly check. No material used at all. 
+14 6.60s Then, a laser cut, low cost panel and a physical mock up to check access for hands and tools. || Then a laser cut, low cost panel, and a physical mock up to check access for hands and tools. 
+15 5.50s Next, a representative metal prototype for strength and safety tests. || Next, a representative metal prototype, for strength and safety tests. 
+16 3.50s And finally, time the disassembly with a stopwatch. || And finally, time the disassembly with a stopwatch. 
+17 6.90s Notice the order, simple and cheap first, expensive and realistic only when needed. || Notice the order. Simple and cheap first. Expensive and realistic only when needed. 
+18 5.20s Task three, define the indicators. How will we prove the new design is better? || Task three: define the indicators. How will we prove the new design is better? 
+19 4.44s Measure material use and assembly and disassembly time. || Measure material use, and assembly and disassembly time. 
+20 4.86s count the number of replaceable parts and the mass of recoverable material. || Count the number of replaceable parts, and the mass of recoverable material. 
+21 3.20s and track cost, durability and maintenance time. || And track cost, durability, and maintenance time. 
+22 4.84s Task four, evaluate the trade -offs. This is where good engineers stand out. || Task four: evaluate the trade offs. This is where good engineers stand out. 
+23 5.24s The new enclosure must still meet the structural and machine guarding requirements. || The new enclosure must still meet the structural and machine guarding requirements. 
+24 7.36s it must handle vibration. Hold its tolerances, stay within cost limits and last for the expected service life. || It must handle vibration, hold its tolerances, stay within cost limits, and last for the expected service life. 
+25 7.34s Bolted panels may take a little longer to assemble, that is a fair trade if repair becomes much faster. || Bolted panels may take a little longer to assemble. That is a fair trade, if repair becomes much faster. 
+26 5.22s So the conclusion is clear, a circular design must keep its required function. || So the conclusion is clear. A circular design must keep its required function. 
+27 5.56s while making repair, replacement, disassembly and material recovery more practical. || While making repair, replacement, disassembly and material recovery more practical. 
+28 8.16s Your turn. The prototype team times the disassembly. The old enclosure takes 45 minutes. The new one takes 36. || Your turn. The prototype team times the disassembly. The old enclosure takes forty five minutes. The new one takes thirty six.   <-- CHECK
+29 6.64s One, what is the disassembly time reduction? Two, which indicator shows that a dented panel is now quick to fix? || One. What is the disassembly time reduction? Two. Which indicator shows that a dented panel is now quick to fix? 
+30 2.32s Pause the video if you need more time. || Pause the video if you need more time. 
+31 7.12s 1, 45 minus 36 is 9. 9 divided by 45 gives 20 % percent. || One. Forty five minus thirty six is nine. Nine divided by forty five gives twenty percent. 
+32 4.06s to maintenance time or the number of replaceable parts. || Two. Maintenance time, or the number of replaceable parts. 
+33 6.38s But remember, faster disassembly alone does not prove the recovered parts can be reused. Test that too. || But remember, faster disassembly alone does not prove the recovered parts can be reused. Test that too! 
+34 4.16s Let us look back at our journey through weeks 8 and 9. || Let us look back at our journey through Weeks Eight and Nine.   <-- CHECK
+35 5.76s The linear model wastes value, so climb the value ladder as high as you can. || The linear model wastes value. So climb the value ladder, as high as you can. 
+36 5.30s Follow the rules in Malaysia and design for repair, reuse and recovery. || Follow the rules in Malaysia, and design for repair, reuse and recovery. 
+37 5.34s prototype to test circular features before expensive tooling, simulate first. || Prototype to test circular features, before expensive tooling. Simulate first. 
+38 8.04s but wastewater prevent and reduce first. Treat in a train and discharge last within standard A or B. || For wastewater, prevent and reduce first. Treat in a train, and discharge last, within Standard A or B. 
+39 5.86s Reuse waterfit for purpose and remember that saving water can cost energy || Reuse water fit for purpose, and remember that saving water can cost energy. 
+40 3.52s and support every claim with clear indicators. || And support every claim with clear indicators. 
+41 5.34s In weeks 10 and 11, we take this further with life cycle assessment. || In Weeks Ten and Eleven, we take this further with life cycle assessment. 
+42 6.00s Remember this, keep the function, make repair and recovery easy and prove it with numbers. || Remember this. Keep the function, make repair and recovery easy, and prove it with numbers. 
+43 6.09s That's the end of week 9. Well done and see you in week 10! || That is the end of Week Nine. Well done, and see you in Week Ten!   <-- CHECK
