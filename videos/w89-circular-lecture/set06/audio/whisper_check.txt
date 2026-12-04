@@ -1,0 +1,54 @@
+01 4.32s A company has just bought expensive steel moulds for a new product cover. || A company has just bought expensive steel moulds for a new product cover. 
+02 3.10s then the first service technician tries to open it. || Then the first service technician tries to open it. 
+03 5.30s Now, the hidden clips break. The cover cannot be opened without damage. || Snap! The hidden clips break. The cover cannot be opened without damage. 
+04 6.16s Now the moulds must be changed, a cheap test at the start would have found this problem. || Now the moulds must be changed. A cheap test, at the start, would have found this problem! 
+05 5.74s Welcome to week nine. Our topics are sustainable prototyping and wastewater management. || Welcome to Week Nine. Our topics are sustainable prototyping, and wastewater management. 
+06 4.14s This is set 1 of 5, prototyping, test, before you build. || This is Set One of five: prototyping, test before you build. 
+07 4.38s In the past, a prototype mainly checked the look and the basic fit. || In the past, a prototype mainly checked the look and the basic fit. 
+08 4.58s In circular design, a prototype is also a test bench for circular questions. || In circular design, a prototype is also a test bench for circular questions. 
+09 4.66s we open it without breaking it? Can we replace the worn part quickly? || Can we open it without breaking it? Can we replace the worn part quickly? 
+10 5.68s Can we separate the materials and how much scrap does the process make? || Can we separate the materials? And how much scrap does the process make? 
+11 7.28s Finding a problem at the prototype stage is cheap. Finding it after buying production molds is very expensive. || Finding a problem at the prototype stage is cheap. Finding it after buying production moulds is very expensive. 
+12 8.54s But remember, prototypes also use materials and energy. 10 metal prototypes, when one simulation could find the problem, is also waste. || But remember, prototypes also use materials and energy. Ten metal prototypes, when one simulation could find the problem, is also waste. 
+13 4.02s There are five types of prototype. Each one answers a different question. || There are five types of prototype. Each one answers a different question. 
+14 6.18s A concept prototype asks, what does the idea look like, like a cardboard model of a machine enclosure? || A concept prototype asks, what does the idea look like? Like a cardboard model of a machine enclosure. 
+15 5.34s a form and fit prototype asks, do the parts fit like a 3D printed bracket? || A form and fit prototype asks, do the parts fit? Like a 3D printed bracket. 
+16 5.62s A functional prototype asks, does the mechanism work, like a pump housing tested for leaks? || A functional prototype asks, does the mechanism work? Like a pump housing tested for leaks. 
+17 7.50s an engineering prototype asks, is it strong, durable and safe? We test fatigue, vibration and wear. || An engineering prototype asks, is it strong, durable and safe? We test fatigue, vibration and wear. 
+18 7.44s And a pre -production prototype asks, can we make it reliably at the right cost with little waste? || And a pre production prototype asks, can we make it reliably, at the right cost, with little waste? 
+19 4.48s The rule is simple. Choose the simplest prototype that can answer your question. || The rule is simple. Choose the simplest prototype that can answer your question. 
+20 4.20s Now, five common prototyping methods, and their footprint. || Now, five common prototyping methods, and their footprint. 
+21 7.68s Computer simulation makes no material waste and uses very little energy, but it is virtual only. || Computer simulation makes no material waste, and uses very little energy. But it is virtual only. 
+22 7.32s 3D printing makes little waste and is great for quick checks of shape and fit, but the material behaves differently || 3D printing makes little waste, and is great for quick checks of shape and fit. But the material behaves differently. 
+23 5.12s Laser cutting is fast and good for flat panels and brackets in real metal. || Laser cutting is fast, and good for flat panels and brackets, in real metal. 
+24 4.82s CNC machining is accurate in the real alloy, but it makes a lot of chips. || C N C machining is accurate, in the real alloy, but it makes a lot of chips. 
+25 5.40s and silicone, rapid tooling makes small batches before we buy steel molds. || And silicone rapid tooling makes small batches, before we buy steel moulds.   <-- CHECK
+26 1.88s What does the research say? || What does the research say? 
+27 5.74s A study by Feludi and others found that the biggest factor is often how well the machine is used. || A study by Faludi and others found that the biggest factor is often how well the machine is used. 
+28 6.72s A printer or a CNC machine that sits idle while switched on wastes a lot of energy. || A printer, or a C N C machine, that sits idle while switched on, wastes a lot of energy. 
+29 8.50s and a review of metal parts found that electricity was the main impact for both metal 3D printing and CNC. || And a review of metal parts found that electricity was the main impact, for both metal 3D printing and C N C.   <-- CHECK
+30 7.42s So, here is a common mistake. 3D printing is always the greenest option. Not true. || So, here is a common mistake. 3D printing is always the greenest option. Not true! 
+31 5.10s It can be slow and energy hungry, and failed prints are rarely recycled. || It can be slow and energy hungry, and failed prints are rarely recycled. 
+32 5.20s So, share machines, print several parts in one run, and simulate first. || So share machines, print several parts in one run, and simulate first. 
+33 5.66s A good prototyping process plans the tests before building anything. It has six steps. || A good prototyping process plans the tests before building anything. It has six steps. 
+34 2.98s define the requirements and the key questions. || Define the requirements and the key questions. 
+35 5.64s She's the type of prototype and the method. || Choose the type of prototype, and the method. 
+36 2.64s Prepare the CAD model and make the prototype. || Prepare the CAD model, and make the prototype. 
+37 3.92s test, the function, fit, safety and performance. || Test the function, fit, safety and performance. 
+38 2.10s carry out a circularity audit. || Carry out a circularity audit. 
+39 5.24s Then record the results, improve the design and repeat if needed. || Then record the results, improve the design, and repeat if needed. 
+40 5.96s The circularity audit has six quick questions. Use a stopwatch and standard hand tools. || The circularity audit has six quick questions. Use a stopwatch, and standard hand tools. 
+41 5.40s pan it open without breaking. Can the first warm part be replaced in a few minutes? || Can it open without breaking? Can the first worn part be replaced in a few minutes? 
+42 6.54s Can the materials be separated cleanly? Are they marked and suitable for local recycling? || Can the materials be separated cleanly? Are they marked, and suitable for local recycling? 
+43 6.64s Can it be upgraded or remanufactured, and did the prototype itself create too much scrap or energy use? || Can it be upgraded or remanufactured? And did the prototype itself create too much scrap or energy use? 
+44 7.68s a real case. University teams in Sweden and the Netherlands worked with kitchen makers for four years on a circular kitchen. || A real case. University teams in Sweden and the Netherlands worked with kitchen makers for four years on a circular kitchen. 
+45 6.32s building prototypes with users and suppliers made the ideas real and easy to discuss. || Building prototypes with users and suppliers made the ideas real, and easy to discuss. 
+46 7.94s but they warned about prototype fixation. If a team falls in love with its first prototype, it stops exploring better ideas. || But they warned about prototype fixation. If a team falls in love with its first prototype, it stops exploring better ideas. 
+47 4.62s So use prototypes to learn, not just to prove that your first idea works. || So use prototypes to learn, not just to prove that your first idea works. 
+48 8.22s Your turn. Your team wants to check if a technician's hand and screwdriver can reach all the screws on a new service cover. || Your turn. Your team wants to check if a technician's hand and screwdriver can reach all the screws on a new service cover. 
+49 4.72s Which type of prototype is the simplest choice and which method would you use? || Which type of prototype is the simplest choice? And which method would you use? 
+50 2.56s Pause the video if you need more time. || Pause the video if you need more time. 
+51 2.88s the answer, a form and fit prototype. || The answer: a form and fit prototype. 
+52 9.36s For example, a 3D printed or cardboard mock -up of the cover and the screw positions. It is quick, cheap and uses little material. || For example, a 3D printed or cardboard mock up of the cover and the screw positions. It is quick, cheap, and uses little material. 
+53 5.60s Remember this, simulate first, then build the simplest prototype that answers your question. || Remember this. Simulate first, then build the simplest prototype that answers your question. 
+54 6.48s In set two, we turn to industrial waste water and the rules in Malaysia. See you there! || In Set Two, we turn to industrial wastewater, and the rules in Malaysia. See you there! 
