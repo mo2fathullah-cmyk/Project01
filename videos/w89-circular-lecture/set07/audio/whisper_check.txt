@@ -1,0 +1,51 @@
+01 5.72s A small metal workshop rinses its parts and pours the rinse water into the drain. || A small metal workshop rinses its parts, and pours the rinse water into the drain. 
+02 3.64s The water looks almost clear, so it must be fine, right? || The water looks almost clear. So it must be fine. Right? 
+03 4.30s Downstream, the river smells bad and fish are floating on the surface. || Downstream, the river smells bad, and fish are floating on the surface. 
+04 4.24s Then the Department of Environment arrives, with a heavy fine. || Then the Department of Environment arrives, with a heavy fine. 
+05 5.64s Welcome back to week 9. This is set 2 of 5, Industrial Wastewater and the Rules || Welcome back to Week Nine. This is Set Two of five: industrial wastewater, and the rules. 
+06 2.98s Water is used everywhere in a factory. || Water is used everywhere in a factory. 
+07 6.84s cutting fluids in CNC machines, rinsing in electropating, cleaning and degreasing. || Cutting fluids in C N C machines. Rinsing in electroplating. Cleaning and degreasing. 
+08 3.36s cooling towers, dying, and food processing. || Cooling towers, dyeing, and food processing. 
+09 7.02s After use, this water carries pollutants. If we release it untreated, it can kill aquatic life. || After use, this water carries pollutants. If we release it untreated, it can kill aquatic life. 
+10 5.46s It can pollute drinking water sources and damage soil and groundwater. || It can pollute drinking water sources, and damage soil and groundwater. 
+11 3.04s and it can lead to heavy fines and legal action. || And it can lead to heavy fines, and legal action. 
+12 3.32s Each process puts something different into the water. || Each process puts something different into the water. 
+13 7.22s CNC machining adds cutting oil emulsions, metal fines and suspended solids. || C N C machining adds cutting oil emulsions, metal fines and suspended solids. 
+14 7.36s Electroplating adds dissolved heavy metals like nickel, copper, chromium and zinc plus acids and alkalis. || Electroplating adds dissolved heavy metals, like nickel, copper, chromium and zinc, plus acids and alkalis. 
+15 5.24s cleaning and degreasing, add detergents, solvents, oil and grease. || Cleaning and degreasing add detergents, solvents, oil and grease. 
+16 7.24s Textile dyeing adds dyes, salts and colour. Food and palm oil processing add a very high organic load. || Textile dyeing adds dyes, salts and colour. Food and palm oil processing add a very high organic load. 
+17 5.90s and cooling towers and boilers add dissolved salts, treatment chemicals and warm water. || And cooling towers and boilers add dissolved salts, treatment chemicals, and warm water. 
+18 4.16s How do we measure water pollution? Learn these five terms. || How do we measure water pollution? Learn these five terms. 
+19 6.88s BOD, Biochemical Oxygen Demand, is the oxygen that bacteria need to break down the organic matter. || B O D, biochemical oxygen demand, is the oxygen that bacteria need to break down the organic matter. 
+20 5.86s high BOD means the water will use up the oxygen that fish need. || High B O D means the water will use up the oxygen that fish need. 
+21 8.58s COD, Chemical Oxygen Demand, is the oxygen needed to break down all organic matter chemically. It is usually higher than BOD. || C O D, chemical oxygen demand, is the oxygen needed to break down all organic matter chemically. It is usually higher than B O D.   <-- CHECK
+22 5.70s P .S. Total suspended solids are the small particles floating in the water. || T S S, total suspended solids, are the small particles floating in the water. 
+23 5.70s Pihei tells us how acidic or alkaline the water is. Neutral is 7. || p H tells us how acidic or alkaline the water is. Neutral is seven.   <-- CHECK
+24 7.20s and heavy metals like chromium, nickel, lead and mercury build up in living things. || And heavy metals, like chromium, nickel, lead and mercury, build up in living things. 
+25 6.16s Now a common mistake, clear water is clean water, not true. || Now, a common mistake. Clear water is clean water. Not true! 
+26 5.44s Dissolved metals and organic matter are often invisible. Only a lab test can tell you. || Dissolved metals and organic matter are often invisible. Only a lab test can tell you. 
+27 2.92s So, what are the rules in Malaysia? || So, what are the rules in Malaysia? 
+28 7.12s Factory wastewater is controlled under the Environmental Quality Industrial Affluent Regulations 2009. || Factory wastewater is controlled under the Environmental Quality Industrial Effluent Regulations two thousand and nine.   <-- CHECK
+29 4.36s They are enforced by the Department of Environment, or DOE. || They are enforced by the Department of Environment, or D O E.   <-- CHECK
+30 6.34s There are two standards. Standard A applies if you discharge upstream of a drinking water intake. || There are two standards. Standard A applies if you discharge upstream of a drinking water intake. 
+31 6.04s Standard B applies to other inland waters. Standard A is stricter. || Standard B applies to other inland waters. Standard A is stricter. 
+32 7.36s Here are a few limits. For pH, standard A allows 6 to 9, standard B allows 5 .5 to 9. || Here are a few limits. For p H, Standard A allows six to nine. Standard B allows five point five to nine.   <-- CHECK
+33 6.96s For BOD, the limit is 20mg per liter for A and 50 for B. || For B O D, the limit is twenty milligrams per litre for A, and fifty for B.   <-- CHECK
+34 7.66s thus suspended solids, 50 for A and 100 for B, and the temperature limit is 40 degrees for both. || Suspended solids, fifty for A, and one hundred for B. And the temperature limit is forty degrees for both. 
+35 8.36s The full list also limits heavy metals, oil and grease, COD and more. Always check the latest gazetted version. || The full list also limits heavy metals, oil and grease, C O D, and more. Always check the latest gazetted version. 
+36 4.82s but good wastewater management does not start with a treatment plant. || But good wastewater management does not start with a treatment plant. 
+37 3.88s It follows a hierarchy of seven steps. Start at the top. || It follows a hierarchy of seven steps. Start at the top. 
+38 6.04s 1. Prevent pollution at the source, for example, a water -based cleaner instead of a solvent. || One. Prevent pollution at the source, for example a water based cleaner instead of a solvent. 
+39 5.98s 2. Reduce water use, fix leaks and use low flow nozzles and counter flow rinsing. || Two. Reduce water use. Fix leaks, and use low flow nozzles and counter flow rinsing. 
+40 3.82s 3. Separate the streams. 4. Treat the wastewater. || Three. Separate the streams. Four. Treat the wastewater. 
+41 7.14s 5. Reuse the treated water 6. Recover resources like biogas, metals, and heat || Five. Reuse the treated water. Six. Recover resources, like biogas, metals and heat. 
+42 6.92s and 7, the last option, discharge only what is left, within standard A or B. || And seven, the last option. Discharge only what is left, within Standard A or B. 
+43 4.54s Step 3 is often forgotten, but it is very effective. || Step three is often forgotten, but it is very effective. 
+44 10.50s A lightly dirty rinse stream is easy to clean and reuse. Mix it with a strong chemical bath and the whole volume becomes hard and expensive to treat. || A lightly dirty rinse stream is easy to clean and reuse. Mix it with a strong chemical bath, and the whole volume becomes hard and expensive to treat. 
+45 11.04s Your turn. A factory sample shows pH 6 .5, BOD 35, suspended solids 60 and 38 degrees. || Your turn. A factory sample shows p H six point five, B O D thirty five, suspended solids sixty, and thirty eight degrees.   <-- CHECK
+46 4.96s Does it meet standard A? Does it meet standard B? Pause the video if you need more time. || Does it meet Standard A? Does it meet Standard B? Pause the video if you need more time. 
+47 6.68s Standard A, no. BOD35 is above 20, and suspended solid 60 is above 50. || Standard A: no. B O D thirty five is above twenty, and suspended solids sixty is above fifty.   <-- CHECK
+48 3.60s Standard B. Yes. All four values are within the limits. || Standard B: yes. All four values are within the limits. 
+49 7.30s So this factory can discharge to ordinary inland waters, but not upstream of a drinking water intake. || So this factory can discharge to ordinary inland waters, but not upstream of a drinking water intake. 
+50 6.36s Remember this, prevent first, treat and discharge last and always know which standard applies to you. || Remember this. Prevent first. Treat and discharge last. And always know which standard applies to you. 
+51 6.28s In set three, we look inside the treatment plant, the technologies that clean the water. See you there. || In Set Three, we look inside the treatment plant: the technologies that clean the water. See you there! 
