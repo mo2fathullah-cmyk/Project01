@@ -1,0 +1,48 @@
+01 5.68s Imagine one magic filter that removes oil, metals, bacteria and salt all at once. || Imagine one magic filter that removes oil, metals, bacteria and salt, all at once. 
+02 2.06s Sadly, it does not exist. || Sadly, it does not exist. 
+03 3.30s No single technology removes every pollutant. || No single technology removes every pollutant. 
+04 5.40s So engineers build a treatment train. Each stage removes a different type of pollutant. || So engineers build a treatment train. Each stage removes a different type of pollutant. 
+05 4.40s Welcome to Set 3 of Week 9, Wastewater Treatment Technologies. || Welcome to Set Three of Week Nine: wastewater treatment technologies. 
+06 6.54s Let us start with a real looking example, a closed -loop water system in a CNC workshop. || Let us start with a real looking example: a closed loop water system in a C N C workshop. 
+07 3.88s used cutting fluid drains from the machines into the first tank. || Used cutting fluid drains from the machines into the first tank. 
+08 6.90s Here, floating oil is skimmed off and dissolved metals are made to clump together and settle. || Here, floating oil is skimmed off, and dissolved metals are made to clump together and settle. 
+09 2.56s This plumping is called coagulation. || This clumping is called coagulation. 
+10 6.56s The clearer water flows into a tank with air bubbles where bacteria eat the organic matter. || The clearer water flows into a tank with air bubbles, where bacteria eat the organic matter. 
+11 5.20s Next, ultrafiltration membranes, block bacteria and very fine particles. || Next, ultrafiltration membranes block bacteria and very fine particles. 
+12 5.04s Finally, the clean water is piped back to the machines. The loop is closed. || Finally, the clean water is piped back to the machines. The loop is closed! 
+13 5.92s Now, let us meet the six main types of treatment, what they remove and their limits. || Now, let us meet the six main types of treatment, what they remove, and their limits. 
+14 5.80s 1. Physical treatment screens, settling tanks, oil water separators and filters || One. Physical treatment. Screens, settling tanks, oil water separators and filters. 
+15 6.44s It removes large solids, grits, and free oil, but it cannot remove dissolved chemicals. || It removes large solids, grit and free oil. But it cannot remove dissolved chemicals. 
+16 6.88s to chemical treatment, pH adjustment, coagulation, flocculation and precipitation. || Two. Chemical treatment. p H adjustment, coagulation, flocculation and precipitation. 
+17 7.78s It removes dissolved metals, fine particles and emulsions, but it uses chemicals and it produces sludge that must be managed. || It removes dissolved metals, fine particles and emulsions. But it uses chemicals, and it produces sludge that must be managed. 
+18 7.10s 3. Biological treatment. Bacteria break down the organic matter as in activated sludge or anaerobic digestion. || Three. Biological treatment. Bacteria break down the organic matter, as in activated sludge, or anaerobic digestion. 
+19 6.32s It lowers BOD and COD but toxic metals or an extreme pH can kill the bacteria. || It lowers B O D and C O D. But toxic metals, or an extreme p H, can kill the bacteria.   <-- CHECK
+20 8.04s 4, membranes, microfiltration, ultrafiltration, nanofiltration, and reverse osmosis, or RO. || Four. Membranes. Microfiltration, ultrafiltration, nanofiltration, and reverse osmosis, or R O.   <-- CHECK
+21 5.62s They remove fine particles and bacteria. Aao also removes dissolved salts. || They remove fine particles and bacteria. R O also removes dissolved salts. 
+22 6.52s but membranes use energy. They foul and need cleaning, and RO leaves a salty brine to manage. || But membranes use energy, they foul and need cleaning, and R O leaves a salty brine to manage. 
+23 6.60s 5. Advanced oxidation using ozone or UV light with hydrogen peroxide || Five. Advanced oxidation, using ozone, or U V light with hydrogen peroxide. 
+24 5.80s It breaks down hard chemicals such as some dyes, but the energy and chemical cost is high. || It breaks down hard chemicals, such as some dyes. But the energy and chemical cost is high. 
+25 6.80s and six constructed wetlands, plants, soil and microbes in a designed wetland. || And six. Constructed wetlands. Plants, soil and microbes in a designed wetland. 
+26 9.64s They remove organic matter and nutrients from suitable streams, but they need land. They are slower and they are not for toxic streams. || They remove organic matter and nutrients from suitable streams. But they need land, they are slower, and they are not for toxic streams. 
+27 1.74s So, the order matters. || So, the order matters. 
+28 7.48s Thus, physical first to protect the later stages, then chemical to remove metals before the bacteria see them. || Physical first, to protect the later stages. Then chemical, to remove metals, before the bacteria see them. 
+29 6.12s Then, biological for the organic load and membranes last to polish the water for reuse. || Then biological, for the organic load. And membranes last, to polish the water for reuse. 
+30 4.46s Here is a common mistake, more treatment is always better, not true. || Here is a common mistake. More treatment is always better. Not true! 
+31 5.98s every stage uses energy, chemicals or both and it creates sludge or brine. || Every stage uses energy, chemicals, or both. And it creates sludge or brine. 
+32 6.26s treat the water to fit its next use, and prevent pollution first so there is less to treat. || Treat the water to fit its next use, and prevent pollution first, so there is less to treat. 
+33 4.54s Now, a Malaysia spotlight, palm oil mill effluent or poem. || Now, a Malaysia spotlight: palm oil mill effluent, or POME.   <-- CHECK
+34 4.80s Palm oil mills make large volumes of palm with a very high organic load. || Palm oil mills make large volumes of POME, with a very high organic load. 
+35 6.88s It is treated in big ponds where bacteria break it down without oxygen. This releases biogas, which is mostly methane. || It is treated in big ponds, where bacteria break it down without oxygen. This releases biogas, which is mostly methane. 
+36 6.34s If the ponds are covered, the biogas can be captured and burnt to make electricity or heat for the mill. || If the ponds are covered, the biogas can be captured and burnt, to make electricity or heat for the mill. 
+37 6.72s Studies estimate that a typical Malaysian mill could export up to about 1 .9 megawatts of electricity. || Studies estimate that a typical Malaysian mill could export up to about one point nine megawatts of electricity. 
+38 6.34s but only a small share of meals, about 7 -12%, captured their biogas today. || But only a small share of mills, about seven to twelve percent, capture their biogas today. 
+39 6.42s This is step six of the hierarchy. Recover resources, a waste stream becomes an energy source. || This is step six of the hierarchy: recover resources. A waste stream becomes an energy source. 
+40 3.68s Your turn, match each problem to the best treatment stage. || Your turn. Match each problem to the best treatment stage. 
+41 5.58s a. floating oil on a coolant sump b. dissolved nickel in a plating rinse || A. Floating oil on a coolant sump. B. Dissolved nickel in a plating rinse. 
+42 5.80s D high B O D from a food factory, D salty water that you want to reuse in a boiler. || C. High B O D from a food factory. D. Salty water that you want to reuse in a boiler. 
+43 2.46s Pause the video if you need more time. || Pause the video if you need more time. 
+44 5.22s Here are the answers, a physical, an oil water separator or skimmer. || Here are the answers. A, physical: an oil water separator or skimmer. 
+45 5.82s B, chemical, pH adjustment, and precipitation. C, biological treatment. || B, chemical: p H adjustment and precipitation. C, biological treatment. 
+46 5.44s and D, reverse osmosis. Just remember to manage the brine. || And D, reverse osmosis. Just remember to manage the brine! 
+47 6.62s Remember this, no single stage does it all. Build a treatment train in the right order to fit the next use. || Remember this. No single stage does it all. Build a treatment train, in the right order, to fit the next use. 
+48 6.48s That in set 4, we reuse that water and learn how to measure water circularity. See you there! || In Set Four, we reuse that water, and learn how to measure water circularity. See you there! 

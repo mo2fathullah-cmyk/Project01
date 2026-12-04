@@ -16,3 +16,4 @@ Exception (3 Dec 2026, his words: "siapkan sekali youtube automatik"): W8-4 and 
 | W8-5 | Week 8 - Part 05: Measuring Circularity (Part 1) | final/W8-CE_Set5_Measuring-Circularity-Part1_1280x720.mp4 | https://youtu.be/vF0RGW1_j3Q (playlist add pending: YouTube daily quota) |
 | W9-1 | Week 9 - Part 01: Prototyping: Test Before You Build | final/W9-PW_Set1_Prototyping-Test-Before-You-Build_1280x720.mp4 | https://youtu.be/IgveC8uTGu0 |
 | W9-2 | Week 9 - Part 02: Industrial Wastewater & the Rules | final/W9-PW_Set2_Industrial-Wastewater-and-the-Rules_1280x720.mp4 | https://youtu.be/IFWv9HBqEEs (playlist add pending: YouTube daily quota) |
+| W9-3 | Week 9 - Part 03: Wastewater Treatment Technologies | final/W9-PW_Set3_Wastewater-Treatment-Technologies_1280x720.mp4 | https://youtu.be/VH1sX_nvZGY (playlist add pending: YouTube daily quota) |
