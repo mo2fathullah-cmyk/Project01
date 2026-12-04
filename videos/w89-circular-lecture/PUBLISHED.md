@@ -13,3 +13,4 @@ Exception (3 Dec 2026, his words: "siapkan sekali youtube automatik"): W8-4 and 
 | W8-2 | Week 8 - Part 02: The Value Ladder: 6R to 9R | final/W8-CE_Set2_The-Value-Ladder-6R-to-9R_1280x720.mp4 | https://youtu.be/6o1t_shtYWM |
 | W8-3 | Week 8 - Part 03: Circular Economy in Malaysia | final/W8-CE_Set3_Circular-Economy-in-Malaysia_1280x720.mp4 | https://youtu.be/8jbpBPsQRGM |
 | W8-3 | Week 8 - Part 03: Circular Economy in Malaysia | final/W8-CE_Set3_Circular-Economy-in-Malaysia_1280x720.mp4 | https://youtu.be/8jbpBPsQRGM |
+| W8-4 | Week 8 - Part 04: Designing for a Circular Economy | final/W8-CE_Set4_Designing-for-a-Circular-Economy_1280x720.mp4 | https://youtu.be/96q0eIkXWkE |

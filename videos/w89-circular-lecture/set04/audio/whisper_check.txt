@@ -1,0 +1,54 @@
+01 3.32s to cordless drills. They do the same job. || Two cordless drills. They do the same job. 
+02 3.40s The one on the left was designed in a linear way. || The one on the left was designed in a linear way. 
+03 3.50s The one on the right was designed for a circular economy, || The one on the right was designed for a circular economy. 
+04 3.98s The difference is not the motor, it is the design decisions. || The difference is not the motor. It is the design decisions! 
+05 4.30s Welcome back. In Set 3, we saw the new rules for our factories. || Welcome back. In Set Three, we saw the new rules for our factories. 
+06 6.02s Now in set four, we learn how engineers design products for a circular economy. || Now, in Set Four, we learn how engineers design products for a circular economy. 
+07 3.00s Look at the linear drill first. || Look at the linear drill first. 
+08 5.66s The casing cracked when someone tried to open it because it is held by hidden plastic clips. || The casing cracked when someone tried to open it, because it is held by hidden plastic clips. 
+09 3.68s Yellow glue holds the battery cells and the casing together, || Yellow glue holds the battery cells and the casing together. 
+10 4.28s Tangled, soldered wires connect parts made of mixed plastics. || Tangled, soldered wires connect parts made of mixed plastics. 
+11 5.88s So when a 15 -ringit brush wears out, the owner throws away a 450 -ringit tool. || So when a fifteen ringgit brush wears out, the owner throws away a four hundred and fifty ringgit tool!   <-- CHECK
+12 1.74s Now, the circular drill. || Now the circular drill. 
+13 5.76s It has a few clean parts, an aluminum body and a grip made from one type of plastic. || It has a few clean parts: an aluminium body, and a grip made from one type of plastic. 
+14 3.80s a slide -out battery pack, and a replaceable motor and chuck. || A slide out battery pack, and a replaceable motor and chuck. 
+15 4.72s and a small set of identical screws holds everything together. || And a small set of identical screws holds everything together. 
+16 7.12s With one screwdriver, you can replace the worn part and later sort every part by material for recycling. || With one screwdriver, you can replace the worn part, and later sort every part by material for recycling. 
+17 6.88s Engineers use eight circular design strategies. You do not need all eight. Choose the ones that solve the main problem. || Engineers use eight circular design strategies. You do not need all eight. Choose the ones that solve the main problem. 
+18 4.86s durability, strong wear resistant materials like hardened gears. || Durability. Strong, wear resistant materials, like hardened gears. 
+19 5.40s Repair, put the parts that wear out behind an easy cover and use standard parts. || Repair. Put the parts that wear out behind an easy cover, and use standard parts. 
+20 4.24s disassembly, screws and clips instead of glue and welds. || Disassembly. Screws and clips, instead of glue and welds. 
+21 5.36s recycling, single materials marked with ID codes and no paint on plastics. || Recycling. Single materials, marked with I D codes, and no paint on plastics. 
+22 4.54s remanufacturing, core parts strong enough to be rebuilt many times. || Remanufacturing. Core parts strong enough to be rebuilt many times. 
+23 4.98s Modularity, modules with standard connections, so you can upgrade one part. || Modularity. Modules with standard connections, so you can upgrade one part. 
+24 3.98s material efficiency. Use only the material the job needs. || Material efficiency. Use only the material the job needs. 
+25 4.24s and product service systems. Sell the service, not the product. || And product service systems. Sell the service, not the product. 
+26 3.38s these ideas already work in the real world. || These ideas already work in the real world. 
+27 8.38s Petapilla remanufactures used engines. It reports 65 to 87 percent less energy than making new parts. || Caterpillar remanufactures used engines. It reports sixty five to eighty seven percent less energy than making new parts. 
+28 6.38s In Malaysia, starters, alternators and gearboxes have been re -manufactured since the 1970s. || In Malaysia, starters, alternators and gearboxes have been remanufactured since the nineteen seventies.   <-- CHECK
+29 6.18s The framework laptop can be repaired by the user, iFixit gave it 10 out of 10. || The Framework laptop can be repaired by the user. iFixit gave it ten out of ten.   <-- CHECK
+30 8.50s and its ski pole airport, the airport pays for light, not for lamps. Signify still owns the lights, so it wants them to last. || And at Schiphol Airport, the airport pays for light, not for lamps. Signify still owns the lights, so it wants them to last. 
+31 2.10s Now, a common mistake. || Now, a common mistake. 
+32 7.96s Students often say just use recycled material, but if plastic is glued to metal, painted or blended, it is very hard to recycle. || Students often say, just use recycled material. But if plastic is glued to metal, painted, or blended, it is very hard to recycle. 
+33 6.32s So, separate the materials, make them easy to identify and join them in ways that can be undone. || So separate the materials, make them easy to identify, and join them in ways that can be undone. 
+34 4.50s Circular design follows a clear workflow with eight stages. || Circular design follows a clear workflow, with eight stages. 
+35 6.90s Define the problem, analyze the current product, choose the circular strategies and generate design options. || Define the problem. Analyse the current product. Choose the circular strategies. And generate design options. 
+36 4.18s then build and test prototypes. This is week 9. || Then build and test prototypes. This is Week Nine.   <-- CHECK
+37 5.82s evaluate the life cycle impact, refine the design, and plan the recovery. || Evaluate the life cycle impact, refine the design, and plan the recovery. 
+38 7.82s Let us apply this to a case, ACNC machine enclosure. This is a teaching case with illustrative numbers. || Let us apply this to a case: a C N C machine enclosure. This is a teaching case, with illustrative numbers.   <-- CHECK
+39 4.16s The panels are welded and riveted and the windows are glued in. || The panels are welded and riveted, and the windows are glued in. 
+40 4.42s If a forklift dents one panel, the whole welded assembly must be replaced. || If a forklift dents one panel, the whole welded assembly must be replaced. 
+41 9.14s The redesign uses bolt together panels with one bolt size, windows in removable gasket frames and plastic parts marked with material codes. || The redesign uses bolt together panels with one bolt size, windows in removable gasket frames, and plastic parts marked with material codes. 
+42 4.02s The trade -off assembly takes about 12 % longer. || The trade off? Assembly takes about twelve percent longer. 
+43 6.42s but repaired downtime could drop by about two thirds and almost all the steel can be recovered cleanly. || But repair downtime could drop by about two thirds, and almost all the steel can be recovered cleanly. 
+44 3.24s and it must still meet the machine guarding safety rules. || And it must still meet the machine guarding safety rules. 
+45 3.96s and now a spotlight from our own university, AniMap. || And now, a spotlight from our own university, UniMAP!   <-- CHECK
+46 4.54s Coal power stations produce fly ash, a fine powder that often goes to landfill. || Coal power stations produce fly ash, a fine powder that often goes to landfill. 
+47 7.48s Researchers at CGO Tech turned fly ash into geopolymer concrete by activating it with an alkaline solution. || Researchers at CEGeoGTech turn fly ash into geopolymer concrete, by activating it with an alkaline solution. 
+48 7.98s A waste from one industry becomes the raw material for another, and we need less ordinary cement which has a high carbon footprint. || A waste from one industry becomes the raw material for another. And we need less ordinary cement, which has a high carbon footprint. 
+49 3.92s Your turn, which design strategy is each example? || Your turn. Which design strategy is each example? 
+50 2.90s Pause the video if you need more time. || Pause the video if you need more time. 
+51 6.92s Here are the answers. A is designed for repair. B is designed for disassembly. || Here are the answers. A is design for repair. B is design for disassembly. 
+52 7.74s C is designed for recycling, D is a product service system, and E is designed for remanufacturing. || C is design for recycling. D is a product service system. And E is design for remanufacturing. 
+53 6.52s Remember this, most of the circular value is decided on the drawing board. Design it to come apart. || Remember this. Most of the circular value is decided on the drawing board. Design it to come apart! 
+54 6.94s In Set 5, we measure circularity with simple numbers and work through an aluminum example. See you there! || In Set Five, we measure circularity with simple numbers, and work through an aluminium example. See you there! 
