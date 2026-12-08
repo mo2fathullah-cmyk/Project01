@@ -195,7 +195,8 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
 @media (max-width:420px){.minis{gap:22px 10px}.mini b{font-size:12.5px}.arch{width:min(84px,88%)}.xs-hide{display:none}}
 
 /* ---------- organisers & committee ---------- */
-.orgstrip{padding:18px 20px;margin-bottom:12px}
+.orgstrip{padding:18px 20px;margin-bottom:12px;text-align:center}
+.orgstrip .ologos{justify-content:center}
 .ol{display:block;font:700 12px/1 var(--disp);letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:10px}
 .ologos{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-bottom:16px}
 .ologos img{height:40px;width:auto}
@@ -210,6 +211,11 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
 .og li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;font:600 14.5px/1.4 var(--body);color:var(--navy)}
 .og li img{max-width:96px;max-height:52px;width:auto;height:auto;justify-self:center}
 .og small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
+.og.sp ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.og.sp li{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:12px}
+.og.sp li img{max-width:none;max-height:none;height:84px;width:auto}
+.og.sp h4,.ologos-c{text-align:center}
+.ologos.sm{justify-content:center}
 .chairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .chair{padding:22px 24px;border-top:4px solid var(--gold)}
 .chair .role{display:inline-block;font:700 12px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--navy2);padding:6px 10px;border-radius:999px;margin-bottom:12px}
@@ -530,7 +536,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
     </div>
     <div class="ogs">
 <div class="og card"><h4>Organized By</h4><ul><li><img data-logo="unimap" alt="" width="120" height="56"><span>Universiti Malaysia Perlis (UniMAP)</span></li><li><img data-logo="cegeogtech" alt="" width="120" height="56"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></li><li><img data-logo="wiipa" alt="" width="120" height="56"><span>World Invention Intellectual Property Associations (WIIPA)</span></li><li><img data-logo="nrct" alt="" width="120" height="56"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></li></ul></div>
-<div class="og card"><h4>Supporting Partners</h4><ul><li><img data-logo="tuiasi" alt="" width="120" height="56"><span>Gheorghe Asachi Technical University of Iași (TUIASI), Romania<small>(through the Faculty of Materials Science and Engineering)</small></span></li><li><img data-logo="atip" alt="" width="120" height="56"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></li></ul></div>
+<div class="og card sp"><h4>Supporting Partners</h4><ul><li><img data-logo="tuiasi" alt="" width="120" height="56"><span>Gheorghe Asachi Technical University of Iași (TUIASI), Romania<small>(through the Faculty of Materials Science and Engineering)</small></span></li><li><img data-logo="atip" alt="" width="120" height="56"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></li></ul></div>
     </div>
     <div class="st" style="margin-top:48px"><h3>Organising Committee</h3></div>
     <div class="chairs">
