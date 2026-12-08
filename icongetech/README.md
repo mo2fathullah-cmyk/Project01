@@ -51,3 +51,13 @@ Links and dates you may need to change are in the `EDIT HERE` block at the top o
 - Paper template link (`TEMPLATE_URL`), currently shown as "to be announced".
 - Keynote and invited speakers, currently "will be announced soon".
 - Optional: point `icongetech.unimap.edu.my` to Netlify (CNAME, via UniMAP IT).
+
+
+## Update: speakers and floating button (Dec 2026)
+- Speakers tab now lists 3 keynote and 3 invited speakers (from the Word file "key note dan INVITED SPEAKER bangkok 2027"):
+  photo, name, affiliation, country, talk title, and a "Read abstract" toggle (`<details>`). Photos are in `img/speakers/` (ks1–ks3, is1–is3, 400x500 WebP).
+- Keynote 2 name shown as "Prof. Dr. Abdellah El-Hadj" (the Word file repeats "Abdellah"; the user confirmed the fix).
+- Invited speaker 3 photo was supplied separately by the user and cropped to a portrait.
+- Overview tab unchanged (speakers in the Speakers tab only, as the user chose).
+- Floating SUBMIT NOW button at bottom-left on every tab (the Netlify badge covers bottom-right).
+- Netlify zip: `icongetech-netlify.zip` (folder `icongetech-site/index.html`).

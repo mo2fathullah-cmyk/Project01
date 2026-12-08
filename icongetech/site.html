@@ -173,7 +173,37 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
   .kv div{flex-direction:column;gap:2px}.kv dd{text-align:left}
   .f-top{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){.view.on{animation:none}.btn{transition:none}}
+
+/* ---------- speakers ---------- */
+.spks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.spk{overflow:hidden;display:flex;flex-direction:column}
+.spk img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#dfe6f2}
+.spk-b{padding:18px 20px 20px;border-top:4px solid var(--gold)}
+.spk.inv .spk-b{border-top-color:var(--green)}
+.spk-l{display:inline-block;font:700 12px/1 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--navy2);padding:6px 10px;border-radius:999px;margin-bottom:10px}
+.spk h4{font:800 19px/1.25 var(--disp);color:var(--navy)}
+.aff{margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--muted)}
+.ctry{display:block;margin-top:4px;font-weight:600;color:var(--blue)}
+.talk{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font:700 15px/1.4 var(--disp);color:var(--ink)}
+.talk span{display:block;font:600 11.5px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:6px}
+.spk details{margin-top:12px}
+.spk summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font:700 14px/1 var(--disp);color:var(--blue);list-style:none}
+.spk summary::-webkit-details-marker{display:none}
+.spk summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.spk details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
+.spk details p{font-size:14.5px;line-height:1.65;color:#33405c;text-align:left}
+@media (max-width:980px){.spks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.spks{grid-template-columns:minmax(0,1fr)}.spk img{aspect-ratio:1/1;object-position:50% 18%}}
+
+/* ---------- floating submit (always visible; bottom-LEFT so the Netlify badge at bottom-right never covers it) ---------- */
+.fab{position:fixed;z-index:60;left:max(18px,env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:14px 26px;border-radius:999px;background:linear-gradient(180deg,#e8343a,var(--red2));color:#fff;font:800 15px/1 var(--disp);letter-spacing:.06em;white-space:nowrap;text-decoration:none;box-shadow:0 10px 26px rgba(6,26,63,.4);transition:transform .15s}
+.fab:hover{transform:translateY(-2px)}
+.fab svg{width:16px;height:16px;flex:none}
+.fab::before{content:"";position:absolute;inset:-4px;border-radius:inherit;border:3px solid #e8343a;opacity:0;animation:ping 2.4s ease-out infinite;pointer-events:none}
+@keyframes ping{0%{opacity:.8;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.25)}}
+footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+@media (max-width:640px){.fab{left:max(14px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));min-height:50px;padding:12px 22px;font-size:14px}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}.btn,.fab{transition:none}.fab::before{animation:none}}
 </style>
 </head>
 <body>
@@ -320,11 +350,73 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
   <div class="wrap">
     <div class="head">
       <div><span class="kick">Speakers</span><h2>Keynote and invited speakers</h2></div>
-      <p>Keynote and invited speakers will be announced soon.</p>
+      <p>Three keynote speakers and three invited speakers from Romania, Algeria, Malaysia, Thailand and Indonesia. Select “Read abstract” on any card for the full abstract of the talk.</p>
     </div>
-    <div class="cta" style="margin-top:0">
-      <p>Paper submission deadline (extended): 15 January 2027.</p>
-      <a class="btn onnavy" href="#topics" onclick="go('topics');return false">View conference topics</a>
+    <div class="st"><h3>Keynote speakers</h3></div>
+    <div class="spks">
+      <article class="spk card key">
+        <img src="__SPK_KS1__" width="400" height="500" alt="Prof. Dr. Andrei Victor Sandu" loading="lazy">
+        <div class="spk-b">
+          <span class="spk-l">Keynote speaker 1</span>
+          <h4>Prof. Dr. Andrei Victor Sandu</h4>
+          <p class="aff">Gheorghe Asachi Technical University of Iași<span class="ctry">Romania</span></p>
+          <p class="talk"><span>Title</span>Advanced Surface Engineering and Metallic Alloys: From High-Performance Biomedical Implants to Functional Protective Coatings</p>
+          <details><summary>Read abstract</summary><p>The development of innovative metallic materials and surface modifications is critical to overcoming the stringent functional and biological requirements of modern engineering applications. This keynote presentation explores recent advancements in designing next-generation titanium-based alloys (such as Ti-Mo-Nb-Sn systems) tailored for biomedical applications, focusing on minimizing elastic mismatch and enhancing biocompatibility. Additionally, the talk addresses state-of-the-art surface engineering techniques, specifically functional zinc-based phosphate conversion coatings (PCC doped with Zn, Zr, Ca, and Sr) on Ti6Al4V substrates, examining their morphology, corrosion behavior, and long-term electrochemical impedance spectroscopy (EIS) performance in physiological environments. Attendees will gain comprehensive insights into how tailoring microstructural, magnetic, and surface characteristics can drive breakthroughs in biomedical implants and industrial corrosion protection.</p></details>
+        </div>
+      </article>
+      <article class="spk card key">
+        <img src="__SPK_KS2__" width="400" height="500" alt="Prof. Dr. Abdellah El-Hadj" loading="lazy">
+        <div class="spk-b">
+          <span class="spk-l">Keynote speaker 2</span>
+          <h4>Prof. Dr. Abdellah El-Hadj</h4>
+          <p class="aff">Professor of Mechanical Engineering<br>Laboratory of Mechanics, Physics, and Mathematical Modelling (LMP2M)<br>University Yahia Fares of Medea, Médéa<span class="ctry">Algeria</span></p>
+          <p class="talk"><span>Title</span>Integrated Structural Optimization, Sustainable Rapid Tooling, and Multi-Physics Simulation for Next-Generation Mechanical Engineering</p>
+          <details><summary>Read abstract</summary><p>Modern mechanical design and manufacturing demand an integrated approach that balances structural efficiency, material sustainability, and predictive accuracy. Drawing from recent breakthroughs in computational mechanics and green engineering, this keynote presentation explores how Structural Finite Element Analysis (FEA) combined with Response Surface Methodology (RSM) drives the performance optimization of critical industrial components, such as external gear pumps and plastic shredder rotors. Furthermore, the talk highlights innovative advancements in sustainable Rapid Tooling (RT) for injection molding—including the development of recycled brass-filled epoxy, metal epoxy composites (MEC), and green geopolymer metal composites (GGMC) alongside metal powder recovery from machining chips. Complemented by insights into thermo-mechanical solidification modeling and aerodynamic CFD simulations, this session demonstrates how numerical modeling and eco-friendly composite engineering synergize to enhance manufacturing efficiency and industrial sustainability.</p></details>
+        </div>
+      </article>
+      <article class="spk card key">
+        <img src="__SPK_KS3__" width="400" height="500" alt="Prof. Ts. Dr. Abdul Mutalib bin Leman" loading="lazy">
+        <div class="spk-b">
+          <span class="spk-l">Keynote speaker 3</span>
+          <h4>Prof. Ts. Dr. Abdul Mutalib bin Leman</h4>
+          <p class="aff">Provost, Universiti Tun Hussein Onn Malaysia (UTHM) Pagoh Branch Campus<br>Department of Mechanical Engineering Technology, Faculty of Engineering Technology, UTHM<span class="ctry">Malaysia</span></p>
+          <p class="talk"><span>Title</span>Advancing Sustainable Engineering: Integrating Waste-Derived Composites, Energy-Efficient Insulation, and Healthy Built Environments</p>
+          <details><summary>Read abstract</summary><p>Achieving global sustainability goals requires transformative innovations in how industrial materials are engineered and how indoor environments are managed. Drawing from multidisciplinary research in mechanical engineering technology, this keynote explores the development of high-performance, eco-friendly materials derived from agricultural and industrial waste—such as polyurethane composites reinforced with rubber waste, bamboo fibers, palm empty fruit bunches, and biodegradable bioplastics. Beyond structural and acoustic insulation applications for nearly zero-energy buildings, the presentation also addresses the critical nexus between building systems and human well-being, including HVAC competency, indoor air quality, and occupational safety surveillance. Attendees will gain strategic insights into translating waste-to-wealth material innovations and environmental engineering practices into resilient, sustainable industrial solutions.</p></details>
+        </div>
+      </article>
+    </div>
+    <div class="st" style="margin-top:44px"><h3>Invited speakers</h3></div>
+    <div class="spks">
+      <article class="spk card inv">
+        <img src="__SPK_IS1__" width="400" height="500" alt="Assoc. Prof. Dr. Buntoeng Srikarun" loading="lazy">
+        <div class="spk-b">
+          <span class="spk-l">Invited speaker 1</span>
+          <h4>Assoc. Prof. Dr. Buntoeng Srikarun</h4>
+          <p class="aff">Head of Mechanical Engineering and Robotics Division<br>School of Engineering and Technology, Walailak University<span class="ctry">Thailand</span></p>
+          <p class="talk"><span>Title</span>Bridging Computer Vision and Edge IoT: Practical Deep Learning Solutions for Real-World Industrial and Environmental Challenges</p>
+          <details><summary>Read abstract</summary><p>Recent advancements in Artificial Intelligence (AI) and the Internet of Things (IoT) have transformed how complex physical systems are monitored and automated. However, deploying deep learning models in real-world environments often faces significant constraints, including limited training datasets, computational bottlenecks on edge devices, and unstructured outdoor conditions. Drawing from applied research in computer vision and smart sensing, this talk explores practical frameworks for overcoming these barriers—ranging from lightweight object detection and geometric modeling in precision agriculture and timber processing, to physics-informed, energy-autonomous LoRaWAN networks for disaster early warning. Attendees will gain insights into designing robust, resource-efficient AIoT architectures ready for industrial and societal deployment.</p></details>
+        </div>
+      </article>
+      <article class="spk card inv">
+        <img src="__SPK_IS2__" width="400" height="500" alt="Prof. Dr. Muhammad Shahar Jusoh" loading="lazy">
+        <div class="spk-b">
+          <span class="spk-l">Invited speaker 2</span>
+          <h4>Prof. Dr. Muhammad Shahar Jusoh</h4>
+          <p class="aff">Faculty of Business &amp; Communication (FPK) &amp; Centre of Excellence for Social Innovation and Sustainability (CoESiS), UniMAP<span class="ctry">Malaysia</span></p>
+          <p class="talk"><span>Title</span>Navigating Industry 4.0 Readiness and Total Quality Management (TQM): Strategies for Sustainable Performance and Organizational Resilience</p>
+          <details><summary>Read abstract</summary><p>The rapid emergence of Fourth Industrial Revolution (Industry 4.0) technologies demands a fundamental rethinking of how organizations build competitive advantage while maintaining operational excellence. This presentation examines the critical intersection between Industry 4.0 readiness and Total Quality Management (TQM) principles within developing economies, particularly in the Southeast Asian context. Drawing from empirical studies on technological readiness, organizational change capability, and structured problem-solving methodologies (such as the 8D methodology and Rasch measurement models), this talk addresses a vital question: How can organizations successfully bridge the gap between traditional quality standards and smart, digitally-driven industrial ecosystems? The speaker will explore the pivotal role of leadership, readiness assessments, continuous improvement culture, and human-centric factors in ensuring that technology adoption translates into sustainable performance, heightened quality, and lasting competitive advantage.</p></details>
+        </div>
+      </article>
+      <article class="spk card inv">
+        <img src="__SPK_IS3__" width="400" height="500" alt="Vertic Eridani Budi Darmawan, M.Sc." loading="lazy">
+        <div class="spk-b">
+          <span class="spk-l">Invited speaker 3</span>
+          <h4>Vertic Eridani Budi Darmawan, M.Sc.</h4>
+          <p class="aff">Department of Mechanical Engineering, Faculty of Engineering<br>State University of Malang (Universitas Negeri Malang)<span class="ctry">Indonesia</span></p>
+          <p class="talk"><span>Title</span>System Dynamics Modeling for Evaluating Long-Term Environmental Impacts in Green Engineering</p>
+          <details><summary>Read abstract</summary><p>As industries strive to balance operational efficiency with environmental stewardship, evaluating the long-term ecological consequences of engineering decisions remains a critical challenge. Traditional assessment methods often rely on static, linear models that overlook complex feedback loops, time delays, and unintended systemic side effects. This presentation explores the application of System Dynamics (SD) modeling as a robust decision-support framework within green engineering. By capturing the dynamic interactions among resource consumption, waste generation, energy use, and operational policies, SD enables engineers and policymakers to simulate various sustainability scenarios over extended time horizons. Drawing from industrial engineering and sustainable systems perspectives, this talk demonstrates how dynamic simulation models can identify high-leverage intervention points to minimize carbon footprints and optimize material circularity. Furthermore, the session highlights how integrating data analytics and digitalisation into system dynamics enhances predictive accuracy in green supply chains and sustainable infrastructure planning. Attendees will gain practical insights into translating complex environmental variables into actionable simulation models, empowering organizations to design resilient, low-impact engineering systems that achieve measurable sustainability goals without compromising economic viability.</p></details>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -354,6 +446,9 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
     </div>
   </div>
 </footer>
+
+<a class="fab form-link" href="#" target="_blank" rel="noopener">SUBMIT NOW
+  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 3h8v8M13 3L3 13"/></svg><span class="sr"> (opens the submission and registration form)</span></a>
 
 <div class="lb" id="lb" hidden role="dialog" aria-label="Call for papers poster">
   <img id="lbImg" alt="IConGETech 2027 call for papers poster, full size.">
