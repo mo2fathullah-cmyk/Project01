@@ -201,7 +201,7 @@ const th = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color
       text: t, options: { bold: ci === 0, color: ci === 0 ? NAVY : INK, valign: "middle", align: "center",
         fill: { color: ci === 4 ? "FFF6D1" : (ri % 2 ? WHITE : TINT) } },
     }))),
-  ], { x: MX, y: 1.45, w: CW, colW: [1.7, 2.75, 2.6, 2.55, 2.533], rowH: [0.45, 1.0, 1.0, 0.95, 1.0, 0.95],
+  ], { x: MX, y: 1.45, w: CW, colW: [1.7, 2.75, 2.6, 2.55, 2.533], rowH: [0.45, 1.0, 1.0, 0.95, 1.0, 0.95], h: 5.35,
     fontSize: 12, margin: [3, 6, 3, 6], border: { type: "solid", pt: 0.75, color: LINE }, objectName: "Literature table" });
 
   // ======================= 6. METHODOLOGY =======================
@@ -269,7 +269,7 @@ const th = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color
   s.addTable([
     ["sample", "Sawdust (wt.%)", "CSP (wt.%)", "Epoxy + Hardener (wt.%)"].map(th),
     ...mix.map((r, ri) => r.map((v, ci) => ({ text: String(v), options: { align: "center", valign: "middle", bold: ci === 0, color: ci === 0 ? NAVY : INK, fill: { color: ri % 2 ? WHITE : TINT } } }))),
-  ], { x: tx, y: 2.2, w: tw, colW: [1.2, 1.6, 1.4, tw - 4.2], rowH: [0.75, 0.62, 0.62, 0.62, 0.62, 0.62], fontSize: 16,
+  ], { x: tx, y: 2.2, w: tw, colW: [1.2, 1.6, 1.4, tw - 4.2], rowH: [0.75, 0.62, 0.62, 0.62, 0.62, 0.62], h: 3.85, fontSize: 16,
     margin: [3, 6, 3, 6], border: { type: "solid", pt: 0.75, color: LINE }, objectName: "Mixing ratio table" });
 
   // ======================= 8. FILLER COMPOSITION (2) =======================
@@ -286,7 +286,7 @@ const th = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color
       { text: r[0], options: { bold: true, color: NAVY, valign: "middle", fill: { color: ri % 2 ? WHITE : TINT } } },
       { text: r[1], options: { color: INK, valign: "middle", align: "center", fill: { color: ri % 2 ? WHITE : TINT } } },
     ]),
-  ], { x: MX, y: 2.2, w: jw, colW: [2.5, jw - 2.5], rowH: [0.7, 1.25, 1.25, 1.25], fontSize: 17,
+  ], { x: MX, y: 2.2, w: jw, colW: [2.5, jw - 2.5], rowH: [0.7, 1.25, 1.25, 1.25], h: 4.45, fontSize: 17,
     margin: [4, 10, 4, 10], border: { type: "solid", pt: 0.75, color: LINE }, objectName: "Justification table" });
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 9.65, y: 1.7, w: 3.08, h: 5.1, rectRadius: 0.15, fill: { color: YEL }, line: { color: YEL, width: 0 }, objectName: "Photo backing" });
   s.addImage({ path: A("resin.jpg"), x: 9.45, y: 1.5, w: 3.08, h: 4.95, objectName: "Epoxy resin photo", altText: "Mixing epoxy resin and hardener" });
@@ -314,7 +314,7 @@ const th = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color
     tr("Spindle Speed (rpm)", "1000", "2000", "3000", true),
     tr("Feed Rate (mm/min)", "100", "300", "500", false),
     tr("Depth of Cut (mm)", "0.25", "0.5", "1", true),
-  ], { x: px, y: 1.5, w: pwid, colW: [2.28, lv, lv, lv], rowH: [0.5, 0.75, 0.75, 0.75], fontSize: 16, valign: "middle",
+  ], { x: px, y: 1.5, w: pwid, colW: [2.28, lv, lv, lv], rowH: [0.5, 0.75, 0.75, 0.75], h: 2.75, fontSize: 16, valign: "middle",
     margin: [3, 8, 3, 8], border: { type: "solid", pt: 0.75, color: LINE }, objectName: "Parameter table" });
   s.addText("OUTPUT RESPONSES", { x: px, y: 4.55, w: pwid, h: 0.45, fontSize: 20, bold: true, color: NAVY, fontFace: THEME.headFontFace, margin: 0, valign: "middle", isTextBox: true });
   const resp = [["Surface Roughness (Ra)", "FaRuler"], ["Machining-Induced Damage", "FaSearch"]];
