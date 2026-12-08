@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard Kesihatan Saya</title>
+<style>
+:root{
+  color-scheme: light;
+  --bg:#f6f6f4; --surface:#ffffff; --surface-2:#f1f1ef;
+  --text:#191919; --text-2:#666666; --border:rgba(11,11,11,0.10);
+  --grid:#e7e7e7; --axis:#c2c2c2;
+  --s1:#257de0; --s2:#f47230;
+  --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d;
+  --good-text:#006c10; --bad-text:#b3261e;
+  --band:rgba(10,172,35,0.10);
+  --accent:#257de0;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#111111; --surface:#191919; --surface-2:#222222;
+    --text:#efefef; --text-2:#9c9c9c; --border:rgba(255,255,255,0.10);
+    --grid:#303030; --axis:#474747;
+    --s1:#338ced; --s2:#e76624;
+    --good-text:#53c556; --bad-text:#ff8a80;
+    --band:rgba(10,172,35,0.16);
+    --accent:#338ced;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:24px 20px 60px}
+header.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+h1{font-size:26px;margin:0;letter-spacing:-0.01em}
+h2{font-size:18px;margin:32px 0 12px}
+.sub{color:var(--text-2);margin:2px 0 0}
+.btn{font:inherit;font-size:14px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 12px;cursor:pointer}
+.btn:hover{background:var(--surface-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.small{padding:3px 9px;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.summary{display:grid;grid-template-columns:minmax(300px,1fr) 2fr;gap:18px;align-items:center}
+@media (max-width:760px){.summary{grid-template-columns:1fr}}
+.kpis{display:flex;gap:26px;flex-wrap:nowrap}
+.kpi .n{font-size:30px;font-weight:650;line-height:1.1}
+.kpi .l{color:var(--text-2);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:3px 10px 3px 4px;font-size:13px;background:var(--surface);cursor:pointer;color:var(--text);text-decoration:none}
+.chip:hover{background:var(--surface-2)}
+.ic{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:800;color:#fff;flex:none}
+.ic.l0{background:var(--good)} .ic.l1{background:var(--warning);color:#0b0b0b} .ic.l2{background:var(--serious)} .ic.l3{background:var(--critical)} .ic.na{background:var(--axis)}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;white-space:nowrap}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px 10px;display:flex;flex-direction:column;scroll-margin-top:16px}
+.card .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.card h3{font-size:15px;margin:0;font-weight:600}
+.card .val{font-size:30px;font-weight:650;margin-top:4px;line-height:1.15}
+.card .val small{font-size:14px;font-weight:500;color:var(--text-2);margin-left:4px}
+.card .meta{font-size:13px;color:var(--text-2);min-height:20px}
+.delta.good{color:var(--good-text)} .delta.bad{color:var(--bad-text)}
+.card .target{font-size:12.5px;color:var(--text-2);border-top:1px solid var(--border);padding-top:7px;margin-top:4px}
+.chart{position:relative;margin:6px 0 4px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart .empty{height:110px;display:grid;place-items:center;color:var(--text-2);font-size:13px;background:var(--surface-2);border-radius:8px}
+.tt{position:fixed;pointer-events:none;background:var(--surface);color:var(--text);border:1px solid var(--border);box-shadow:0 4px 18px rgba(0,0,0,.14);border-radius:8px;padding:6px 9px;font-size:12.5px;z-index:20;display:none;white-space:nowrap}
+.tt b{font-weight:650}
+.tt .sw{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:0}
+form .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 14px;margin:12px 0}
+label.f{display:flex;flex-direction:column;font-size:13px;color:var(--text-2);gap:3px}
+label.f input,label.f select{font:inherit;font-size:15px;color:var(--text);background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:6px 8px;width:100%}
+label.f .u{font-size:11.5px}
+.hint{font-size:12.5px;color:var(--text-2);margin:4px 0 0}
+.tblwrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--text-2);font-size:12.5px}
+td .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-left:5px;vertical-align:1px}
+.tips{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.tips h3{margin:0 0 6px;font-size:15px}
+.tips ul{margin:0;padding-left:18px}
+.tips li{margin:3px 0;font-size:14px}
+.note{font-size:12.5px;color:var(--text-2);margin-top:28px;border-top:1px solid var(--border);padding-top:12px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+details.grp{border:1px solid var(--border);border-radius:10px;padding:8px 12px;margin:8px 0;background:var(--surface-2)}
+details.grp summary{cursor:pointer;font-weight:600;font-size:14px}
+.flag{font-weight:700;margin-left:4px}
+.flag.bad{color:var(--bad-text)}
+tr.grp td{background:var(--surface-2);font-weight:600;font-size:12.5px;color:var(--text-2);text-align:left}
+td.ref{color:var(--text-2);text-align:left}
+td.abn{font-weight:650}
+table th small{font-weight:400}
+.oor{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px 18px;margin:0;padding:0;list-style:none}
+.oor li{font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
+.oor .mut{color:var(--text-2);font-size:12.5px;display:block}
+@media print{
+  body{background:#fff}
+  .noprint,  .card,.panel{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div>
+      <h1>Dashboard Kesihatan Saya</h1>
+      <p class="sub">Pemantauan saringan kesihatan am: tekanan darah, kolesterol, asid urik dan penanda lain</p>
+    </div>
+    <div class="actions noprint">
+      <a class="btn primary" href="#tambah" style="text-decoration:none">+ Tambah keputusan</a>
+      <button class="btn" id="btnExport">Simpan sandaran (JSON)</button>
+      <button class="btn" id="btnImport">Buka sandaran</button>
+      <button class="btn" id="btnCsv">Eksport CSV</button>
+      <button class="btn" onclick="window.print()">Cetak</button>
+      <button class="btn" id="btnReset" title="Pulihkan data Julai &amp; November 2026">Pulihkan data asal</button>
+      <input type="file" id="fileImport" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <section class="panel summary">
+    <div>
+      <div class="sub" id="latestDate">—</div>
+      <div class="kpis" style="margin-top:6px">
+        <div class="kpi"><div class="n" id="kBad">0</div><div class="l">perlu perhatian</div></div>
+        <div class="kpi"><div class="n" id="kWarn">0</div><div class="l">perlu dipantau</div></div>
+        <div class="kpi"><div class="n" id="kGood">0</div><div class="l">dalam julat sasaran</div></div>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <h2>Di luar julat rujukan makmal</h2>
+  <section class="panel"><ul class="oor" id="oor"></ul></section>
+
+  <h2>Fokus utama: darah tinggi, kolesterol &amp; asid urik</h2>
+  <div class="grid" id="gridFocus"></div>
+
+  <h2>Penanda lain</h2>
+  <div class="grid" id="gridOther"></div>
+  <p class="hint" id="noData"></p>
+
+  <h2 id="tambah">Tambah / sunting keputusan</h2>
+  <section class="panel noprint">
+    <div class="row" style="margin-bottom:6px">
+      <strong style="font-size:14px">Profil:</strong>
+      <label class="f" style="width:130px">Jantina
+        <select id="pSex"><option value="L">Lelaki</option><option value="P">Perempuan</option></select></label>
+      <label class="f" style="width:130px">Tahun lahir
+        <input id="pBirth" type="number" min="1920" max="2025" step="1"></label>
+      <label class="f" style="width:130px">Tinggi <span class="u">(cm)</span>
+        <input id="pHeight" type="number" min="100" max="230" step="0.5"></label>
+    </div>
+    <p class="hint">Jantina, umur dan tinggi digunakan untuk julat asid urik, HDL, ALT, kiraan eGFR (fungsi buah pinggang) dan BMI.</p>
+    <hr style="border:0;border-top:1px solid var(--border);margin:14px 0">
+    <form id="form" autocomplete="off">
+      <div class="row">
+        <label class="f" style="width:180px">Tarikh ujian <input type="date" id="fDate" required></label>
+        <span class="hint" id="editInfo"></span>
+      </div>
+      <div class="fields" id="fields"></div>
+      <div id="moreFields"></div>
+      <p class="hint">Isi mana yang ada sahaja; boleh simpan bacaan tekanan darah sahaja. Jika laporan makmal guna mg/dL: kolesterol (TC/LDL/HDL) ÷ 38.67, trigliserida ÷ 88.57, gula ÷ 18, asid urik × 59.48 (µmol/L), kreatinin × 88.4 (µmol/L).</p>
+      <div class="actions" style="margin-top:10px">
+        <button class="btn primary" type="submit" id="btnSave">Simpan keputusan</button>
+        <button class="btn" type="button" id="btnCancel" hidden>Batal sunting</button>
+      </div>
+    </form>
+  </section>
+
+  <h2>Keputusan penuh &amp; perbandingan</h2>
+  <section class="panel tblwrap"><table id="tbl"></table></section>
+  <p class="hint">▲ / ▼ = di luar julat rujukan LabLink (KPJ Perlis Specialist Hospital). Julat rujukan lipid ialah had "desirable" makmal.</p>
+
+  <h2>Panduan ringkas gaya hidup</h2>
+  <section class="tips">
+    <div class="panel">
+      <h3>Darah tinggi</h3>
+      <ul>
+        <li>Garam &lt; 1 sudu teh sehari: kurangkan kuah, kicap, sos, budu, ikan masin, makanan segera dan makanan proses.</li>
+        <li>Ikut pola DASH: banyak sayur, buah, bijirin penuh; protein tanpa lemak.</li>
+        <li>Senaman aerobik ~150 minit seminggu (cth. jalan pantas 30 min × 5 hari).</li>
+        <li>Turunkan berat badan jika BMI ≥ 23; berhenti merokok; tidur cukup.</li>
+        <li>Ambil ubat ikut jadual walaupun bacaan sudah normal; ukur di rumah pada waktu sama setiap hari.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Kolesterol</h3>
+      <ul>
+        <li>Kurangkan lemak tepu: santan pekat, gorengan, kulit ayam, daging berlemak, mentega, ghee.</li>
+        <li>Lebihkan serat larut: oat, kacang dal, kekacang, buah-buahan.</li>
+        <li>Pilih ikan (ikan kembung, sardin) 2× seminggu; masak cara kukus, bakar, rebus.</li>
+        <li>Kurangkan gula dan karbohidrat ringkas untuk turunkan trigliserida.</li>
+        <li>Senaman tetap membantu naikkan HDL ("kolesterol baik").</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Asid urik</h3>
+      <ul>
+        <li>Hadkan makanan tinggi purin: jeroan (hati, limpa, perut), ikan bilis, sardin, kerang, udang, sotong, daging merah.</li>
+        <li>Elakkan minuman manis tinggi fruktosa (air tin, jus kotak, sirap) dan alkohol.</li>
+        <li>Minum air kosong yang cukup, sekitar 2–3 liter sehari kecuali dihadkan doktor.</li>
+        <li>Turunkan berat secara beransur; elak berlapar ekstrem (boleh naikkan asid urik).</li>
+        <li>Jika ada ubat (cth. allopurinol), sasaran biasa ialah &lt; 360 µmol/L.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Enzim hati (ALT) &amp; berat badan</h3>
+      <ul>
+        <li>ALT sedikit tinggi sering berkait dengan lemak dalam hati, terutama bersama kolesterol dan asid urik tinggi.</li>
+        <li>Kurangkan gula, minuman manis dan makanan bergoreng; elak alkohol.</li>
+        <li>Turunkan 5–10% berat badan secara beransur jika berlebihan berat; senaman tetap.</li>
+        <li>Semak ubat atau suplemen yang diambil; bincang dengan doktor sama ada ultrasound hati perlu.</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Bila perlu jumpa doktor segera</h3>
+      <ul>
+        <li>Tekanan darah ≥ 180/110 berserta sakit kepala teruk, sakit dada, sesak nafas, lemah sebelah badan atau penglihatan kabur: pergi ke kecemasan.</li>
+        <li>Sendi tiba-tiba bengkak, merah dan sangat sakit (serangan gout).</li>
+        <li>eGFR menurun di bawah 60 atau protein dalam air kencing.</li>
+        <li>Berbincang dengan doktor sebelum mula, ubah atau henti ubat.</li>
+      </ul>
+    </div>
+  </section>
+
+  <p class="note">Dashboard ini alat pemantauan peribadi, bukan diagnosis atau nasihat perubatan. Julat rujukan mengikut laporan LabLink anda; untuk tekanan darah, BMI dan HbA1c digunakan garis panduan umum (CPG Malaysia). Sasaran LDL sebenar bergantung pada tahap risiko kardiovaskular anda: ikut sasaran yang ditetapkan doktor. Data disimpan dalam pelayar ini sahaja (localStorage) dan tidak dihantar ke mana-mana; guna "Simpan sandaran" untuk salinan.</p>
+</div>
+
+<div class="tt" id="tt"></div>
+
+<script>
+"use strict";
+const KEY = "dashKesihatan.v2";
+const DAY = 86400000;
+
+/* ---------- Definisi penanda (julat rujukan: LabLink, lelaki dewasa) ---------- */
+function M(k, label, unit, lo, hi, dg, o) { return Object.assign({ k, label, unit, lo, hi, dg, type: "num" }, o || {}); }
+function Q(k, label) { return { k, label, unit: "", type: "sel", refTxt: "Negatif" }; }
+
+const GROUPS = [
+  { id: "extra", name: "Tekanan darah, berat & HbA1c (bukan daripada panel makmal)", items: [
+    M("sys", "Tekanan sistolik", "mmHg", null, null, 0),
+    M("dia", "Tekanan diastolik", "mmHg", null, null, 0),
+    M("weight", "Berat badan", "kg", null, null, 1),
+    M("hba1c", "HbA1c", "%", null, null, 1) ] },
+  { id: "lipid", name: "Profil lipid", items: [
+    M("tc", "Kolesterol total", "mmol/L", null, 5.2, 1, { s: 1 }),
+    M("tg", "Trigliserida", "mmol/L", null, 1.71, 2, { s: 1 }),
+    M("hdl", "HDL kolesterol", "mmol/L", 1.42, null, 2, { s: 1 }),
+    M("nhdl", "Non-HDL kolesterol", "mmol/L", null, 3.4, 1, { s: 1 }),
+    M("ldl", "LDL kolesterol", "mmol/L", null, 2.6, 1, { s: 1 }),
+    M("ratio", "Nisbah Kol/HDL", "", null, 4.0, 1, { refTxt: "≤ 4.0" }) ] },
+  { id: "bio", name: "Glukosa, asid urik, buah pinggang & elektrolit", items: [
+    M("glu", "Glukosa", "mmol/L", 4.1, 6.1, 1),
+    M("ua", "Asid urik", "µmol/L", 202, 434, 0),
+    M("creat", "Kreatinin", "µmol/L", 51, 124, 0),
+    M("egfr", "eGFR", "mL/min/1.73m²", 90, 137, 1),
+    M("urea", "Urea", "mmol/L", 2.0, 6.8, 1),
+    M("na", "Natrium", "mmol/L", 135, 155, 0),
+    M("k", "Kalium", "mmol/L", 3.5, 5.5, 1),
+    M("cl", "Klorida", "mmol/L", 95, 111, 0),
+    M("ca", "Kalsium", "mmol/L", 2.14, 2.55, 2),
+    M("po4", "Fosfat", "mmol/L", 0.78, 1.50, 2) ] },
+  { id: "liver", name: "Fungsi hati", items: [
+    M("tp", "Protein total", "g/L", 63, 83, 0),
+    M("alb", "Albumin", "g/L", 35, 50, 0),
+    M("glob", "Globulin", "g/L", 25, 40, 0),
+    M("ag", "Nisbah A/G", "", 1.0, 2.0, 1),
+    M("tbil", "Bilirubin total", "µmol/L", 2.0, 28.0, 1),
+    M("dbil", "Bilirubin direct", "µmol/L", null, 6.8, 1, { s: 1 }),
+    M("ibil", "Bilirubin indirect", "µmol/L", null, 20.5, 1, { s: 1 }),
+    M("ast", "AST (SGOT)", "U/L", 7, 44, 0),
+    M("alt", "ALT (SGPT)", "U/L", 7, 48, 0),
+    M("alp", "Alkaline phosphatase", "U/L", 40, 128, 0),
+    M("ggt", "Gamma-GT", "U/L", 7, 55, 0) ] },
+  { id: "hema", name: "Hematologi (darah penuh)", items: [
+    M("hb", "Haemoglobin", "g/dL", 13.0, 18.0, 1),
+    M("rbc", "Sel darah merah", "10¹²/L", 4.5, 5.9, 1),
+    M("pcv", "Hematokrit (PCV)", "%", 41, 53, 0),
+    M("mcv", "MCV", "fL", 76, 103, 0),
+    M("mch", "MCH", "pg", 26, 34, 0),
+    M("mchc", "MCHC", "g/dL", 31, 36, 0),
+    M("rdw", "RDW", "%", 8.0, 14.6, 1),
+    M("plt", "Platelet", "10³/µL", 150, 450, 0),
+    M("mpv", "MPV", "fL", 5.8, 12.0, 1),
+    M("esr", "ESR", "mm/jam", 0, 15, 0),
+    M("wbc", "Sel darah putih", "10³/µL", 4.3, 10.5, 1) ] },
+  { id: "diff", name: "Pembezaan sel darah putih", items: [
+    M("neutP", "Neutrofil", "%", 40, 75, 1),
+    M("lymP", "Limfosit", "%", 20, 45, 1),
+    M("eosP", "Eosinofil", "%", 0, 6.0, 1),
+    M("monP", "Monosit", "%", 1, 11, 1),
+    M("basP", "Basofil", "%", 0, 2, 1),
+    M("neutC", "Kiraan neutrofil", "10³/µL", 1.8, 7.7, 1),
+    M("lymC", "Kiraan limfosit", "10³/µL", 1.0, 5.2, 1),
+    M("eosC", "Kiraan eosinofil", "10³/µL", 0, 0.50, 2),
+    M("monC", "Kiraan monosit", "10³/µL", 0.20, 1.00, 2),
+    M("basC", "Kiraan basofil", "10³/µL", null, 0.20, 2, { s: 1 }) ] },
+  { id: "urine", name: "Air kencing (FEME)", items: [
+    M("usg", "Graviti spesifik", "", 1.005, 1.025, 3),
+    M("uph", "pH", "", 4.8, 7.5, 1),
+    Q("uprot", "Protein"), Q("uglu", "Glukosa"), Q("uket", "Keton"), Q("ubil", "Bilirubin"),
+    Q("uuro", "Urobilinogen"), Q("unit", "Nitrit"), Q("uleu", "Leukosit"), Q("ublo", "Darah"),
+    M("uwbc", "WBC", "/µL", 0, 10, 0),
+    M("urbc", "RBC", "/µL", 0, 5, 0) ] }
+];
+const ALL = GROUPS.flatMap(g => g.items.map(i => Object.assign({ group: g.id }, i)));
+const MK = Object.fromEntries(ALL.map(m => [m.k, m]));
+const MAIN = ["sys", "dia", "tc", "ldl", "hdl", "tg", "nhdl", "ua", "creat", "egfr", "glu", "alt", "weight", "hba1c"];
+const QOPTS = ["", "Negatif", "+", "++", "+++", "++++"];
+
+/* ---------- Data asal: LabLink / KPJ Perlis, 28 Jul 2026 & 19 Nov 2026 ---------- */
+const SEED = {
+  profile: { sex: "L", birthYear: 1982, height: null },
+  records: [
+    { id: 1, date: "2026-07-28",
+      hb: 15.5, rbc: 5.5, pcv: 48, mcv: 87, mch: 28, mchc: 33, rdw: 13.2, plt: 383, mpv: 9.9, esr: 11, wbc: 7.8,
+      neutP: 48.0, lymP: 36.1, eosP: 6.6, monP: 8.5, basP: 0.8, neutC: 3.7, lymC: 2.8, eosC: 0.51, monC: 0.66, basC: 0.06,
+      glu: 4.5, ua: 502, creat: 96, egfr: 82.7, urea: 3.9, na: 140, k: 4.8, cl: 103, ca: 2.46, po4: 1.30,
+      tc: 6.9, tg: 1.09, hdl: 1.35, nhdl: 5.6, ldl: 5.1, ratio: 5.1,
+      tp: 79, alb: 49, glob: 30, ag: 1.6, tbil: 9.4, dbil: 4.7, ibil: 4.7, ast: 33, alt: 62, alp: 61, ggt: 24,
+      usg: 1.020, uph: 5.0, uprot: "+", uglu: "Negatif", uket: "Negatif", ubil: "+", uuro: "Negatif", unit: "Negatif", uleu: "Negatif", ublo: "Negatif", uwbc: 2, urbc: 1 },
+    { id: 2, date: "2026-11-19",
+      hb: 13.8, rbc: 4.8, pcv: 42, mcv: 88, mch: 29, mchc: 33, rdw: 13.5, plt: 445, mpv: 9.7, esr: 18, wbc: 7.5,
+      neutP: 42.3, lymP: 40.8, eosP: 6.2, monP: 10.0, basP: 0.7, neutC: 3.2, lymC: 3.1, eosC: 0.46, monC: 0.75, basC: 0.05,
+      glu: 4.3, ua: 408, creat: 87, egfr: 92.9, urea: 4.3, na: 139, k: 4.5, cl: 101, ca: 2.41, po4: 1.21,
+      tc: 6.1, tg: 1.19, hdl: 1.26, nhdl: 4.8, ldl: 4.3, ratio: 4.8,
+      tp: 78, alb: 47, glob: 31, ag: 1.5, tbil: 11.0, dbil: 5.4, ibil: 5.6, ast: 32, alt: 66, alp: 61, ggt: 22,
+      usg: 1.015, uph: 6.0, uprot: "Negatif", uglu: "Negatif", uket: "Negatif", ubil: "Negatif", uuro: "Negatif", unit: "Negatif", uleu: "Negatif", ublo: "Negatif", uwbc: 5, urbc: 1 }
+  ]
+};
+
+/* ---------- Tahap status ---------- */
+const LV = [
+  { icon: "✓", name: "Normal" }, { icon: "!", name: "Pantau" },
+  { icon: "▲", name: "Tinggi" }, { icon: "‼", name: "Sangat tinggi" }
+];
+const S = (lvl, label) => ({ lvl, label: label || LV[lvl].name });
+
+function ageAt(p, date) { return p.birthYear ? new Date(date).getFullYear() - p.birthYear : null; }
+function egfrCalc(creatUmol, sex, age) { /* CKD-EPI 2021, hanya jika eGFR makmal tiada */
+  if (!creatUmol || !age) return null;
+  const scr = creatUmol / 88.4, f = sex === "P", k = f ? 0.7 : 0.9, a = f ? -0.241 : -0.302;
+  let v = 142 * Math.pow(Math.min(scr / k, 1), a) * Math.pow(Math.max(scr / k, 1), -1.2) * Math.pow(0.9938, age);
+  if (f) v *= 1.012;
+  return Math.round(v * 10) / 10;
+}
+
+/* ---------- Penanda berkad (carta trend) ---------- */
+const METRICS = [
+  { id: "bp", title: "Tekanan darah", unit: "mmHg", focus: true, digits: 0, better: "lower",
+    series: [{ name: "Sistolik", key: "sys", c: "--s1" }, { name: "Diastolik", key: "dia", c: "--s2" }],
+    refLines: [{ y: 140 }, { y: 90 }],
+    emptyMsg: "Belum ada bacaan. Tambah bacaan klinik atau di rumah (borang di bawah).",
+    target: "Sasaran umum < 140/90 mmHg; < 130/80 jika ada diabetes atau penyakit buah pinggang. Optimum < 120/80.",
+    classify(r) {
+      const s = r.sys, d = r.dia;
+      if (s == null || d == null) return null;
+      return (s >= 180 || d >= 110) ? S(3, "Peringkat 3") : (s >= 160 || d >= 100) ? S(3, "Peringkat 2")
+        : (s >= 140 || d >= 90) ? S(2, "Peringkat 1") : (s >= 130 || d >= 85) ? S(1, "Normal tinggi")
+        : (s >= 120 || d >= 80) ? S(0, "Normal") : S(0, "Optimum");
+    } },
+  { id: "tc", title: "Kolesterol total", unit: "mmol/L", focus: true, digits: 1, better: "lower",
+    get: r => r.tc, band: () => [3.0, 5.2],
+    target: "Makmal: diingini < 5.2 · sempadan 5.2–6.2 · berisiko > 6.2 mmol/L",
+    classify: v => v < 5.2 ? S(0) : v <= 6.2 ? S(1, "Sempadan") : S(2) },
+  { id: "ldl", title: "LDL (kolesterol jahat)", unit: "mmol/L", focus: true, digits: 1, better: "lower",
+    get: r => r.ldl, band: () => [1.0, 2.6],
+    target: "Makmal: diingini < 2.6 · sempadan 2.6–4.1 · berisiko > 4.1 mmol/L. Sasaran sebenar bergantung risiko jantung anda: tanya doktor.",
+    classify: v => v < 2.6 ? S(0) : v <= 4.1 ? S(1, "Sempadan") : v < 4.9 ? S(2) : S(3) },
+  { id: "ua", title: "Asid urik", unit: "µmol/L", focus: true, digits: 0, better: "lower",
+    get: r => r.ua, band: p => p.sex === "P" ? [150, 360] : [202, 434],
+    target: "Makmal (lelaki): 202–434 µmol/L. Jika ada gout, sasaran biasa < 360.",
+    classify(v, p) {
+      if (p.sex === "P") return v <= 360 ? S(0) : v <= 480 ? S(2) : S(3);
+      return v <= 434 ? S(0) : v <= 535 ? S(2) : S(3);
+    } },
+  { id: "hdl", title: "HDL (kolesterol baik)", unit: "mmol/L", focus: false, digits: 2, better: "higher",
+    get: r => r.hdl, band: () => [1.42, 2.2],
+    target: "Lebih tinggi lebih baik. Makmal: diingini > 1.42 · sempadan 1.03–1.42 · berisiko < 1.03 mmol/L",
+    classify: v => v > 1.42 ? S(0) : v >= 1.03 ? S(1, "Sempadan") : S(2, "Rendah") },
+  { id: "tg", title: "Trigliserida", unit: "mmol/L", focus: false, digits: 2, better: "lower",
+    get: r => r.tg, band: () => [0.4, 1.71],
+    target: "Makmal: diingini < 1.71 · sempadan 1.71–2.28 · berisiko > 2.28 mmol/L",
+    classify: v => v < 1.71 ? S(0) : v <= 2.28 ? S(1, "Sempadan") : v < 5.7 ? S(2) : S(3) },
+  { id: "nhdl", title: "Non-HDL kolesterol", unit: "mmol/L", focus: false, digits: 1, better: "lower",
+    get: r => r.nhdl, band: () => [1.5, 3.4],
+    target: "Makmal: < 3.4 mmol/L (jumlah semua kolesterol 'tidak baik').",
+    classify: v => v < 3.4 ? S(0) : v < 4.1 ? S(1, "Atas sasaran") : v < 4.9 ? S(2) : S(3) },
+  { id: "ratio", title: "Nisbah Kolesterol / HDL", unit: "", focus: false, digits: 1, better: "lower",
+    get: r => r.ratio != null ? r.ratio : (r.tc && r.hdl ? r.tc / r.hdl : null), band: () => [2.0, 4.0],
+    target: "Makmal: sehingga 4.0. Semakin rendah semakin baik.",
+    classify: v => v <= 4.0 ? S(0, "Baik") : v <= 5.0 ? S(1, "Atas had") : S(2) },
+  { id: "glu", title: "Glukosa darah", unit: "mmol/L", focus: false, digits: 1, better: "lower",
+    get: r => r.glu, band: () => [4.1, 6.1],
+    target: "Julat makmal 4.1–6.1 mmol/L. Laporan tidak nyatakan puasa atau rawak; puasa ≥ 7.0 = julat diabetes.",
+    classify: v => v < 4.1 ? S(1, "Rendah") : v <= 6.1 ? S(0) : v < 7.0 ? S(1, "Atas had") : S(2, "Julat diabetes") },
+  { id: "hba1c", title: "HbA1c", unit: "%", focus: false, digits: 1, better: "lower",
+    get: r => r.hba1c, band: () => [4.0, 5.6],
+    target: "Normal < 5.7 · prediabetes 5.7–6.2 · julat diabetes ≥ 6.3 %",
+    classify: v => v < 5.7 ? S(0) : v < 6.3 ? S(1, "Prediabetes") : S(2, "Julat diabetes") },
+  { id: "egfr", title: "eGFR (fungsi buah pinggang)", unit: "mL/min/1.73m²", focus: false, digits: 1, better: "higher",
+    get: (r, p) => r.egfr != null ? r.egfr : egfrCalc(r.creat, p.sex, ageAt(p, r.date)), band: () => [90, 120],
+    target: "Makmal: 90–137. 60–89 = sedikit menurun (dianggap penyakit buah pinggang hanya jika ada tanda kerosakan lain, cth. protein dalam air kencing).",
+    classify: v => v >= 90 ? S(0) : v >= 60 ? S(1, "Sedikit menurun") : v >= 30 ? S(2, "Rendah") : S(3, "Sangat rendah") },
+  { id: "alt", title: "ALT (enzim hati)", unit: "U/L", focus: false, digits: 0, better: "lower",
+    get: r => r.alt, band: p => [7, p.sex === "P" ? 35 : 48],
+    target: "Makmal: 7–48 U/L. Naik sedikit boleh berkait dengan lemak dalam hati; bincang dengan doktor.",
+    classify(v, p) { const u = p.sex === "P" ? 35 : 48; return v <= u ? S(0) : v <= 2 * u ? S(1, "Sedikit tinggi") : S(2); } },
+  { id: "esr", title: "ESR", unit: "mm/jam", focus: false, digits: 0, better: "lower",
+    get: r => r.esr, band: () => [0, 15],
+    target: "Makmal: 0–15 mm/jam. Penanda keradangan tidak spesifik; naik sedikit selalunya tiada makna jika bersendirian.",
+    classify: v => v <= 15 ? S(0) : v <= 30 ? S(1, "Sedikit tinggi") : S(2) },
+  { id: "bmi", title: "BMI", unit: "kg/m²", focus: false, digits: 1, better: "lower",
+    get: (r, p) => (r.weight && p.height) ? r.weight / Math.pow(p.height / 100, 2) : null, band: () => [18.5, 22.9],
+    target: "Julat Asia: normal 18.5–22.9 · berlebihan berat 23–27.4 · obes ≥ 27.5 (perlu tinggi & berat)",
+    classify: v => v < 18.5 ? S(1, "Kurang berat") : v < 23 ? S(0) : v < 27.5 ? S(1, "Berlebihan berat") : S(2, "Obes") }
+];
+
+/* ---------- Storan ---------- */
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && Array.isArray(s.records) && s.profile) return s;
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(SEED));
+}
+let state = load();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+const sorted = () => [...state.records].sort((a, b) => a.date.localeCompare(b.date));
+
+/* ---------- Pembantu ---------- */
+const $ = s => document.querySelector(s);
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const has = v => v !== undefined && v !== null && v !== "";
+const fmtDate = d => new Date(d + "T00:00:00").toLocaleDateString("ms-MY", { day: "numeric", month: "short", year: "numeric" });
+const fmtShort = d => new Date(d + "T00:00:00").toLocaleDateString("ms-MY", { month: "short", year: "2-digit" });
+const fmt = (v, dg) => v == null ? "—" : Number(v).toLocaleString("ms-MY", { minimumFractionDigits: dg, maximumFractionDigits: dg });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const icon = st => st ? `<span class="ic l${st.lvl}" aria-hidden="true">${LV[st.lvl].icon}</span>` : `<span class="ic na" aria-hidden="true">–</span>`;
+const pill = st => st ? `<span class="pill">${icon(st)}${esc(st.label)}</span>` : `<span class="pill" style="color:var(--text-2)">${icon(null)}Tiada data</span>`;
+
+function refText(mk) {
+  if (mk.refTxt) return mk.refTxt;
+  const { lo, hi, dg, s } = mk;
+  if (lo != null && hi != null) return `${fmt(lo, dg)}–${fmt(hi, dg)}`;
+  if (hi != null) return `${s ? "<" : "≤"} ${fmt(hi, dg)}`;
+  if (lo != null) return `${s ? ">" : "≥"} ${fmt(lo, dg)}`;
+  return "";
+}
+/* 'H' / 'L' jika di luar julat rujukan makmal */
+function flagOf(mk, v) {
+  if (!has(v)) return null;
+  if (mk.type === "sel") return v !== "Negatif" ? "H" : null;
+  if (mk.hi != null && (mk.s ? v >= mk.hi : v > mk.hi)) return "H";
+  if (mk.lo != null && (mk.s ? v <= mk.lo : v < mk.lo)) return "L";
+  return null;
+}
+function distOut(mk, v) {
+  if (mk.type === "sel") return v === "Negatif" ? 0 : 1;
+  if (mk.hi != null && v > mk.hi) return v - mk.hi;
+  if (mk.lo != null && v < mk.lo) return mk.lo - v;
+  return 0;
+}
+
+function valueOf(m, r) {
+  if (m.series) {
+    const s = r[m.series[0].key], d = r[m.series[1].key];
+    return (!has(s) || !has(d)) ? null : { s, d };
+  }
+  const v = m.get(r, state.profile);
+  return (v == null || isNaN(v)) ? null : v;
+}
+function statusOf(m, r) {
+  const v = valueOf(m, r);
+  if (v == null) return null;
+  return m.series ? m.classify(r) : m.classify(v, state.profile);
+}
+function latestPair(m) {
+  const rs = sorted().filter(r => valueOf(m, r) != null);
+  return [rs[rs.length - 1] || null, rs[rs.length - 2] || null];
+}
+
+/* ---------- Carta garis (SVG) ---------- */
+function niceTicks(a, b, n) {
+  const step0 = (b - a) / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), f = step0 / mag;
+  const step = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * mag, out = [];
+  for (let v = Math.ceil(a / step) * step; v <= b + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+function buildChart(m) {
+  const box = document.createElement("div");
+  box.className = "chart";
+  const recs = sorted();
+  const series = (m.series || [{ name: m.title, c: "--s1" }]).map(s => ({
+    ...s,
+    pts: recs.map(r => {
+      const v = m.series ? r[s.key] : valueOf(m, r);
+      return !has(v) ? null : { t: +new Date(r.date + "T00:00:00"), date: r.date, v };
+    }).filter(Boolean)
+  }));
+  const all = series.flatMap(s => s.pts);
+  if (!all.length) { box.innerHTML = `<div class="empty">${esc(m.emptyMsg || "Tiada data lagi")}</div>`; return box; }
+
+  const W = 340, H = 150, Mg = { t: 12, r: 58, b: 22, l: 36 };
+  let t0 = Math.min(...all.map(p => p.t)), t1 = Math.max(...all.map(p => p.t));
+  if (t0 === t1) { t0 -= 45 * DAY; t1 += 45 * DAY; }
+  else { const pd = (t1 - t0) * 0.06; t0 -= pd; t1 += pd; }
+  const band = m.band ? m.band(state.profile) : null;
+  const ys = all.map(p => p.v).concat(band || [], (m.refLines || []).map(l => l.y));
+  let y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const pad = (y1 - y0) * 0.1 || Math.abs(y1) * 0.1 || 1;
+  y0 -= pad; y1 += pad;
+  const ticks = niceTicks(y0, y1, 3);
+  const X = t => Mg.l + (t - t0) / (t1 - t0) * (W - Mg.l - Mg.r);
+  const Y = v => Mg.t + (1 - (v - y0) / (y1 - y0)) * (H - Mg.t - Mg.b);
+  const surf = css("--surface");
+
+  let g = "";
+  if (band) {
+    const top = Y(Math.min(band[1], y1)), bot = Y(Math.max(band[0], y0));
+    g += `<rect x="${Mg.l}" y="${top}" width="${W - Mg.l - Mg.r}" height="${Math.max(0, bot - top)}" fill="var(--band)"/>`;
+    g += `<text x="${Mg.l + 4}" y="${top + 11}" font-size="9.5" fill="var(--text-2)">julat sasaran</text>`;
+  }
+  ticks.forEach(v => {
+    g += `<line x1="${Mg.l}" x2="${W - Mg.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)" stroke-width="1"/>`;
+    g += `<text x="${Mg.l - 6}" y="${Y(v) + 3.5}" font-size="10" text-anchor="end" fill="var(--text-2)">${fmt(v, v % 1 ? (Math.abs(v) < 10 ? 2 : 1) : 0)}</text>`;
+  });
+  (m.refLines || []).forEach(l => {
+    g += `<line x1="${Mg.l}" x2="${W - Mg.r}" y1="${Y(l.y)}" y2="${Y(l.y)}" stroke="var(--critical)" stroke-width="1" stroke-dasharray="4 3" opacity=".7"/>`;
+  });
+  if (m.refLines) g += `<text x="${Mg.l + 4}" y="${Y(m.refLines[0].y) - 4}" font-size="9.5" fill="var(--text-2)">had darah tinggi 140/90</text>`;
+  g += `<line x1="${Mg.l}" x2="${W - Mg.r}" y1="${H - Mg.b}" y2="${H - Mg.b}" stroke="var(--axis)"/>`;
+  const firstD = all.reduce((a, p) => p.t < a.t ? p : a), lastD = all.reduce((a, p) => p.t > a.t ? p : a);
+  g += `<text x="${X(firstD.t)}" y="${H - 6}" font-size="10" text-anchor="${firstD === lastD ? "middle" : "start"}" fill="var(--text-2)">${fmtShort(firstD.date)}</text>`;
+  if (firstD !== lastD) g += `<text x="${X(lastD.t)}" y="${H - 6}" font-size="10" text-anchor="end" fill="var(--text-2)">${fmtShort(lastD.date)}</text>`;
+  g += `<line class="xh" x1="0" x2="0" y1="${Mg.t}" y2="${H - Mg.b}" stroke="var(--axis)" stroke-width="1" visibility="hidden"/>`;
+
+  series.forEach(s => {
+    if (!s.pts.length) return;
+    const d = s.pts.map((p, i) => `${i ? "L" : "M"}${X(p.t).toFixed(1)},${Y(p.v).toFixed(1)}`).join("");
+    g += `<path d="${d}" fill="none" stroke="var(${s.c})" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.pts.forEach(p => { g += `<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="4" fill="var(${s.c})" stroke="${surf}" stroke-width="2"/>`; });
+    const lp = s.pts[s.pts.length - 1];
+    const lbl = (series.length > 1 ? s.name.slice(0, 3) + " " : "") + fmt(lp.v, m.digits);
+    g += `<text x="${X(lp.t) + 8}" y="${Y(lp.v) + 4}" font-size="11" font-weight="600" fill="var(--text)">${esc(lbl)}</text>`;
+  });
+  g += `<rect class="hit" x="${Mg.l - 10}" y="0" width="${W - Mg.l - Mg.r + 20}" height="${H}" fill="transparent"/>`;
+
+  box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Trend ${esc(m.title)}">${g}</svg>`;
+
+  const svg = box.querySelector("svg"), xh = svg.querySelector(".xh"), tt = $("#tt");
+  const dates = [...new Set(all.map(p => p.t))].sort((a, b) => a - b);
+  function move(ev) {
+    const r = svg.getBoundingClientRect(), sx = (ev.clientX - r.left) * W / r.width;
+    let best = dates[0];
+    dates.forEach(t => { if (Math.abs(X(t) - sx) < Math.abs(X(best) - sx)) best = t; });
+    xh.setAttribute("x1", X(best)); xh.setAttribute("x2", X(best)); xh.setAttribute("visibility", "visible");
+    const rec = recs.find(x => +new Date(x.date + "T00:00:00") === best);
+    let h = `<b>${rec ? fmtDate(rec.date) : ""}</b>`;
+    series.forEach(s => {
+      const p = s.pts.find(p => p.t === best);
+      if (p) h += `<br><span class="sw" style="background:var(${s.c})"></span>${esc(s.name)}: <b>${fmt(p.v, m.digits)}</b> ${esc(m.unit)}`;
+    });
+    if (rec) { const st = statusOf(m, rec); if (st) h += `<br>${LV[st.lvl].icon} ${esc(st.label)}`; }
+    tt.innerHTML = h; tt.style.display = "block";
+    const tw = tt.offsetWidth, x = ev.clientX + 14 + tw > innerWidth ? ev.clientX - tw - 14 : ev.clientX + 14;
+    tt.style.left = x + "px"; tt.style.top = (ev.clientY + 12) + "px";
+  }
+  function leave() { xh.setAttribute("visibility", "hidden"); tt.style.display = "none"; }
+  const hit = svg.querySelector(".hit");
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", leave);
+  return box;
+}
+
+/* ---------- Kad penanda ---------- */
+function buildCard(m) {
+  const [cur, prev] = latestPair(m);
+  const st = cur ? statusOf(m, cur) : null;
+  const card = document.createElement("article");
+  card.className = "card"; card.id = "m-" + m.id;
+
+  let valHtml = "—", meta = "Belum ada keputusan";
+  if (cur) {
+    const v = valueOf(m, cur);
+    valHtml = m.series ? `${v.s}/${v.d}` : fmt(v, m.digits);
+    meta = fmtDate(cur.date);
+    if (prev) {
+      const pv = valueOf(m, prev);
+      const a = m.series ? v.s : v, b = m.series ? pv.s : pv;
+      const diff = a - b;
+      if (Math.abs(diff) > 1e-9) {
+        const improved = m.better === "lower" ? diff < 0 : diff > 0;
+        const dtxt = m.series ? `${diff > 0 ? "+" : "−"}${Math.abs(v.s - pv.s)}/${Math.abs(v.d - pv.d)}` : `${diff > 0 ? "+" : "−"}${fmt(Math.abs(diff), m.digits)}`;
+        meta += ` · <span class="delta ${improved ? "good" : "bad"}">${diff > 0 ? "↑" : "↓"} ${dtxt} ${improved ? "bertambah baik" : "bertambah teruk"}</span> sejak ${fmtShort(prev.date)}`;
+      } else meta += ` · tiada perubahan sejak ${fmtShort(prev.date)}`;
+    }
+  }
+  card.innerHTML = `
+    <div class="hd"><h3>${esc(m.title)}</h3>${pill(st)}</div>
+    <div class="val">${valHtml}${cur && m.unit ? `<small>${esc(m.unit)}</small>` : ""}</div>
+    <div class="meta">${meta}</div>`;
+  card.appendChild(buildChart(m));
+  const t = document.createElement("div");
+  t.className = "target"; t.textContent = m.target;
+  card.appendChild(t);
+  return card;
+}
+
+/* ---------- Ringkasan ---------- */
+function renderSummary() {
+  const recs = sorted();
+  $("#latestDate").textContent = recs.length ? `Keputusan terkini: ${fmtDate(recs[recs.length - 1].date)} · ${recs.length} set direkodkan` : "Belum ada rekod";
+  let bad = 0, warn = 0, good = 0, chips = "";
+  METRICS.forEach(m => {
+    const [cur] = latestPair(m);
+    const st = cur ? statusOf(m, cur) : null;
+    if (st) { if (st.lvl >= 2) bad++; else if (st.lvl === 1) warn++; else good++; }
+    if (st || m.focus) chips += `<a class="chip" href="#m-${m.id}">${icon(st)}${esc(m.title.replace(/ \(.*\)/, ""))}${st ? ` · ${esc(st.label)}` : ""}</a>`;
+  });
+  $("#kBad").textContent = bad; $("#kWarn").textContent = warn; $("#kGood").textContent = good;
+  $("#chips").innerHTML = chips;
+}
+
+/* ---------- Di luar julat rujukan ---------- */
+function renderOOR() {
+  const recs = sorted(), latest = recs[recs.length - 1];
+  let h = "";
+  GROUPS.forEach(g => {
+    if (g.id === "extra") return;
+    g.items.forEach(mk => {
+      let ci = -1;
+      for (let i = recs.length - 1; i >= 0; i--) if (has(recs[i][mk.k])) { ci = i; break; }
+      if (ci < 0) return;
+      const cur = recs[ci], v = cur[mk.k], fl = flagOf(mk, v);
+      if (!fl) return;
+      let pi = -1;
+      for (let i = ci - 1; i >= 0; i--) if (has(recs[i][mk.k])) { pi = i; break; }
+      const val = mk.type === "sel" ? v : `${fmt(v, mk.dg)}${mk.unit ? " " + mk.unit : ""}`;
+      let prevTxt = "";
+      if (pi >= 0) {
+        const pv = recs[pi][mk.k], dOld = distOut(mk, pv), dNew = distOut(mk, v);
+        const pval = mk.type === "sel" ? pv : fmt(pv, mk.dg);
+        const tag = dNew < dOld ? `<span class="delta good">bertambah baik</span>` : dNew > dOld ? `<span class="delta bad">bertambah teruk</span>` : "sama";
+        prevTxt = `sebelum ini ${esc(pval)} (${fmtShort(recs[pi].date)}) · ${tag}`;
+      } else prevTxt = "baru dikesan";
+      const dateNote = cur !== latest ? ` · ${fmtShort(cur.date)}` : "";
+      h += `<li><span class="ic l2" aria-hidden="true">${fl === "L" ? "▼" : "▲"}</span><span><b>${esc(mk.label)}</b> ${esc(val)}${dateNote}<span class="mut">rujukan ${esc(refText(mk))} · ${prevTxt}</span></span></li>`;
+    });
+  });
+  $("#oor").innerHTML = h || `<li><span class="ic l0" aria-hidden="true">✓</span><span>Semua keputusan terkini berada dalam julat rujukan.</span></li>`;
+}
+
+/* ---------- Jadual perbandingan penuh ---------- */
+function renderTable() {
+  const recs = sorted();
+  const head = `<thead><tr><th>Penanda</th><th>Rujukan</th>${recs.map(r => `<th>${fmtDate(r.date)}<br><span class="noprint"><button class="btn small" data-edit="${r.id}">Sunting</button> <button class="btn small" data-del="${r.id}">Padam</button></span></th>`).join("")}</tr></thead>`;
+  let b = "";
+  if (!recs.length) b = `<tr><td colspan="2" style="color:var(--text-2)">Belum ada rekod. Tambah keputusan pertama di atas.</td></tr>`;
+  GROUPS.forEach(g => {
+    const rows = g.items.filter(it => recs.some(r => has(r[it.k])));
+    if (!rows.length) return;
+    b += `<tr class="grp"><td colspan="${recs.length + 2}">${esc(g.name)}</td></tr>`;
+    rows.forEach(mk => {
+      b += `<tr><td>${esc(mk.label)}${mk.unit ? ` <small style="color:var(--text-2)">${esc(mk.unit)}</small>` : ""}</td><td class="ref">${esc(refText(mk))}</td>`;
+      recs.forEach(r => {
+        const v = r[mk.k];
+        if (!has(v)) { b += `<td>—</td>`; return; }
+        const fl = flagOf(mk, v);
+        b += `<td class="${fl ? "abn" : ""}">${esc(mk.type === "sel" ? v : fmt(v, mk.dg))}${fl ? `<span class="flag bad" title="Di luar julat rujukan">${fl === "L" ? "▼" : "▲"}</span>` : ""}</td>`;
+      });
+      b += "</tr>";
+    });
+  });
+  $("#tbl").innerHTML = head + "<tbody>" + b + "</tbody>";
+}
+
+/* ---------- Borang ---------- */
+let editingId = null;
+function fieldHtml(mk) {
+  const ref = refText(mk);
+  const hint = `<span class="u">${mk.unit ? esc(mk.unit) : ""}${ref ? (mk.unit ? " · " : "") + "rujukan " + esc(ref) : ""}</span>`;
+  if (mk.type === "sel")
+    return `<label class="f">${esc(mk.label)} ${hint}<select name="${mk.k}">${QOPTS.map(o => `<option value="${o}">${o || "—"}</option>`).join("")}</select></label>`;
+  const step = Math.pow(10, -(mk.dg || 0));
+  return `<label class="f">${esc(mk.label)} ${hint}<input type="number" inputmode="decimal" name="${mk.k}" step="${step}" min="0"></label>`;
+}
+function buildForm() {
+  $("#fields").innerHTML = MAIN.map(k => fieldHtml(MK[k])).join("");
+  $("#moreFields").innerHTML = GROUPS.map(g => {
+    const items = g.items.filter(i => !MAIN.includes(i.k));
+    if (!items.length) return "";
+    return `<details class="grp"><summary>${esc(g.name)}</summary><div class="fields">${items.map(fieldHtml).join("")}</div></details>`;
+  }).join("");
+  $("#fDate").value = new Date().toISOString().slice(0, 10);
+}
+function fillForm(r) {
+  editingId = r.id;
+  $("#fDate").value = r.date;
+  ALL.forEach(mk => { const el = $(`[name="${mk.k}"]`); if (el) el.value = has(r[mk.k]) ? r[mk.k] : ""; });
+  $("#editInfo").textContent = "Sedang menyunting rekod " + fmtDate(r.date);
+  $("#btnSave").textContent = "Kemas kini keputusan";
+  $("#btnCancel").hidden = false;
+  $("#tambah").scrollIntoView({ behavior: "smooth" });
+}
+function resetForm() {
+  editingId = null;
+  $("#form").reset();
+  $("#fDate").value = new Date().toISOString().slice(0, 10);
+  $("#editInfo").textContent = "";
+  $("#btnSave").textContent = "Simpan keputusan";
+  $("#btnCancel").hidden = true;
+}
+$("#form").addEventListener("submit", e => {
+  e.preventDefault();
+  const rec = { id: editingId || Date.now(), date: $("#fDate").value };
+  let any = false;
+  ALL.forEach(mk => {
+    const el = $(`[name="${mk.k}"]`);
+    if (!el || el.value === "") return;
+    rec[mk.k] = mk.type === "sel" ? el.value : parseFloat(el.value);
+    any = true;
+  });
+  if (!rec.date) return alert("Sila pilih tarikh ujian.");
+  if (!any) return alert("Sila isi sekurang-kurangnya satu nilai.");
+  const same = state.records.find(r => r.date === rec.date && r.id !== rec.id);
+  if (same) {
+    if (!confirm("Sudah ada rekod pada tarikh ini. Gabungkan nilai baharu ke dalam rekod itu?")) return;
+    Object.assign(same, rec, { id: same.id });
+    state.records = state.records.filter(r => r.id !== rec.id || r === same);
+  } else {
+    state.records = state.records.filter(r => r.id !== rec.id);
+    state.records.push(rec);
+  }
+  save(); resetForm(); renderAll();
+});
+$("#btnCancel").addEventListener("click", resetForm);
+$("#tbl").addEventListener("click", e => {
+  const ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+  if (ed) fillForm(state.records.find(r => String(r.id) === ed.dataset.edit));
+  if (del) {
+    const r = state.records.find(r => String(r.id) === del.dataset.del);
+    if (r && confirm("Padam rekod " + fmtDate(r.date) + "?")) {
+      state.records = state.records.filter(x => x !== r); save(); renderAll();
+    }
+  }
+});
+
+/* ---------- Profil ---------- */
+function renderProfile() {
+  $("#pSex").value = state.profile.sex || "L";
+  $("#pBirth").value = state.profile.birthYear || "";
+  $("#pHeight").value = state.profile.height || "";
+}
+["#pSex", "#pBirth", "#pHeight"].forEach(id => $(id).addEventListener("change", () => {
+  state.profile = {
+    sex: $("#pSex").value,
+    birthYear: parseInt($("#pBirth").value) || null,
+    height: parseFloat($("#pHeight").value) || null
+  };
+  save(); renderAll();
+}));
+
+/* ---------- Eksport / import ---------- */
+function download(name, text, type) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([text], { type }));
+  a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+$("#btnExport").addEventListener("click", () =>
+  download(`kesihatan-sandaran-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(state, null, 2), "application/json"));
+$("#btnCsv").addEventListener("click", () => {
+  const keys = ["date", ...ALL.map(m => m.k)];
+  const lines = [keys.join(","), ...sorted().map(r => keys.map(k => r[k] ?? "").join(","))];
+  download("kesihatan.csv", lines.join("\n"), "text/csv");
+});
+$("#btnReset").addEventListener("click", () => {
+  if (!confirm("Pulihkan data asal (Julai & November 2026)? Rekod yang anda tambah/sunting akan hilang.")) return;
+  state = JSON.parse(JSON.stringify(SEED)); save(); renderProfile(); resetForm(); renderAll();
+});
+$("#btnImport").addEventListener("click", () => $("#fileImport").click());
+$("#fileImport").addEventListener("change", async e => {
+  const file = e.target.files[0]; if (!file) return;
+  try {
+    const d = JSON.parse(await file.text());
+    if (!d || !Array.isArray(d.records)) throw new Error("format");
+    const num = v => (typeof v === "number" && isFinite(v)) ? v : undefined;
+    state = {
+      profile: { sex: d.profile && d.profile.sex === "P" ? "P" : "L", birthYear: num(d.profile && d.profile.birthYear) || null, height: num(d.profile && d.profile.height) || null },
+      records: d.records.filter(r => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date)).map((r, i) => {
+        const o = { id: num(r.id) || Date.now() + i, date: r.date };
+        ALL.forEach(mk => {
+          if (mk.type === "sel") { if (QOPTS.includes(r[mk.k]) && r[mk.k] !== "") o[mk.k] = r[mk.k]; }
+          else { const v = num(r[mk.k]); if (v !== undefined) o[mk.k] = v; }
+        });
+        return o;
+      })
+    };
+    save(); renderProfile(); renderAll();
+    alert(`Berjaya dibuka: ${state.records.length} rekod.`);
+  } catch (err) { alert("Fail tidak sah. Sila pilih fail sandaran JSON daripada dashboard ini."); }
+  e.target.value = "";
+});
+
+/* ---------- Render ---------- */
+function renderAll() {
+  renderSummary(); renderOOR();
+  const gf = $("#gridFocus"), go = $("#gridOther"), missing = [];
+  gf.innerHTML = ""; go.innerHTML = "";
+  METRICS.forEach(m => {
+    const hasData = latestPair(m)[0];
+    if (!hasData && !m.focus) { missing.push(m.title.replace(/ \(.*\)/, "")); return; }
+    (m.focus ? gf : go).appendChild(buildCard(m));
+  });
+  $("#noData").textContent = missing.length ? `Belum ada data untuk: ${missing.join(", ")}. Tambah di borang untuk paparkan kad trend.` : "";
+  renderTable();
+}
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderAll);
+buildForm(); renderProfile(); renderAll();
+</script>
+</body>
+</html>
