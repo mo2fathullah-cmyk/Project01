@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IConGETech 2027 — Conference Website</title>
+<meta name="claude:search" content="Conference website for IConGETech 2027, the International Conference on Green Engineering &amp; Technology at BITEC, Bangkok on 4 to 5 February 2027. The event poster is the landing headline, followed by tabs for overview, dates and fees, twenty research themes, a three-step submit, register and pay guide, speakers and committee. Deep navy and electric blue design with green and gold accents and red call-to-action buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, international, formal; the poster sets the tone and the page carries it on.
+   IDEA: the conference poster itself, opened up into a website.
+   PICTURE: the official poster as the landing headline (an HTML version of it until the image file is added).
+   COLOUR and TYPE: night navy and electric blue, CEGeoGTech green, temple gold, poster red for actions; Montserrat 800 + Inter.
+   LAYOUT: poster, info bar, sticky tab bar, light content sections, navy footer. */
+:root{
+  --navy:#061a3f;--navy2:#0a2c66;--blue:#1d63c9;--cyan:#38c9f2;
+  --green:#2fa84f;--gold:#d3a63b;--red:#d7262b;--red2:#b81c21;
+  --bg:#f3f6fb;--card:#fff;--ink:#0b1f44;--muted:#55627a;--line:#dbe2ee;
+  --disp:'Montserrat',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--navy);scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{font:16px/1.6 var(--body);color:var(--ink);background:var(--bg);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:800;line-height:1.1;color:var(--navy)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 24px;border-radius:999px;font:700 14px/1 var(--disp);letter-spacing:.02em;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .15s,background .2s}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.red{background:linear-gradient(180deg,#e8343a,var(--red2));color:#fff;box-shadow:0 4px 14px rgba(215,38,43,.35)}
+.btn.red:hover{transform:translateY(-1px)}
+.btn.line{border-color:currentColor;color:var(--blue);background:transparent}
+.btn.line:hover{background:rgba(29,99,201,.08)}
+.btn.onnavy{color:#fff;border-color:rgba(255,255,255,.55)}
+.btn.onnavy:hover{background:rgba(255,255,255,.1)}
+.btn[aria-disabled=true]{background:#cfd6e2;color:#5d6b82;box-shadow:none;pointer-events:none}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.tba{color:var(--muted);font-style:italic}
+
+/* ---------- poster headline ---------- */
+.hero{background:var(--navy);color:#fff}
+.poster img{display:block;width:100%;height:auto;max-width:2000px;margin:0 auto}
+.poster img[hidden],.pf[hidden]{display:none}
+.pf{position:relative;aspect-ratio:2000/680;overflow:hidden;background:var(--navy)}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+.pf-copy{position:absolute;inset:0;display:grid;grid-template-rows:auto 1fr auto;padding:2.2% 4%;text-align:center}
+.pf-org{font:600 clamp(10px,1vw,14px)/1.4 var(--body);color:#bcd3f5}
+.pf-org b{color:#fff}
+.pf-mid{align-self:center}
+.pf h1{color:#fff;font-size:clamp(34px,5.6vw,96px);letter-spacing:-.01em;text-shadow:0 4px 24px rgba(0,0,0,.45)}
+.pf h1+p{font:800 clamp(13px,1.9vw,32px)/1.2 var(--disp);text-transform:uppercase;margin-top:.5em;text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.pf-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;text-align:left}
+.pf-when{font:800 clamp(12px,1.45vw,24px)/1.35 var(--disp);text-transform:uppercase;background:linear-gradient(90deg,rgba(6,26,63,.85),rgba(6,26,63,0));padding:.6em 2em .6em .6em}
+.pf-when div{display:flex;gap:.55em;align-items:flex-start}
+.pf-when svg{width:1.1em;height:1.1em;flex:none;margin-top:.1em;color:var(--gold)}
+.bar{border-top:1px solid rgba(255,255,255,.12);background:linear-gradient(90deg,#071d47,#0a2c66)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;padding-top:16px;padding-bottom:16px}
+.bar .fact{font-size:13px;color:#a9c0e6}
+.bar .fact b{display:block;font:700 16px/1.3 var(--disp);color:#fff}
+.bar .acts{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}
+.hero:not(.has-poster) .bar .pfact{display:none}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:0;z-index:40;background:var(--navy);box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.tabs .wrap{display:flex;align-items:center;gap:8px}
+.mark{font:800 16px/1 var(--disp);color:#fff;text-decoration:none;white-space:nowrap;margin-right:12px}
+.mark span{color:var(--green)}
+.tablist{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tablist::-webkit-scrollbar{display:none}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:#b8c8e6;font:600 14px/1 var(--disp);padding:20px 14px 17px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:#fff}
+.tab.on{color:#fff;border-bottom-color:var(--gold)}
+.tabs .btn{min-height:40px;padding:10px 18px}
+
+/* ---------- views ---------- */
+.view{display:none;padding:clamp(44px,6vw,84px) 0 clamp(56px,7vw,100px)}
+.view.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;align-items:end;margin-bottom:44px;padding-bottom:28px;border-bottom:2px solid var(--line)}
+.head h2{font-size:clamp(30px,3.8vw,46px)}
+.head p{color:var(--muted);font-size:17px;max-width:60ch}
+.kick{display:block;font:700 14px/1 var(--disp);color:var(--green);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px 56px;margin-bottom:72px}
+.lede{font:700 clamp(22px,2.4vw,30px)/1.3 var(--disp);color:var(--navy);margin-top:6px}
+.intro p+p{margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.facts div{padding:18px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.facts b{display:block;font:800 clamp(28px,3vw,38px)/1 var(--disp);color:var(--blue)}
+.facts span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.scopus{display:flex;gap:14px;align-items:flex-start;margin-top:16px;padding:18px 20px;border-radius:12px;background:linear-gradient(90deg,#e8f6ec,#eef4fc);border-left:4px solid var(--green)}
+.scopus svg{width:22px;height:22px;flex:none;color:var(--green);margin-top:2px}
+
+.st{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:18px}
+.st h3{font-size:clamp(22px,2.4vw,28px)}
+.st span{font-size:13px;color:var(--muted)}
+.dates{margin-bottom:72px;overflow:hidden}
+.drow{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,4fr);gap:6px 24px;padding:20px 24px;border-top:1px solid var(--line);align-items:baseline}
+.drow:first-child{border-top:0}
+.drow .t{font:700 17px/1.3 var(--disp)}
+.drow .d{font-weight:600;color:var(--blue)}
+.drow .d.tba{color:var(--muted);font-weight:500}
+.drow .x{color:var(--muted);font-size:14.5px}
+.drow.key{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff}
+.drow.key .t{color:#fff}.drow.key .d{color:var(--gold)}.drow.key .x{color:#a9c0e6}
+
+.fees{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.fee{padding:32px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.fee::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--green)}
+.fee.intl::before{background:var(--blue)}
+.fee .cat{font:700 14px/1 var(--disp);color:var(--green)}
+.fee.intl .cat{color:var(--blue)}
+.fee h4{font:500 15px/1.4 var(--body);color:var(--muted);margin-top:8px}
+.price{font:800 clamp(44px,5vw,64px)/1 var(--disp);color:var(--navy);margin:20px 0 22px;white-space:nowrap}
+.fee ul{list-style:none;flex:1;margin-bottom:26px}
+.fee li{padding:11px 0 11px 26px;border-top:1px solid var(--line);font-size:15px;position:relative}
+.fee li::before{content:"";position:absolute;left:4px;top:18px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.fee .btn{align-self:flex-start}
+.note{margin-top:16px;font-size:13.5px;color:var(--muted)}
+
+.themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.theme{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;padding:20px 22px}
+.theme .n{font:800 15px/1.6 var(--disp);color:var(--gold)}
+.theme h4{font:700 17px/1.3 var(--disp);margin-bottom:4px}
+.theme p{font-size:14.5px;color:var(--muted)}
+.cta{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:30px 34px;border-radius:16px;color:#fff;background:radial-gradient(120% 160% at 100% 0,#1d63c9 0,transparent 55%),linear-gradient(90deg,var(--navy),var(--navy2))}
+.cta p{font:700 clamp(19px,2vw,24px)/1.3 var(--disp);max-width:34ch}
+
+.step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px 48px;padding:36px;margin-bottom:18px}
+.step .num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 22px/1 var(--disp);color:#fff;background:linear-gradient(135deg,var(--blue),var(--navy2));margin-bottom:14px}
+.step h3{font-size:24px}
+.step p{max-width:60ch;margin-bottom:18px}
+.kv{border-top:1px solid var(--line);margin-bottom:12px;max-width:560px}
+.kv div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv dt{color:var(--muted)}
+.kv dd{font-weight:600;text-align:right}
+.acct{user-select:all;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--navy)}
+
+.lead{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-bottom:18px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.m{padding:24px 26px}
+.m .role{font:700 13px/1.3 var(--disp);color:var(--green)}
+.m h4{font:700 19px/1.3 var(--disp);margin:8px 0 6px}
+.lead .m h4{font-size:22px}
+.m h4.tba{color:var(--muted);font-family:var(--body);font-weight:500}
+.m p{font-size:14.5px;color:var(--muted)}
+
+footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),var(--navy);color:#b8c8e6;padding:56px 0 30px}
+.f-top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.12)}
+.f-top h5{font:800 clamp(24px,2.6vw,32px)/1.15 var(--disp);color:#fff}
+.f-top h5 span{display:block;font:600 15px/1.5 var(--body);color:#a9c0e6;margin-top:10px}
+.f-links{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.f-links .l{font:700 13px/1 var(--disp);color:var(--gold);margin-bottom:4px}
+.f-links a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3)}
+.f-bot{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:22px;font-size:13.5px}
+.f-bot b{color:#fff;font-weight:600}
+
+@media (max-width:900px){
+  .head,.intro,.step{grid-template-columns:minmax(0,1fr)}
+  .drow{grid-template-columns:minmax(0,1fr);gap:2px;padding:16px 20px}
+  .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tabs .btn{display:none}
+}
+@media (max-width:700px){
+  .pf{aspect-ratio:auto;min-height:440px}
+  #scene{width:260%;left:-80%}
+  .pf-copy{position:relative;min-height:440px;padding:20px 18px;gap:20px}
+  .pf-foot{flex-direction:column;align-items:stretch}
+  .pf-when{background:rgba(6,26,63,.8);border-radius:10px;padding:12px 14px;font-size:13px}
+  .pf-foot .btn{display:none}
+  .fees,.themes,.lead,.cgrid{grid-template-columns:minmax(0,1fr)}
+  .bar .acts{margin-left:0;width:100%}.bar .acts .btn{flex:1;justify-content:center}
+  .mark{display:none}
+}
+@media (max-width:520px){
+  .facts{grid-template-columns:minmax(0,1fr)}
+  .fee,.step{padding:24px 20px}
+  .kv div{flex-direction:column;gap:2px}.kv dd{text-align:left}
+  .theme{grid-template-columns:32px minmax(0,1fr);padding:18px}
+  .f-top{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ POSTER HEADLINE ============ -->
+<header class="hero" id="hero">
+  <div class="poster"><img id="posterImg" hidden alt="IConGETech 2027 poster: International Conference on Green Engineering &amp; Technology, 04 to 05 February 2027, Bangkok International Trade &amp; Exhibition Centre (BITEC), Bang Na, Bangkok, Thailand. Organised by CEGeoGTech and Universiti Malaysia Perlis with WIIPA and NRCT."></div>
+  <div class="pf" id="posterFallback">
+    <svg id="scene" viewBox="0 0 2000 680" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <div class="pf-copy">
+      <p class="pf-org"><b>CEGeoGTech</b> · <b>Universiti Malaysia Perlis</b> · in collaboration with <b>WIIPA</b> · <b>NRCT</b></p>
+      <div class="pf-mid">
+        <h1>IConGETech 2027</h1>
+        <p>International Conference on<br>Green Engineering &amp; Technology</p>
+      </div>
+      <div class="pf-foot">
+        <div class="pf-when">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>04 – 05 February 2027</div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s7-7.2 7-13a7 7 0 0 0-14 0c0 5.8 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg><span>Bangkok International Trade &amp; Exhibition Centre (BITEC)<br>Bang Na, Bangkok, Thailand</span></div>
+        </div>
+        <a class="btn red" href="#submission" onclick="go('submission');return false">Submit now</a>
+      </div>
+    </div>
+  </div>
+  <div class="bar">
+    <div class="wrap">
+      <div class="fact pfact">Dates<b>04 – 05 February 2027</b></div>
+      <div class="fact pfact">Venue<b>BITEC, Bang Na, Bangkok</b></div>
+      <div class="fact">Countdown<b id="count">—</b></div>
+      <div class="acts">
+        <a class="btn red" href="#submission" onclick="go('submission');return false">Submit full paper
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <a class="btn onnavy reg-link" href="#" target="_blank" rel="noopener">Register</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TABS ============ -->
+<nav class="tabs" id="nav" aria-label="Conference sections">
+  <div class="wrap">
+    <a class="mark" href="#overview" onclick="go('overview');return false">IConGETech <span>2027</span></a>
+    <div class="tablist" role="tablist">
+      <button class="tab on" data-tab="overview" role="tab">Overview</button>
+      <button class="tab" data-tab="cfp" role="tab">Call for papers</button>
+      <button class="tab" data-tab="submission" role="tab">Submission</button>
+      <button class="tab" data-tab="speakers" role="tab">Speakers</button>
+      <button class="tab" data-tab="committee" role="tab">Committee</button>
+    </div>
+    <a class="btn red" href="#submission" onclick="go('submission');return false">Submit now</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="view on" id="v-overview">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="kick">Welcome to IConGETech 2027</span>
+        <p class="lede">Materials, manufacturing and energy research, brought together around one question: how do we build industry that lasts?</p>
+      </div>
+      <div>
+        <p>The International Conference on Green Engineering and Technology is hosted by the Centre of Excellence Geopolymer &amp; Green Technology (CEGeoGTech), Universiti Malaysia Perlis (UniMAP). The 2027 edition takes place at the Bangkok International Trade &amp; Exhibition Centre (BITEC), Bang Na, Bangkok, Thailand, in collaboration with WIIPA and the National Research Council of Thailand (NRCT).</p>
+        <p>Over two days, delegates present original work on geopolymer binders, eco-machining, green composites and zero-carbon industrial systems, and meet peers from across the region.</p>
+        <div class="facts">
+          <div><b>2</b><span>Days of sessions</span></div>
+          <div><b>20</b><span>Research themes</span></div>
+          <div><b>1</b><span>Single registration fee</span></div>
+        </div>
+        <p class="scopus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12l3 3 5-6"/></svg><span><b>All accepted papers will be published in Scopus indexed proceedings / journals.</b> <span class="tba">Publication title to be announced.</span></span></p>
+      </div>
+    </div>
+
+    <div class="st"><h3>Important dates</h3><span>All deadlines are 23:59 Malaysia Time (GMT+8)</span></div>
+    <div class="dates card">
+      <div class="drow"><span class="t">Full paper submission</span><span class="d tba">To be announced</span><span class="x">Full paper via the official Google Form</span></div>
+      <div class="drow"><span class="t">Notification of acceptance</span><span class="d tba">To be announced</span><span class="x">Sent to authors by email</span></div>
+      <div class="drow"><span class="t">Registration &amp; payment</span><span class="d tba">To be announced</span><span class="x">Registration form and bank transfer</span></div>
+      <div class="drow key"><span class="t">Conference</span><span class="d">04 – 05 February 2027</span><span class="x">BITEC, Bang Na, Bangkok, Thailand</span></div>
+    </div>
+
+    <div class="st"><h3>Registration fees</h3><span>One full paper per registration</span></div>
+    <div class="fees">
+      <div class="fee card">
+        <span class="cat">Local</span>
+        <h4>Malaysian researchers, academia and industry</h4>
+        <div class="price">RM 1,000</div>
+        <ul>
+          <li>Oral presentation of one full paper</li>
+          <li>Publication in Scopus indexed proceedings / journals</li>
+          <li>Conference kit, meals and certificate of presentation</li>
+        </ul>
+        <a class="btn red" href="#submission" onclick="go('submission');return false">Register &amp; submit</a>
+      </div>
+      <div class="fee intl card">
+        <span class="cat">International</span>
+        <h4>International researchers, academia and industry</h4>
+        <div class="price">USD 300</div>
+        <ul>
+          <li>Oral presentation of one full paper</li>
+          <li>Publication in Scopus indexed proceedings / journals</li>
+          <li>International presenter certificate and conference kit</li>
+        </ul>
+        <a class="btn line" href="#submission" onclick="go('submission');return false">Submit &amp; register</a>
+      </div>
+    </div>
+    <p class="note">Registration is confirmed only after acceptance and receipt of payment.</p>
+  </div>
+</section>
+
+<!-- ============ CALL FOR PAPERS ============ -->
+<section class="view" id="v-cfp">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kick">Call for papers</span><h2>Twenty themes, one shared direction</h2></div>
+      <p>Original, unpublished manuscripts are invited across the following areas of green engineering, reflecting the research strengths of CEGeoGTech and its partners. Full papers are submitted directly, with no separate abstract stage. All accepted papers will be published in Scopus indexed proceedings / journals.</p>
+    </div>
+    <div class="themes" id="themes"></div>
+    <div class="cta">
+      <p>Ready to share your work with the community?</p>
+      <a class="btn red" href="#submission" onclick="go('submission');return false">Go to submission</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUBMISSION ============ -->
+<section class="view" id="v-submission">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kick">Submission</span><h2>Three steps from paper to presentation</h2></div>
+      <p>Submit your full paper directly (no abstract stage), complete the registration form, and pay the single registration fee.</p>
+    </div>
+    <div class="step card">
+      <div><div class="num">1</div><h3>Submit full paper</h3></div>
+      <div>
+        <p>Prepare your full manuscript using the conference template and submit it through the official Google Form. Only full papers are accepted; there is no separate abstract submission.</p>
+        <p class="note" style="margin:-6px 0 20px">Paper template: <a id="templateLink" href="#" target="_blank" rel="noopener">download the template</a><span id="templateTba" class="tba">to be announced</span></p>
+        <a class="btn red" id="paperLink" href="#" target="_blank" rel="noopener">Submit full paper
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
+        <p class="note">Opens the submission form in a new tab. Submission deadline: <span class="tba">to be announced</span>.</p>
+      </div>
+    </div>
+    <div class="step card">
+      <div><div class="num">2</div><h3>Register</h3></div>
+      <div>
+        <p>Complete the official registration form. One registration covers one full paper.</p>
+        <a class="btn red reg-link" href="#" target="_blank" rel="noopener">Open registration form
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
+        <p class="note">Opens the registration form in a new tab.</p>
+      </div>
+    </div>
+    <div class="step card">
+      <div><div class="num">3</div><h3>Pay the registration fee</h3></div>
+      <div>
+        <p>Transfer <strong>RM 1,000</strong> (local) or <strong>USD 300</strong> (international) to the account below.</p>
+        <dl class="kv">
+          <div><dt>Account name</dt><dd>Koperasi UniMAP Perlis (kounimap) Berhad</dd></div>
+          <div><dt>Bank</dt><dd>Bank Islam Malaysia Berhad</dd></div>
+          <div><dt>Account number</dt><dd class="acct">09010010062696</dd></div>
+          <div><dt>SWIFT code</dt><dd class="acct">BIMBMYKL</dd></div>
+        </dl>
+        <p class="note">Registration is confirmed once payment is received. Keep your transfer receipt for your records.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPEAKERS ============ -->
+<section class="view" id="v-speakers">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kick">Speakers</span><h2>Voices shaping sustainable materials</h2></div>
+      <p>Keynote and invited speakers will be announced soon.</p>
+    </div>
+    <div class="cta" style="margin-top:0">
+      <p>Keynote and invited speakers will be announced soon.</p>
+      <a class="btn onnavy" href="#cfp" onclick="go('cfp');return false">View the call for papers</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMMITTEE ============ -->
+<section class="view" id="v-committee">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kick">Organising committee</span><h2>The people behind the conference</h2></div>
+      <p>Leadership and academic chairs from CEGeoGTech, Universiti Malaysia Perlis, with our Bangkok partner.</p>
+    </div>
+    <div class="lead">
+      <div class="m card"><span class="role">Advisor</span><h4>Prof. Ir. Ts. Dr. Mohd Mustafa Al Bakri Abdullah</h4><p>Principal Fellow &amp; Founder, CEGeoGTech, UniMAP</p></div>
+      <div class="m card"><span class="role">Conference chair</span><h4>Assoc. Prof. Ir. Dr. Shayfull Zamree Abd Rahim</h4><p>Leader, Center of Excellence Geopolymer and Green Technology (CEGeoGTech) · Faculty of Mechanical Engineering, UniMAP</p></div>
+    </div>
+    <div class="cgrid">
+      <div class="m card"><span class="role">Secretariat chair</span><h4>Dr. Norsuria Mahmed</h4><p>Senior Research Fellow, CEGeoGTech, UniMAP</p></div>
+      <div class="m card"><span class="role">Technical programme chair</span><h4>Dr. Che Mohd Ruzaidi Ghazali</h4><p>Geopolymer Composites Researcher, CEGeoGTech, UniMAP</p></div>
+      <div class="m card"><span class="role">Publication &amp; indexing chair</span><h4>Dr. Zarina Yahya</h4><p>Chief Editor of Proceedings, CEGeoGTech, UniMAP</p></div>
+      <div class="m card"><span class="role">Treasury &amp; registration</span><h4>Noor Syahidah Sabri</h4><p>Financial Executive Officer, CEGeoGTech, UniMAP</p></div>
+      <div class="m card"><span class="role">Event logistics &amp; protocol</span><h4>Ts. Muhammad Faheem Mohd Tahir</h4><p>Conference Operations Secretariat, UniMAP</p></div>
+      <div class="m card"><span class="role">Bangkok host liaison</span><h4 class="tba">To be announced</h4><p>Local partner, Bangkok</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <h5>IConGETech 2027<span>International Conference on Green Engineering &amp; Technology<br>04 – 05 February 2027 · BITEC, Bang Na, Bangkok, Thailand</span></h5>
+      <div class="f-links">
+        <div class="l">Quick links</div>
+        <a href="#cfp" onclick="go('cfp');return false">Call for papers</a>
+        <a href="#submission" onclick="go('submission');return false">Submission</a>
+        <a class="reg-link" href="#" target="_blank" rel="noopener">Registration form</a>
+      </div>
+    </div>
+    <div class="f-bot">
+      <p><b>Organised by</b> Centre of Excellence Geopolymer &amp; Green Technology (CEGeoGTech), Universiti Malaysia Perlis (UniMAP), in collaboration with WIIPA and the National Research Council of Thailand (NRCT).</p>
+      <p>© 2027 IConGETech</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/* ================= EDIT HERE =================
+   Paste links here. Leave "" while a link is not ready: the page shows it as to be announced.
+   In Google Sites, upload the poster image and paste its full URL into POSTER_URL. */
+const POSTER_URL = "poster.jpg";
+const PAPER_FORM_URL = "";
+const REGISTRATION_FORM_URL = "https://forms.gle/Jk3T6VuDcN9ayc7u9";
+const TEMPLATE_URL = "";
+const CONFERENCE_START = "2027-02-04T09:00:00+07:00";
+/* ============================================= */
+
+const THEMES = [
+ ["Fly Ash & Slag-Based Geopolymers","Synthesis, alkali-activation kinetics, and curing behavior of industrial aluminosilicate binders."],
+ ["Agricultural Waste Pozzolans","Utilization of Palm Oil Fuel Ash (POFA), Rice Husk Ash (RHA), and bagasse ash in green concrete."],
+ ["Additive Manufacturing of Green Materials","3D concrete printing, extrusion rheology of geopolymer slurries, and filament innovation."],
+ ["Natural Fiber Reinforced Composites","Kenaf, bamboo, and coir reinforced polymers with enhanced interfacial adhesion and durability."],
+ ["Green Powder Metallurgy & Sintering","Low-energy consolidation, microwave sintering, and compaction of recycled metallic powders."],
+ ["Sustainable Machining & MQL Systems","Minimum Quantity Lubrication, vegetable-based bio-coolants, and cryo-machining of tough alloys."],
+ ["Eco-Ceramics & Refractories","Development of ceramic thermal barriers and porous eco-filters derived from inorganic mineral residues."],
+ ["Corrosion Mitigation & Green Coatings","Bio-based inhibitors, plant extracts, and solvent-free smart protective surface treatments."],
+ ["Life Cycle Assessment (LCA) in Manufacturing","Cradle-to-cradle carbon footprint modeling, environmental impacts, and circularity verification."],
+ ["Lightweight Alloys for Clean Transport","Recycled aluminum, magnesium alloys, and structural foaming techniques for electric vehicles."],
+ ["Industrial Waste Upcycling & Remediation","Hazardous heavy metal encapsulation and value-added conversion of mine tailings and water treatment sludges."],
+ ["Low-Carbon Geopolymer Masonry & Blocks","Non-fired brick production, ambient-cured interlocking pavement, and cellular lightweight masonry."],
+ ["Thermal Energy Storage Materials","Phase change material (PCM) encapsulation in porous matrixes for passive cooling of green buildings."],
+ ["Clean Remanufacturing & Demanufacturing","Techniques for automated disassembly, component recovery, and life extension of industrial machines."],
+ ["Biomaterials & Biodegradable Polymers","Starch-based bioplastics, PLA reinforcement, and compostable packaging films from local resources."],
+ ["Smart Sensors for Structural Health","Self-sensing geopolymer smart composites with embedded CNTs for continuous health monitoring."],
+ ["Waste Heat Harvesting Systems","Thermoelectric generators, micro-heat exchangers, and recuperators integrated into industrial furnaces."],
+ ["Lead-Free Soldering & Interconnects","Eco-friendly electronic packaging alloys and mechanical shock reliability under green mandates."],
+ ["Computational Materials & Machine Learning","AI-assisted mix design optimization and predictive modeling of compressive strength in geopolymers."],
+ ["Industrial Energy Audit & Smart Grids","Optimization of energy intensive manufacturing plants and factory-level microgrid integration."]
+];
+const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.getElementById('themes').innerHTML = THEMES.map((t,i)=>
+  `<div class="theme card"><span class="n">${String(i+1).padStart(2,'0')}</span><div><h4>${esc(t[0])}</h4><p>${esc(t[1])}</p></div></div>`).join('');
+
+/* links */
+document.querySelectorAll('.reg-link').forEach(a=>a.href=REGISTRATION_FORM_URL);
+const pl=document.getElementById('paperLink');
+if(PAPER_FORM_URL){pl.href=PAPER_FORM_URL}else{pl.removeAttribute('href');pl.setAttribute('aria-disabled','true');pl.firstChild.textContent='Submission form opens soon '}
+const tl=document.getElementById('templateLink'),tt=document.getElementById('templateTba');
+if(TEMPLATE_URL){tl.href=TEMPLATE_URL;tt.hidden=true}else{tl.hidden=true}
+
+/* poster: the image when it loads, the HTML version otherwise */
+const hero=document.getElementById('hero'),img=document.getElementById('posterImg'),pf=document.getElementById('posterFallback');
+if(POSTER_URL){
+  img.onload=()=>{img.hidden=false;pf.hidden=true;pf.style.display='none';hero.classList.add('has-poster')};
+  img.src=POSTER_URL;
+}
+
+/* HTML poster scene: night sky, temple gold on the left, green energy on the right, circuit lines below */
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function prang(cx,base,h,w){
+  let s=`<rect x="${cx-w*.55}" y="${base-h*.12}" width="${w*1.1}" height="${h*.12}"/>`;
+  for(let i=0;i<5;i++){const tw=w*(1-i/5*.55),y=base-h*.12-(i+1)*h*.15;
+    s+=`<path d="M${cx-tw/2} ${y+h*.15}L${cx-tw/2+4} ${y+3}L${cx+tw/2-4} ${y+3}L${cx+tw/2} ${y+h*.15}Z"/>`}
+  const top=base-h*.87;
+  return s+`<path d="M${cx-w*.12} ${top+4}Q${cx} ${top-h*.18} ${cx+w*.12} ${top+4}Z"/><rect x="${cx-1.5}" y="${top-h*.3}" width="3" height="${h*.2}"/>`;
+}
+function turbine(x,base,h,a){
+  const hub=[x,base-h],b=[0,120,240].map(d=>{const r=(d+a)*Math.PI/180;return `<path d="M${hub[0]} ${hub[1]}L${hub[0]+Math.cos(r)*h*.42} ${hub[1]+Math.sin(r)*h*.42}" stroke-width="${h*.025}"/>`}).join('');
+  return `<path d="M${x-3} ${base}L${x} ${base-h}L${x+3} ${base}Z" fill="#dfeaf7"/><g stroke="#eef5ff" stroke-linecap="round">${b}</g><circle cx="${x}" cy="${base-h}" r="${h*.03}" fill="#fff"/>`;
+}
+(function(){
+  const r=rng(27);let s=`<defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#05173a"/><stop offset=".55" stop-color="#0a2c66"/><stop offset="1" stop-color="#0c3f86"/></linearGradient>
+   <radialGradient id="glow" cx=".5" cy=".38" r=".5"><stop offset="0" stop-color="#2f7fe0" stop-opacity=".55"/><stop offset="1" stop-color="#2f7fe0" stop-opacity="0"/></radialGradient>
+   <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d77e"/><stop offset="1" stop-color="#a8761f"/></linearGradient>
+   <linearGradient id="grn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fd36a"/><stop offset="1" stop-color="#1d6b3a"/></linearGradient>
+   <linearGradient id="fadeL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#05173a" stop-opacity="0"/><stop offset="1" stop-color="#05173a" stop-opacity=".7"/></linearGradient></defs>
+   <rect width="2000" height="680" fill="url(#sky)"/><rect width="2000" height="680" fill="url(#glow)"/>`;
+  /* particle waves */
+  for(let k=0;k<3;k++)for(let i=0;i<120;i++){const x=500+i*9,y=120+k*26+Math.sin(i/9+k)*38;s+=`<circle cx="${x}" cy="${y.toFixed(1)}" r="${(1+r()*1.6).toFixed(1)}" fill="#55d6ff" opacity="${(.15+r()*.45).toFixed(2)}"/>`}
+  /* green corner stripes and gold arc */
+  s+=`<path d="M0 0H170L0 170Z" fill="#2fa84f" opacity=".9"/><path d="M190 0H230L0 230V190Z" fill="#7cc242" opacity=".8"/>
+      <path d="M1180 120Q1560 40 1720 80T2000 40" stroke="#d3a63b" stroke-width="5" fill="none" opacity=".8"/>`;
+  /* temple, left */
+  s+=`<g fill="url(#gold)">${prang(150,520,420,120)}${prang(320,520,300,80)}${prang(420,520,230,60)}${prang(520,520,170,46)}
+      <path d="M0 520V300L70 380V520Z"/><rect x="0" y="512" width="640" height="14"/></g>
+      <rect x="0" y="526" width="680" height="160" fill="#071d47"/>`;
+  for(let i=0;i<10;i++)s+=`<rect x="${20+r()*560}" y="${540+i*13}" width="${40+r()*140}" height="2" fill="#f6d77e" opacity="${(.35-i*.03).toFixed(2)}"/>`;
+  /* green energy, right */
+  s+=`<path d="M1420 520A170 150 0 0 1 1760 520Z" fill="none" stroke="#9fe0ff" stroke-opacity=".55" stroke-width="3"/>
+      <path d="M1460 520A130 120 0 0 1 1720 520M1590 370V520M1500 430H1680" stroke="#9fe0ff" stroke-opacity=".35" stroke-width="2" fill="none"/>
+      <rect x="1880" y="160" width="120" height="370" fill="#123d55"/><rect x="1880" y="160" width="120" height="370" fill="url(#grn)" opacity=".55"/>`;
+  for(let i=0;i<12;i++)s+=`<rect x="1886" y="${172+i*30}" width="108" height="6" fill="#7cc242" opacity=".7"/>`;
+  s+=turbine(1700,520,260,-20)+turbine(1810,520,200,15)+turbine(1560,540,150,40);
+  for(let i=0;i<5;i++)s+=`<path d="M${1440+i*95} ${585-i*6}l70 -40h70l-70 40z" fill="#1d63c9" stroke="#9fe0ff" stroke-width="1.5" opacity=".9"/>`;
+  s+=`<path d="M1380 560Q1700 500 2000 540V680H1380Z" fill="#14522e"/><path d="M1380 600Q1700 560 2000 590V680H1380Z" fill="#0c3a20"/>`;
+  /* circuit lines, bottom centre */
+  const cr=rng(5);let c='';
+  for(let i=0;i<16;i++){const x=760+i*32,y1=680,y2=560-cr()*90,dx=(cr()-.5)*120;
+    c+=`<path d="M${x} ${y1}V${(y2+40).toFixed(0)}l${dx.toFixed(0)} -40" fill="none"/><circle cx="${(x+dx).toFixed(0)}" cy="${y2.toFixed(0)}" r="5"/>`}
+  s+=`<g stroke="#38c9f2" stroke-width="2" fill="#38c9f2" opacity=".5">${c}</g>`;
+  document.getElementById('scene').innerHTML=s;
+})();
+
+/* tabs, routed on the hash */
+const tabs=[...document.querySelectorAll('.tab')],ids=tabs.map(t=>t.dataset.tab),nav=document.getElementById('nav');
+window.go=function(id,scroll=true){
+  if(!ids.includes(id))id='overview';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
+  tabs.forEach(t=>{const on=t.dataset.tab===id;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  if(scroll)window.scrollTo({top:nav.offsetTop,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+};
+tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.tab)));
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+const h=location.hash.slice(1);if(ids.includes(h))go(h,false);
+
+/* countdown */
+const d=Math.ceil((new Date(CONFERENCE_START)-new Date())/864e5);
+document.getElementById('count').textContent=d>1?d+' days to go':(d===1?'Tomorrow':(d>=-1?'Now in session':'Concluded'));
+}
+</script>
+</body>
+</html>
