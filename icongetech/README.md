@@ -1,0 +1,53 @@
+# IConGETech 2027 — Conference Website
+
+International Conference on Green Engineering & Technology
+04 – 05 February 2027 · Bangkok International Trade & Exhibition Centre (BITEC), Bang Na, Bangkok, Thailand
+
+Status: **live on Netlify** (deployed manually with Netlify Drop, December 2026).
+
+## Files
+
+| File | What it is |
+|---|---|
+| `site.html` | Source page. **Edit this file**, not `index.html`. Images are placeholders (`__BANNER__`, `__POSTER__`, `__LOGO__`). |
+| `build.py` | Builds `index.html` from `site.html`, inlining the images as base64. |
+| `index.html` | Built, self-contained page (about 340 KB). Upload this to Netlify, or paste it into Google Sites as embed code. |
+| `img/banner.webp` | Landscape banner poster (landing headline), 1600 × 544. |
+| `img/poster.webp` | Portrait call-for-papers poster, 720 × 1040. |
+| `img/cegeogtech.webp` | CEGeoGTech logo, transparent background. |
+
+## Update and redeploy
+
+```bash
+python3 icongetech/build.py
+```
+
+Then on Netlify: site → **Deploys** → drag a folder that contains only the new `index.html`.
+
+Links and dates you may need to change are in the `EDIT HERE` block at the top of the script in `site.html`:
+`FORM_URL`, `TEMPLATE_URL`, `CONFERENCE_START`.
+
+## Content rules (agreed with the organiser)
+
+- **The poster is the source of truth.** If the website and the poster disagree, follow the poster and remove the conflicting text.
+- English only.
+- CEGeoGTech, UniMAP is the **main organiser**, together with WIIPA and NRCT.
+- Do not show an email or phone placeholder ("to be announced"); show contact details only when they are real (now: icongetech@unimap.edu.my, icongetech.unimap.edu.my, from the poster).
+- No "Modes: physical or online" tile; keep "Online / Physical" only where the poster states it (local and international fees).
+- No committee section and no fee perks (kit, meals, certificate) unless the organiser supplies them.
+- No slogan above the About section.
+
+## Current content (from the poster)
+
+- **Form (submit now / registration):** https://docs.google.com/forms/d/e/1FAIpQLScf-J-4Mi7XmTpAdOP4rVTeYyuB5XF13XrFImofBxS_fPZQqQ/viewform (decoded from the poster QR code)
+- **Dates:** paper submission (extended) 15 January 2027 · notification within two weeks of submission · camera-ready paper & registration 30 January 2027 · final payment 30 January 2027 · conference 04 – 05 February 2027
+- **Fees:** UniMAP staff / student RM 1,000 / USD 300 · local participant (online / physical) RM 1,000 · international participant (online / physical) USD 300
+- **Payment:** Koperasi UniMAP Perlis (kounimap) Berhad · Bank Islam Malaysia Berhad · 09010010062696 · SWIFT BIMBMYKL
+- **Publication:** all accepted papers will be published in Scopus indexed proceedings / journals
+- **Topics:** 11, listed in `TOPICS` in `site.html`
+
+## Still to do
+
+- Paper template link (`TEMPLATE_URL`), currently shown as "to be announced".
+- Keynote and invited speakers, currently "will be announced soon".
+- Optional: point `icongetech.unimap.edu.my` to Netlify (CNAME, via UniMAP IT).
