@@ -12,7 +12,7 @@ Organised by Pusat Kaunseling, Universiti Malaysia Perlis. 4–5 Feb 2027, BITEC
 - Fee: RM550 / USD135, one fixed fee for all participants (*USD indicative).
 - Full paper deadline: 15 Jan 2027. Acceptance within 2 weeks.
 - Publication: Peer-Reviewed Journal (indexed in Google Scholar, Crossref, RePEc) + Book Chapter (with ISBN).
-- Keynote speakers: Dr. Ninik Setiyowati, S.Psi., M.Psi., Psikolog (Universitas Negeri Malang, Indonesia); Prof. Dr. Huzili bin Hussin (Universiti Malaysia Kelantan, UMK, Malaysia). Site has a Speakers tab + arch strip on Overview (same concept as IConGETech).
+- Keynote speakers: 1) Prof. Dr. Huzili bin Hussin (Universiti Malaysia Kelantan, UMK, Malaysia); 2) Dr. Ninik Setiyowati, S.Psi., M.Psi., Psikolog (Universitas Negeri Malang, Indonesia). Photos upscaled 4x (Real-ESRGAN ONNX, tiled) and background replaced with ICPC brand-blue gradient (rembg isnet-general-use); ks1.webp = Ninik, ks2.webp = Huzili. Site has a Speakers tab + arch strip on Overview (same concept as IConGETech).
 - Enquiries: icareconf@unimap.edu.my
 
 ## Website (Netlify)
