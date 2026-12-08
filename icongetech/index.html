@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IConGETech 2027 — Conference Website</title>
-<meta name="claude:search" content="Conference website for IConGETech 2027, the International Conference on Green Engineering &amp; Technology at BITEC, Bangkok on 4 to 5 February 2027. The event poster is the landing headline, followed by tabs for overview, dates and fees, twenty research themes, a three-step submit, register and pay guide, speakers and committee. Deep navy and electric blue design with green and gold accents and red call-to-action buttons.">
+<meta name="claude:search" content="Conference website for IConGETech 2027, the International Conference on Green Engineering &amp; Technology at BITEC, Bangkok on 4 to 5 February 2027. The event poster is the landing headline, followed by tabs for overview, dates and fees, twenty research themes, a three-step submit, register and pay guide, and speakers. Deep navy and electric blue design with green and gold accents and red call-to-action buttons.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -113,7 +113,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:800;line-height:1.1;color:var(--
 .fee.intl::before{background:var(--blue)}
 .fee .cat{font:700 14px/1 var(--disp);color:var(--green)}
 .fee.intl .cat{color:var(--blue)}
-.fee h4{font:500 15px/1.4 var(--body);color:var(--muted);margin-top:8px}
+.fee h4{font:500 15px/1.4 var(--body);color:var(--muted);margin-top:8px;flex:1}
 .price{font:800 clamp(44px,5vw,64px)/1 var(--disp);color:var(--navy);margin:20px 0 22px;white-space:nowrap}
 .fee ul{list-style:none;flex:1;margin-bottom:26px}
 .fee li{padding:11px 0 11px 26px;border-top:1px solid var(--line);font-size:15px;position:relative}
@@ -230,7 +230,6 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
       <button class="tab" data-tab="cfp" role="tab">Call for papers</button>
       <button class="tab" data-tab="submission" role="tab">Submission</button>
       <button class="tab" data-tab="speakers" role="tab">Speakers</button>
-      <button class="tab" data-tab="committee" role="tab">Committee</button>
     </div>
     <a class="btn red" href="#submission" onclick="go('submission');return false">Submit now</a>
   </div>
@@ -260,9 +259,9 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
 
     <div class="st"><h3>Important dates</h3><span>All deadlines are 23:59 Malaysia Time (GMT+8)</span></div>
     <div class="dates card">
-      <div class="drow"><span class="t">Full paper submission</span><span class="d tba">To be announced</span><span class="x">Full paper via the official Google Form</span></div>
-      <div class="drow"><span class="t">Notification of acceptance</span><span class="d tba">To be announced</span><span class="x">Sent to authors by email</span></div>
-      <div class="drow"><span class="t">Registration &amp; payment</span><span class="d tba">To be announced</span><span class="x">Registration form and bank transfer</span></div>
+      <div class="drow"><span class="t">Full paper submission</span><span class="d">30 December 2026</span><span class="x">Full paper via the official Google Form</span></div>
+      <div class="drow"><span class="t">Notification of acceptance</span><span class="d">2 weeks after submission</span><span class="x">Sent to authors by email</span></div>
+      <div class="drow"><span class="t">Registration &amp; payment</span><span class="d">7 January 2027</span><span class="x">Registration form and bank transfer</span></div>
       <div class="drow key"><span class="t">Conference</span><span class="d">04 – 05 February 2027</span><span class="x">BITEC, Bang Na, Bangkok, Thailand</span></div>
     </div>
 
@@ -272,22 +271,12 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
         <span class="cat">Local</span>
         <h4>Malaysian researchers, academia and industry</h4>
         <div class="price">RM 1,000</div>
-        <ul>
-          <li>Oral presentation of one full paper</li>
-          <li>Publication in Scopus indexed proceedings / journals</li>
-          <li>Conference kit, meals and certificate of presentation</li>
-        </ul>
         <a class="btn red" href="#submission" onclick="go('submission');return false">Register &amp; submit</a>
       </div>
       <div class="fee intl card">
         <span class="cat">International</span>
         <h4>International researchers, academia and industry</h4>
         <div class="price">USD 300</div>
-        <ul>
-          <li>Oral presentation of one full paper</li>
-          <li>Publication in Scopus indexed proceedings / journals</li>
-          <li>International presenter certificate and conference kit</li>
-        </ul>
         <a class="btn line" href="#submission" onclick="go('submission');return false">Submit &amp; register</a>
       </div>
     </div>
@@ -324,13 +313,13 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
         <p class="note" style="margin:-6px 0 20px">Paper template: <a id="templateLink" href="#" target="_blank" rel="noopener">download the template</a><span id="templateTba" class="tba">to be announced</span></p>
         <a class="btn red" id="paperLink" href="#" target="_blank" rel="noopener">Submit full paper
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
-        <p class="note">Opens the submission form in a new tab. Submission deadline: <span class="tba">to be announced</span>.</p>
+        <p class="note">Opens the submission form in a new tab. Submission deadline: <strong>30 December 2026</strong>.</p>
       </div>
     </div>
     <div class="step card">
       <div><div class="num">2</div><h3>Register</h3></div>
       <div>
-        <p>Complete the official registration form. One registration covers one full paper.</p>
+        <p>After you receive your acceptance email, complete the official registration form by <strong>7 January 2027</strong>. One registration covers one full paper.</p>
         <a class="btn red reg-link" href="#" target="_blank" rel="noopener">Open registration form
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
         <p class="note">Opens the registration form in a new tab.</p>
@@ -339,7 +328,7 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
     <div class="step card">
       <div><div class="num">3</div><h3>Pay the registration fee</h3></div>
       <div>
-        <p>Transfer <strong>RM 1,000</strong> (local) or <strong>USD 300</strong> (international) to the account below.</p>
+        <p>Transfer <strong>RM 1,000</strong> (local) or <strong>USD 300</strong> (international) to the account below by <strong>7 January 2027</strong>.</p>
         <dl class="kv">
           <div><dt>Account name</dt><dd>Koperasi UniMAP Perlis (kounimap) Berhad</dd></div>
           <div><dt>Bank</dt><dd>Bank Islam Malaysia Berhad</dd></div>
@@ -362,28 +351,6 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
     <div class="cta" style="margin-top:0">
       <p>Keynote and invited speakers will be announced soon.</p>
       <a class="btn onnavy" href="#cfp" onclick="go('cfp');return false">View the call for papers</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============ COMMITTEE ============ -->
-<section class="view" id="v-committee">
-  <div class="wrap">
-    <div class="head">
-      <div><span class="kick">Organising committee</span><h2>The people behind the conference</h2></div>
-      <p>Leadership and academic chairs from CEGeoGTech, Universiti Malaysia Perlis, with our Bangkok partner.</p>
-    </div>
-    <div class="lead">
-      <div class="m card"><span class="role">Advisor</span><h4>Prof. Ir. Ts. Dr. Mohd Mustafa Al Bakri Abdullah</h4><p>Principal Fellow &amp; Founder, CEGeoGTech, UniMAP</p></div>
-      <div class="m card"><span class="role">Conference chair</span><h4>Assoc. Prof. Ir. Dr. Shayfull Zamree Abd Rahim</h4><p>Leader, Center of Excellence Geopolymer and Green Technology (CEGeoGTech) · Faculty of Mechanical Engineering, UniMAP</p></div>
-    </div>
-    <div class="cgrid">
-      <div class="m card"><span class="role">Secretariat chair</span><h4>Dr. Norsuria Mahmed</h4><p>Senior Research Fellow, CEGeoGTech, UniMAP</p></div>
-      <div class="m card"><span class="role">Technical programme chair</span><h4>Dr. Che Mohd Ruzaidi Ghazali</h4><p>Geopolymer Composites Researcher, CEGeoGTech, UniMAP</p></div>
-      <div class="m card"><span class="role">Publication &amp; indexing chair</span><h4>Dr. Zarina Yahya</h4><p>Chief Editor of Proceedings, CEGeoGTech, UniMAP</p></div>
-      <div class="m card"><span class="role">Treasury &amp; registration</span><h4>Noor Syahidah Sabri</h4><p>Financial Executive Officer, CEGeoGTech, UniMAP</p></div>
-      <div class="m card"><span class="role">Event logistics &amp; protocol</span><h4>Ts. Muhammad Faheem Mohd Tahir</h4><p>Conference Operations Secretariat, UniMAP</p></div>
-      <div class="m card"><span class="role">Bangkok host liaison</span><h4 class="tba">To be announced</h4><p>Local partner, Bangkok</p></div>
     </div>
   </div>
 </section>
@@ -414,7 +381,7 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
 /* ================= EDIT HERE =================
    Paste links here. Leave "" while a link is not ready: the page shows it as to be announced.
    In Google Sites, upload the poster image and paste its full URL into POSTER_URL. */
-const POSTER_URL = "poster.jpg";
+const POSTER_URL = "";   /* poster not ready yet: the HTML version is shown */
 const PAPER_FORM_URL = "";
 const REGISTRATION_FORM_URL = "https://forms.gle/Jk3T6VuDcN9ayc7u9";
 const TEMPLATE_URL = "";
