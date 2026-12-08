@@ -97,6 +97,23 @@ table th small{font-weight:400}
 .oor{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:8px 18px;margin:0;padding:0;list-style:none}
 .oor li{font-size:13.5px;display:flex;gap:8px;align-items:flex-start}
 .oor .mut{color:var(--text-2);font-size:12.5px;display:block}
+.chk{display:flex;gap:6px;align-items:center;font-size:14px;padding-bottom:6px}
+.adv{border:1px solid var(--border);border-radius:10px;margin:8px 0;background:var(--surface)}
+.adv>summary{cursor:pointer;padding:10px 12px;display:flex;gap:10px;align-items:center;list-style:none}
+.adv>summary::-webkit-details-marker{display:none}
+.adv>summary::after{content:"＋";margin-left:auto;color:var(--text-2)}
+.adv[open]>summary::after{content:"－"}
+.adv .tag{font-size:12px;color:var(--text-2);border:1px solid var(--border);border-radius:999px;padding:1px 8px;white-space:nowrap}
+.advbody{padding:0 14px 12px 14px;font-size:14px}
+.advbody p{margin:7px 0}
+.advbody ul{margin:4px 0 6px;padding-left:20px}
+.advbody li{margin:3px 0}
+.src{font-size:12.5px;color:var(--text-2)}
+.src a{color:var(--accent)}
+.todo{margin:6px 0 0;padding-left:20px}
+.todo li{margin:4px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:12px}
+.disc{font-size:12.5px;color:var(--text-2);margin:0 0 8px}
 @media print{
   body{background:#fff}
   .noprint,  .card,.panel{break-inside:avoid}
@@ -134,6 +151,9 @@ table th small{font-weight:400}
     <div class="chips" id="chips"></div>
   </section>
 
+  <h2>Nasihat doktor peribadi</h2>
+  <section class="panel" id="doc"></section>
+
   <h2>Di luar julat rujukan makmal</h2>
   <section class="panel"><ul class="oor" id="oor"></ul></section>
 
@@ -154,8 +174,13 @@ table th small{font-weight:400}
         <input id="pBirth" type="number" min="1920" max="2025" step="1"></label>
       <label class="f" style="width:130px">Tinggi <span class="u">(cm)</span>
         <input id="pHeight" type="number" min="100" max="230" step="0.5"></label>
+      <label class="f" style="width:230px">Risiko kardiovaskular <span class="u">(ikut penilaian doktor)</span>
+        <select id="pRisk"><option value="?">Belum dinilai</option><option value="low">Rendah / sederhana</option><option value="high">Tinggi</option><option value="vhigh">Sangat tinggi</option></select></label>
+      <label class="chk"><input type="checkbox" id="pDiab"> Ada diabetes</label>
+      <label class="chk"><input type="checkbox" id="pGout"> Pernah serangan gout</label>
+      <label class="chk"><input type="checkbox" id="pSmoke"> Merokok</label>
     </div>
-    <p class="hint">Jantina, umur dan tinggi digunakan untuk julat asid urik, HDL, ALT, kiraan eGFR (fungsi buah pinggang) dan BMI.</p>
+    <p class="hint">Profil ini mengubah sasaran dan nasihat: sasaran LDL ikut kategori risiko (CPG Dislipidemia), sasaran asid urik jika ada gout, sasaran BP jika ada diabetes, dan BMI memerlukan tinggi. Jika tidak pasti, biarkan "Belum dinilai" dan tanya doktor.</p>
     <hr style="border:0;border-top:1px solid var(--border);margin:14px 0">
     <form id="form" autocomplete="off">
       <div class="row">
@@ -176,56 +201,21 @@ table th small{font-weight:400}
   <section class="panel tblwrap"><table id="tbl"></table></section>
   <p class="hint">▲ / ▼ = di luar julat rujukan LabLink (KPJ Perlis Specialist Hospital). Julat rujukan lipid ialah had "desirable" makmal.</p>
 
-  <h2>Panduan ringkas gaya hidup</h2>
-  <section class="tips">
-    <div class="panel">
-      <h3>Darah tinggi</h3>
-      <ul>
-        <li>Garam &lt; 1 sudu teh sehari: kurangkan kuah, kicap, sos, budu, ikan masin, makanan segera dan makanan proses.</li>
-        <li>Ikut pola DASH: banyak sayur, buah, bijirin penuh; protein tanpa lemak.</li>
-        <li>Senaman aerobik ~150 minit seminggu (cth. jalan pantas 30 min × 5 hari).</li>
-        <li>Turunkan berat badan jika BMI ≥ 23; berhenti merokok; tidur cukup.</li>
-        <li>Ambil ubat ikut jadual walaupun bacaan sudah normal; ukur di rumah pada waktu sama setiap hari.</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Kolesterol</h3>
-      <ul>
-        <li>Kurangkan lemak tepu: santan pekat, gorengan, kulit ayam, daging berlemak, mentega, ghee.</li>
-        <li>Lebihkan serat larut: oat, kacang dal, kekacang, buah-buahan.</li>
-        <li>Pilih ikan (ikan kembung, sardin) 2× seminggu; masak cara kukus, bakar, rebus.</li>
-        <li>Kurangkan gula dan karbohidrat ringkas untuk turunkan trigliserida.</li>
-        <li>Senaman tetap membantu naikkan HDL ("kolesterol baik").</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Asid urik</h3>
-      <ul>
-        <li>Hadkan makanan tinggi purin: jeroan (hati, limpa, perut), ikan bilis, sardin, kerang, udang, sotong, daging merah.</li>
-        <li>Elakkan minuman manis tinggi fruktosa (air tin, jus kotak, sirap) dan alkohol.</li>
-        <li>Minum air kosong yang cukup, sekitar 2–3 liter sehari kecuali dihadkan doktor.</li>
-        <li>Turunkan berat secara beransur; elak berlapar ekstrem (boleh naikkan asid urik).</li>
-        <li>Jika ada ubat (cth. allopurinol), sasaran biasa ialah &lt; 360 µmol/L.</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Enzim hati (ALT) &amp; berat badan</h3>
-      <ul>
-        <li>ALT sedikit tinggi sering berkait dengan lemak dalam hati, terutama bersama kolesterol dan asid urik tinggi.</li>
-        <li>Kurangkan gula, minuman manis dan makanan bergoreng; elak alkohol.</li>
-        <li>Turunkan 5–10% berat badan secara beransur jika berlebihan berat; senaman tetap.</li>
-        <li>Semak ubat atau suplemen yang diambil; bincang dengan doktor sama ada ultrasound hati perlu.</li>
-      </ul>
-    </div>
-    <div class="panel">
-      <h3>Bila perlu jumpa doktor segera</h3>
-      <ul>
-        <li>Tekanan darah ≥ 180/110 berserta sakit kepala teruk, sakit dada, sesak nafas, lemah sebelah badan atau penglihatan kabur: pergi ke kecemasan.</li>
-        <li>Sendi tiba-tiba bengkak, merah dan sangat sakit (serangan gout).</li>
-        <li>eGFR menurun di bawah 60 atau protein dalam air kencing.</li>
-        <li>Berbincang dengan doktor sebelum mula, ubah atau henti ubat.</li>
-      </ul>
-    </div>
+  <h2>Bila perlu jumpa doktor segera</h2>
+  <section class="panel">
+    <ul class="todo">
+      <li>Tekanan darah ≥ 180/110 <b>dan</b> sakit kepala teruk, sakit dada, sesak nafas, lemah/kebas sebelah badan, senget muka, pelat atau penglihatan kabur: ke kecemasan (jangan memandu sendiri).</li>
+      <li>Sakit dada atau rasa ditekan di dada, berpeluh sejuk, sesak nafas mengejut.</li>
+      <li>Sendi tiba-tiba bengkak, merah, panas dan sangat sakit (kemungkinan serangan gout).</li>
+      <li>Najis hitam/berdarah, kencing berdarah, penurunan berat badan tanpa sebab, demam berpanjangan, atau lesu melampau.</li>
+      <li>Jangan mula, ubah atau berhenti ubat tanpa bincang dengan doktor.</li>
+    </ul>
+  </section>
+
+  <h2>Rujukan</h2>
+  <section class="panel">
+    <ul class="todo" id="refs"></ul>
+    <p class="hint">Sasaran BP, LDL, asid urik, BMI dan had garam diambil daripada dokumen KKM di atas. Cadangan bertanda "amalan umum" (cth. 150 minit aktiviti seminggu, diet DASH, jarak ujian susulan) ialah amalan klinikal lazim dan <b>tidak</b> disahkan sebagai petikan KKM dalam carian saya. Semak teks penuh CPG atau tanya doktor sebelum bergantung padanya.</p>
   </section>
 
   <p class="note">Dashboard ini alat pemantauan peribadi, bukan diagnosis atau nasihat perubatan. Julat rujukan mengikut laporan LabLink anda; untuk tekanan darah, BMI dan HbA1c digunakan garis panduan umum (CPG Malaysia). Sasaran LDL sebenar bergantung pada tahap risiko kardiovaskular anda: ikut sasaran yang ditetapkan doktor. Data disimpan dalam pelayar ini sahaja (localStorage) dan tidak dihantar ke mana-mana; guna "Simpan sandaran" untuk salinan.</p>
@@ -235,7 +225,7 @@ table th small{font-weight:400}
 
 <script>
 "use strict";
-const KEY = "dashKesihatan.v2";
+const KEY = "dashKesihatan.v3";
 const DAY = 86400000;
 
 /* ---------- Definisi penanda (julat rujukan: LabLink, lelaki dewasa) ---------- */
@@ -247,6 +237,7 @@ const GROUPS = [
     M("sys", "Tekanan sistolik", "mmHg", null, null, 0),
     M("dia", "Tekanan diastolik", "mmHg", null, null, 0),
     M("weight", "Berat badan", "kg", null, null, 1),
+    M("waist", "Lilitan pinggang", "cm", null, 90, 0, { s: 1 }),
     M("hba1c", "HbA1c", "%", null, null, 1) ] },
   { id: "lipid", name: "Profil lipid", items: [
     M("tc", "Kolesterol total", "mmol/L", null, 5.2, 1, { s: 1 }),
@@ -313,10 +304,12 @@ const ALL = GROUPS.flatMap(g => g.items.map(i => Object.assign({ group: g.id }, 
 const MK = Object.fromEntries(ALL.map(m => [m.k, m]));
 const MAIN = ["sys", "dia", "tc", "ldl", "hdl", "tg", "nhdl", "ua", "creat", "egfr", "glu", "alt", "weight", "hba1c"];
 const QOPTS = ["", "Negatif", "+", "++", "+++", "++++"];
+const LABKEYS = new Set(ALL.filter(m => m.group !== "extra").map(m => m.k));
+function labRec() { const r = sorted().filter(r => [...LABKEYS].some(k => has(r[k]))); return r[r.length - 1] || null; }
 
 /* ---------- Data asal: LabLink / KPJ Perlis, 28 Jul 2026 & 19 Nov 2026 ---------- */
 const SEED = {
-  profile: { sex: "L", birthYear: 1982, height: null },
+  profile: { sex: "L", birthYear: 1982, height: null, risk: "?", diabetes: false, gout: false, smoker: false },
   records: [
     { id: 1, date: "2026-07-28",
       hb: 15.5, rbc: 5.5, pcv: 48, mcv: 87, mch: 28, mchc: 33, rdw: 13.2, plt: 383, mpv: 9.9, esr: 11, wbc: 7.8,
@@ -331,7 +324,8 @@ const SEED = {
       glu: 4.3, ua: 408, creat: 87, egfr: 92.9, urea: 4.3, na: 139, k: 4.5, cl: 101, ca: 2.41, po4: 1.21,
       tc: 6.1, tg: 1.19, hdl: 1.26, nhdl: 4.8, ldl: 4.3, ratio: 4.8,
       tp: 78, alb: 47, glob: 31, ag: 1.5, tbil: 11.0, dbil: 5.4, ibil: 5.6, ast: 32, alt: 66, alp: 61, ggt: 22,
-      usg: 1.015, uph: 6.0, uprot: "Negatif", uglu: "Negatif", uket: "Negatif", ubil: "Negatif", uuro: "Negatif", unit: "Negatif", uleu: "Negatif", ublo: "Negatif", uwbc: 5, urbc: 1 }
+      usg: 1.015, uph: 6.0, uprot: "Negatif", uglu: "Negatif", uket: "Negatif", ubil: "Negatif", uuro: "Negatif", unit: "Negatif", uleu: "Negatif", ublo: "Negatif", uwbc: 5, urbc: 1 },
+    { id: 3, date: "2026-12-08", weight: 80 }
   ]
 };
 
@@ -357,26 +351,35 @@ const METRICS = [
     series: [{ name: "Sistolik", key: "sys", c: "--s1" }, { name: "Diastolik", key: "dia", c: "--s2" }],
     refLines: [{ y: 140 }, { y: 90 }],
     emptyMsg: "Belum ada bacaan. Tambah bacaan klinik atau di rumah (borang di bawah).",
-    target: "Sasaran umum < 140/90 mmHg; < 130/80 jika ada diabetes atau penyakit buah pinggang. Optimum < 120/80.",
+    target: () => `Sasaran anda: ${strictBP() ? "< 130/80 mmHg (risiko tinggi: diabetes atau protein dalam air kencing)" : "< 140/90 mmHg"} (CPG Hipertensi 2018, KKM). Doktor menentukan sasaran individu.`,
     classify(r) {
       const s = r.sys, d = r.dia;
       if (s == null || d == null) return null;
-      return (s >= 180 || d >= 110) ? S(3, "Peringkat 3") : (s >= 160 || d >= 100) ? S(3, "Peringkat 2")
+      const st = (s >= 180 || d >= 110) ? S(3, "Peringkat 3") : (s >= 160 || d >= 100) ? S(3, "Peringkat 2")
         : (s >= 140 || d >= 90) ? S(2, "Peringkat 1") : (s >= 130 || d >= 85) ? S(1, "Normal tinggi")
         : (s >= 120 || d >= 80) ? S(0, "Normal") : S(0, "Optimum");
+      if (strictBP() && st.lvl < 1 && (s >= 130 || d >= 80)) return S(1, "Atas sasaran");
+      return st;
     } },
   { id: "tc", title: "Kolesterol total", unit: "mmol/L", focus: true, digits: 1, better: "lower",
     get: r => r.tc, band: () => [3.0, 5.2],
     target: "Makmal: diingini < 5.2 · sempadan 5.2–6.2 · berisiko > 6.2 mmol/L",
     classify: v => v < 5.2 ? S(0) : v <= 6.2 ? S(1, "Sempadan") : S(2) },
   { id: "ldl", title: "LDL (kolesterol jahat)", unit: "mmol/L", focus: true, digits: 1, better: "lower",
-    get: r => r.ldl, band: () => [1.0, 2.6],
-    target: "Makmal: diingini < 2.6 · sempadan 2.6–4.1 · berisiko > 4.1 mmol/L. Sasaran sebenar bergantung risiko jantung anda: tanya doktor.",
-    classify: v => v < 2.6 ? S(0) : v <= 4.1 ? S(1, "Sempadan") : v < 4.9 ? S(2) : S(3) },
+    get: r => r.ldl, band: () => [1.0, ldlTarget() || 2.6],
+    target: () => ldlTarget()
+      ? `Sasaran anda: ${ldlTarget() < 2 ? "< 1.8" : ldlTarget() < 3 ? "≤ 2.6" : "< 3.0"} mmol/L (risiko ${RISKS[PF().risk].toLowerCase()}, CPG Dislipidemia 2017, KKM) atau turun > 50% daripada asas jika risiko tinggi/sangat tinggi. Makmal: diingini < 2.6, berisiko > 4.1.`
+      : "Sasaran bergantung kategori risiko (CPG 2017): < 3.0 rendah/sederhana · ≤ 2.6 tinggi · < 1.8 sangat tinggi. Tetapkan kategori di Profil selepas doktor menilai. Makmal: diingini < 2.6, berisiko > 4.1.",
+    classify: v => {
+      const T = ldlTarget();
+      if (T) return v <= T ? S(0, "Capai sasaran") : v >= 4.9 ? S(3) : v > 4.1 ? S(2, "Atas sasaran") : S(1, "Atas sasaran");
+      return v < 2.6 ? S(0) : v <= 4.1 ? S(1, "Sempadan") : v < 4.9 ? S(2) : S(3);
+    } },
   { id: "ua", title: "Asid urik", unit: "µmol/L", focus: true, digits: 0, better: "lower",
-    get: r => r.ua, band: p => p.sex === "P" ? [150, 360] : [202, 434],
-    target: "Makmal (lelaki): 202–434 µmol/L. Jika ada gout, sasaran biasa < 360.",
+    get: r => r.ua, band: p => p.gout ? [200, 360] : p.sex === "P" ? [150, 360] : [202, 434],
+    target: p => p.gout ? "Sasaran anda (ada gout): < 360 µmol/L (CPG Gout Edisi ke-2, KKM)." : "Julat makmal (lelaki): 202–434 µmol/L. Jika pernah/berlaku gout, sasaran rawatan < 360 (CPG Gout, KKM).",
     classify(v, p) {
+      if (p.gout) return v <= 360 ? S(0) : v <= 434 ? S(1, "Atas sasaran gout") : v <= 535 ? S(2) : S(3);
       if (p.sex === "P") return v <= 360 ? S(0) : v <= 480 ? S(2) : S(3);
       return v <= 434 ? S(0) : v <= 535 ? S(2) : S(3);
     } },
@@ -416,9 +419,15 @@ const METRICS = [
     get: r => r.esr, band: () => [0, 15],
     target: "Makmal: 0–15 mm/jam. Penanda keradangan tidak spesifik; naik sedikit selalunya tiada makna jika bersendirian.",
     classify: v => v <= 15 ? S(0) : v <= 30 ? S(1, "Sedikit tinggi") : S(2) },
+  { id: "weight", title: "Berat badan", unit: "kg", focus: false, digits: 1, better: "lower",
+    get: r => r.weight,
+    band: p => p.height ? [18.5 * Math.pow(p.height / 100, 2), 22.9 * Math.pow(p.height / 100, 2)] : null,
+    noStatus: "Masukkan tinggi untuk BMI",
+    target: p => p.height ? `Berat untuk BMI 18.5–22.9 pada tinggi ${p.height} cm ialah ${fmt(18.5 * Math.pow(p.height / 100, 2), 0)}–${fmt(22.9 * Math.pow(p.height / 100, 2), 0)} kg (julat Asia, CPG Obesiti KKM).` : "Masukkan tinggi di Profil supaya BMI dan berat sasaran dapat dikira.",
+    classify: (v, p) => { if (!p.height) return null; const b = v / Math.pow(p.height / 100, 2); return b < 18.5 ? S(1, "Kurang berat") : b < 23 ? S(0, "BMI " + fmt(b, 1)) : b < 27.5 ? S(1, "Berlebihan berat · BMI " + fmt(b, 1)) : S(2, "Obes · BMI " + fmt(b, 1)); } },
   { id: "bmi", title: "BMI", unit: "kg/m²", focus: false, digits: 1, better: "lower",
     get: (r, p) => (r.weight && p.height) ? r.weight / Math.pow(p.height / 100, 2) : null, band: () => [18.5, 22.9],
-    target: "Julat Asia: normal 18.5–22.9 · berlebihan berat 23–27.4 · obes ≥ 27.5 (perlu tinggi & berat)",
+    target: "CPG Obesiti KKM (Asia): normal 18.5–22.9 · berlebihan berat ≥ 23 · obes ≥ 27.5. Lilitan pinggang berisiko ≥ 90 cm (lelaki), ≥ 80 cm (wanita).",
     classify: v => v < 18.5 ? S(1, "Kurang berat") : v < 23 ? S(0) : v < 27.5 ? S(1, "Berlebihan berat") : S(2, "Obes") }
 ];
 
@@ -427,6 +436,13 @@ function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
     if (s && Array.isArray(s.records) && s.profile) return s;
+  } catch (e) {}
+  try { /* migrasi daripada versi lama */
+    const o = JSON.parse(localStorage.getItem("dashKesihatan.v2"));
+    if (o && Array.isArray(o.records) && o.profile) {
+      if (!o.records.some(r => r.weight != null)) o.records.push({ id: Date.now(), date: "2026-12-08", weight: 80 });
+      return o;
+    }
   } catch (e) {}
   return JSON.parse(JSON.stringify(SEED));
 }
@@ -604,12 +620,12 @@ function buildCard(m) {
     }
   }
   card.innerHTML = `
-    <div class="hd"><h3>${esc(m.title)}</h3>${pill(st)}</div>
+    <div class="hd"><h3>${esc(m.title)}</h3>${(!st && cur && m.noStatus) ? `<span class="pill" style="color:var(--text-2)">${icon(null)}${esc(m.noStatus)}</span>` : pill(st)}</div>
     <div class="val">${valHtml}${cur && m.unit ? `<small>${esc(m.unit)}</small>` : ""}</div>
     <div class="meta">${meta}</div>`;
   card.appendChild(buildChart(m));
   const t = document.createElement("div");
-  t.className = "target"; t.textContent = m.target;
+  t.className = "target"; t.textContent = typeof m.target === "function" ? m.target(state.profile) : m.target;
   card.appendChild(t);
   return card;
 }
@@ -617,7 +633,8 @@ function buildCard(m) {
 /* ---------- Ringkasan ---------- */
 function renderSummary() {
   const recs = sorted();
-  $("#latestDate").textContent = recs.length ? `Keputusan terkini: ${fmtDate(recs[recs.length - 1].date)} · ${recs.length} set direkodkan` : "Belum ada rekod";
+  const lr = labRec(), wl = lastVal("weight");
+  $("#latestDate").textContent = lr ? `Ujian darah terkini: ${fmtDate(lr.date)}${wl ? ` · berat ${fmt(wl.v, 1)} kg (${fmtDate(wl.rec.date)})` : ""}` : "Belum ada rekod";
   let bad = 0, warn = 0, good = 0, chips = "";
   METRICS.forEach(m => {
     const [cur] = latestPair(m);
@@ -631,7 +648,7 @@ function renderSummary() {
 
 /* ---------- Di luar julat rujukan ---------- */
 function renderOOR() {
-  const recs = sorted(), latest = recs[recs.length - 1];
+  const recs = sorted(), latest = labRec();
   let h = "";
   GROUPS.forEach(g => {
     if (g.id === "extra") return;
@@ -755,15 +772,20 @@ $("#tbl").addEventListener("click", e => {
 
 /* ---------- Profil ---------- */
 function renderProfile() {
-  $("#pSex").value = state.profile.sex || "L";
-  $("#pBirth").value = state.profile.birthYear || "";
-  $("#pHeight").value = state.profile.height || "";
+  const p = PF();
+  $("#pSex").value = p.sex;
+  $("#pBirth").value = p.birthYear || "";
+  $("#pHeight").value = p.height || "";
+  $("#pRisk").value = p.risk;
+  $("#pDiab").checked = p.diabetes; $("#pGout").checked = p.gout; $("#pSmoke").checked = p.smoker;
 }
-["#pSex", "#pBirth", "#pHeight"].forEach(id => $(id).addEventListener("change", () => {
+["#pSex", "#pBirth", "#pHeight", "#pRisk", "#pDiab", "#pGout", "#pSmoke"].forEach(id => $(id).addEventListener("change", () => {
   state.profile = {
     sex: $("#pSex").value,
     birthYear: parseInt($("#pBirth").value) || null,
-    height: parseFloat($("#pHeight").value) || null
+    height: parseFloat($("#pHeight").value) || null,
+    risk: $("#pRisk").value,
+    diabetes: $("#pDiab").checked, gout: $("#pGout").checked, smoker: $("#pSmoke").checked
   };
   save(); renderAll();
 }));
@@ -793,7 +815,7 @@ $("#fileImport").addEventListener("change", async e => {
     if (!d || !Array.isArray(d.records)) throw new Error("format");
     const num = v => (typeof v === "number" && isFinite(v)) ? v : undefined;
     state = {
-      profile: { sex: d.profile && d.profile.sex === "P" ? "P" : "L", birthYear: num(d.profile && d.profile.birthYear) || null, height: num(d.profile && d.profile.height) || null },
+      profile: cleanProfile(d.profile),
       records: d.records.filter(r => r && /^\d{4}-\d{2}-\d{2}$/.test(r.date)).map((r, i) => {
         const o = { id: num(r.id) || Date.now() + i, date: r.date };
         ALL.forEach(mk => {
@@ -809,9 +831,232 @@ $("#fileImport").addEventListener("change", async e => {
   e.target.value = "";
 });
 
+
+/* ---------- Profil & sasaran peribadi ---------- */
+const RISKS = { "?": "Belum dinilai", low: "Rendah / sederhana", high: "Tinggi", vhigh: "Sangat tinggi" };
+const LDL_T = { low: 3.0, high: 2.6, vhigh: 1.8 };
+function PF() {
+  const p = state.profile || {};
+  return { sex: p.sex || "L", birthYear: p.birthYear || null, height: p.height || null, risk: RISKS[p.risk] ? p.risk : "?", diabetes: !!p.diabetes, gout: !!p.gout, smoker: !!p.smoker };
+}
+function cleanProfile(p) {
+  p = p || {}; const n = v => (typeof v === "number" && isFinite(v)) ? v : null;
+  return { sex: p.sex === "P" ? "P" : "L", birthYear: n(p.birthYear), height: n(p.height), risk: RISKS[p.risk] ? p.risk : "?", diabetes: !!p.diabetes, gout: !!p.gout, smoker: !!p.smoker };
+}
+function ldlTarget() { return LDL_T[PF().risk] || null; }
+function lastVal(k) {
+  const recs = sorted(); let i = recs.length - 1;
+  while (i >= 0 && !has(recs[i][k])) i--;
+  if (i < 0) return null;
+  let j = i - 1; while (j >= 0 && !has(recs[j][k])) j--;
+  return { v: recs[i][k], rec: recs[i], pv: j >= 0 ? recs[j][k] : null, prec: j >= 0 ? recs[j] : null };
+}
+function strictBP() { const u = lastVal("uprot"); return PF().diabetes || !!(u && u.v !== "Negatif"); }
+
+/* ---------- Enjin nasihat ---------- */
+const SRC = {
+  hyp:  ["CPG Hipertensi 2018 (KKM)", "https://www.moh.gov.my/images/04-penerbitan/penerbitan-klinikal/panduan-amalan-klinikal/MSH%20Hypertension%20CPG%202018%20V3.8%20FA.pdf"],
+  lipid:["CPG Dislipidemia 2017 (KKM)", "https://mymahtas2.moh.gov.my/files/CPG%20Management%20of%20Dyslipidaemia%202017%20(5th%20Edition).pdf"],
+  gout: ["CPG Gout Edisi ke-2 (KKM)", "https://mymahtas2.moh.gov.my/files/e-CPG_Management_of_Gout_(Second_Edition)%20(3).pdf"],
+  obes: ["CPG Obesiti (KKM)", "https://medic.usm.my/images/Anaesthesiology%20and%20Intensive%20Care%20Unit/Guidelines/CPG%20Management%20of%20Obesity%20230518.pdf"],
+  ckd:  ["CPG Penyakit Buah Pinggang Kronik 2018 (KKM)", "https://medic.usm.my/images/Anaesthesiology%20and%20Intensive%20Care%20Unit/Guidelines/CPG%20Management%20of%20Chronic%20Kidney%20%20Disease%20Second%20Edition%202018.pdf"],
+  pyr:  ["Piramid Makanan Malaysia 2020 / Suku-Suku-Separuh (KKM)", "https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/Piramid-Makanan-Malaysia-2020-BI.pdf"],
+  salt: ["Had garam 5 g sehari (KKM)", "https://infosihat.moh.gov.my/images/media_sihat/garis_panduan/pdf/Cara%20Membaca%20Pada%20Pelabelan%20Pemakanan_GARAM_Final.pdf"],
+  sugar:["Fact sheet gula (KKM)", "https://jknperak.moh.gov.my/hsr/v2/images/artikel/BUKU%20FACT%20SHEET%20GULA.pdf"],
+  gen:  ["Amalan klinikal umum (bukan petikan CPG)", null]
+};
+const SALT = "Garam: tidak lebih 1 sudu teh (5 g, ≈ 2000 mg natrium) sehari, termasuk yang tersembunyi dalam kicap, sos, kuah, budu, belacan, ikan masin, mi segera dan makanan proses.";
+const fv = (k, x) => MK[k].type === "sel" ? x : fmt(x, MK[k].dg);
+const val = k => { const l = lastVal(k); return l ? `${fv(k, l.v)}${MK[k].unit ? " " + MK[k].unit : ""}` : "—"; };
+const was = k => { const l = lastVal(k); return l && l.pv != null ? `${fv(k, l.pv)} pada ${fmtShort(l.prec.date)}` : null; };
+
+function adviceItems() {
+  const p = PF(), items = [], recs = sorted();
+
+  /* 1. Tekanan darah */
+  let bp = null;
+  for (let i = recs.length - 1; i >= 0; i--) if (has(recs[i].sys) && has(recs[i].dia)) { bp = recs[i]; break; }
+  const bpT = strictBP() ? "< 130/80" : "< 140/90";
+  const bpAct = [
+    SALT + " (KKM)",
+    "Ikut pinggan Suku-Suku-Separuh: separuh sayur dan buah; pilih makanan kurang garam dan kurang sos (KKM).",
+    "Kurangkan berat jika berlebihan, aktif bergerak, hadkan alkohol, berhenti merokok.",
+    "Makan ubat tepat seperti diarahkan walaupun bacaan sudah baik; jangan berhenti sendiri."
+  ];
+  if (!bp) {
+    items.push({ id: "bp", lvl: 2, title: "Tekanan darah: belum ada bacaan (data paling penting yang hilang)",
+      finding: "Anda menyatakan ada darah tinggi, tetapi dashboard belum ada sebarang bacaan BP. Ujian darah tidak boleh menggantikan bacaan BP.",
+      why: "Darah tinggi yang tidak dikawal, bersama LDL tinggi dan berat berlebihan, ialah gabungan yang paling meningkatkan risiko strok, sakit jantung dan kerosakan buah pinggang. Tanpa bacaan, tiada siapa tahu sama ada rawatan berkesan.",
+      actions: [`Ukur BP di klinik atau di rumah dengan alat automatik lengan atas: duduk rehat 5 minit, lengan sejajar jantung, jangan bercakap. (amalan umum)`,
+        "Rekod 2 bacaan pagi dan 2 bacaan malam selama 7 hari, masukkan di borang, dan bawa log itu ke doktor. (amalan umum)",
+        `Sasaran anda: ${bpT} mmHg (CPG 2018). Hipertensi didiagnos jika berterusan ≥ 140/90.`, ...bpAct],
+      ask: ["Apakah sasaran BP saya dan adakah ubat sekarang mencukupi?"],
+      src: ["hyp", "salt", "pyr", "gen"], quick: "Ukur BP rumah 7 hari (pagi & malam) dan rekod" });
+  } else {
+    const s = bp.sys, d = bp.dia;
+    const lvl = (s >= 160 || d >= 100) ? 3 : (s >= 140 || d >= 90) ? 2 : (s >= 130 || d >= (strictBP() ? 80 : 85)) ? 1 : 0;
+    items.push({ id: "bp", lvl, title: `Tekanan darah ${s}/${d} (${fmtDate(bp.date)})`,
+      finding: `Sasaran anda ${bpT} mmHg. ${lvl === 0 ? "Bacaan ini mencapai sasaran." : "Bacaan ini belum mencapai sasaran."}`,
+      why: "BP yang konsisten di bawah sasaran ialah cara paling berkesan mengurangkan risiko strok dan serangan jantung.",
+      actions: [...(s >= 180 || d >= 110 ? ["BP ≥ 180/110: jumpa doktor hari ini; ke kecemasan jika ada sakit dada, sesak nafas, lemah sebelah badan atau penglihatan kabur."] : []), "Satu bacaan tidak cukup: ukur di rumah beberapa hari dan bawa log ke doktor. (amalan umum)", ...bpAct],
+      ask: ["Apakah sasaran BP saya dan adakah ubat perlu diselaraskan?"], src: ["hyp", "salt", "pyr"], quick: lvl ? "Kawal garam ≤ 1 sudu teh dan semak BP berkala" : null });
+  }
+
+  /* 2. Kolesterol / LDL */
+  const ldl = lastVal("ldl");
+  if (ldl) {
+    const T = ldlTarget(), v = ldl.v;
+    const lvl = T ? (v <= T ? 0 : v > 4.1 ? 2 : 1) : (v >= 4.9 ? 3 : v > 4.1 ? 2 : v >= 2.6 ? 1 : 0);
+    const gap = T ? v - T : null, pct = T ? Math.round(gap / v * 100) : null;
+    const tc = lastVal("tc"), hdl = lastVal("hdl");
+    let finding = `LDL ${val("ldl")}${was("ldl") ? ` (sebelum ini ${was("ldl")})` : ""}; kolesterol total ${val("tc")}${was("tc") ? ` (sebelum ini ${was("tc")})` : ""}; HDL ${val("hdl")} (diingini > 1.42); trigliserida ${val("tg")} (baik).`;
+    if (T) finding += gap > 0 ? ` Sasaran LDL anda ${T < 2 ? "< 1.8" : T < 3 ? "≤ 2.6" : "< 3.0"}: masih perlu turun kira-kira ${fmt(gap, 1)} mmol/L (≈ ${pct}%).` : " LDL telah mencapai sasaran anda.";
+    else finding += ` Sasaran LDL bergantung kategori risiko (rendah/sederhana < 3.0, tinggi ≤ 2.6, sangat tinggi < 1.8 mmol/L). Anda belum menetapkan kategori; dengan darah tinggi dan ${v > 4.1 ? "LDL > 4.1 (ditanda 'berisiko' oleh makmal)" : "LDL " + fmt(v, 1)}, minta doktor menilai risiko kardiovaskular anda.`;
+    const acts = ["Kurangkan lemak tepu: santan pekat, gulai berminyak, gorengan, kulit ayam, gajih, mentega/ghee, kuih berminyak. Masak secara kukus, rebus, bakar atau tumis sedikit minyak. (amalan umum)",
+      "Tambah serat larut: oat, kekacang (dal, kacang), buah dan sayur: separuh pinggan sayur dan buah (Suku-Suku-Separuh, KKM).",
+      "Ikan 2 kali seminggu, dibakar/dikukus (kembung, selar, tenggiri) bukan digoreng. (amalan umum)",
+      "Elak lemak trans: marjerin keras, pastri, makanan segera. (amalan umum)",
+      "Bergerak aktif ≥ 150 minit seminggu intensiti sederhana (WHO) membantu menaikkan HDL anda dan menurunkan berat. (amalan umum)"];
+    if (T && pct > 20 || !T && v > 4.1) acts.push("Diet dan senaman biasanya menurunkan LDL kira-kira 10–20% sahaja (amalan umum). Jika sasaran memerlukan penurunan lebih besar, tanya doktor tentang ubat penurun kolesterol; jangan mula atau henti sendiri.");
+    if (p.smoker) acts.push("Berhenti merokok: ia merendahkan HDL dan melipatgandakan risiko jantung. Tanya Klinik Berhenti Merokok KKM / MQuit.");
+    items.push({ id: "ldl", lvl, title: `Kolesterol: LDL ${val("ldl")}`, finding,
+      why: "LDL tinggi mengendapkan lemak dalam salur darah. Bersama darah tinggi, ia mempercepat penyakit jantung dan strok." + (ldl.pv == null ? "" : v < ldl.pv ? ` LDL telah turun daripada ${fv("ldl", ldl.pv)} kepada ${fv("ldl", v)}: arah yang betul, teruskan.` : " LDL tidak turun sejak ujian lepas.") + (lvl > 0 ? " Masih perlu turun lagi." : ""),
+      actions: acts,
+      ask: ["Apakah kategori risiko kardiovaskular saya dan sasaran LDL sebenar saya?", "Perlukah ubat penurun kolesterol selain gaya hidup?", "Bila perlu ulang ujian lipid?"],
+      src: ["lipid", "pyr", "gen"], quick: "Kurangkan gorengan dan santan; tambah oat/kekacang/sayur" });
+  }
+
+  /* 3. Asid urik */
+  const ua = lastVal("ua");
+  if (ua) {
+    const v = ua.v, lim = p.gout ? 360 : 434;
+    const lvl = v > 535 ? 3 : v > 434 ? 2 : (p.gout && v > 360) ? 1 : 0;
+    const diff = ua.pv != null ? v - ua.pv : null;
+    items.push({ id: "ua", lvl, title: `Asid urik ${val("ua")}${diff != null && diff < 0 ? ` (turun ${fmt(-diff, 0)})` : ""}`,
+      finding: `Asid urik ${val("ua")}${was("ua") ? ` (sebelum ini ${was("ua")})` : ""}; julat makmal 202–434. ${v <= lim ? "Kini dalam julat." : "Masih di atas had."} Fungsi buah pinggang baik (eGFR ${val("egfr")}).`,
+      why: "Asid urik tinggi boleh menyebabkan gout dan batu karang, dan sering naik bersama berat berlebihan, darah tinggi dan lemak dalam hati. " + (diff != null && diff < 0 ? ` Ia turun ${fmt(-diff, 0)} sejak ujian lepas; kekalkan corak ini.` : ""),
+      actions: ["Hadkan jeroan (hati, limpa, perut), ikan bilis, kerang, sotong/udang dan daging merah/kambing berlebihan. Ikan kaya omega-3 dikecualikan daripada risiko ini (CPG Gout, KKM).",
+        "Elak minuman bergula tinggi fruktosa (air tin, jus kotak, sirap) dan alkohol, terutama bir (CPG Gout, KKM).",
+        "Turunkan berat secara beransur; elak berlapar atau diet kilat ekstrem kerana boleh menaikkan asid urik. (amalan umum)",
+        "Minum air kosong secukupnya (kira-kira 2 liter sehari kecuali doktor menghadkan). (amalan umum)",
+        "Beritahu doktor jika ambil ubat air (diuretik) untuk darah tinggi kerana ia boleh menaikkan asid urik. (amalan umum)",
+        p.gout ? "Anda ada gout: sasaran rawatan ialah < 360 µmol/L (CPG Gout, KKM)." : "CPG Gout KKM: tiada bukti cukup untuk memberi ubat penurun urat jika tiada gejala; fokus pada gaya hidup dan pantau. Jika sendi tiba-tiba bengkak, merah dan sakit (terutama ibu jari kaki), jumpa doktor. Jika gout berlaku, sasaran rawatan ialah < 360."],
+      ask: ["Adakah ubat darah tinggi saya menjejaskan asid urik?"], src: ["gout", "sugar", "gen"], quick: v > lim ? "Hadkan jeroan, makanan laut, minuman manis dan alkohol" : null });
+  }
+
+  /* 4. Berat badan / BMI */
+  const w = lastVal("weight");
+  if (w) {
+    const h = p.height, wv = w.v, wa = lastVal("waist");
+    if (h) {
+      const bmi = wv / Math.pow(h / 100, 2), tw = 22.9 * Math.pow(h / 100, 2);
+      const lvl = bmi >= 27.5 ? 2 : bmi >= 23 ? 1 : 0;
+      const cat = bmi < 18.5 ? "kurang berat" : bmi < 23 ? "normal" : bmi < 27.5 ? "berlebihan berat" : "obes";
+      items.push({ id: "wt", lvl, title: `Berat ${fmt(wv, 1)} kg · BMI ${fmt(bmi, 1)} (${cat})`,
+        finding: `Mengikut CPG Obesiti KKM (julat Asia): berlebihan berat ≥ 23, obes ≥ 27.5. ${bmi >= 23 ? `Berat sepadan BMI 22.9 pada tinggi ${h} cm ialah ${fmt(tw, 0)} kg, iaitu ${fmt(wv - tw, 1)} kg lebih ringan.` : ""}${wa ? ` Lilitan pinggang ${fmt(wa.v, 0)} cm (berisiko ≥ 90 cm).` : ""}`,
+        why: "Menurunkan berat ialah satu-satunya langkah yang memperbaiki BP, LDL, asid urik dan ALT serentak.",
+        actions: bmi >= 23 ? [`Sasaran awal: turun 5–10% berat (${fmt(wv * 0.05, 1)}–${fmt(wv * 0.1, 1)} kg) dalam 3–6 bulan, kira-kira 0.5 kg seminggu. (amalan umum)`, "Kurangkan kalori melalui pinggan Suku-Suku-Separuh, kurangkan nasi/karbohidrat ringkas dan minuman manis (KKM).", "Ukur lilitan pinggang pada aras pusat setiap bulan dan masukkan di borang."] : ["Kekalkan berat dan aktiviti sedia ada."],
+        ask: ["Adakah saya perlu rujukan dietitian?"], src: ["obes", "pyr", "gen"], quick: bmi >= 23 ? `Sasaran turun ${fmt(wv * 0.05, 1)}–${fmt(wv * 0.1, 1)} kg dalam 3–6 bulan` : null });
+    } else {
+      const ex = [160, 165, 170, 175, 180].map(c => `${c} cm → ${fmt(wv / Math.pow(c / 100, 2), 1)}`).join(" · ");
+      items.push({ id: "wt", lvl: 1, title: `Berat ${fmt(wv, 1)} kg: masukkan tinggi untuk menilai BMI`,
+        finding: `BMI belum dapat dikira. Pada ${fmt(wv, 1)} kg, BMI anda ialah: ${ex}. (Julat Asia CPG KKM: normal 18.5–22.9, berlebihan berat ≥ 23, obes ≥ 27.5.)`,
+        why: "Berat berlebihan memburukkan darah tinggi, kolesterol, asid urik dan enzim hati; ia punca yang sama bagi banyak keputusan anda.",
+        actions: ["Masukkan tinggi anda di Profil (cm).", "Ukur lilitan pinggang pada aras pusat: berisiko jika ≥ 90 cm (lelaki) atau ≥ 80 cm (wanita) (CPG Obesiti, KKM)."],
+        ask: [], src: ["obes"], quick: "Masukkan tinggi & ukur lilitan pinggang" });
+    }
+  }
+
+  /* 5. Hati */
+  const alt = lastVal("alt");
+  if (alt && flagOf(MK.alt, alt.v)) {
+    items.push({ id: "alt", lvl: 1, title: `ALT ${val("alt")} (sedikit tinggi)`,
+      finding: `ALT ${val("alt")}${was("alt") ? ` (sebelum ini ${was("alt")})` : ""}, julat 7–48. AST ${val("ast")}, GGT ${val("ggt")} dan ALP ${val("alp")} ${[flagOf(MK.ast, lastVal("ast") && lastVal("ast").v), flagOf(MK.ggt, lastVal("ggt") && lastVal("ggt").v), flagOf(MK.alp, lastVal("alp") && lastVal("alp").v)].some(Boolean) ? "(ada yang di luar julat)" : "normal"}.${alt.pv != null && alt.v >= alt.pv ? " ALT tidak turun sejak ujian lepas." : ""}`,
+      why: "ALT sedikit tinggi yang berterusan sering berkait dengan lemak dalam hati, lazimnya bersama berat berlebihan, kolesterol dan asid urik tinggi. Ini cadangan berdasarkan corak, bukan diagnosis.",
+      actions: ["Kurangkan gula, minuman manis dan gorengan; elak alkohol sepenuhnya buat sementara. (amalan umum)", "Turun berat dan aktif bergerak: pengurangan 5–10% berat biasanya memperbaiki lemak hati. (amalan umum)", "Semak semua ubat, suplemen dan produk herba dengan doktor atau ahli farmasi. (amalan umum)", "Ulang ujian hati kira-kira 3 bulan selepas perubahan gaya hidup, atau ikut doktor. (amalan umum)"],
+      ask: ["Perlukah ultrasound hati?"], src: ["gen"], quick: "Elak alkohol & minuman manis; semak suplemen/herba" });
+  }
+
+  /* 6. Buah pinggang & air kencing */
+  const eg = lastVal("egfr"), pr = lastVal("uprot");
+  if (eg || pr) {
+    const protNow = pr && pr.v !== "Negatif", protGone = pr && pr.pv && pr.pv !== "Negatif" && pr.v === "Negatif";
+    items.push({ id: "kid", lvl: protNow ? 2 : 0, title: protNow ? "Protein dalam air kencing: perlu semakan" : "Buah pinggang: baik, teruskan pantau",
+      finding: `${eg ? `eGFR ${val("egfr")}${was("egfr") ? ` (sebelum ini ${was("egfr")})` : ""}, kreatinin ${val("creat")}, urea ${val("urea")}.` : ""} ${protGone ? `Protein air kencing yang positif (${pr.pv}) pada ${fmtShort(pr.prec.date)} sudah negatif pada ${fmtShort(pr.rec.date)}; ini mungkin sementara (cth. air kencing pekat atau kurang minum).` : protNow ? `Protein air kencing ${pr.v}.` : "Air kencing bersih."}`,
+      why: "Darah tinggi dan asid urik tinggi boleh menjejaskan buah pinggang secara senyap. Dengan kerosakan lain (cth. protein berterusan) barulah eGFR 60–89 dianggap penyakit buah pinggang (CPG KKM).",
+      actions: ["Ulang ujian kreatinin dan air kencing sekurang-kurangnya setahun sekali kerana darah tinggi. (amalan umum)", "Elak ubat tahan sakit jenis NSAID (ibuprofen, diklofenak, asid mefenamik) berlebihan tanpa nasihat doktor. (amalan umum)", "Minum air secukupnya."],
+      ask: protNow ? ["Perlukah ujian protein air kencing diulang?"] : [], src: ["ckd", "gen"], quick: null });
+  }
+
+  /* 7. Haemoglobin */
+  const hb = lastVal("hb");
+  if (hb && hb.pv != null && (hb.pv - hb.v) >= 1.5) {
+    items.push({ id: "hb", lvl: hb.v < 13 ? 2 : 1, title: `Haemoglobin turun ${fmt(hb.pv - hb.v, 1)} g/dL`,
+      finding: `Haemoglobin ${val("hb")} (sebelum ini ${was("hb")}); sel darah merah ${val("rbc")} (sebelum ini ${was("rbc")}); hematokrit ${val("pcv")}. Masih dalam julat (13.0–18.0), tetapi penurunan sebesar ini dalam beberapa bulan wajar disebut kepada doktor.`,
+      why: (hb.pv >= 15 ? `Keputusan ${fmtShort(hb.prec.date)} berada berhampiran had atas julat, jadi keputusan terkini mungkin lebih menggambarkan keadaan biasa. ` : "") + "Penurunan juga boleh berpunca daripada sebab lain yang doktor perlu singkirkan.",
+      actions: ["Beritahu doktor semasa susulan dan minta ujian diulang. (amalan umum)", "Jumpa doktor lebih awal jika letih luar biasa, pening, jantung berdebar, najis hitam/berdarah atau berat turun tanpa sebab."],
+      ask: ["Adakah penurunan haemoglobin ini perlu disiasat?"], src: ["gen"], quick: null });
+  }
+
+  /* 8. Penanda sampingan */
+  const misc = [];
+  const esr = lastVal("esr"), eos = lastVal("eosP"), plt = lastVal("plt");
+  if (esr && flagOf(MK.esr, esr.v)) misc.push(`ESR ${val("esr")} (sebelum ini ${was("esr")})`);
+  if (eos && flagOf(MK.eosP, eos.v)) misc.push(`eosinofil ${val("eosP")} (sebelum ini ${was("eosP")})`);
+  if (plt && plt.v > 400) misc.push(`platelet ${val("plt")} (sebelum ini ${was("plt")}, had 450)`);
+  if (misc.length) items.push({ id: "misc", lvl: 1, title: "Penanda sampingan sedikit di luar julat", finding: misc.join("; ") + ".",
+    why: "Penanda ini tidak spesifik. Eosinofil sedikit tinggi lazimnya berkait dengan alergi (rinitis, asma, ekzema), ESR dan platelet boleh naik dengan keradangan ringan atau jangkitan baru. Bersendirian dan hanya sedikit, ia jarang bermakna, tetapi corak naik perlu dipantau.",
+    actions: ["Ulang ujian darah penuh dalam kira-kira 3 bulan. (amalan umum)", "Beritahu doktor jika ada alergi, asma, ekzema, ruam gatal, ubat baharu, atau sakit sendi/demam berpanjangan."],
+    ask: ["Perlukah ESR/platelet/eosinofil diulang?"], src: ["gen"], quick: null });
+
+  /* 9. Gula */
+  const glu = lastVal("glu");
+  if (glu) items.push({ id: "glu", lvl: flagOf(MK.glu, glu.v) ? 1 : 0, title: `Gula darah ${val("glu")} baik`,
+    finding: `Glukosa ${val("glu")} (julat 4.1–6.1); laporan tidak menyatakan puasa atau rawak. HbA1c belum diuji.`,
+    why: "Berat berlebihan, darah tinggi dan lipid tinggi meningkatkan risiko diabetes pada masa depan.",
+    actions: ["Minta saringan gula puasa atau HbA1c sekurang-kurangnya setahun sekali. (amalan umum)", "Had gula bebas KKM: kurang daripada kira-kira 7.5 sudu teh (37.5 g) sehari: kurangkan teh/kopi tarik, air tin dan minuman bergula (fact sheet gula KKM)."],
+    ask: ["Perlukah HbA1c ditambah pada ujian akan datang?"], src: ["sugar", "gen"], quick: null });
+
+  if (p.smoker) items.push({ id: "smk", lvl: 2, title: "Merokok", finding: "Anda menandakan merokok.", why: "Merokok bersama darah tinggi dan LDL tinggi melipatgandakan risiko jantung dan strok.", actions: ["Berhenti merokok: dapatkan bantuan di Klinik Berhenti Merokok KKM / MQuit; doktor boleh menawarkan terapi ganti nikotin."], ask: [], src: ["gen"], quick: "Mulakan program berhenti merokok" });
+
+  /* Asas: makan & bergerak */
+  items.push({ id: "base", lvl: 0, title: "Asas harian: makan, bergerak, tidur",
+    finding: "Satu corak hidup yang sama menurunkan BP, LDL, asid urik, ALT dan berat.",
+    why: "Inilah 'ubat' tanpa ubat; ia juga menjadikan ubat (jika ada) lebih berkesan.",
+    actions: ["Pinggan Suku-Suku-Separuh (KKM): ½ sayur dan buah, ¼ nasi/karbohidrat (pilih bijirin penuh, kurangkan nasi putih), ¼ protein (ikan, ayam tanpa kulit, tauhu, tempe, kekacang).", SALT, "Minum air kosong; kurangkan minuman bergula (teh tarik, kopi 3-dalam-1, air tin).",
+      "Bergerak sederhana (jalan pantas, berbasikal) 30 minit × 5 hari = 150 minit seminggu, ditambah latihan kekuatan 2 kali seminggu (WHO; amalan umum). Mulakan perlahan jika sudah lama tidak bersenam.", "Tidur 7–8 jam dan urus tekanan. (amalan umum)"],
+    ask: [], src: ["pyr", "salt", "sugar", "gen"], quick: "Senaman 30 minit × 5 hari dan pinggan Suku-Suku-Separuh" });
+  return items;
+}
+
+const LVN = ["Baik / teruskan", "Perlu perhatian", "Keutamaan tinggi", "Segera"];
+function srcLinks(keys) {
+  return keys.map(k => SRC[k][1] ? `<a href="${SRC[k][1]}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>` : esc(SRC[k][0])).join(" · ");
+}
+function renderAdvice() {
+  const items = adviceItems().map((it, i) => ({ ...it, o: i })).sort((a, b) => b.lvl - a.lvl || a.o - b.o);
+  const quick = items.map(i => i.quick).filter(Boolean).slice(0, 6);
+  const asks = [...new Set(items.flatMap(i => i.ask || []))];
+  const lr = labRec(), wl = lastVal("weight");
+  const used = new Set(items.flatMap(i => i.src));
+  let h = `<p class="disc">Dijana automatik daripada keputusan ${lr ? "darah " + fmtDate(lr.date) : ""}${wl ? `, berat ${fmt(wl.v, 1)} kg` : ""} dan profil anda, merujuk panduan KKM. Ia bantuan membuat keputusan, <b>bukan diagnosis</b>, tidak menggantikan doktor dan tiada cadangan dos ubat.</p>`;
+  if (quick.length) h += `<strong>Tindakan minggu ini</strong><ol class="todo">${quick.map(q => `<li>${esc(q)}</li>`).join("")}</ol>`;
+  h += `<div style="margin-top:10px"><strong>Penjelasan mengikut keutamaan</strong></div>`;
+  items.forEach((it, idx) => {
+    h += `<details class="adv"${(it.lvl >= 2 || idx < 2) ? " open" : ""}><summary><span class="ic l${it.lvl}" aria-hidden="true">${LV[it.lvl].icon}</span><b>${esc(it.title)}</b><span class="tag">${LVN[it.lvl]}</span></summary><div class="advbody">
+      <p><b>Apa data tunjuk:</b> ${it.finding}</p><p><b>Kenapa penting:</b> ${it.why}</p>
+      <p><b>Apa yang boleh dibuat:</b></p><ul>${it.actions.map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+      <p class="src">Sumber: ${srcLinks(it.src)}</p></div></details>`;
+  });
+  h += `<div class="cols"><div><strong>Soalan untuk doktor</strong><ul class="todo">${asks.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>
+    <div><strong>Pelan susulan (cadangan umum)</strong><ul class="todo"><li>Bawa log BP rumah dan keputusan ini ke temu janji.</li><li>Ulang lipid, ALT, asid urik dan kreatinin kira-kira 3 bulan selepas perubahan gaya hidup, atau ikut doktor.</li><li>Ulang ujian air kencing dan saringan HbA1c/gula sekurang-kurangnya setahun sekali.</li></ul></div></div>`;
+  $("#doc").innerHTML = h;
+  $("#refs").innerHTML = Object.entries(SRC).filter(([k, v]) => v[1]).map(([k, v]) => `<li><a href="${v[1]}" target="_blank" rel="noopener">${esc(v[0])}</a></li>`).join("");
+}
+
 /* ---------- Render ---------- */
 function renderAll() {
-  renderSummary(); renderOOR();
+  renderSummary(); renderAdvice(); renderOOR();
   const gf = $("#gridFocus"), go = $("#gridOther"), missing = [];
   gf.innerHTML = ""; go.innerHTML = "";
   METRICS.forEach(m => {
