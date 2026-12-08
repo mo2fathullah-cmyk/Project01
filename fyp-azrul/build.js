@@ -150,11 +150,10 @@ const th = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color
   // ======================= 3. BACKGROUND & PROBLEM STATEMENT =======================
   pres.addSection({ title: "Background & objective" });
   s = content("BACKGROUND", "Background & objective");
-  card(s, MX, 1.45, 9.55, 1.55, TINT, "Background panel");
+  card(s, MX, 1.45, CW, 1.55, TINT, "Background panel");
   await iconDisc(s, MX + 0.25, 1.77, 0.9, "FaLeaf", HEX.dk2, HEX.accent2, "Background");
   s.addText("Sawdust and coconut shell powder (CSP) are natural waste materials that can be used as fillers in epoxy composites. However, their mechanical performance and surface quality during CNC milling depend on material composition and machining conditions.",
-    { x: MX + 1.4, y: 1.52, w: 7.95, h: 1.41, fontSize: 16, color: INK, margin: 0, valign: "middle", isTextBox: true });
-  s.addImage({ path: A("illus-problem.png"), x: 10.45, y: 1.3, w: 2.3, h: 2.13, objectName: "Team illustration" });
+    { x: MX + 1.4, y: 1.52, w: CW - 1.7, h: 1.41, fontSize: 17, color: INK, margin: 0, valign: "middle", isTextBox: true });
   s.addText("PROBLEM STATEMENT", { x: MX, y: 3.2, w: 6, h: 0.45, fontSize: 22, bold: true, color: NAVY, fontFace: THEME.headFontFace, margin: 0, valign: "middle", isTextBox: true });
   const probs = [
     ["01. Mechanical Properties", "Different sawdust and CSP filler compositions may affect the mechanical properties of epoxy composites.", "FaFlask"],
@@ -177,7 +176,7 @@ const th = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color
     ["02. Machining Performance", "To investigate the effects of spindle speed, feed rate and depth of cut on surface roughness and machining-induced damage during CNC milling.", "FaCogs"],
     ["03. Optimisation", "To determine suitable milling parameters for minimising surface roughness and machining-induced damage using the Taguchi method.", "FaSlidersH"],
   ];
-  const ow = 9.55;
+  const ow = CW;
   for (let i = 0; i < objs.length; i++) {
     const [t, d, ic] = objs[i], y = 1.5 + i * 1.8;
     card(s, MX, y, ow, 1.6, i % 2 ? WHITE : TINT, "Objective " + (i + 1), i % 2 ? outlined() : {});
@@ -185,7 +184,6 @@ const th = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color
     s.addText(t, { x: MX + 1.55, y: y + 0.15, w: ow - 1.8, h: 0.45, fontSize: 19, bold: true, color: NAVY, margin: 0, valign: "middle", isTextBox: true });
     s.addText(bullets([d]), { x: MX + 1.55, y: y + 0.62, w: ow - 1.8, h: 0.85, fontSize: 16, color: INK, margin: 0, valign: "top", isTextBox: true });
   }
-  s.addImage({ path: A("illus-objective.png"), x: 10.45, y: 3.95, w: 2.28, h: 2.42, objectName: "Review illustration" });
 
   // ======================= 5. LITERATURE REVIEW =======================
   pres.addSection({ title: "Literature review" });
