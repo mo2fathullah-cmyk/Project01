@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IConGETech 2027 + ICPC 2027 — Joint Call for Papers</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@600;700;800;900&family=Oswald:wght@500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=block" rel="stylesheet">
+<style>
+:root{
+  /* ICPC */
+  --navy:#041244;--navy2:#072787;--blue:#0A3CC8;--blue-l:#1F63F0;--yellow:#FFD21F;--red:#E3262E;--ink:#0b1f5c;--logo-navy:#10235F;
+  /* IConGETech */
+  --g-deep:#031a33;--g-navy:#06294a;--g-teal:#0b4a63;--gold:#E8B53A;--gold-l:#F7D774;--gold-d:#B8861B;--leaf:#46c37b;--cyan:#38d6e8;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1414px;height:2000px;overflow:hidden}
+body{font-family:Poppins,sans-serif;color:#fff;background:var(--g-deep);position:relative}
+
+/* ================= shared top strip ================= */
+.top{position:absolute;inset:0 0 auto 0;height:70px;background:#020c1c;display:flex;align-items:center;justify-content:center;gap:22px;z-index:5;border-bottom:3px solid;border-image:linear-gradient(90deg,var(--gold-d),var(--gold-l) 35%,var(--yellow) 65%,var(--red)) 1}
+.top span{font-family:Oswald;font-weight:600;font-size:22px;letter-spacing:.34em;color:#fff}
+.top i{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.top i.y{background:var(--yellow)}
+.top em{font-style:normal;color:var(--gold-l)}
+.top b{font-weight:600;color:var(--yellow)}
+
+/* ================= IConGETech section ================= */
+.ig{position:absolute;left:0;right:0;top:70px;height:900px;overflow:hidden;
+  background:radial-gradient(80% 60% at 50% 30%,#0c4a6e 0,#073457 45%,#04213f 80%,#031a33 100%)}
+.ig .temple{position:absolute;left:-30px;top:40px;width:500px;height:532px;background:url(assets/art-temple.webp) center/cover;
+  -webkit-mask-image:linear-gradient(90deg,#000 45%,transparent 98%),linear-gradient(180deg,#000 70%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;opacity:.95}
+.ig .green{position:absolute;right:-10px;top:70px;width:300px;height:595px;background:url(assets/art-green.webp) center/cover;
+  -webkit-mask-image:linear-gradient(270deg,#000 50%,transparent 100%),linear-gradient(180deg,#000 72%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;opacity:.95}
+.ig .veil{position:absolute;inset:0;background:radial-gradient(46% 44% at 50% 34%,rgba(4,33,63,.82),rgba(4,33,63,.35) 70%,transparent)}
+.ig .circuit{position:absolute;left:0;top:0;width:1414px;height:900px}
+.ig .stripes{position:absolute;left:-60px;top:-40px;width:260px;height:150px;transform:skewX(-38deg);
+  background:linear-gradient(90deg,#1f8f4e 0 22%,transparent 22% 30%,#8cc63f 30% 48%,transparent 48% 56%,#d9e021 56% 64%,transparent 64%)}
+.ig .arc{position:absolute;right:-180px;top:-260px;width:560px;height:560px;border-radius:50%;border:4px solid rgba(232,181,58,.75);border-left-color:transparent;border-bottom-color:transparent;transform:rotate(-10deg)}
+.ig .arc.a2{right:-210px;top:-300px;width:640px;height:640px;border-width:2px;border-color:rgba(232,181,58,.35);border-left-color:transparent;border-bottom-color:transparent}
+
+.logos{position:absolute;left:50%;top:34px;transform:translateX(-50%);display:flex;align-items:center;gap:26px;background:rgba(255,255,255,.96);border-radius:18px;padding:12px 28px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.logos img{height:66px;width:auto;display:block}
+.logos img.sq{height:66px}
+.logos .sep{width:2px;height:64px;background:#d5dbe4}
+.logos .sup{display:flex;flex-direction:column;align-items:center;gap:4px}
+.logos .sup small{font-family:Montserrat;font-weight:700;font-size:10px;letter-spacing:.14em;color:#5a6a7d;text-transform:uppercase}
+.logos .sup div{display:flex;gap:10px}
+.logos .sup img{height:46px}
+
+.ig-title{position:absolute;left:0;right:0;top:146px;text-align:center;font-family:Montserrat;font-weight:900;font-size:124px;line-height:1;letter-spacing:-.01em;text-shadow:0 6px 24px rgba(0,0,0,.45)}
+.ig-title em{font-style:normal;background:linear-gradient(180deg,#FBE7A1 0,#E8B53A 50%,#B8861B 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ig-sub{position:absolute;left:0;right:0;top:288px;text-align:center;font-family:Montserrat;font-weight:800;font-size:38px;line-height:1.18;letter-spacing:.01em;text-shadow:0 3px 14px rgba(0,0,0,.5)}
+.ribbon{position:absolute;left:50%;top:394px;transform:translateX(-50%);display:flex;align-items:center}
+.ribbon b{display:block;background:linear-gradient(180deg,#FBE7A1,#E8B53A 55%,#C9962A);color:#1b2433;font-family:Montserrat;font-weight:900;font-size:44px;letter-spacing:.02em;padding:12px 52px 10px;border-radius:12px;box-shadow:0 0 0 3px #7a5a12,0 10px 24px rgba(0,0,0,.4)}
+.ribbon::before,.ribbon::after{content:"";width:60px;height:46px;background:linear-gradient(180deg,#C9962A,#8a6514);clip-path:polygon(0 0,100% 0,100% 100%,0 100%,22% 50%);margin-right:-14px;z-index:-1}
+.ribbon::after{clip-path:polygon(0 0,100% 0,78% 50%,100% 100%,0 100%);margin:0 0 0 -14px}
+
+.chips{position:absolute;left:70px;right:70px;top:498px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.chips span{font-family:Montserrat;font-weight:700;font-size:16px;color:#e8f4f2;background:rgba(6,41,74,.72);border:1px solid rgba(70,195,123,.55);border-radius:99px;padding:6px 16px;backdrop-filter:blur(2px)}
+.chips span.lb{background:none;border:none;color:var(--gold-l);letter-spacing:.2em;font-size:15px;padding:6px 4px}
+.chips span.more{border-color:rgba(232,181,58,.7);color:var(--gold-l)}
+
+.ig-row{position:absolute;left:70px;right:70px;top:612px;height:262px;display:grid;grid-template-columns:330px 1fr 290px;gap:20px}
+.gpanel{background:linear-gradient(180deg,rgba(9,52,86,.92),rgba(4,30,56,.94));border:1.5px solid rgba(232,181,58,.55);border-radius:16px;padding:20px 22px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.gpanel h4{font-family:Montserrat;font-weight:900;font-size:19px;letter-spacing:.14em;color:var(--gold-l);margin-bottom:10px}
+.seal{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.seal .medal{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF1B8,#E8B53A 45%,#9c7016 100%);box-shadow:0 0 0 5px rgba(232,181,58,.3),0 6px 16px rgba(0,0,0,.45);display:grid;place-items:center}
+.seal .medal svg{width:50px;height:50px;color:#5b3f06}
+.seal p{font-family:Montserrat;font-weight:800;font-size:19px;line-height:1.3;color:#fff}
+.seal p em{font-style:normal;color:var(--gold-l)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.facts .f small{display:block;font-family:Montserrat;font-weight:700;font-size:13px;letter-spacing:.16em;color:#9fd8c0;text-transform:uppercase}
+.facts .f b{display:block;font-family:Montserrat;font-weight:900;font-size:30px;line-height:1.05;color:#fff;margin-top:4px}
+.facts .f b em{font-style:normal;color:var(--gold-l)}
+.facts .f span{display:block;font-size:14px;color:#cfe3ea;margin-top:3px;line-height:1.35}
+.gqr{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:16px 18px 14px}
+.gqr .qrbox{background:#fff;border-radius:12px;padding:10px;width:150px;height:150px}
+.gqr .qrbox img{width:100%;height:100%;display:block}
+.gqr .btn{background:linear-gradient(180deg,#f0453f,#c8201b);color:#fff;font-family:Montserrat;font-weight:900;font-size:19px;letter-spacing:.04em;border-radius:99px;padding:7px 24px;box-shadow:0 0 0 2px #fff3,0 6px 14px rgba(0,0,0,.35)}
+.gqr .url{font-family:Montserrat;font-weight:700;font-size:15.5px;color:#fff;text-align:center;line-height:1.3}
+.gqr .url span{display:block;color:#9fd8c0;font-weight:600;font-size:13.5px}
+
+/* ================= shared band ================= */
+.mid{position:absolute;left:0;right:0;top:948px;height:168px;z-index:4}
+.mid .slab{position:absolute;inset:0;background:#fff;clip-path:polygon(0 14%,100% 0,100% 86%,0 100%);box-shadow:0 0 0 1px #fff}
+.mid .edge-t{position:absolute;left:0;right:0;top:0;height:28px;background:linear-gradient(90deg,var(--gold-d),var(--gold-l) 45%,var(--gold));clip-path:polygon(0 85%,100% 0,100% 15%,0 100%)}
+.mid .edge-b{position:absolute;left:0;right:0;bottom:0;height:28px;background:linear-gradient(90deg,var(--yellow),var(--yellow) 55%,var(--red));clip-path:polygon(0 85%,100% 0,100% 15%,0 100%)}
+.mid .in{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:24px;color:var(--ink);padding-top:2px}
+.par{display:flex;flex-direction:column;align-items:center;gap:6px}
+.par span{font-family:Oswald;font-weight:700;font-size:15px;letter-spacing:.26em;color:#fff;background:var(--ink);padding:5px 14px 4px 18px;border-radius:4px}
+.par div{display:flex;align-items:center;gap:8px;font-family:Montserrat;font-weight:900;font-size:19px;color:var(--ink)}
+.par div i{font-style:normal;color:var(--red);font-size:22px}
+.mid .date{font-family:Anton;font-size:74px;line-height:1;letter-spacing:-.005em}
+.mid .bar{width:4px;height:72px;background:var(--ink)}
+.flag{width:62px;height:42px;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;flex:none;box-shadow:0 0 0 2px var(--ink)}
+.flag b{flex:1;background:#A51931}.flag b:nth-child(2),.flag b:nth-child(4){background:#fff}.flag b:nth-child(3){flex:2;background:#2D2A4A}
+.mid .where div{font-family:Anton;font-size:42px;line-height:1}
+.mid .where small{display:block;font-family:Oswald;font-weight:700;font-size:18px;letter-spacing:.2em;margin-top:6px}
+
+/* ================= ICPC section ================= */
+.ic{position:absolute;left:0;right:0;top:1090px;height:840px;overflow:hidden;background:radial-gradient(110% 90% at 92% 10%,#1F63F0 0,#0A3CC8 38%,#072787 70%,#041244 100%)}
+.ic::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(120deg,transparent 40%,#000 75%);mask-image:linear-gradient(120deg,transparent 40%,#000 75%)}
+.ic .giant{position:absolute;right:-30px;top:40px;font-family:Anton;font-size:520px;line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.08)}
+.ic .pin{position:absolute;right:0;top:120px;width:560px;height:3px;background:rgba(255,255,255,.18);transform:rotate(-28deg);transform-origin:right}
+.ic .pin.p2{top:190px;width:380px;background:rgba(227,38,46,.55);height:2px}
+.plate{position:absolute;left:72px;top:58px;height:90px;display:flex;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:10px 24px 10px 18px;box-shadow:8px 8px 0 rgba(4,18,68,.35)}
+.plate img{height:66px;width:auto}
+.plate i{width:2px;height:56px;background:#c4c9d6}
+.plate b{display:block;font-family:Anton;font-weight:400;font-size:31px;line-height:1;color:var(--logo-navy)}
+.plate span{display:block;font-family:Oswald;font-weight:600;font-size:15px;letter-spacing:.2em;color:var(--logo-navy);margin-top:6px}
+.cfp{position:absolute;right:70px;top:64px;background:var(--yellow);color:var(--ink);font-family:Anton;font-size:44px;line-height:1;padding:12px 28px 10px;transform:skewX(-10deg);box-shadow:8px 8px 0 var(--red)}
+.cfp span{display:inline-block;transform:skewX(10deg)}
+.first{position:absolute;left:72px;top:184px;width:70px;height:52px;background:var(--yellow);color:var(--ink);transform:skewX(-10deg);display:grid;place-items:center;font-family:Anton;font-size:37px;box-shadow:5px 5px 0 var(--red)}
+.first span{transform:skewX(10deg);display:block}
+.first sup{font-size:.5em;vertical-align:top;position:relative;top:-6px}
+.intl{position:absolute;left:162px;top:191px;font-family:Oswald;font-size:29px;font-weight:600;letter-spacing:.3em;display:flex;align-items:center;gap:24px}
+.intl::after{content:"";width:120px;height:4px;background:var(--yellow)}
+.name{position:absolute;left:66px;top:256px;font-family:Anton;font-size:250px;line-height:.86;color:var(--yellow);filter:drop-shadow(12px 12px 0 rgba(4,18,68,.55))}
+.year{position:absolute;left:520px;top:344px;background:#fff;color:var(--ink);font-family:Anton;font-size:104px;line-height:1;padding:8px 24px 4px;transform:skewX(-8deg);box-shadow:12px 12px 0 var(--yellow)}
+.year span{display:inline-block;transform:skewX(8deg)}
+.field{position:absolute;left:70px;top:484px;font-family:Anton;font-size:40px;line-height:1}
+.field em{font-style:normal;color:var(--yellow)}
+.theme{position:absolute;left:72px;top:534px;border-left:6px solid var(--yellow);padding:2px 0 4px 20px}
+.theme small{display:block;font-family:Oswald;font-weight:600;font-size:16px;letter-spacing:.32em;color:var(--yellow)}
+.theme p{font-style:italic;font-weight:600;font-size:28px;line-height:1.2;margin-top:4px}
+.ic .art{position:absolute;right:56px;top:150px;width:470px;height:395px}
+.ic .hosted{position:absolute;right:76px;top:520px;background:#fff;color:var(--ink);font-family:Oswald;font-weight:700;font-size:18px;letter-spacing:.3em;padding:8px 18px;border-radius:4px}
+.ic .hosted em{font-style:normal;color:#c79a00}
+
+.ic-row{position:absolute;left:72px;right:72px;top:612px;height:200px;display:grid;grid-template-columns:420px 1fr 400px;gap:20px}
+.pub{position:relative;background:radial-gradient(120% 120% at 100% 0,#1F63F0,#0A3CC8 45%,#072787);border:2px solid rgba(255,255,255,.35);border-radius:16px;padding:16px 20px;overflow:hidden;box-shadow:0 10px 28px rgba(4,18,68,.35)}
+.pub small,.card small{font-family:Oswald;font-weight:600;font-size:16px;letter-spacing:.3em;color:#cfe0ff}
+.pub .pi{border-top:1px solid rgba(255,255,255,.22);margin-top:8px;padding-top:7px}
+.pub .t{font-family:Anton;font-size:28px;line-height:1.05;color:var(--yellow)}
+.pub .idx{display:flex;align-items:center;gap:5px;margin-top:5px;font-size:12px;color:#cfe0ff;white-space:nowrap}
+.pub .idx span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:2px 8px;color:#fff;font-weight:600}
+.pub .row{display:flex;align-items:center;gap:14px}
+.pub .isbn{display:inline-block;background:#fff;color:var(--ink);font-family:Anton;font-size:20px;padding:1px 12px;transform:skewX(-10deg);box-shadow:4px 4px 0 var(--yellow)}
+.pub .isbn span{display:inline-block;transform:skewX(10deg)}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:16px 22px;box-shadow:0 10px 28px rgba(4,18,68,.35);border-left:8px solid var(--red);display:flex;flex-direction:column;justify-content:space-between}
+.card small{color:var(--blue)}
+.card .dl b{display:block;font-family:Anton;font-size:46px;line-height:1;color:var(--blue);margin-top:4px}
+.card .dl span{display:block;font-size:14px;color:#44506e;margin-top:2px}
+.card .fee{border-top:2px dashed #d6def0;padding-top:10px;display:flex;align-items:baseline;gap:10px}
+.card .fee b{font-family:Anton;font-size:40px;line-height:1;color:var(--ink)}
+.card .fee b span{font-size:.62em}
+.card .fee em{font-style:normal;font-size:13px;color:#44506e;line-height:1.25}
+.iqr{background:#fff;color:var(--ink);border:4px solid var(--navy2);border-radius:16px;padding:14px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 10px 28px rgba(4,18,68,.35)}
+.iqr img{width:146px;height:146px;flex:none}
+.iqr b{display:block;font-family:Anton;font-size:30px;line-height:1.02;color:var(--blue)}
+.iqr .u{display:block;font-weight:700;font-size:13.5px;margin-top:10px;color:var(--ink);line-height:1.3}
+.iqr .u span{display:block;font-weight:500;font-size:13px;color:#44506e}
+
+/* ================= footer ================= */
+.foot{position:absolute;left:0;right:0;bottom:0;height:70px;background:#020c1c;display:flex;align-items:center;justify-content:center;gap:20px;border-top:3px solid;border-image:linear-gradient(90deg,var(--gold-d),var(--gold-l) 35%,var(--yellow) 65%,var(--red)) 1}
+.foot span{font-family:Oswald;font-weight:600;font-size:21px;letter-spacing:.26em}
+.foot em{font-style:normal;color:var(--gold-l)}
+.foot b{font-weight:600;color:var(--yellow)}
+.foot i{width:8px;height:8px;border-radius:50%;background:#fff6}
+</style>
+</head>
+<body>
+
+<div class="top"><i></i><span>TWO INTERNATIONAL CONFERENCES</span><i class="y"></i><span><em>SAME DATES</em> · <b>SAME VENUE</b></span><i></i><span>CALL FOR PAPERS</span><i class="y"></i></div>
+
+<!-- ============ IConGETech ============ -->
+<section class="ig">
+  <div class="temple"></div>
+  <div class="green"></div>
+  <div class="veil"></div>
+  <svg class="circuit" viewBox="0 0 1414 900" aria-hidden="true" fill="none">
+    <g stroke="rgba(56,214,232,.28)" stroke-width="2">
+      <path d="M470 120h60l30 30h110"/><path d="M944 120h-60l-30 30H744"/>
+      <path d="M520 560v-40l40-40h70"/><path d="M894 560v-40l-40-40h-70"/>
+      <path d="M707 900V840l-30-30v-40"/><path d="M640 900v-50l-40-40"/><path d="M774 900v-50l40-40"/>
+    </g>
+    <g fill="rgba(56,214,232,.55)"><circle cx="670" cy="150" r="4"/><circle cx="744" cy="150" r="4"/><circle cx="630" cy="480" r="4"/><circle cx="784" cy="480" r="4"/><circle cx="677" cy="770" r="4"/><circle cx="600" cy="810" r="4"/><circle cx="814" cy="810" r="4"/></g>
+    <g fill="rgba(232,181,58,.8)"><circle cx="1180" cy="560" r="3"/><circle cx="240" cy="590" r="3"/><circle cx="1300" cy="150" r="3"/></g>
+  </svg>
+  <div class="stripes"></div>
+  <div class="arc"></div><div class="arc a2"></div>
+
+  <div class="logos">
+    <img src="assets/unimap.png" alt="UniMAP">
+    <img src="assets/cegeogtech.png" alt="CEGeoGTech">
+    <img src="assets/wiipa.png" alt="WIIPA">
+    <img class="sq" src="assets/nrct.png" alt="NRCT">
+    <i class="sep"></i>
+    <div class="sup"><small>Supporting partners</small><div><img src="assets/tuiasi.png" alt="TUIASI"><img src="assets/atip.png" alt="ATIP"></div></div>
+  </div>
+
+  <h1 class="ig-title">IConGETech <em>2027</em></h1>
+  <div class="ig-sub">INTERNATIONAL CONFERENCE ON<br>GREEN ENGINEERING &amp; TECHNOLOGY</div>
+  <div class="ribbon"><b>CALL FOR PAPERS</b></div>
+
+  <div class="chips">
+    <span class="lb">TOPICS</span>
+    <span>Green Engineering &amp; Technology</span><span>Sustainable Energy &amp; Materials</span><span>Geopolymer &amp; Green Construction</span>
+    <span>Renewable Energy &amp; Solar</span><span>Waste Management &amp; Circular Economy</span><span>Smart Grid &amp; Energy Efficiency</span><span class="more">+ 5 more</span>
+  </div>
+
+  <div class="ig-row">
+    <div class="gpanel seal">
+      <div class="medal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-3.5 6 .9-4.2L6 15.5M12 15l3.5 6-.9-4.2 3.4-1.3"/><circle cx="12" cy="9" r="6"/><path d="M9.5 9l1.8 1.8L14.8 7.3"/></svg></div>
+      <p>All accepted papers will be published in <em>SCOPUS indexed</em> proceedings / journals</p>
+    </div>
+    <div class="gpanel">
+      <h4>KEY DATES &amp; FEES</h4>
+      <div class="facts">
+        <div class="f"><small>Paper submission (extended)</small><b><em>15 JAN</em> 2027</b><span>Acceptance within two weeks</span></div>
+        <div class="f"><small>Camera-ready &amp; registration</small><b>30 JAN 2027</b><span>Final payment: 30 Jan 2027</span></div>
+        <div class="f"><small>Local / UniMAP</small><b>RM <em>1,000</em></b><span>Online / physical</span></div>
+        <div class="f"><small>International</small><b>USD <em>300</em></b><span>Online / physical</span></div>
+      </div>
+    </div>
+    <div class="gpanel gqr">
+      <div class="qrbox"><img src="assets/qr-icongetech.svg" alt="QR code: IConGETech submission and registration"></div>
+      <div class="btn">SUBMIT NOW</div>
+      <div class="url">icongetech.netlify.app<span>icongetech@unimap.edu.my</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ shared band ============ -->
+<div class="mid">
+  <div class="slab"></div><div class="edge-t"></div><div class="edge-b"></div>
+  <div class="in">
+    <div class="par"><span>RUNNING IN PARALLEL</span><div>IConGETech <i>+</i> ICPC</div></div>
+    <i class="bar"></i>
+    <div class="date">4–5 FEBRUARY 2027</div>
+    <i class="bar"></i>
+    <div class="flag"><b></b><b></b><b></b><b></b><b></b></div>
+    <div class="where"><div>BITEC, BANG NA</div><small>BANGKOK, THAILAND</small></div>
+  </div>
+</div>
+
+<!-- ============ ICPC ============ -->
+<section class="ic">
+  <div class="giant">2027</div>
+  <div class="pin"></div><div class="pin p2"></div>
+  <div class="plate"><img src="assets/logo-unimap.png" alt="UniMAP"><i></i><div><b>PUSAT KAUNSELING</b><span>UNIVERSITI MALAYSIA PERLIS</span></div></div>
+  <div class="cfp"><span>CALL FOR PAPERS</span></div>
+
+  <div class="first"><span>1<sup>ST</sup></span></div>
+  <div class="intl">INTERNATIONAL CONFERENCE ON</div>
+  <div class="name">ICPC</div>
+  <div class="year"><span>2027</span></div>
+  <div class="field">PSYCHOLOGY <em>&amp;</em> COUNSELLING</div>
+  <div class="theme"><small>THEME</small><p>Psychology &amp; Counselling in a Changing World</p></div>
+
+  <svg class="art" viewBox="0 0 560 470" aria-hidden="true">
+    <g fill="rgba(4,18,68,.45)">
+      <path d="M40 470V360l14-30 14 30v-40l8-60 8 60v40l12-20 12 20v110z"/>
+      <path d="M150 470V330h20v-24h16v24h20v140z"/>
+      <path d="M470 470V300l10-8v-30h8v30l10 8v170z"/>
+      <path d="M520 470V360h40v110z"/>
+    </g>
+    <path d="M230 470c0-40 6-68-14-92-14-16-34-20-40-34-4-10 8-14 4-24-4-8-16-6-16-16 0-12 18-22 18-40 0-70 54-136 140-136 84 0 140 62 140 136 0 56-26 96-44 118-12 16-14 40-10 88" fill="none" stroke="#FFD21F" stroke-width="5" stroke-linecap="round"/>
+    <g stroke="#FFD21F" stroke-width="2.4" opacity=".9">
+      <line x1="260" y1="150" x2="330" y2="122"/><line x1="330" y1="122" x2="392" y2="150"/><line x1="392" y1="150" x2="420" y2="214"/>
+      <line x1="420" y1="214" x2="372" y2="262"/><line x1="372" y1="262" x2="300" y2="246"/><line x1="300" y1="246" x2="260" y2="150"/>
+      <line x1="260" y1="150" x2="392" y2="150"/><line x1="330" y1="122" x2="372" y2="262"/><line x1="300" y1="246" x2="392" y2="150"/><line x1="330" y1="122" x2="300" y2="246"/><line x1="420" y1="214" x2="330" y2="122"/>
+    </g>
+    <g fill="#FFD21F"><circle cx="260" cy="150" r="11"/><circle cx="330" cy="122" r="12"/><circle cx="392" cy="150" r="10"/><circle cx="420" cy="214" r="11"/><circle cx="372" cy="262" r="11"/><circle cx="300" cy="246" r="10"/></g>
+    <circle cx="262" cy="176" r="20" fill="none" stroke="#fff" stroke-width="3"/><circle cx="262" cy="176" r="6" fill="#fff"/>
+    <circle cx="348" cy="196" r="6" fill="#fff"/>
+  </svg>
+  <div class="hosted">DOUBLE-BLIND <em>PEER REVIEW</em></div>
+
+  <div class="ic-row">
+    <div class="pub">
+      <small>PUBLICATION</small>
+      <div class="pi"><div class="t">PEER-REVIEWED JOURNAL</div><div class="idx">Indexed in <span>Google Scholar</span><span>Crossref</span><span>RePEc</span></div></div>
+      <div class="pi row"><div class="t">BOOK CHAPTER</div><div class="isbn"><span>WITH ISBN</span></div></div>
+    </div>
+    <div class="card">
+      <div class="dl"><small>FULL PAPER DEADLINE</small><b>15 JAN 2027</b><span>Notification within 2 weeks · oral presentation</span></div>
+      <div class="fee"><b>RM550 <span>/ USD135</span></b><em>Registration fee<br>one fixed fee for all</em></div>
+    </div>
+    <div class="iqr">
+      <img src="assets/qr-icpc.svg" alt="QR code: ICPC full paper submission">
+      <div><b>SUBMIT YOUR<br>FULL PAPER</b><span class="u">icpcconference.netlify.app<span>icareconf@unimap.edu.my</span></span></div>
+    </div>
+  </div>
+</section>
+
+<div class="foot"><span><em>SCAN THE QR</em> FOR EACH CONFERENCE</span><i></i><span>ORGANISED BY <b>UNIVERSITI MALAYSIA PERLIS</b></span></div>
+
+</body>
+</html>
