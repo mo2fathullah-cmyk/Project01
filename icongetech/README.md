@@ -58,6 +58,7 @@ Links and dates you may need to change are in the `EDIT HERE` block at the top o
   photo, name, affiliation, country, talk title, and a "Read abstract" toggle (`<details>`). Photos are in `img/speakers/` (ks1–ks3, is1–is3, 400x500 WebP).
 - Keynote 2 name shown as "Prof. Dr. Abdellah El-Hadj" (the Word file repeats "Abdellah"; the user confirmed the fix).
 - Invited speaker 3 photo was supplied separately by the user and cropped to a portrait.
+- Each speaker photo has a flag pill at top-right (flag + country name of the institution). Flags are inline SVG symbols (`#flag-ro`, `#flag-dz`, `#flag-my`, `#flag-th`, `#flag-id`), not emoji, so they render on Windows too.
 - Overview tab unchanged (speakers in the Speakers tab only, as the user chose).
 - Floating SUBMIT NOW button at bottom-left on every tab (the Netlify badge covers bottom-right).
 - Netlify zip: `icongetech-netlify.zip` (folder `icongetech-site/index.html`).
