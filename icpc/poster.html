@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ICPC 2027 — Call for Papers Poster</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=block" rel="stylesheet">
+<style>
+:root{--navy:#041244;--navy2:#072787;--blue:#0A3CC8;--blue-l:#1F63F0;--yellow:#FFD21F;--red:#E3262E;--ink:#0b1f5c;--logo-navy:#10235F;--pale:#eef2fb}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1414px;height:2000px;overflow:hidden}
+body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:relative}
+.anton{font-family:Anton,sans-serif;font-weight:400}
+.osw{font-family:Oswald,sans-serif}
+
+/* ---------- top hero ---------- */
+.hero{position:absolute;inset:0 0 auto 0;height:930px;background:radial-gradient(120% 90% at 92% 8%,#1F63F0 0,#0A3CC8 38%,#072787 70%,#041244 100%);overflow:hidden;clip-path:polygon(0 0,100% 0,100% 100%,0 98%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.4px);background-size:22px 22px;mask-image:linear-gradient(120deg,transparent 40%,#000 75%);-webkit-mask-image:linear-gradient(120deg,transparent 40%,#000 75%)}
+.topline{position:absolute;top:0;left:0;right:0;height:14px;background:linear-gradient(90deg,var(--yellow) 0 62%,transparent 62% 64.5%,var(--yellow) 64.5% 66%,transparent 66% 66.6%,var(--yellow) 66.6%)}
+.giant{position:absolute;right:-40px;top:120px;font-size:700px;line-height:.8;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.08);letter-spacing:-.02em}
+.pin{position:absolute;right:0;top:180px;width:620px;height:3px;background:rgba(255,255,255,.18);transform:rotate(-28deg);transform-origin:right}
+.pin.p2{top:260px;width:420px;background:rgba(227,38,46,.55);height:2px}
+
+.plate{position:absolute;left:72px;top:48px;height:96px;display:flex;align-items:center;gap:22px;background:#fff;border-radius:18px;padding:12px 26px 12px 20px;box-shadow:8px 8px 0 rgba(4,18,68,.35)}
+.plate img{height:70px;width:auto}
+.plate i{width:2px;height:60px;background:#c4c9d6}
+.plate b{display:block;font-family:Anton;font-weight:400;font-size:33px;line-height:1;color:var(--logo-navy);letter-spacing:.01em}
+.plate span{display:block;font-family:Oswald;font-weight:600;font-size:16px;letter-spacing:.2em;color:var(--logo-navy);margin-top:6px}
+
+.cfp{position:absolute;right:68px;top:44px;background:var(--yellow);color:var(--ink);font-size:48px;line-height:1;padding:12px 30px 10px;transform:skewX(-10deg);box-shadow:8px 8px 0 var(--red)}
+.cfp span{display:inline-block;transform:skewX(10deg)}
+.dl{position:absolute;right:72px;top:124px;font-size:21px;letter-spacing:.24em;color:#cfe0ff;font-weight:600}
+.dl em{font-style:normal;color:var(--yellow)}
+
+.first{position:absolute;left:70px;top:168px;width:74px;height:56px;background:var(--yellow);color:var(--ink);transform:skewX(-10deg);display:grid;place-items:center;font-size:40px;box-shadow:5px 5px 0 var(--red)}
+.first span{transform:skewX(10deg);display:block}
+.first sup{font-size:.5em;vertical-align:top;position:relative;top:-6px}
+.intl{position:absolute;left:164px;top:176px;font-size:31px;font-weight:600;letter-spacing:.32em;color:#fff;display:flex;align-items:center;gap:26px}
+.intl::after{content:"";width:130px;height:4px;background:var(--yellow)}
+
+.name{position:absolute;left:66px;top:250px;font-size:278px;line-height:.86;color:var(--yellow);letter-spacing:-.005em;filter:drop-shadow(12px 12px 0 rgba(4,18,68,.55))}
+.year{position:absolute;left:560px;top:344px;background:#fff;color:var(--ink);font-size:118px;line-height:1;padding:8px 26px 4px;transform:skewX(-8deg);box-shadow:12px 12px 0 var(--yellow)}
+.year span{display:inline-block;transform:skewX(8deg)}
+.field{position:absolute;left:70px;top:506px;font-size:40px;line-height:1;letter-spacing:.005em}
+.field em{font-style:normal;color:var(--yellow)}
+.theme{position:absolute;left:72px;top:554px;border-left:6px solid var(--yellow);padding:4px 0 6px 22px}
+.theme small{display:block;font-family:Oswald;font-weight:600;font-size:17px;letter-spacing:.32em;color:var(--yellow)}
+.theme p{font-style:italic;font-weight:600;font-size:31px;line-height:1.25;margin-top:6px}
+.underline{position:absolute;left:72px;top:614px;width:1290px;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5) 30%,rgba(255,255,255,.5))}
+
+.art{position:absolute;right:40px;top:170px;width:560px;height:470px}
+.hosted{position:absolute;left:866px;top:492px;background:#fff;color:var(--ink);font-family:Oswald;font-weight:700;font-size:19px;letter-spacing:.3em;padding:9px 46px 9px 18px;border-radius:4px}
+.hosted em{font-style:normal;color:#c79a00}
+.badge{position:absolute;left:1146px;top:436px;width:204px;height:204px;z-index:3;filter:drop-shadow(0 8px 14px rgba(4,18,68,.4))}
+
+.band{position:absolute;left:70px;right:72px;top:628px;height:104px;background:var(--yellow);clip-path:polygon(2.6% 0,100% 0,97.4% 100%,0 100%);display:flex;align-items:center;padding:0 0 0 54px;color:var(--ink)}
+.band .date{font-size:78px;line-height:1;letter-spacing:-.005em}
+.band i{width:4px;height:66px;background:var(--ink);margin:0 34px 0 40px}
+.flag{width:58px;height:38px;border-radius:5px;overflow:hidden;display:flex;flex-direction:column;flex:none;box-shadow:0 0 0 2px var(--ink)}
+.flag b{flex:1;background:#A51931}.flag b:nth-child(2),.flag b:nth-child(4){background:#fff}.flag b:nth-child(3){flex:2;background:#2D2A4A}
+.band .where{margin-left:14px}
+.band .where div{font-size:44px;line-height:1}
+.band .where small{display:block;font-family:Oswald;font-weight:700;font-size:19px;letter-spacing:.26em;margin-top:6px}
+.bandline{position:absolute;left:58px;top:740px;width:1240px;height:4px;background:rgba(255,255,255,.75)}
+
+.stats{position:absolute;left:72px;right:72px;top:754px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.stat{height:84px;border:2px solid rgba(255,255,255,.35);border-radius:10px;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;gap:20px}
+.stat svg{width:48px;height:48px;color:var(--yellow);flex:none}
+.stat b{display:block;font-family:Anton;font-weight:400;font-size:37px;line-height:1;color:var(--yellow)}
+.stat span{display:block;font-family:Oswald;font-weight:600;font-size:17px;letter-spacing:.2em;margin-top:5px}
+
+/* ---------- lower cards ---------- */
+.grid{position:absolute;left:72px;right:72px;top:854px;height:1008px;display:grid;grid-template-columns:618px 618px;column-gap:34px}
+.grid::before{content:"";position:absolute;inset:0 -72px -200px;background-image:linear-gradient(rgba(10,60,200,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(10,60,200,.05) 1px,transparent 1px);background-size:28px 28px;z-index:-1}
+.col{display:flex;flex-direction:column;justify-content:space-between}
+.card{position:relative;background:#fff;border-radius:16px;box-shadow:0 10px 28px rgba(4,18,68,.12);border-left:6px solid var(--blue);padding:20px 28px 20px 28px;color:var(--ink);overflow:hidden}
+.card .wm{position:absolute;right:-4px;top:-8px;font-family:Anton;font-size:112px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(10,60,200,.08)}
+.hd{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.ic{width:48px;height:48px;border-radius:12px;background:var(--yellow);display:grid;place-items:center;flex:none}
+.ic svg{width:26px;height:26px;color:var(--ink)}
+.hd h3{font-family:Anton;font-weight:400;font-size:35px;line-height:1;color:var(--blue)}
+.about p{font-size:19.5px;line-height:1.48;color:#2b3a63}
+.about strong{color:var(--blue);font-weight:700}
+.scope ul{list-style:none}
+.scope li{font-size:19px;line-height:1.6;font-weight:500;padding-left:26px;position:relative;color:#1b2a55}
+.scope li::before{content:"";position:absolute;left:3px;top:11px;width:11px;height:11px;background:#f5b800;transform:rotate(45deg)}
+.chips{display:flex;flex-wrap:wrap;gap:10px 8px}
+.chips span{font-family:Oswald;font-weight:600;font-size:18px;letter-spacing:.06em;color:var(--blue);background:#eef3ff;border:2px solid #d6e1fb;border-radius:8px;padding:4px 10px}
+
+.dates .row{display:grid;grid-template-columns:110px 22px 1fr;column-gap:14px;align-items:center;margin-bottom:10px}
+.dates .when{text-align:right;font-family:Anton;font-size:31px;line-height:1;color:var(--blue)}
+.dates .when small{display:block;font-family:Oswald;font-weight:600;font-size:13px;letter-spacing:.2em;color:#55627a;margin-top:2px}
+.dates .dot{width:20px;height:20px;border-radius:50%;border:4px solid var(--blue);background:#fff;position:relative}
+.dates .row:first-of-type .dot{border-color:var(--yellow);box-shadow:0 0 0 3px var(--blue);background:var(--blue)}
+.dates .row+.row .dot::before{content:"";position:absolute;left:4px;bottom:22px;width:4px;height:40px;background:#c9d6f6}
+.dates .what{font-size:20px;font-weight:600;line-height:1.3}
+.dates .what small{display:block;font-weight:400;font-size:17px;color:#55627a}
+.dates .hl{background:linear-gradient(90deg,var(--navy2),var(--blue));color:#fff;border-radius:8px;padding:8px 16px;font-weight:700}
+.dates .hl em{font-style:normal;color:var(--yellow)}
+
+.guide ul{list-style:none;margin-bottom:12px}
+.guide li{font-size:18.6px;line-height:1.58;padding-left:30px;position:relative;color:#2b3a63}
+.guide li::before{content:"";position:absolute;left:4px;top:10px;width:13px;height:7px;border-left:3px solid #e0a800;border-bottom:3px solid #e0a800;transform:rotate(-45deg)}
+.guide strong{color:var(--blue);font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tiles div{background:#eef3ff;border-radius:10px;border-bottom:5px solid var(--yellow);padding:10px 8px 9px;text-align:center;font-family:Oswald;font-weight:600;font-size:16px;letter-spacing:.14em;line-height:1.25;color:var(--blue)}
+.tiles svg{display:block;width:26px;height:26px;margin:0 auto 5px;color:var(--blue)}
+
+.duo{display:grid;grid-template-columns:384px 1fr;gap:20px}
+.duo>div:first-child{display:flex;flex-direction:column}.duo .pub{flex:1}
+.pub{position:relative;background:radial-gradient(120% 120% at 100% 0,#1F63F0,#0A3CC8 45%,#072787);border-radius:16px;padding:22px 22px 20px;color:#fff;overflow:hidden;box-shadow:0 10px 28px rgba(4,18,68,.2)}
+.pub small{font-family:Oswald;font-weight:600;font-size:18px;letter-spacing:.3em;color:#cfe0ff}
+.pub .t{font-family:Anton;font-size:56px;line-height:1.05;color:var(--yellow);margin-top:4px;white-space:nowrap}
+.pub .isbn{display:inline-block;background:#fff;color:var(--ink);font-family:Anton;font-size:28px;padding:1px 14px;transform:skewX(-10deg);box-shadow:5px 5px 0 var(--yellow);margin:4px 0 12px}
+.pub .isbn span{display:inline-block;transform:skewX(10deg)}
+.pub p{font-size:15.5px;line-height:1.45;color:#dbe6ff;max-width:310px}
+.pub p b{color:#fff}
+.pub svg.doc{position:absolute;right:-10px;bottom:-14px;width:120px;height:120px;color:rgba(255,255,255,.12)}
+.fee{margin-top:14px;background:linear-gradient(100deg,#FFD21F,#f5bd00);border-radius:16px;padding:16px 20px 14px;color:var(--ink);box-shadow:0 10px 24px rgba(160,120,0,.25)}
+.fee small{font-family:Oswald;font-weight:700;font-size:16px;letter-spacing:.3em}
+.fee .amt{font-family:Anton;font-size:44px;line-height:1.05;margin-top:2px}
+.fee .amt span{font-size:31px}
+.fee p{font-size:14.2px;font-weight:600}
+.qr{background:#fff;border:4px solid var(--navy2);border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 14px;text-align:center;color:var(--ink)}
+.qr img{width:182px;height:182px;display:block;margin-bottom:16px}
+.qr b{font-family:Anton;font-weight:400;font-size:29px;line-height:1.08;color:var(--blue)}
+.qr span{display:block;font-family:Oswald;font-weight:600;font-size:15px;letter-spacing:.2em;color:#55627a;margin-top:6px}
+
+/* ---------- footer ---------- */
+.foot{position:absolute;left:0;right:0;bottom:0;height:116px;background:var(--navy);border-top:6px solid var(--yellow);display:flex;align-items:center;justify-content:space-between;padding:0 72px}
+.foot::before{content:"";position:absolute;left:0;right:0;top:-6px;height:2px;background:var(--red)}
+.mail{display:flex;align-items:center;gap:22px}
+.mail .ico{width:56px;height:56px;border-radius:50%;background:var(--yellow);display:grid;place-items:center}
+.mail .ico svg{width:28px;height:28px;color:var(--ink)}
+.mail small,.org small{display:block;font-family:Oswald;font-weight:600;font-size:17px;letter-spacing:.3em;color:#cfe0ff}
+.mail b{display:block;font-weight:700;font-size:31px;line-height:1.2}
+.org{text-align:right}
+.org b{display:block;font-family:Oswald;font-weight:700;font-size:23px;letter-spacing:.14em;color:var(--yellow);margin-top:6px}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="topline"></div>
+  <div class="giant anton">2027</div>
+  <div class="pin"></div><div class="pin p2"></div>
+
+  <div class="plate"><img src="assets/logo-unimap.png" alt="Universiti Malaysia Perlis"><i></i><div><b>PUSAT KAUNSELING</b><span>UNIVERSITI MALAYSIA PERLIS</span></div></div>
+  <div class="cfp anton"><span>CALL FOR PAPERS</span></div>
+  <div class="dl osw">FULL PAPER DEADLINE · <em>15 JAN 2027</em></div>
+
+  <div class="first anton"><span>1<sup>ST</sup></span></div>
+  <div class="intl osw">INTERNATIONAL CONFERENCE ON</div>
+  <div class="name anton">ICPC</div>
+  <div class="year anton"><span>2027</span></div>
+  <div class="field anton">PSYCHOLOGY <em>&amp;</em> COUNSELLING</div>
+  <div class="theme"><small>THEME</small><p>Psychology &amp; Counselling in a Changing World</p></div>
+
+  <svg class="art" viewBox="0 0 560 470" aria-hidden="true">
+    <g fill="rgba(4,18,68,.45)">
+      <path d="M40 470V360l14-30 14 30v-40l8-60 8 60v40l12-20 12 20v110z"/>
+      <path d="M150 470V330h20v-24h16v24h20v140z"/>
+      <path d="M470 470V300l10-8v-30h8v30l10 8v170z"/>
+      <path d="M520 470V360h40v110z"/>
+    </g>
+    <path d="M230 470c0-40 6-68-14-92-14-16-34-20-40-34-4-10 8-14 4-24-4-8-16-6-16-16 0-12 18-22 18-40 0-70 54-136 140-136 84 0 140 62 140 136 0 56-26 96-44 118-12 16-14 40-10 88"
+      fill="none" stroke="#FFD21F" stroke-width="5" stroke-linecap="round"/>
+    <g stroke="#FFD21F" stroke-width="2.4" opacity=".9">
+      <line x1="260" y1="150" x2="330" y2="122"/><line x1="330" y1="122" x2="392" y2="150"/><line x1="392" y1="150" x2="420" y2="214"/>
+      <line x1="420" y1="214" x2="372" y2="262"/><line x1="372" y1="262" x2="300" y2="246"/><line x1="300" y1="246" x2="260" y2="150"/>
+      <line x1="260" y1="150" x2="392" y2="150"/><line x1="330" y1="122" x2="372" y2="262"/><line x1="300" y1="246" x2="392" y2="150"/><line x1="330" y1="122" x2="300" y2="246"/><line x1="420" y1="214" x2="330" y2="122"/>
+    </g>
+    <g fill="#FFD21F"><circle cx="260" cy="150" r="11"/><circle cx="330" cy="122" r="12"/><circle cx="392" cy="150" r="10"/><circle cx="420" cy="214" r="11"/><circle cx="372" cy="262" r="11"/><circle cx="300" cy="246" r="10"/></g>
+    <circle cx="262" cy="176" r="20" fill="none" stroke="#fff" stroke-width="3"/><circle cx="262" cy="176" r="6" fill="#fff"/>
+    <circle cx="348" cy="196" r="6" fill="#fff"/>
+    <circle cx="520" cy="30" r="8" fill="#fff"/><circle cx="548" cy="118" r="6" fill="#FFD21F"/>
+  </svg>
+
+  <div class="hosted">HOSTED IN <em>BANGKOK</em></div>
+  <svg class="badge" viewBox="0 0 204 204" aria-hidden="true">
+    <circle cx="102" cy="102" r="99" fill="#fff" stroke="#FFD21F" stroke-width="5"/>
+    <defs><path id="ring" d="M102 102m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/>
+      <clipPath id="fc"><circle cx="102" cy="102" r="46"/></clipPath></defs>
+    <text font-family="Oswald" font-weight="700" font-size="19" letter-spacing="4.2" fill="#0b1f5c"><textPath href="#ring" startOffset="2%">BANGKOK · THAILAND · ICPC 2027 ·</textPath></text>
+    <circle cx="102" cy="102" r="50" fill="#0b1f5c"/>
+    <g clip-path="url(#fc)"><rect x="50" y="56" width="104" height="16" fill="#A51931"/><rect x="50" y="72" width="104" height="15" fill="#fff"/><rect x="50" y="87" width="104" height="30" fill="#2D2A4A"/><rect x="50" y="117" width="104" height="15" fill="#fff"/><rect x="50" y="132" width="104" height="16" fill="#A51931"/></g>
+  </svg>
+
+  <div class="band">
+    <div class="date anton">4-5 FEBRUARY 2027</div><i></i>
+    <div class="flag"><b></b><b></b><b></b><b></b><b></b></div>
+    <div class="where"><div class="anton">BANGKOK, THAILAND</div><small>VENUE: BITEC, BANG NA</small></div>
+  </div>
+  <div class="bandline"></div>
+
+  <div class="stats">
+    <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>2 DAYS</b><span>ACADEMIC CONFERENCE</span></div></div>
+    <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="8.5" r="2.6"/><path d="M3 19c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4M15 13.6c2.6.1 4.6 1.9 5.2 5"/></svg><div><b>DOUBLE-BLIND</b><span>PEER REVIEW</span></div></div>
+    <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><div><b>e-PROCEEDINGS</b><span>WITH ISBN</span></div></div>
+  </div>
+</section>
+
+<section class="grid">
+  <div class="col">
+    <div class="card about"><span class="wm">01</span>
+      <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></div><h3>ABOUT THE CONFERENCE</h3></div>
+      <p>An international platform for <strong>academicians, researchers, psychologists, counsellors and practitioners</strong> to exchange research, practice and innovation in psychology, counselling and mental wellbeing.</p>
+    </div>
+    <div class="card scope"><span class="wm">02</span>
+      <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 7h14M5 12h14M5 17h9"/></svg></div><h3>CONFERENCE SCOPE</h3></div>
+      <ul>
+        <li>Mental Health &amp; Psychological Wellbeing</li>
+        <li>Counselling Theories, Approaches &amp; Practices</li>
+        <li>University Student Mental Health &amp; Wellbeing</li>
+        <li>Career Counselling &amp; Career Development</li>
+        <li>Psychological Assessment &amp; Intervention</li>
+        <li>Digital Psychology, AI &amp; Technology in Counselling</li>
+        <li>Crisis Intervention, Trauma &amp; Resilience</li>
+        <li>Inclusive Counselling, Disability &amp; Special Needs</li>
+        <li>Cross-Cultural Psychology &amp; Counselling</li>
+        <li>Organisational Psychology &amp; Workplace Wellbeing</li>
+        <li>Counsellor Development, Ethics &amp; Supervision</li>
+        <li>Community Psychology &amp; Social Wellbeing</li>
+        <li>Best Practices &amp; Innovations in Counselling</li>
+      </ul>
+    </div>
+    <div class="card cats"><span class="wm">03</span>
+      <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h4"/></svg></div><h3>PAPER CATEGORIES</h3></div>
+      <div class="chips"><span>EMPIRICAL RESEARCH</span><span>LITERATURE REVIEW</span><span>CONCEPTUAL</span><span>CASE STUDY</span><span>PROGRAMME EVALUATION</span><span>PROFESSIONAL PRACTICE</span><span>BEST PRACTICES SHARING</span></div>
+    </div>
+  </div>
+
+  <div class="col">
+    <div class="card dates"><span class="wm">04</span>
+      <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>IMPORTANT DATES</h3></div>
+      <div class="row"><div class="when">15 JAN<small>2027</small></div><div class="dot"></div><div class="what hl">Full Paper Submission <em>Deadline</em></div></div>
+      <div class="row"><div class="when">2 WEEKS<small>ROLLING</small></div><div class="dot"></div><div class="what">Notification of Acceptance<small>within 2 weeks after your submission</small></div></div>
+      <div class="row" style="margin-bottom:0"><div class="when">4-5 FEB<small>2027</small></div><div class="dot"></div><div class="what">ICPC 2027 Conference, Bangkok</div></div>
+    </div>
+    <div class="card guide"><span class="wm">05</span>
+      <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 20h6"/></svg></div><h3>SUBMISSION GUIDELINES</h3></div>
+      <ul>
+        <li><strong>Full paper only</strong>, no abstract-only submission</li>
+        <li><strong>6–10 pages</strong>, A4, Microsoft Word (.docx)</li>
+        <li>Times New Roman 12 pt, 1.5 spacing, justified</li>
+        <li><strong>APA 7th Edition</strong> referencing, written in English</li>
+        <li>All accepted papers are <strong>presented orally</strong></li>
+      </ul>
+      <div class="tiles">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>KEYNOTE<br>ADDRESSES</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 7 0 1 1 4 6l-4 2 1-4a7 7 0 0 1-1-4z"/></svg>INVITED<br>TALKS</div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>ORAL PAPER<br>PRESENTATIONS</div>
+      </div>
+    </div>
+    <div class="duo">
+      <div>
+        <div class="pub"><small>PUBLICATION</small><div class="t">e-PROCEEDINGS</div><div class="isbn"><span>WITH ISBN</span></div>
+          <p>All accepted papers will be published in the <b>ICPC 2027 e-Proceedings</b>.</p>
+          <svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg></div>
+        <div class="fee"><small>REGISTRATION FEE</small><div class="amt">RM550 <span>/ USD135</span></div><p>One fixed fee for all participants<br>*USD indicative</p></div>
+      </div>
+      <div class="qr"><img src="assets/qr.svg" alt="QR code to the full paper submission form"><b>SUBMIT YOUR<br>FULL PAPER</b><span>SCAN THE QR CODE</span></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="mail"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+    <div><small>ENQUIRIES · ICPC 2027 SECRETARIAT</small><b>icareconf@unimap.edu.my</b></div></div>
+  <div class="org"><small>ORGANISED BY</small><b>PUSAT KAUNSELING, UNIVERSITI MALAYSIA PERLIS</b></div>
+</footer>
+</body>
+</html>
