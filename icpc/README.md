@@ -14,5 +14,11 @@ Organised by Pusat Kaunseling, Universiti Malaysia Perlis. 4–5 Feb 2027, BITEC
 - e-Proceedings with ISBN.
 - Enquiries: icareconf@unimap.edu.my
 
-## Next
-- Netlify website (step 2).
+## Website (Netlify)
+- Source: `site/site.html`. Edit this file, not `index.html`.
+- Build: `python3 site/build.py` inlines `site/img/poster.webp`, `site/img/logo-unimap.webp` and `assets/qr.svg` into `site/index.html`, a single self-contained file of about 280 KB.
+- Deploy: drag a folder that contains only `index.html` onto Netlify (Deploys → drag and drop), or zip it.
+- EDIT HERE block in the script: `FORM_URL` (submission and registration form, the same as the QR) and `CONFERENCE_START` (countdown).
+- Tabs: Overview, Conference scope, Submission & payment. A floating SUBMIT NOW button is always visible.
+- Payment details appear on the website only, not on the poster. They are the same as IConGETech: Koperasi UniMAP Perlis (kounimap) Berhad, Bank Islam Malaysia Berhad, 09010010062696, SWIFT BIMBMYKL.
+- When the poster changes: re-render `ICPC2027-poster.png`, regenerate `site/img/poster.webp` (800x1131 WebP q80), then rebuild.
