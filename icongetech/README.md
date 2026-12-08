@@ -62,3 +62,22 @@ Links and dates you may need to change are in the `EDIT HERE` block at the top o
 - Overview tab: a speakers strip at the top (before About the conference), using slim arch-shaped portrait frames (gold = keynote, green = invited) with a small flag under each. It links to the Speakers tab. Photos are copied by JS from the Speakers tab images (`#sp-ks1` etc.), so they are not stored twice.
 - Floating SUBMIT NOW button at bottom-left on every tab (the Netlify badge covers bottom-right).
 - Netlify zip: `icongetech-netlify.zip` (folder `icongetech-site/index.html`).
+
+
+## Update: Committee Members tab and organisers (Dec 2026)
+- Source: the Word file "Technical Comittees" plus the user's organiser list. This replaces the earlier "no committee section" rule, because the user asked for this tab.
+- New tab **Committee Members** (after Speakers), containing:
+  - Organised by / Co-organised by / Supporting partners cards with logos
+  - Organising Committee (3)
+  - International Advisory Board (7, with flags)
+  - Technical Committee (17, no flags, as the user asked)
+- Organised by: UniMAP; Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP; WIIPA; NRCT (วช.).
+  Co-organised by (from the Word file): WIIPA; Faculty of Materials Science and Engineering, TUIASI, Romania.
+  Supporting partners: TUIASI (through the Faculty of Materials Science and Engineering); ATIP.
+- Overview: the "Main organiser" card is replaced by an organiser logo box, and the About paragraph names all organisers.
+- Footer: a row of 6 logos and three organiser columns.
+- Logos are in `img/orgs/` (embedded once in a hidden `#logoStore` and copied by JS to `img[data-logo]`). The NRCT logo was cropped from the banner because the user's separate NRCT file was not saved; replace it if a better file arrives.
+- Name fixes agreed with the user:
+  - "Abdellah El-Hadj" is used everywhere.
+  - "Prof. Madya" is written as "Assoc. Prof.".
+  - "Mr." is dropped.
