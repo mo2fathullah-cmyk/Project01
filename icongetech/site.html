@@ -54,8 +54,12 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:800;line-height:1.1;color:var(--
 /* ---------- tabs ---------- */
 .tabs{position:sticky;top:0;z-index:40;background:var(--navy);box-shadow:0 2px 14px rgba(0,0,0,.25)}
 .tabs .wrap{display:flex;align-items:center;gap:8px}
-.mark{font:800 16px/1 var(--disp);color:#fff;text-decoration:none;white-space:nowrap;margin-right:12px}
-.mark span{color:var(--gold)}
+.mark{flex:none;display:block;background:#fff;border-radius:10px;padding:5px 10px;margin-right:14px}
+.mark img{display:block;height:34px;width:auto}
+.org{display:flex;align-items:center;gap:18px;padding:16px 20px;margin-bottom:12px}
+.org img{height:64px;width:auto;flex:none}
+.org span{font-size:13.5px;color:var(--muted)}
+.org b{display:block;font:700 15px/1.3 var(--disp);color:var(--navy)}
 .tablist{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
 .tablist::-webkit-scrollbar{display:none}
 @media (max-width:640px){.tablist{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-overflow-scrolling:touch}.tablist .tab:last-child{margin-right:28px}}
@@ -196,7 +200,7 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
 <!-- ============ TABS ============ -->
 <nav class="tabs" id="nav" aria-label="Conference sections">
   <div class="wrap">
-    <a class="mark" href="#overview" onclick="go('overview');return false">IConGETech <span>2027</span></a>
+    <a class="mark" href="#overview" onclick="go('overview');return false" aria-label="IConGETech 2027 overview"><img src="__LOGO__" width="420" height="185" alt="CEGeoGTech, Universiti Malaysia Perlis"></a>
     <div class="tablist" role="tablist">
       <button class="tab on" data-tab="overview" role="tab">Overview</button>
       <button class="tab" data-tab="topics" role="tab">Conference topics</button>
@@ -220,6 +224,7 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
         <p>The conference takes place on 04 – 05 February 2027 at the Bangkok International Trade &amp; Exhibition Centre (BITEC), Bang Na, Bangkok, Thailand. It brings together researchers, academics and industry practitioners working on green engineering, sustainable energy and materials, environmental engineering and the circular economy.</p>
       </div>
       <div>
+        <div class="org card"><img id="orgLogo" src="" width="420" height="185" alt="CEGeoGTech, Universiti Malaysia Perlis"><span><b>Main organiser</b>Centre of Excellence Geopolymer &amp; Green Technology (CEGeoGTech), UniMAP</span></div>
         <div class="facts">
           <div><b>2</b><span>Conference days</span></div>
           <div><b>11</b><span>Conference topics</span></div>
@@ -239,7 +244,7 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
       <div>
         <div class="st"><h3>Important dates</h3></div>
         <div class="dates card">
-          <div class="drow"><span class="t">Full paper submission deadline</span><span class="d">05 January 2027</span></div>
+          <div class="drow"><span class="t">Paper submission deadline<small>Extended</small></span><span class="d">15 January 2027</span></div>
           <div class="drow"><span class="t">Notification of acceptance</span><span class="d">Within two weeks of submission</span></div>
           <div class="drow"><span class="t">Camera-ready paper submission &amp; registration deadline</span><span class="d">30 January 2027</span></div>
           <div class="drow"><span class="t">Final payment deadline</span><span class="d">30 January 2027</span></div>
@@ -267,7 +272,7 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
     </div>
     <div class="topics" id="topicList"></div>
     <div class="cta">
-      <p>Full paper submission deadline: 05 January 2027.</p>
+      <p>Paper submission deadline (extended): 15 January 2027.</p>
       <a class="btn red form-link" href="#" target="_blank" rel="noopener">Submit now</a>
     </div>
   </div>
@@ -283,7 +288,7 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
     <div class="step card">
       <div><div class="num">1</div><h3>Submit your paper</h3></div>
       <div>
-        <p>Submit your full paper through the official submission and registration form by <strong>05 January 2027</strong>. Notification of acceptance is sent within two weeks of submission.</p>
+        <p>Submit your full paper through the official submission and registration form by <strong>15 January 2027</strong> (extended). Notification of acceptance is sent within two weeks of submission.</p>
         <a class="btn red form-link" href="#" target="_blank" rel="noopener">Submit now / Registration
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
         <p class="note">Opens the form in a new tab. Paper template: <a id="templateLink" href="#" target="_blank" rel="noopener">download the template</a><span id="templateTba" class="tba">to be announced</span></p>
@@ -318,7 +323,7 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
       <p>Keynote and invited speakers will be announced soon.</p>
     </div>
     <div class="cta" style="margin-top:0">
-      <p>Full paper submission deadline: 05 January 2027.</p>
+      <p>Paper submission deadline (extended): 15 January 2027.</p>
       <a class="btn onnavy" href="#topics" onclick="go('topics');return false">View conference topics</a>
     </div>
   </div>
@@ -373,6 +378,7 @@ document.querySelectorAll('.form-link').forEach(a=>a.href=FORM_URL);
 const tl=document.getElementById('templateLink'),tt=document.getElementById('templateTba');
 if(TEMPLATE_URL){tl.href=TEMPLATE_URL;tt.hidden=true}else{tl.hidden=true}
 
+document.getElementById('orgLogo').src=document.querySelector('.mark img').src;
 /* poster lightbox */
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),pbox=document.getElementById('pbox');
 const openLb=()=>{lbImg.src=pbox.querySelector('img').src;lb.hidden=false;document.getElementById('lbClose').focus()};
