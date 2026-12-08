@@ -138,6 +138,14 @@ h3{font:400 clamp(24px,2.6vw,32px)/1.1 var(--anton);color:var(--blue);text-trans
 .pub .isbn span{display:inline-block;transform:skewX(10deg)}
 .pub p{color:#dbe6ff;font-size:15px}
 .pub p b{color:#fff}
+.pubh{font-weight:600;color:#fff!important;font-size:16px!important;margin:6px 0 14px}
+.pubi{padding:12px 0;border-top:1px solid rgba(255,255,255,.18)}
+.pubi .t{font-size:clamp(26px,3vw,34px)!important;margin-top:0!important}
+.pubi p{font-size:13px!important;margin-top:6px}
+.idx{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.idx span{font:600 13px/1 var(--osw);letter-spacing:.06em;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:6px;padding:7px 10px;color:#fff}
+.pubi .isbn{margin:8px 0 2px!important}
+
 
 .scope{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
 .sc{display:flex;align-items:center;gap:16px;background:#fff;border-radius:12px;padding:16px 20px;box-shadow:0 6px 18px rgba(4,18,68,.07);border-left:5px solid var(--blue)}
@@ -357,7 +365,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <div class="stats">
           <div class="stat"><b>2 DAYS</b><span>Academic conference</span></div>
           <div class="stat"><b>DOUBLE-BLIND</b><span>Peer review</span></div>
-          <div class="stat"><b>e-PROCEEDINGS</b><span>With ISBN</span></div>
+          <div class="stat"><b>JOURNAL</b><span>+ Book chapter</span></div>
         </div>
       </div>
       <div class="card pad dates"><span class="wm">02</span>
@@ -374,7 +382,9 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     </div>
     <div class="feebox">
       <div class="fee"><span class="lbl">Registration fee</span><div class="amt">RM550 <span>/ USD135</span></div><p>One fixed fee for all participants · *USD indicative</p></div>
-      <div class="pub"><span class="lbl">Publication</span><div class="t">e-PROCEEDINGS</div><div class="isbn"><span>WITH ISBN</span></div><p>All accepted papers will be published in the <b>ICPC 2027 e-Proceedings</b>.</p></div>
+      <div class="pub"><span class="lbl">Publication</span><p class="pubh">All accepted papers will be published in:</p>
+        <div class="pubi"><div class="t">Peer-Reviewed Journal</div><p>Indexed in</p><div class="idx"><span>Google Scholar</span><span>Crossref</span><span>RePEc</span></div></div>
+        <div class="pubi"><div class="t">Book Chapter</div><div class="isbn"><span>WITH ISSN</span></div></div></div>
     </div>
     <div class="cta">
       <p>Submit your full paper by <em>15 January 2027</em>.</p>
@@ -425,7 +435,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <div class="spk-b">
           <span class="spk-l">Keynote speaker 2</span>
           <h4>Prof. Dr. Huzili bin Hussin</h4>
-          <p class="aff">Faculty of Business and Communication<br>Universiti Malaysia Perlis (UniMAP)<span class="ctry">Malaysia</span></p>
+          <p class="aff">Universiti Malaysia Kelantan (UMK)<span class="ctry">Malaysia</span></p>
           <p class="talk"><span>Title</span>Psychological Resilience and Holistic Well-being in the Digital Era: Integrating Counseling Interventions for Sustainable Human Development</p>
           <details><summary>Read abstract</summary><p>Rapid technological advancement and shifting socio-economic demands have significantly reshaped human behavior, mental health, and workplace dynamics. While digital connectivity enhances productivity, it simultaneously introduces new psychological stressors, including burnout, cognitive overload, and emotional disconnection. This presentation explores the critical role of psychological resilience and evidence-based counseling interventions in fostering holistic well-being across organizational and community settings. Drawing upon contemporary perspectives in counseling psychology and human development, this talk examines how individuals and institutions can cultivate adaptive coping mechanisms to navigate modern uncertainties. Key areas of discussion include the integration of preventive mental health frameworks, emotional intelligence, and culturally responsive counseling practices to empower sustainable personal and professional growth. Furthermore, the session highlights practical strategies for bridging the gap between psychological theory and real-world behavioral support systems within educational and workplace environments. Attendees will gain actionable insights into designing supportive ecosystems that prioritize mental wellness, strengthen interpersonal resilience, and promote long-term human flourishing in an increasingly complex world.</p></details>
         </div>
@@ -443,7 +453,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <div class="wrap">
     <div class="head">
       <div><span class="lbl">Submission &amp; payment</span><h2>From paper to <em>presentation</em></h2></div>
-      <p>Submission and registration use the same form. All accepted papers are presented orally and published in the ICPC 2027 e-Proceedings with ISBN.</p>
+      <p>Submission and registration use the same form. All accepted papers are presented orally and will be published in a Peer-Reviewed Journal (indexed in Google Scholar, Crossref and RePEc) and a Book Chapter (with ISSN).</p>
     </div>
     <div class="card pad guide"><span class="wm">03</span>
       <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 20h6"/></svg></div><h3>Submission guidelines</h3></div>
