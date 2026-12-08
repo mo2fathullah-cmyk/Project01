@@ -59,6 +59,6 @@ Links and dates you may need to change are in the `EDIT HERE` block at the top o
 - Keynote 2 name shown as "Prof. Dr. Abdellah El-Hadj" (the Word file repeats "Abdellah"; the user confirmed the fix).
 - Invited speaker 3 photo was supplied separately by the user and cropped to a portrait.
 - Each speaker photo has a flag pill at top-right (flag + country name of the institution). Flags are inline SVG symbols (`#flag-ro`, `#flag-dz`, `#flag-my`, `#flag-th`, `#flag-id`), not emoji, so they render on Windows too.
-- Overview tab unchanged (speakers in the Speakers tab only, as the user chose).
+- Overview tab: a speakers strip at the top (before About the conference), using slim arch-shaped portrait frames (gold = keynote, green = invited) with a small flag under each. It links to the Speakers tab. Photos are copied by JS from the Speakers tab images (`#sp-ks1` etc.), so they are not stored twice.
 - Floating SUBMIT NOW button at bottom-left on every tab (the Netlify badge covers bottom-right).
 - Netlify zip: `icongetech-netlify.zip` (folder `icongetech-site/index.html`).
