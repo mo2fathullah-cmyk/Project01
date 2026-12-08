@@ -67,13 +67,14 @@ Links and dates you may need to change are in the `EDIT HERE` block at the top o
 ## Update: Committee Members tab and organisers (Dec 2026)
 - Source: the Word file "Technical Comittees" plus the user's organiser list. This replaces the earlier "no committee section" rule, because the user asked for this tab.
 - New tab **Committee Members** (after Speakers), containing:
-  - Organised by / Co-organised by / Supporting partners cards with logos
+  - Organized By / Supporting Partners cards with logos
   - Organising Committee (3)
   - International Advisory Board (7, with flags)
   - Technical Committee (17, no flags, as the user asked)
-- Organised by: UniMAP; Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP; WIIPA; NRCT (วช.).
-  Co-organised by (from the Word file): WIIPA; Faculty of Materials Science and Engineering, TUIASI, Romania.
-  Supporting partners: TUIASI (through the Faculty of Materials Science and Engineering); ATIP.
+- Organizers follow the user's list exactly, with no other groups (the Word file's "Co-Organized By" was deleted at the user's request):
+  - **Organized By:** UniMAP; Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP; WIIPA; NRCT (วช.).
+  - **Supporting Partners:** TUIASI, Romania (through the Faculty of Materials Science and Engineering); ATIP.
+  - The Supporting Partners logos are centred.
 - Overview: the "Main organiser" card is replaced by an organiser logo box, and the About paragraph names all organisers.
 - Footer: a row of 6 logos and three organiser columns.
 - Logos are in `img/orgs/` (embedded once in a hidden `#logoStore` and copied by JS to `img[data-logo]`). The NRCT logo was cropped from the banner because the user's separate NRCT file was not saved; replace it if a better file arrives.
