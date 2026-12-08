@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IConGETech 2027 — Conference Website</title>
+<meta name="claude:search" content="Conference website for IConGETech 2027, the International Conference on Green Engineering &amp; Technology at BITEC, Bangkok on 4 to 5 February 2027. The banner poster is the landing headline and the call-for-papers poster sits beside the important dates and fees, followed by conference topics, a submit, register and pay guide, and speakers. Deep navy and electric blue design with green and gold accents and red call-to-action buttons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, international, formal; the official posters set the tone and the page carries it on.
+   IDEA: the call-for-papers poster opened up into a website.
+   PICTURE: the banner poster as the landing headline; the portrait call-for-papers poster beside dates and fees.
+   COLOUR and TYPE: night navy and electric blue, CEGeoGTech green, temple gold, poster red for actions; Montserrat 800 + Inter.
+   LAYOUT: banner, info bar, sticky tab bar, light content sections, navy footer. */
+:root{
+  --navy:#061a3f;--navy2:#0a2c66;--blue:#1d63c9;--cyan:#38c9f2;
+  --green:#2fa84f;--gold:#d3a63b;--red:#d7262b;--red2:#b81c21;
+  --bg:#f3f6fb;--card:#fff;--ink:#0b1f44;--muted:#55627a;--line:#dbe2ee;
+  --disp:'Montserrat',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:var(--navy);scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{font:16px/1.6 var(--body);color:var(--ink);background:var(--bg);overflow-x:clip}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:800;line-height:1.1;color:var(--navy)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:12px 24px;border-radius:999px;font:700 14px/1 var(--disp);letter-spacing:.02em;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap;transition:transform .15s,background .2s}
+.btn svg{width:16px;height:16px;flex:none}
+.btn.red{background:linear-gradient(180deg,#e8343a,var(--red2));color:#fff;box-shadow:0 4px 14px rgba(215,38,43,.35)}
+.btn.red:hover{transform:translateY(-1px)}
+.btn.line{border-color:currentColor;color:var(--blue);background:transparent}
+.btn.line:hover{background:rgba(29,99,201,.08)}
+.btn.onnavy{color:#fff;border-color:rgba(255,255,255,.55);background:transparent}
+.btn.onnavy:hover{background:rgba(255,255,255,.1)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.tba{color:var(--muted);font-style:italic}
+
+/* ---------- banner headline ---------- */
+.hero{background:var(--navy);color:#fff}
+.banner{position:relative;max-width:2000px;margin:0 auto}
+.banner img{display:block;width:100%;height:auto;aspect-ratio:2000/680}
+.hot{position:absolute;display:block;border-radius:12px}
+.hot:hover{box-shadow:0 0 0 3px rgba(255,255,255,.65)}
+.bar{border-top:1px solid rgba(255,255,255,.12);background:linear-gradient(90deg,#071d47,#0a2c66)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;padding-top:16px;padding-bottom:16px}
+.bar .fact{font-size:13px;color:#a9c0e6}
+.bar .fact b{display:block;font:700 16px/1.3 var(--disp);color:#fff}
+.bar .acts{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}
+
+/* ---------- tabs ---------- */
+.tabs{position:sticky;top:0;z-index:40;background:var(--navy);box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.tabs .wrap{display:flex;align-items:center;gap:8px}
+.mark{font:800 16px/1 var(--disp);color:#fff;text-decoration:none;white-space:nowrap;margin-right:12px}
+.mark span{color:var(--gold)}
+.tablist{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tablist::-webkit-scrollbar{display:none}
+@media (max-width:640px){.tablist{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-overflow-scrolling:touch}.tablist .tab:last-child{margin-right:28px}}
+.tab{flex:none;background:none;border:0;border-bottom:3px solid transparent;color:#b8c8e6;font:600 14px/1 var(--disp);padding:20px 14px 17px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:#fff}
+.tab.on{color:#fff;border-bottom-color:var(--gold)}
+.tabs .btn{min-height:40px;padding:10px 18px}
+
+/* ---------- views ---------- */
+.view{display:none;padding:clamp(44px,6vw,84px) 0 clamp(56px,7vw,100px)}
+.view.on{display:block;animation:fade .45s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 56px;align-items:end;margin-bottom:44px;padding-bottom:28px;border-bottom:2px solid var(--line)}
+.head h2{font-size:clamp(30px,3.8vw,46px);text-wrap:balance}
+.head p{color:var(--muted);font-size:17px;max-width:60ch}
+.kick{display:block;font:700 14px/1 var(--disp);color:var(--green);margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px}
+
+.intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:32px 56px;align-items:end;margin-bottom:64px;padding-bottom:48px;border-bottom:2px solid var(--line)}
+.intro h2{font-size:clamp(30px,3.8vw,44px);margin-bottom:18px}
+.intro p{max-width:66ch}
+.intro p+p{margin-top:16px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.facts div{padding:18px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.facts b{display:block;font:800 clamp(28px,3vw,38px)/1 var(--disp);color:var(--blue)}
+.facts span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.scopus{display:flex;gap:14px;align-items:center;margin-top:16px;padding:18px 20px;border-radius:12px;background:linear-gradient(90deg,#fbf3dc,#eef4fc);border-left:4px solid var(--gold);font-weight:600}
+.scopus svg{width:26px;height:26px;flex:none;color:var(--gold)}
+
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
+.pcol{position:sticky;top:76px}
+.pbox{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(6,26,63,.25);cursor:zoom-in;background:var(--navy)}
+.pbox img{display:block;width:100%;height:auto;aspect-ratio:720/1040}
+.pcap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:13.5px;color:var(--muted)}
+.pcap{align-items:center}
+.pcap button{background:none;border:0;color:var(--blue);font:600 14px var(--body);cursor:pointer;text-decoration:underline;min-height:44px;padding:0 4px}
+
+.st{display:flex;justify-content:space-between;align-items:baseline;gap:8px 24px;flex-wrap:wrap;margin-bottom:16px}
+.st h3{font-size:clamp(22px,2.4vw,28px)}
+.st span{font-size:13px;color:var(--muted)}
+.dates{margin-bottom:48px;overflow:hidden}
+.drow{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:4px 20px;padding:18px 22px;border-top:1px solid var(--line);align-items:baseline}
+.drow:first-child{border-top:0}
+.drow .t{font:700 16px/1.35 var(--disp)}
+.drow .t small{display:block;font:500 13px/1.4 var(--body);color:var(--muted);margin-top:2px}
+.drow .d{font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+.drow.key{background:linear-gradient(90deg,var(--navy),var(--navy2));color:#fff}
+.drow.key .t{color:#fff}.drow.key .d{color:var(--gold)}.drow.key .t small{color:#a9c0e6}
+
+.fees{display:grid;gap:12px}
+.fee{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:20px 22px;position:relative;overflow:hidden}
+.fee::before{content:"";position:absolute;inset:0 auto 0 0;width:5px;background:var(--green)}
+.fee.intl::before{background:var(--blue)}.fee.staff::before{background:var(--gold)}
+.fee h4{font:700 17px/1.3 var(--disp)}
+.fee p{font-size:13.5px;color:var(--muted)}
+.price{font:800 clamp(22px,2.6vw,30px)/1.1 var(--disp);color:var(--navy);text-align:right;white-space:nowrap}
+.price small{display:block;font:600 12px/1.4 var(--body);color:var(--muted)}
+.note{margin-top:14px;font-size:13.5px;color:var(--muted)}
+
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.topic{display:flex;gap:14px;align-items:center;padding:20px 22px}
+.topic svg{width:34px;height:34px;flex:none;color:var(--green)}
+.topic h4{font:700 16.5px/1.3 var(--disp)}
+.cta{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:30px 34px;border-radius:16px;color:#fff;background:radial-gradient(120% 160% at 100% 0,#1d63c9 0,transparent 55%),linear-gradient(90deg,var(--navy),var(--navy2))}
+.cta p{font:700 clamp(19px,2vw,24px)/1.3 var(--disp);max-width:36ch;text-wrap:balance}
+
+.step{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:16px 48px;padding:36px;margin-bottom:18px}
+.step .num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font:800 22px/1 var(--disp);color:#fff;background:linear-gradient(135deg,var(--blue),var(--navy2));margin-bottom:14px}
+.step h3{font-size:24px}
+.step p{max-width:60ch;margin-bottom:18px}
+.kv{border-top:1px solid var(--line);margin-bottom:12px;max-width:560px}
+.kv div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.kv dt{color:var(--muted)}
+.kv dd{font-weight:600;text-align:right}
+.acct{user-select:all;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--navy)}
+
+footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),var(--navy);color:#b8c8e6;padding:56px 0 30px}
+.f-top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr);gap:32px;padding-bottom:32px;border-bottom:1px solid rgba(255,255,255,.12)}
+.f-top h5{font:800 clamp(24px,2.6vw,32px)/1.15 var(--disp);color:#fff}
+.f-top h5 span{display:block;font:600 15px/1.5 var(--body);color:#a9c0e6;margin-top:10px}
+.f-col{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.f-col .l{font:700 13px/1 var(--disp);color:var(--gold);margin-bottom:4px}
+.f-col a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);overflow-wrap:anywhere}
+.f-bot{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;padding-top:22px;font-size:13.5px}
+.f-bot b{color:#fff;font-weight:600}
+
+.lb{position:fixed;inset:0;z-index:99;background:rgba(3,10,26,.92);display:grid;place-items:center;padding:16px}
+.lb[hidden]{display:none}
+.lb img{max-width:100%;max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);width:auto;height:auto;border-radius:8px}
+.lb button{position:absolute;top:12px;right:12px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--navy);font:800 22px/1 var(--disp);cursor:pointer}
+
+@media (max-width:980px){
+  .split{grid-template-columns:minmax(0,1fr)}
+  .pcol{position:static;max-width:460px}
+  .topics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:900px){
+  .head,.intro,.step{grid-template-columns:minmax(0,1fr)}
+  .tabs .btn{display:none}
+  .f-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f-top h5{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .topics{grid-template-columns:minmax(0,1fr)}
+  .drow{grid-template-columns:minmax(0,1fr)}
+  .fee{grid-template-columns:minmax(0,1fr)}.price{text-align:left}
+  .bar .acts{margin-left:0;width:100%}.bar .acts .btn{flex:1;justify-content:center}
+  .mark{display:none}
+}
+@media (max-width:520px){
+  .step{padding:24px 20px}
+  .kv div{flex-direction:column;gap:2px}.kv dd{text-align:left}
+  .f-top{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<!-- ============ BANNER HEADLINE ============ -->
+<header class="hero">
+  <div class="banner">
+    <img src="__BANNER__" width="2000" height="680" alt="IConGETech 2027, International Conference on Green Engineering &amp; Technology. 04 to 05 February 2027, Bangkok International Trade &amp; Exhibition Centre (BITEC), Bang Na, Bangkok, Thailand. Organised by CEGeoGTech, Universiti Malaysia Perlis, WIIPA and NRCT.">
+    <a class="hot form-link" href="#" target="_blank" rel="noopener" style="left:79.6%;top:43%;width:16%;height:55%"><span class="sr">Submit now: open the submission and registration form</span></a>
+  </div>
+  <div class="bar">
+    <div class="wrap">
+      <div class="fact">Dates<b>04 – 05 February 2027</b></div>
+      <div class="fact">Venue<b>BITEC, Bang Na, Bangkok</b></div>
+      <div class="fact">Countdown<b id="count">—</b></div>
+      <div class="acts">
+        <a class="btn red form-link" href="#" target="_blank" rel="noopener">Submit now / Registration
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ TABS ============ -->
+<nav class="tabs" id="nav" aria-label="Conference sections">
+  <div class="wrap">
+    <a class="mark" href="#overview" onclick="go('overview');return false">IConGETech <span>2027</span></a>
+    <div class="tablist" role="tablist">
+      <button class="tab on" data-tab="overview" role="tab">Overview</button>
+      <button class="tab" data-tab="topics" role="tab">Conference topics</button>
+      <button class="tab" data-tab="submission" role="tab">Submission</button>
+      <button class="tab" data-tab="speakers" role="tab">Speakers</button>
+    </div>
+    <a class="btn red" href="#submission" onclick="go('submission');return false">Submit now</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ OVERVIEW ============ -->
+<section class="view on" id="v-overview">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <span class="kick">IConGETech 2027</span>
+        <h2>About the conference</h2>
+        <p>The International Conference on Green Engineering &amp; Technology (IConGETech 2027) is organised by the Centre of Excellence Geopolymer &amp; Green Technology (CEGeoGTech), Universiti Malaysia Perlis (UniMAP), as the main organiser, together with WIIPA and the National Research Council of Thailand (NRCT).</p>
+        <p>The conference takes place on 04 – 05 February 2027 at the Bangkok International Trade &amp; Exhibition Centre (BITEC), Bang Na, Bangkok, Thailand. It brings together researchers, academics and industry practitioners working on green engineering, sustainable energy and materials, environmental engineering and the circular economy.</p>
+      </div>
+      <div>
+        <div class="facts">
+          <div><b>2</b><span>Conference days</span></div>
+          <div><b>11</b><span>Conference topics</span></div>
+        </div>
+        <p class="scopus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/><path d="M9.5 9l2 2 3-3.5"/></svg>All accepted papers will be published in Scopus indexed proceedings / journals.</p>
+      </div>
+    </div>
+
+    <div class="split">
+      <div class="pcol">
+        <div class="pbox" id="pbox" role="button" tabindex="0" aria-label="Enlarge the call for papers poster">
+          <img src="__POSTER__" width="720" height="1040" alt="IConGETech 2027 call for papers poster with conference topics, important dates, registration fees and payment details." loading="lazy">
+          <a class="hot form-link" href="#" target="_blank" rel="noopener" style="left:63%;top:78%;width:34%;height:17%"><span class="sr">Submit now: open the submission and registration form</span></a>
+        </div>
+        <div class="pcap"><span>Call for papers poster</span><button type="button" id="enlarge">View full size</button></div>
+      </div>
+      <div>
+        <div class="st"><h3>Important dates</h3></div>
+        <div class="dates card">
+          <div class="drow"><span class="t">Full paper submission deadline</span><span class="d">05 January 2027</span></div>
+          <div class="drow"><span class="t">Notification of acceptance</span><span class="d">Within two weeks of submission</span></div>
+          <div class="drow"><span class="t">Camera-ready paper submission &amp; registration deadline</span><span class="d">30 January 2027</span></div>
+          <div class="drow"><span class="t">Final payment deadline</span><span class="d">30 January 2027</span></div>
+          <div class="drow key"><span class="t">Conference dates<small>BITEC, Bang Na, Bangkok, Thailand</small></span><span class="d">04 – 05 February 2027</span></div>
+        </div>
+
+        <div class="st"><h3>Registration fees</h3></div>
+        <div class="fees">
+          <div class="fee staff card"><div><h4>UniMAP staff / student</h4></div><div class="price">RM 1,000 / USD 300</div></div>
+          <div class="fee card"><div><h4>Local participant</h4><p>Online / physical</p></div><div class="price">RM 1,000</div></div>
+          <div class="fee intl card"><div><h4>International participant</h4><p>Online / physical</p></div><div class="price">USD 300</div></div>
+        </div>
+        <p class="note">Payment details are in the <a href="#submission" onclick="go('submission');return false">Submission</a> section.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONFERENCE TOPICS ============ -->
+<section class="view" id="v-topics">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kick">Call for papers</span><h2>Conference topics</h2></div>
+      <p>Original, unpublished full papers are invited in the following topics. All accepted papers will be published in Scopus indexed proceedings / journals.</p>
+    </div>
+    <div class="topics" id="topicList"></div>
+    <div class="cta">
+      <p>Full paper submission deadline: 05 January 2027.</p>
+      <a class="btn red form-link" href="#" target="_blank" rel="noopener">Submit now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SUBMISSION ============ -->
+<section class="view" id="v-submission">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kick">Submission</span><h2>From paper to presentation</h2></div>
+      <p>Submission and registration use the same official form. Submit your full paper, then complete the camera-ready paper, registration and payment after acceptance.</p>
+    </div>
+    <div class="step card">
+      <div><div class="num">1</div><h3>Submit your paper</h3></div>
+      <div>
+        <p>Submit your full paper through the official submission and registration form by <strong>05 January 2027</strong>. Notification of acceptance is sent within two weeks of submission.</p>
+        <a class="btn red form-link" href="#" target="_blank" rel="noopener">Submit now / Registration
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
+        <p class="note">Opens the form in a new tab. Paper template: <a id="templateLink" href="#" target="_blank" rel="noopener">download the template</a><span id="templateTba" class="tba">to be announced</span></p>
+      </div>
+    </div>
+    <div class="step card">
+      <div><div class="num">2</div><h3>Camera-ready paper &amp; registration</h3></div>
+      <div>
+        <p>After acceptance, submit your camera-ready paper and complete your registration by <strong>30 January 2027</strong>.</p>
+      </div>
+    </div>
+    <div class="step card">
+      <div><div class="num">3</div><h3>Payment</h3></div>
+      <div>
+        <p>Pay the registration fee by <strong>30 January 2027</strong>: <strong>RM 1,000</strong> (local participant), <strong>USD 300</strong> (international participant), or <strong>RM 1,000 / USD 300</strong> (UniMAP staff / student).</p>
+        <dl class="kv">
+          <div><dt>Account name</dt><dd>Koperasi UniMAP Perlis (kounimap) Berhad</dd></div>
+          <div><dt>Bank</dt><dd>Bank Islam Malaysia Berhad</dd></div>
+          <div><dt>Account number</dt><dd class="acct">09010010062696</dd></div>
+          <div><dt>SWIFT code</dt><dd class="acct">BIMBMYKL</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SPEAKERS ============ -->
+<section class="view" id="v-speakers">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="kick">Speakers</span><h2>Keynote and invited speakers</h2></div>
+      <p>Keynote and invited speakers will be announced soon.</p>
+    </div>
+    <div class="cta" style="margin-top:0">
+      <p>Full paper submission deadline: 05 January 2027.</p>
+      <a class="btn onnavy" href="#topics" onclick="go('topics');return false">View conference topics</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <h5>IConGETech 2027<span>International Conference on Green Engineering &amp; Technology<br>04 – 05 February 2027 · BITEC, Bang Na, Bangkok, Thailand</span></h5>
+      <div class="f-col">
+        <div class="l">Contact</div>
+        <a href="mailto:icongetech@unimap.edu.my">icongetech@unimap.edu.my</a>
+        <a href="https://icongetech.unimap.edu.my" target="_blank" rel="noopener">icongetech.unimap.edu.my</a>
+      </div>
+      <div class="f-col">
+        <div class="l">Quick links</div>
+        <a href="#topics" onclick="go('topics');return false">Conference topics</a>
+        <a href="#submission" onclick="go('submission');return false">Submission</a>
+        <a class="form-link" href="#" target="_blank" rel="noopener">Submit now / Registration</a>
+      </div>
+    </div>
+    <div class="f-bot">
+      <p><b>Main organiser</b> Centre of Excellence Geopolymer &amp; Green Technology (CEGeoGTech), Universiti Malaysia Perlis (UniMAP), with WIIPA and the National Research Council of Thailand (NRCT).</p>
+      <p>© 2027 IConGETech</p>
+    </div>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-label="Call for papers poster">
+  <img id="lbImg" alt="IConGETech 2027 call for papers poster, full size.">
+  <button type="button" id="lbClose" aria-label="Close">×</button>
+</div>
+
+<script>
+{
+/* ================= EDIT HERE =================
+   Leave "" while a link is not ready: the page shows it as to be announced. */
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScf-J-4Mi7XmTpAdOP4rVTeYyuB5XF13XrFImofBxS_fPZQqQ/viewform";   /* Submit now / Registration (QR code on the posters) */
+const TEMPLATE_URL = "";
+const CONFERENCE_START = "2027-02-04T09:00:00+07:00";
+/* ============================================= */
+
+const TOPICS = ["Green Engineering & Technology","Sustainable Energy & Materials","Geopolymer & Green Construction Materials","Environmental Engineering & Management","Renewable Energy Systems & Solar Technology","Waste Management & Circular Economy","Clean Energy & Eco-Manufacturing","Water & Wastewater Treatment","Biomaterials & Green Chemistry","Smart Grid & Energy Efficiency","Environmental Impact & Sustainability"];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const leaf='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-7 10-10"/></svg>';
+document.getElementById('topicList').innerHTML=TOPICS.map(t=>`<div class="topic card">${leaf}<h4>${esc(t)}</h4></div>`).join('');
+
+document.querySelectorAll('.form-link').forEach(a=>a.href=FORM_URL);
+const tl=document.getElementById('templateLink'),tt=document.getElementById('templateTba');
+if(TEMPLATE_URL){tl.href=TEMPLATE_URL;tt.hidden=true}else{tl.hidden=true}
+
+/* poster lightbox */
+const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),pbox=document.getElementById('pbox');
+const openLb=()=>{lbImg.src=pbox.querySelector('img').src;lb.hidden=false;document.getElementById('lbClose').focus()};
+const closeLb=()=>{lb.hidden=true;pbox.focus()};
+pbox.addEventListener('click',e=>{if(!e.target.closest('a'))openLb()});
+pbox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb()}});
+document.getElementById('enlarge').addEventListener('click',openLb);
+document.getElementById('lbClose').addEventListener('click',closeLb);
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
+
+/* tabs, routed on the hash */
+const tabs=[...document.querySelectorAll('.tab')],ids=tabs.map(t=>t.dataset.tab),nav=document.getElementById('nav');
+window.go=function(id,scroll=true){
+  if(!ids.includes(id))id='overview';
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
+  tabs.forEach(t=>{const on=t.dataset.tab===id;t.classList.toggle('on',on);t.setAttribute('aria-selected',on)});
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  if(scroll)window.scrollTo({top:nav.offsetTop,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+};
+tabs.forEach(t=>t.addEventListener('click',()=>go(t.dataset.tab)));
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+const h=location.hash.slice(1);if(ids.includes(h))go(h,false);
+
+/* countdown */
+const d=Math.ceil((new Date(CONFERENCE_START)-new Date())/864e5);
+document.getElementById('count').textContent=d>1?d+' days to go':(d===1?'Tomorrow':(d>=-1?'Now in session':'Concluded'));
+}
+</script>
+</body>
+</html>
