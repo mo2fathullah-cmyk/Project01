@@ -393,6 +393,16 @@ const th = (t) => ({ text: t, options: { bold: true, color: WHITE, fill: { color
   s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: (W - 1.6) / 2, y: 4.85, w: 1.6, h: 0.16, rectRadius: 0.08, fill: { color: YEL }, line: { color: YEL, width: 0 }, objectName: "Yellow pill" });
 
   await pres.writeFile({ fileName: OUT });
+  // pptxgenjs writes a <a:pPr> before every run of a multi-run paragraph; only the first is valid, drop the rest
+  const JSZip = require("jszip");
+  const fs = require("fs");
+  const zip = await JSZip.loadAsync(fs.readFileSync(OUT));
+  for (const f of Object.keys(zip.files).filter((n) => /^ppt\/slides\/slide\d+\.xml$/.test(n))) {
+    const xml = await zip.file(f).async("string");
+    const fixed = xml.replace(/(<\/a:r>)<a:pPr\b[^>]*?(?:\/>|>[\s\S]*?<\/a:pPr>)/g, "$1");
+    if (fixed !== xml) zip.file(f, fixed);
+  }
+  fs.writeFileSync(OUT, await zip.generateAsync({ type: "nodebuffer", compression: "DEFLATE" }));
   await applyTheme(OUT, THEME);
   console.log("wrote", OUT);
 })();
