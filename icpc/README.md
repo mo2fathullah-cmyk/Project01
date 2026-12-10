@@ -43,3 +43,11 @@ The whole workflow (poster template, site template, build/render/QR/test/zip scr
 - Paper categories: the 7 categories stay (Conference scope tab); the guideline says "e.g." for the 4 it names.
 - Template download: `site/ICPC2027-Paper-Template.docx` is the user's Springer template (originally "Mine Water and the Environment", A4, author-year references, 4–6 keywords). Kept as-is at the user's request; it does not match the Crown Quarto / numbered-citation rules.
 - Netlify zip now has 5 files: index.html, og-image.jpg, robots.txt, sitemap.xml, ICPC2027-Paper-Template.docx.
+
+## Update (Dec 2026): Submission tab simplified + proof of payment
+- Submission tab is now "Four steps to ICPC 2027": a 4-tile roadmap (Prepare · Submit · Review · Pay) linking to 4 step cards.
+  01 Prepare: 5-point checklist + Download template; the full 7-point proceedings guidelines sit in a collapsible "Read the full proceedings guidelines".
+  02 Submit & register: button + QR (forms.gle/paxA6Nt3BAkY11eG9).
+  03 Review & result: one sentence + collapsible ethics policy (`#ethics`, opened by `goEthics()` from Overview and footer).
+  04 Pay & upload proof: fee, bank details, then **Upload proof of payment** button + QR → https://forms.gle/Fej5bibE4Xwqy8Eb9 (`site/img/qr-payment.svg`, verified to decode). Payment details stay off the poster.
+- `build.py` `{{inline:...}}` now picks the MIME type from the file extension (svg/png/jpg/webp).

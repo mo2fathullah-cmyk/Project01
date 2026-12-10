@@ -217,6 +217,36 @@ h3{font:400 clamp(24px,2.6vw,32px)/1.1 var(--anton);color:var(--blue);text-trans
 .tpl b{display:block;font:400 22px/1.1 var(--anton);color:var(--ink)}
 .tpl span{display:block;font-size:14px;color:var(--muted);margin-top:3px}
 @media (max-width:760px){.gl{grid-template-columns:minmax(0,1fr)}}
+.road{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:8px}
+.road a{display:block;height:100%;background:var(--navy2);color:#fff;text-decoration:none;border-radius:12px;padding:14px 16px;border-bottom:4px solid var(--yellow);transition:transform .15s}
+.road a:hover{transform:translateY(-2px)}
+.road b{display:block;font:400 26px/1 var(--anton);color:var(--yellow)}
+.road span{display:block;font:400 22px/1.1 var(--anton);margin-top:4px}
+.road small{display:block;font-size:13px;color:#cfe0ff;margin-top:3px}
+.step{scroll-margin-top:84px}
+.step h3{font:400 clamp(24px,2.6vw,30px)/1.05 var(--anton);color:var(--blue)}
+.chk{list-style:none;margin-bottom:6px}
+.chk li{position:relative;padding:6px 0 6px 30px;font-size:15.5px;line-height:1.5;color:#2b3a63}
+.chk li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:6px;border-left:3px solid #e0a800;border-bottom:3px solid #e0a800;transform:rotate(-45deg)}
+.chk strong{color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0 6px}
+.more-d{margin-top:14px;border-top:1px solid var(--line);padding-top:6px;scroll-margin-top:84px}
+.more-d>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font:700 14px/1 var(--osw);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);list-style:none}
+.more-d>summary::-webkit-details-marker{display:none}
+.more-d>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.more-d[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.more-d .glead{margin:6px 0 12px}
+.more-d .gl{grid-template-columns:minmax(0,1fr)}
+.more-d .eth{grid-template-columns:minmax(0,1fr);margin-top:8px}
+.qrrow{display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap}
+.qrrow .qrbox{margin-top:0}
+.qrrow .qrbox img{width:112px;height:112px}
+.qrrow .qrbox b{font-size:20px}
+.upl{margin-top:20px;padding:18px 20px;border-radius:12px;background:var(--bg);border-left:5px solid var(--yellow)}
+.upl-t{margin-bottom:14px}
+.upl-t b{display:block;font:400 22px/1.1 var(--anton);color:var(--ink)}
+.upl-t span{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+@media (max-width:760px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}}
 /* ---------- organisers, ethics, committee ---------- */
 .orgs{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:24px}
 .orgc{padding:22px 24px;text-align:center;border-left:0;border-top:5px solid var(--yellow)}
@@ -597,13 +627,35 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <section class="view" id="v-submission">
   <div class="wrap">
     <div class="head">
-      <div><span class="lbl">Submission &amp; payment</span><h2>From paper to <em>presentation</em></h2></div>
-      <p>Submission and registration use the same form. All accepted papers are presented orally and will be published in a Peer-Reviewed Journal (indexed in Google Scholar, Crossref and RePEc) or a Book Chapter (with ISBN).</p>
+      <div><span class="lbl">Submission &amp; payment</span><h2>Four steps to <em>ICPC 2027</em></h2></div>
+      <p>Prepare your paper, submit it, wait for the review result, then pay and upload your proof of payment. Everything you need is on this page.</p>
     </div>
-    <div class="card pad guide"><span class="wm">03</span>
-      <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 20h6"/></svg></div><h3>Conference Proceedings Submission Guidelines</h3></div>
-      <p class="glead">All manuscripts submitted for publication in the ICPC 2027 Indexed Conference Proceedings must meet the following academic and formatting criteria:</p>
-      <ol class="gl">
+
+    <ol class="road">
+      <li><a href="#s1" onclick="return toStep('s1')"><b>01</b><span>Prepare</span><small>Use the template</small></a></li>
+      <li><a href="#s2" onclick="return toStep('s2')"><b>02</b><span>Submit</span><small>By 15 Jan 2027</small></a></li>
+      <li><a href="#s3" onclick="return toStep('s3')"><b>03</b><span>Review</span><small>Result within 2 weeks</small></a></li>
+      <li><a href="#s4" onclick="return toStep('s4')"><b>04</b><span>Pay</span><small>Upload proof of payment</small></a></li>
+    </ol>
+
+    <div class="steps">
+      <div class="card pad step" id="s1">
+        <div><div class="num">01</div><h3>Prepare your paper</h3></div>
+        <div>
+          <ul class="chk">
+            <li><strong>Full paper</strong>, 8–12 pages (including references), in English</li>
+            <li>Use the <strong>official template</strong>: Crown Quarto (189 × 246 mm), Times New Roman 10 pt, single-spaced</li>
+            <li>Abstract <strong>150–250 words</strong> and <strong>3–5 keywords</strong> separated by ·</li>
+            <li><strong>Numbered citations</strong> [1], [2] in order of appearance</li>
+            <li>Original and unpublished, similarity index <strong>below 15%</strong></li>
+          </ul>
+          <div class="acts">
+            <a class="btn y" href="ICPC2027-Paper-Template.docx" download>Download template <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 2v9M4 7.5L8 11.5l4-4M3 14h10"/></svg></a>
+          </div>
+          <details class="more-d">
+            <summary>Read the full proceedings guidelines</summary>
+            <p class="glead">All manuscripts submitted for publication in the ICPC 2027 Indexed Conference Proceedings must meet the following academic and formatting criteria:</p>
+            <ol class="gl">
         <li><b>Language &amp; Originality</b><span>Written in clear academic English; must be original, unpublished work not under review elsewhere.</span></li>
         <li><b>Thematic Focus</b><span>Aligned with educational psychology, student mental health and well-being, career development, counsellor training and supervision, or digital/AI innovations in counselling.</span></li>
         <li><b>Eligible Categories</b><span>Complete scholarly papers only, e.g. Empirical Research, Systematic Literature Reviews, Conceptual Papers and Programme Evaluations (see all <a href="#scope" onclick="go('scope');return false">paper categories</a>).</span></li>
@@ -612,22 +664,28 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <li><b>Referencing Style</b><span>Numbered citation style (<code>[1]</code>, <code>[2]</code>) ordered consecutively by appearance in the text.</span></li>
         <li><b>Quality Screening</b><span>Subject to double-blind peer review by at least two independent reviewers and Turnitin/iThenticate screening (<strong>similarity index below 15%</strong>, excluding references).</span></li>
       </ol>
-      <div class="tpl">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>
-        <div><b>Paper template</b><span>Microsoft Word (.docx). Use it to prepare your full paper before submission.</span></div>
-        <a class="btn y" href="ICPC2027-Paper-Template.docx" download>Download template
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 2v9M4 7.5L8 11.5l4-4M3 14h10"/></svg></a>
+          </details>
+        </div>
       </div>
-      <div class="tiles">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Keynote addresses</div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 7 0 1 1 4 6l-4 2 1-4a7 7 0 0 1-1-4z"/></svg>Invited talks</div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Oral paper presentations</div>
-      </div>
-    </div>
 
-    <div class="card pad ethics" id="ethics"><span class="wm">04</span>
-      <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg></div><h3>Peer-Review &amp; Publication Ethics Policy</h3></div>
-      <div class="eth">
+      <div class="card pad step" id="s2">
+        <div><div class="num">02</div><h3>Submit &amp; register</h3></div>
+        <div>
+          <p>Submit your full paper by <strong>15 January 2027</strong>. The same form is also your registration.</p>
+          <div class="qrrow">
+            <a class="btn y form-link" href="https://forms.gle/paxA6Nt3BAkY11eG9" target="_blank" rel="noopener">Submit full paper / Register <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
+            <div class="qrbox"><img src="__QR__" width="132" height="132" alt="QR code for the submission and registration form"><p><b>Or scan</b>Submission &amp; registration form</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pad step" id="s3">
+        <div><div class="num">03</div><h3>Review &amp; result</h3></div>
+        <div>
+          <p>Your paper is <strong>double-blind peer reviewed</strong> by at least two reviewers and checked with Turnitin/iThenticate. You will receive the result <strong>within 2 weeks</strong> of submission.</p>
+          <details class="more-d" id="ethics">
+            <summary>Peer-review &amp; publication ethics policy</summary>
+            <div class="eth">
         <div class="ei"><div class="eic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2.5 19c.7-3 3-4.8 5.5-4.8s4.8 1.8 5.5 4.8M10.5 19c.7-3 3-4.8 5.5-4.8s4.8 1.8 5.5 4.8"/></svg></div>
           <h4>Double-Blind Peer Review</h4>
           <div class="tags"><span>Double-blind</span><span>≥ 2 reviewers</span></div>
@@ -641,33 +699,28 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
           <div class="tags"><span>Journal</span><span>ISBN book chapter</span></div>
           <p>All accepted and registered papers will be published in our peer-reviewed journal or ISBN-registered book chapter. Selected high-quality papers aligned with educational psychology, student well-being, and digital counselling will be considered for inclusion in a proposed international indexed proceedings volume (subject to final publisher approval).</p></div>
       </div>
-    </div>
-
-    <div class="steps">
-      <div class="card pad step">
-        <div><div class="num">01</div><h3>Submit &amp; register</h3></div>
-        <div>
-          <p>Prepare your full paper with the <a href="ICPC2027-Paper-Template.docx" download>paper template (.docx)</a>, then submit it through the official form by <strong>15 January 2027</strong>. The same form is used for registration.</p>
-          <a class="btn y form-link" href="https://forms.gle/paxA6Nt3BAkY11eG9" target="_blank" rel="noopener">Submit full paper / Register
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
-          <div class="qrbox" style="margin-top:20px"><img src="__QR__" width="132" height="132" alt="QR code for the submission and registration form"><p><b>Or scan the QR code</b>The same QR code is on the poster.</p></div>
+          </details>
         </div>
       </div>
-      <div class="card pad step">
-        <div><div class="num">02</div><h3>Notification</h3></div>
-        <div><p>Every paper goes through double-blind peer review by at least two independent members of the International Scientific Committee, and is screened with Turnitin/iThenticate. Notification of acceptance is sent <strong>within 2 weeks after your submission</strong>.</p></div>
-      </div>
-      <div class="card pad step">
-        <div><div class="num">03</div><h3>Payment</h3></div>
+
+      <div class="card pad step" id="s4">
+        <div><div class="num">04</div><h3>Pay &amp; upload proof</h3></div>
         <div>
-          <p>Registration fee: <strong>RM550 / USD135</strong>, one fixed fee for all participants (*USD indicative). Pay by bank transfer to:</p>
+          <p>Registration fee: <strong>RM550 / USD135</strong>, one fixed fee for all participants (*USD indicative). Pay by bank transfer:</p>
           <dl class="kv">
             <div><dt>Account name</dt><dd>Koperasi UniMAP Perlis (kounimap) Berhad</dd></div>
             <div><dt>Bank</dt><dd>Bank Islam Malaysia Berhad</dd></div>
             <div><dt>Account number</dt><dd><span class="acct">09010010062696</span><button class="copy" type="button" data-copy="09010010062696">COPY</button></dd></div>
             <div><dt>SWIFT code</dt><dd><span class="acct">BIMBMYKL</span><button class="copy" type="button" data-copy="BIMBMYKL">COPY</button></dd></div>
           </dl>
-          <p class="note">Questions about payment: <a href="mailto:icareconf@unimap.edu.my">icareconf@unimap.edu.my</a></p>
+          <div class="upl">
+            <div class="upl-t"><b>Then upload your proof of payment</b><span>Receipt or bank-transfer slip, through the payment form.</span></div>
+            <div class="qrrow">
+              <a class="btn b pay-link" href="https://forms.gle/Fej5bibE4Xwqy8Eb9" target="_blank" rel="noopener">Upload proof of payment <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
+              <div class="qrbox"><img src="{{inline:img/qr-payment.svg}}" width="132" height="132" alt="QR code for the proof of payment form"><p><b>Or scan</b>Proof of payment form</p></div>
+            </div>
+          </div>
+          <p class="note">Questions: <a href="mailto:icareconf@unimap.edu.my">icareconf@unimap.edu.my</a></p>
         </div>
       </div>
     </div>
@@ -694,6 +747,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <a href="#committee" onclick="go('committee');return false">Committee members</a>
         <a href="#submission" onclick="return goEthics()">Peer-review &amp; ethics policy</a>
         <a href="ICPC2027-Paper-Template.docx" download>Paper template (.docx)</a>
+        <a href="https://forms.gle/Fej5bibE4Xwqy8Eb9" target="_blank" rel="noopener">Upload proof of payment</a>
         <a href="#submission" onclick="go('submission');return false">Submission &amp; payment</a>
         <a class="form-link" href="https://forms.gle/paxA6Nt3BAkY11eG9" target="_blank" rel="noopener">Submit full paper / Register</a>
       </div>
@@ -745,7 +799,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
 
 /* tabs, routed on the hash */
 const tabs=[...document.querySelectorAll('.tab')],ids=tabs.map(t=>t.dataset.tab),nav=document.getElementById('nav');
-window.goEthics=function(){go('submission',false);const e=document.getElementById('ethics');if(e)setTimeout(()=>e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),30);return false};
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+window.toStep=function(id){go('submission',false);const e=document.getElementById(id);if(e)setTimeout(()=>e.scrollIntoView({behavior:smooth()}),30);return false};
+window.goEthics=function(){go('submission',false);const e=document.getElementById('ethics');if(e){e.open=true;setTimeout(()=>e.scrollIntoView({behavior:smooth()}),30)}return false};
 window.go=function(id,scroll=true){
   if(!ids.includes(id))id='overview';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
