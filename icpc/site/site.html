@@ -202,6 +202,21 @@ h3{font:400 clamp(24px,2.6vw,32px)/1.1 var(--anton);color:var(--blue);text-trans
 .qrbox b{display:block;font:400 22px/1.1 var(--anton);color:var(--blue);margin-bottom:4px}
 
 
+.glead{color:#2b3a63;font-size:15.5px;margin:-2px 0 14px;max-width:80ch}
+.gl{list-style:none;counter-reset:g;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+.guide .gl li{counter-increment:g;position:relative;padding:12px 14px 12px 52px;background:var(--bg);border-radius:10px;font-size:14.5px;line-height:1.5;color:#2b3a63}
+.guide .gl li::before{border:0;width:auto;height:auto;transform:none;content:counter(g,decimal-leading-zero);position:absolute;left:14px;top:11px;font:400 22px/1 var(--anton);color:transparent;-webkit-text-stroke:1.2px var(--blue)}
+.gl li b{display:block;font:600 13px/1.2 var(--osw);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.gl li span{display:block}
+.gl li strong{color:var(--ink)}
+.gl code{font-family:inherit;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:4px;padding:0 5px;color:var(--ink)}
+.gl a{color:var(--blue)}
+.tpl{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:18px;padding:16px 18px;border:2px dashed var(--line);border-radius:12px}
+.tpl>svg{width:40px;height:40px;color:var(--blue);flex:none}
+.tpl>div{flex:1;min-width:200px}
+.tpl b{display:block;font:400 22px/1.1 var(--anton);color:var(--ink)}
+.tpl span{display:block;font-size:14px;color:var(--muted);margin-top:3px}
+@media (max-width:760px){.gl{grid-template-columns:minmax(0,1fr)}}
 /* ---------- organisers, ethics, committee ---------- */
 .orgs{margin-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:24px}
 .orgc{padding:22px 24px;text-align:center;border-left:0;border-top:5px solid var(--yellow)}
@@ -586,14 +601,23 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <p>Submission and registration use the same form. All accepted papers are presented orally and will be published in a Peer-Reviewed Journal (indexed in Google Scholar, Crossref and RePEc) or a Book Chapter (with ISBN).</p>
     </div>
     <div class="card pad guide"><span class="wm">03</span>
-      <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 20h6"/></svg></div><h3>Submission guidelines</h3></div>
-      <ul>
-        <li><strong>Full paper only</strong>, no abstract-only submission</li>
-        <li><strong>6–10 pages</strong>, A4, Microsoft Word (.docx)</li>
-        <li>Times New Roman 12 pt, 1.5 spacing, justified</li>
-        <li><strong>APA 7th Edition</strong> referencing, written in English</li>
-        <li>All accepted papers are <strong>presented orally</strong></li>
-      </ul>
+      <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 20h6"/></svg></div><h3>Conference Proceedings Submission Guidelines</h3></div>
+      <p class="glead">All manuscripts submitted for publication in the ICPC 2027 Indexed Conference Proceedings must meet the following academic and formatting criteria:</p>
+      <ol class="gl">
+        <li><b>Language &amp; Originality</b><span>Written in clear academic English; must be original, unpublished work not under review elsewhere.</span></li>
+        <li><b>Thematic Focus</b><span>Aligned with educational psychology, student mental health and well-being, career development, counsellor training and supervision, or digital/AI innovations in counselling.</span></li>
+        <li><b>Eligible Categories</b><span>Complete scholarly papers only, e.g. Empirical Research, Systematic Literature Reviews, Conceptual Papers and Programme Evaluations (see all <a href="#scope" onclick="go('scope');return false">paper categories</a>).</span></li>
+        <li><b>Length &amp; Formatting</b><span><strong>8 to 12 pages</strong> (including abstract, tables, figures, and references), prepared strictly using the official Microsoft Word Proceedings Template (<strong>Crown Quarto layout, 189 × 246 mm</strong>, 10 pt Times New Roman, single-spaced).</span></li>
+        <li><b>Abstract &amp; Keywords</b><span><strong>150–250 words</strong> abstract, followed by <strong>3 to 5 keywords</strong> separated by middots (<code>·</code>).</span></li>
+        <li><b>Referencing Style</b><span>Numbered citation style (<code>[1]</code>, <code>[2]</code>) ordered consecutively by appearance in the text.</span></li>
+        <li><b>Quality Screening</b><span>Subject to double-blind peer review by at least two independent reviewers and Turnitin/iThenticate screening (<strong>similarity index below 15%</strong>, excluding references).</span></li>
+      </ol>
+      <div class="tpl">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>
+        <div><b>Paper template</b><span>Microsoft Word (.docx). Use it to prepare your full paper before submission.</span></div>
+        <a class="btn y" href="ICPC2027-Paper-Template.docx" download>Download template
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M8 2v9M4 7.5L8 11.5l4-4M3 14h10"/></svg></a>
+      </div>
       <div class="tiles">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Keynote addresses</div>
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12a8 7 0 1 1 4 6l-4 2 1-4a7 7 0 0 1-1-4z"/></svg>Invited talks</div>
@@ -623,7 +647,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <div class="card pad step">
         <div><div class="num">01</div><h3>Submit &amp; register</h3></div>
         <div>
-          <p>Submit your full paper through the official form by <strong>15 January 2027</strong>. The same form is used for registration.</p>
+          <p>Prepare your full paper with the <a href="ICPC2027-Paper-Template.docx" download>paper template (.docx)</a>, then submit it through the official form by <strong>15 January 2027</strong>. The same form is used for registration.</p>
           <a class="btn y form-link" href="https://forms.gle/paxA6Nt3BAkY11eG9" target="_blank" rel="noopener">Submit full paper / Register
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
           <div class="qrbox" style="margin-top:20px"><img src="__QR__" width="132" height="132" alt="QR code for the submission and registration form"><p><b>Or scan the QR code</b>The same QR code is on the poster.</p></div>
@@ -669,6 +693,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <a href="#speakers" onclick="go('speakers');return false">Keynote speakers</a>
         <a href="#committee" onclick="go('committee');return false">Committee members</a>
         <a href="#submission" onclick="return goEthics()">Peer-review &amp; ethics policy</a>
+        <a href="ICPC2027-Paper-Template.docx" download>Paper template (.docx)</a>
         <a href="#submission" onclick="go('submission');return false">Submission &amp; payment</a>
         <a class="form-link" href="https://forms.gle/paxA6Nt3BAkY11eG9" target="_blank" rel="noopener">Submit full paper / Register</a>
       </div>

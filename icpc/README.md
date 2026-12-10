@@ -37,3 +37,9 @@ The whole workflow (poster template, site template, build/render/QR/test/zip scr
 - `<head>`: title "1st International Conference on Psychology & Counselling (ICPC 2027) | UniMAP", meta description, robots index/follow, canonical, Open Graph + Twitter card (`og-image.jpg`, 1200x630, source `site/og/og.html`), JSON-LD Event.
 - Crawlable without JavaScript: scope list, paper categories and form links are now static HTML. `robots.txt` (allow all) and `sitemap.xml` ship with the site.
 - Netlify zip now holds 4 files: `index.html`, `og-image.jpg`, `robots.txt`, `sitemap.xml`.
+
+## Update (Dec 2026): proceedings submission guidelines + template
+- Submission tab card is now **Conference Proceedings Submission Guidelines** (7 items: language & originality, thematic focus, eligible categories, 8–12 pages Crown Quarto 189 × 246 mm 10 pt TNR single-spaced, abstract 150–250 words + 3–5 keywords separated by ·, numbered citations [1], quality screening < 15% excl. references). Old rules (6–10 pages, A4, 12 pt, 1.5 spacing, APA 7th) removed from the site and the poster.
+- Paper categories: the 7 categories stay (Conference scope tab); the guideline says "e.g." for the 4 it names.
+- Template download: `site/ICPC2027-Paper-Template.docx` is the user's Springer template (originally "Mine Water and the Environment", A4, author-year references, 4–6 keywords). Kept as-is at the user's request; it does not match the Crown Quarto / numbered-citation rules.
+- Netlify zip now has 5 files: index.html, og-image.jpg, robots.txt, sitemap.xml, ICPC2027-Paper-Template.docx.
