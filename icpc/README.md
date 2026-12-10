@@ -27,3 +27,13 @@ Organised by Pusat Kaunseling, Universiti Malaysia Perlis. 4–5 Feb 2027, BITEC
 ## Reusable skill
 The whole workflow (poster template, site template, build/render/QR/test/zip scripts, content rules) is saved as the
 `unimap-conference-kit` skill in `skills/unimap-conference-kit/` (packaged: `skills/unimap-conference-kit.skill`).
+
+## Update (Dec 2026): ethics policy, committee, organisers, SEO
+- Organiser name is now **Counselling Centre, Universiti Malaysia Perlis (UniMAP), Malaysia** (British spelling), on the site, the ICPC poster and the joint poster.
+- **Co-organised by:** CEGeoGTech (UniMAP), WIIPA, NRCT (วช.), ATIP. Logos in `site/img/orgs/` (site) and `assets/` (poster). TUIASI (Romania) is not included.
+- New **Committee Members** tab: Advisory Board (3, with flags), Organising Committee (Chairman), Technical Committee (13, no flags). Titles standardised (Assoc. Prof., Ir., Dr.; "Mr." dropped).
+- **Peer-Review & Publication Ethics Policy:** full card in Submission & payment (`#ethics`), one-line summary + link on Overview, footer quick link. Submission text now says journal **or** book chapter, matching the policy.
+- Dr. Ninik's talk: "Leading Minds in a Digital Campus: A Systematic Review of Digital Leadership and Lecturers' Psychological Wellbeing" (new abstract).
+- `<head>`: title "1st International Conference on Psychology & Counselling (ICPC 2027) | UniMAP", meta description, robots index/follow, canonical, Open Graph + Twitter card (`og-image.jpg`, 1200x630, source `site/og/og.html`), JSON-LD Event.
+- Crawlable without JavaScript: scope list, paper categories and form links are now static HTML. `robots.txt` (allow all) and `sitemap.xml` ship with the site.
+- Netlify zip now holds 4 files: `index.html`, `og-image.jpg`, `robots.txt`, `sitemap.xml`.

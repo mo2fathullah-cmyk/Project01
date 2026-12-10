@@ -142,9 +142,16 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
 .mail .ico{width:56px;height:56px;border-radius:50%;background:var(--yellow);display:grid;place-items:center}
 .mail .ico svg{width:28px;height:28px;color:var(--ink)}
 .mail small,.org small{display:block;font-family:Oswald;font-weight:600;font-size:17px;letter-spacing:.3em;color:#cfe0ff}
-.mail b{display:block;font-weight:700;font-size:31px;line-height:1.2}
-.org{text-align:right}
-.org b{display:block;font-family:Oswald;font-weight:700;font-size:23px;letter-spacing:.14em;color:var(--yellow);margin-top:6px}
+.mail b{display:block;font-weight:700;font-size:26px;line-height:1.2}
+.mail small{font-size:14px!important;letter-spacing:.22em!important}
+.org{text-align:left;border-left:2px solid rgba(255,255,255,.22);padding-left:28px}
+.org span{display:block;font-family:Oswald;font-weight:600;font-size:14px;letter-spacing:.2em;color:#cfe0ff;margin-top:3px}
+.coorg{border-left:2px solid rgba(255,255,255,.22);padding-left:28px}
+.coorg small{display:block;font-family:Oswald;font-weight:600;font-size:14px;letter-spacing:.3em;color:#cfe0ff;margin-bottom:6px}
+.coorg .lg{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:6px 12px}
+.coorg .lg img{height:44px;width:auto;display:block}
+.org b{display:block;font-family:Oswald;font-weight:700;font-size:24px;letter-spacing:.12em;color:var(--yellow);margin-top:4px;line-height:1.1}
+.org small{font-size:14px!important;letter-spacing:.3em!important}
 </style>
 </head>
 <body>
@@ -154,7 +161,7 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
   <div class="giant anton">2027</div>
   <div class="pin"></div><div class="pin p2"></div>
 
-  <div class="plate"><img src="assets/logo-unimap.png" alt="Universiti Malaysia Perlis"><i></i><div><b>PUSAT KAUNSELING</b><span>UNIVERSITI MALAYSIA PERLIS</span></div></div>
+  <div class="plate"><img src="assets/logo-unimap.png" alt="Universiti Malaysia Perlis"><i></i><div><b>COUNSELLING CENTRE</b><span>UNIVERSITI MALAYSIA PERLIS</span></div></div>
   <div class="cfp anton"><span>CALL FOR PAPERS</span></div>
   <div class="dl osw">FULL PAPER DEADLINE · <em>15 JAN 2027</em></div>
 
@@ -277,7 +284,8 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
 <footer class="foot">
   <div class="mail"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
     <div><small>ENQUIRIES · ICPC 2027 SECRETARIAT</small><b>icareconf@unimap.edu.my</b></div></div>
-  <div class="org"><small>ORGANISED BY</small><b>PUSAT KAUNSELING, UNIVERSITI MALAYSIA PERLIS</b></div>
+  <div class="org"><small>ORGANISED BY</small><b>COUNSELLING CENTRE</b><span>UNIVERSITI MALAYSIA PERLIS</span></div>
+  <div class="coorg"><small>CO-ORGANISED BY</small><div class="lg"><img src="assets/cegeogtech.png" alt="CEGeoGTech"><img src="assets/wiipa.png" alt="WIIPA"><img src="assets/nrct.png" alt="NRCT"><img src="assets/atip.png" alt="ATIP"></div></div>
 </footer>
 </body>
 </html>
