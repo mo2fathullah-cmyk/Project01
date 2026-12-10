@@ -82,3 +82,12 @@ Links and dates you may need to change are in the `EDIT HERE` block at the top o
   - "Abdellah El-Hadj" is used everywhere.
   - "Prof. Madya" is written as "Assoc. Prof.".
   - "Mr." is dropped.
+
+## Update: Submission tab in four steps (Dec 2026)
+- The Submission tab now follows the same four-step layout as ICPC: 01 Prepare, 02 Submit, 03 Review, 04 Camera-ready, register & pay.
+- **Step 1:** a checklist, the Download template button (`IConGETech2027-Paper-Template.docx`, the same Springer template as ICPC), and the full guidelines in a collapsible panel.
+- **Step 2:** the Google Form button and a QR code (`img/qr-submit.svg`, inlined by `build.py` through `__QR_SUBMIT__`).
+- **Step 3:** the peer-review and publication ethics policy in a collapsible panel. Publication is in Scopus indexed proceedings / journals.
+- **Step 4:** fees and bank details. No proof-of-payment upload link yet; add it when the form exists.
+- Removed the `TEMPLATE_URL` / "to be announced" logic. Added a "Paper template (.docx)" link to the footer.
+- The Netlify zip must include `IConGETech2027-Paper-Template.docx` next to `index.html`.

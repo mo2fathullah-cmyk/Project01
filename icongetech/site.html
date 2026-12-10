@@ -194,6 +194,42 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
 @media (max-width:900px){.minis{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 12px}}
 @media (max-width:420px){.minis{gap:22px 10px}.mini b{font-size:12.5px}.arch{width:min(84px,88%)}.xs-hide{display:none}}
 
+.road{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.road a{display:block;height:100%;background:linear-gradient(135deg,var(--navy2),var(--navy));color:#fff;text-decoration:none;border-radius:14px;padding:16px 18px;border-bottom:4px solid var(--gold);transition:transform .15s}
+.road a:hover{transform:translateY(-2px)}
+.road b{display:block;font:800 22px/1 var(--disp);color:var(--gold)}
+.road span{display:block;font:800 19px/1.15 var(--disp);margin-top:6px}
+.road small{display:block;font-size:13px;color:#c9d6ee;margin-top:3px}
+.step{scroll-margin-top:84px}
+.chk{list-style:none;margin-bottom:18px}
+.chk li{position:relative;padding:6px 0 6px 30px;font-size:15.5px;line-height:1.5}
+.chk li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:6px;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg)}
+.more-d{margin-top:18px;border-top:1px solid var(--line);padding-top:6px;scroll-margin-top:84px}
+.more-d>summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;font:700 14px/1 var(--disp);color:var(--blue);list-style:none}
+.more-d>summary::-webkit-details-marker{display:none}
+.more-d>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
+.more-d[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
+.glead{color:var(--muted);font-size:15px;margin:6px 0 10px}
+.gl{list-style:none;display:grid;gap:12px}
+.gl li b{display:block;font:700 13px/1.2 var(--disp);letter-spacing:.06em;text-transform:uppercase;color:var(--green);margin-bottom:3px}
+.gl li span{display:block;font-size:15px;line-height:1.55}
+.gl code{font-family:inherit;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+.gl a{color:var(--blue)}
+.eth{display:grid;gap:12px;margin-top:8px}
+.ei{background:var(--bg);border-radius:12px;padding:16px 18px;border-left:4px solid var(--gold)}
+.ei h4{font-size:17px;color:var(--navy)}
+.ei p{font-size:15px;line-height:1.55;margin:6px 0 0}
+.qrrow{display:flex;align-items:center;gap:18px 28px;flex-wrap:wrap}
+.qrbox{display:flex;align-items:center;gap:16px}
+.qrbox img{width:112px;height:112px;flex:none;border:3px solid var(--navy2);border-radius:10px;padding:7px;background:#fff}
+.qrbox p{margin:0;font-size:14px;color:var(--muted)}
+.qrbox b{display:block;font:800 18px/1.1 var(--disp);color:var(--navy);margin-bottom:3px}
+.fees{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 18px;max-width:640px}
+.fees li{background:var(--bg);border-radius:12px;padding:12px 14px;border-top:3px solid var(--green)}
+.fees span{display:block;font-size:13px;color:var(--muted)}
+.fees b{display:block;font:800 18px/1.2 var(--disp);color:var(--navy);margin-top:3px}
+.step p.sub{margin-bottom:6px;font-weight:600}
+@media (max-width:760px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}.fees{grid-template-columns:minmax(0,1fr)}}
 /* ---------- organisers & committee ---------- */
 .orgstrip{padding:18px 20px;margin-bottom:12px;text-align:center}
 .orgstrip .ologos{justify-content:center}
@@ -416,34 +452,83 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <section class="view" id="v-submission">
   <div class="wrap">
     <div class="head">
-      <div><span class="kick">Submission</span><h2>From paper to presentation</h2></div>
-      <p>Submission and registration use the same official form. Submit your full paper, then complete the camera-ready paper, registration and payment after acceptance.</p>
+      <div><span class="kick">Submission</span><h2>Four steps to IConGETech 2027</h2></div>
+      <p>Prepare your paper, submit it, wait for the review result, then send your camera-ready paper, register and pay. Everything you need is on this page.</p>
     </div>
-    <div class="step card">
-      <div><div class="num">1</div><h3>Submit your paper</h3></div>
+
+    <ol class="road">
+      <li><a href="#s1" onclick="return toStep('s1')"><b>01</b><span>Prepare</span><small>Use the template</small></a></li>
+      <li><a href="#s2" onclick="return toStep('s2')"><b>02</b><span>Submit</span><small>By 15 Jan 2027 (extended)</small></a></li>
+      <li><a href="#s3" onclick="return toStep('s3')"><b>03</b><span>Review</span><small>Result within 2 weeks</small></a></li>
+      <li><a href="#s4" onclick="return toStep('s4')"><b>04</b><span>Register &amp; pay</span><small>By 30 Jan 2027</small></a></li>
+    </ol>
+
+    <div class="step card" id="s1">
+      <div><div class="num">1</div><h3>Prepare your paper</h3></div>
       <div>
-        <p>Submit your full paper through the official submission and registration form by <strong>15 January 2027</strong> (extended). Notification of acceptance is sent within two weeks of submission.</p>
-        <a class="btn red form-link" href="#" target="_blank" rel="noopener">Submit now / Registration
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
-        <p class="note">Opens the form in a new tab. Paper template: <a id="templateLink" href="#" target="_blank" rel="noopener">download the template</a><span id="templateTba" class="tba">to be announced</span></p>
+        <ul class="chk">
+          <li><strong>Full paper</strong>, 8–12 pages (including references), in English</li>
+          <li>Use the <strong>official template</strong>: Crown Quarto (189 × 246 mm), Times New Roman 10 pt, single-spaced</li>
+          <li>Abstract <strong>150–250 words</strong> and <strong>3–5 keywords</strong> separated by ·</li>
+          <li><strong>Numbered citations</strong> [1], [2] in order of appearance</li>
+          <li>Original and unpublished, similarity index <strong>below 15%</strong></li>
+        </ul>
+        <a class="btn red" href="IConGETech2027-Paper-Template.docx" download>Download template <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 2v9M4 7.5L8 11.5l4-4M3 14h10"/></svg></a>
+        <details class="more-d">
+          <summary>Read the full submission guidelines</summary>
+          <p class="glead">All manuscripts submitted to IConGETech 2027 must meet the following academic and formatting criteria:</p>
+          <ol class="gl">
+              <li><b>Language &amp; Originality</b><span>Written in clear academic English; must be original, unpublished work not under review elsewhere.</span></li>
+              <li><b>Thematic Focus</b><span>Aligned with the conference topics, such as green engineering and technology, sustainable energy and materials, geopolymer and green construction materials, renewable energy, waste management and circular economy, and environmental sustainability (see all <a href="#topics" onclick="go('topics');return false">conference topics</a>).</span></li>
+              <li><b>Eligible Papers</b><span>Complete full papers only; abstract-only submissions are not accepted.</span></li>
+              <li><b>Length &amp; Formatting</b><span><strong>8 to 12 pages</strong> (including abstract, tables, figures, and references), prepared strictly using the official Microsoft Word template (<strong>Crown Quarto layout, 189 × 246 mm</strong>, 10 pt Times New Roman, single-spaced).</span></li>
+              <li><b>Abstract &amp; Keywords</b><span><strong>150–250 words</strong> abstract, followed by <strong>3 to 5 keywords</strong> separated by middots (<code>·</code>).</span></li>
+              <li><b>Referencing Style</b><span>Numbered citation style (<code>[1]</code>, <code>[2]</code>) ordered consecutively by appearance in the text.</span></li>
+              <li><b>Quality Screening</b><span>Subject to double-blind peer review by at least two independent reviewers and Turnitin/iThenticate screening (<strong>similarity index below 15%</strong>, excluding references).</span></li>
+            </ol>
+        </details>
       </div>
     </div>
-    <div class="step card">
-      <div><div class="num">2</div><h3>Camera-ready paper &amp; registration</h3></div>
+
+    <div class="step card" id="s2">
+      <div><div class="num">2</div><h3>Submit &amp; register</h3></div>
       <div>
-        <p>After acceptance, submit your camera-ready paper and complete your registration by <strong>30 January 2027</strong>.</p>
+        <p>Submit your full paper by <strong>15 January 2027</strong> (extended). The same official form is used for submission and registration.</p>
+        <div class="qrrow">
+          <a class="btn red form-link" href="https://docs.google.com/forms/d/e/1FAIpQLScf-J-4Mi7XmTpAdOP4rVTeYyuB5XF13XrFImofBxS_fPZQqQ/viewform" target="_blank" rel="noopener">Submit now / Registration <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
+          <div class="qrbox"><img src="__QR_SUBMIT__" width="112" height="112" alt="QR code for the submission and registration form"><p><b>Or scan</b>Submission &amp; registration form</p></div>
+        </div>
       </div>
     </div>
-    <div class="step card">
-      <div><div class="num">3</div><h3>Payment</h3></div>
+
+    <div class="step card" id="s3">
+      <div><div class="num">3</div><h3>Review &amp; result</h3></div>
       <div>
-        <p>Pay the registration fee by <strong>30 January 2027</strong>: <strong>RM 1,000</strong> (local participant), <strong>USD 300</strong> (international participant), or <strong>RM 1,000 / USD 300</strong> (UniMAP staff / student).</p>
+        <p>Your paper is <strong>double-blind peer reviewed</strong> by at least two reviewers and checked with Turnitin/iThenticate. Notification of acceptance is sent <strong>within two weeks</strong> of submission.</p>
+        <details class="more-d" id="ethics">
+          <summary>Peer-review &amp; publication ethics policy</summary>
+          <div class="eth"><div class="ei"><h4>Double-Blind Peer Review</h4><p>Every full paper submitted to IConGETech 2027 undergoes a rigorous double-blind peer-review process by at least two independent reviewers.</p></div><div class="ei"><h4>Originality &amp; Plagiarism Screening</h4><p>All manuscripts are screened using Turnitin/iThenticate prior to acceptance. Papers with a similarity index exceeding 15% or containing unacknowledged AI-generated content will be rejected or returned for major revision.</p></div><div class="ei"><h4>Publication</h4><p>All accepted papers will be published in Scopus indexed proceedings / journals.</p></div></div>
+        </details>
+      </div>
+    </div>
+
+    <div class="step card" id="s4">
+      <div><div class="num">4</div><h3>Camera-ready, register &amp; pay</h3></div>
+      <div>
+        <p>After acceptance, submit your camera-ready paper, complete your registration and pay the fee by <strong>30 January 2027</strong>.</p>
+        <ul class="fees">
+          <li><span>Local participant</span><b>RM 1,000</b></li>
+          <li><span>International participant</span><b>USD 300</b></li>
+          <li><span>UniMAP staff / student</span><b>RM 1,000 / USD 300</b></li>
+        </ul>
+        <p class="sub">Pay by bank transfer:</p>
         <dl class="kv">
           <div><dt>Account name</dt><dd>Koperasi UniMAP Perlis (kounimap) Berhad</dd></div>
           <div><dt>Bank</dt><dd>Bank Islam Malaysia Berhad</dd></div>
           <div><dt>Account number</dt><dd class="acct">09010010062696</dd></div>
           <div><dt>SWIFT code</dt><dd class="acct">BIMBMYKL</dd></div>
         </dl>
+        <p class="note">Questions: <a href="mailto:icongetech@unimap.edu.my">icongetech@unimap.edu.my</a></p>
       </div>
     </div>
   </div>
@@ -594,6 +679,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
         <a href="#topics" onclick="go('topics');return false">Conference topics</a>
         <a href="#submission" onclick="go('submission');return false">Submission</a>
         <a href="#committee" onclick="go('committee');return false">Committee members</a>
+        <a href="IConGETech2027-Paper-Template.docx" download>Paper template (.docx)</a>
         <a class="form-link" href="#" target="_blank" rel="noopener">Submit now / Registration</a>
       </div>
     </div>
@@ -621,7 +707,6 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 /* ================= EDIT HERE =================
    Leave "" while a link is not ready: the page shows it as to be announced. */
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScf-J-4Mi7XmTpAdOP4rVTeYyuB5XF13XrFImofBxS_fPZQqQ/viewform";   /* Submit now / Registration (QR code on the posters) */
-const TEMPLATE_URL = "";
 const CONFERENCE_START = "2027-02-04T09:00:00+07:00";
 /* ============================================= */
 
@@ -631,8 +716,6 @@ const leaf='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 document.getElementById('topicList').innerHTML=TOPICS.map(t=>`<div class="topic card">${leaf}<h4>${esc(t)}</h4></div>`).join('');
 
 document.querySelectorAll('.form-link').forEach(a=>a.href=FORM_URL);
-const tl=document.getElementById('templateLink'),tt=document.getElementById('templateTba');
-if(TEMPLATE_URL){tl.href=TEMPLATE_URL;tt.hidden=true}else{tl.hidden=true}
 
 document.querySelectorAll('img[data-logo]').forEach(i=>{i.src=document.getElementById('lg-'+i.dataset.logo).src});
 document.querySelectorAll('.mini img[data-from]').forEach(i=>{i.src=document.getElementById('sp-'+i.dataset.from).src});
@@ -649,6 +732,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
 
 /* tabs, routed on the hash */
 const tabs=[...document.querySelectorAll('.tab')],ids=tabs.map(t=>t.dataset.tab),nav=document.getElementById('nav');
+window.toStep=function(id){go('submission',false);const e=document.getElementById(id);if(e)setTimeout(()=>e.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}),30);return false};
 window.go=function(id,scroll=true){
   if(!ids.includes(id))id='overview';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+id));
