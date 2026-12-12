@@ -12,7 +12,7 @@
 - No speakers, no committee tab, no programme, no enquiry email.
 - 3 tracks; 20 scopes on the website; 6 paper categories ("Academic posters" dropped; poster is a presentation format).
 - Look: Berry & Sunshine with a touch of red: berry #C2185B / #7A0F3A, navy #1F2A55, sunshine #FFD54F / #F9A825, red #E53935 accents, cream #FFF9F5; Bebas Neue + Barlow Condensed + Plus Jakarta Sans.
-  Own identity, not the ICPC layout: ICSLW 2027 is the headline; full berry hero with sun rings; white "doorway" arch with a residence illustration and HOSTED IN BANGKOK; white fact cards over the hero edge; tracks in a row; navy categories strip. Text kept large (body 20 px+).
+  Own identity, not the ICPC layout: ICSLW 2027 is the headline; full berry hero with sun rings; "doorway" arch with a real Grand Palace Bangkok photo (assets/art-bangkok.webp, cropped from the user's own IConGETech banner) and HOSTED IN BANGKOK; white fact cards over the hero edge; tracks in a row; navy categories strip. Text kept large (body 20 px+).
 
 ## Poster
 - `poster.html` → `node ../skills/unimap-conference-kit/scripts/render_poster.js poster.html ICSLW2027-poster.png 2`
