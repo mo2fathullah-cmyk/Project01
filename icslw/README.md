@@ -11,6 +11,7 @@
 - Registration + full paper form: https://forms.gle/RHxBQxhFcxiMRrWu6 · Site: https://icslw.netlify.app
 - No speakers, no committee tab, no programme, no enquiry email.
 - 3 tracks; 20 scopes on the website.
+- Submission guidelines: WEBSITE ONLY (removed from the poster to keep it clean; site states 5–8 pages).
 - Paper categories: WEBSITE ONLY, not on the poster. Use the 7 categories from the original proposal (the boss's guideline), unchanged: Full research papers; Conceptual and theoretical papers; Empirical research studies; Case studies and best practices; Institutional policies and professional practices; Innovation and industry-related papers; Academic posters.
 - Poster QR = website https://icslw.netlify.app ("Scan for more info", assets/qr-web.svg). The form QR (assets/qr.svg) is for the website.
 - Look: Berry & Sunshine with a touch of red: berry #C2185B / #7A0F3A, navy #1F2A55, sunshine #FFD54F / #F9A825, red #E53935 accents, cream #FFF9F5; Bebas Neue + Barlow Condensed + Plus Jakarta Sans.
