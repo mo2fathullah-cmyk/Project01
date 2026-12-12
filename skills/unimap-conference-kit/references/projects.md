@@ -38,3 +38,14 @@ All in the GitHub repo `mo2fathullah-cmyk/project01`, branch `claude/bold-ptolem
 ## Combined poster (ICPC + IConGETech)
 - Folder `combined/`: IConGETech on top, ICPC below, middle band "RUNNING IN PARALLEL · 4–5 FEBRUARY 2027 · BITEC, BANG NA".
 - No speakers, no payment details; website QR for each conference. Outputs: 2828×4000 PNG and 1414×2000 WhatsApp JPG.
+
+## ICSLW 2027 (1st International Conference on Student Living & Well-being)
+- 4–5 Feb 2027, BITEC Bang Na, Bangkok, physical only. Organised by UniMAP, WIIPA, NRCT (no co-organiser, no department).
+- Theme "Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities"; tagline "Better Living. Healthier Students. Stronger Communities."
+- Fees shown USD first: Presenter USD250 / RM1,100; Participant USD200 / RM900 (RM rounded UP, never down). Same Koperasi UniMAP account, website only.
+- Full paper only, deadline 15 Jan 2027, result within 2 weeks; 5–8 pages on the site only (poster shows no page count); abstract 250–300 words; e-Proceedings.
+- The boss's proposal is the source for scope (26 topics in 3 tracks, unchanged) and 7 submission categories (website only, not on the poster).
+- Look: "Berry & Sunshine" (#C2185B, #7A0F3A, #1F2A55, #F9A825/#FFD54F, a little #E53935), Bebas Neue + Barlow Condensed + Plus Jakarta Sans.
+- He asked that it must NOT look like ICPC: poster headline is ICSLW 2027 with an arch photo (Grand Palace) and HOSTED IN BANGKOK; site hero uses the arch photo + floating white fact cards, poster moved into Overview (View / Download).
+- Poster QR = website (more info); form QR only on the website. No speakers, committee, programme or enquiry e-mail.
+- Folder `icslw/`; ICSLW2027-netlify.zip contains `icslw-site/` (index.html, template docx, poster JPG, og-image.jpg, robots.txt, sitemap.xml).
