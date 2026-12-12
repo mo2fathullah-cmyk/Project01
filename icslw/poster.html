@@ -5,15 +5,15 @@
 <title>ICSLW 2027 — Call for Papers Poster</title>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500;1,600&display=block" rel="stylesheet">
 <style>
-:root{--bur:#7B1E3A;--bur-d:#4E0F25;--bur-l:#A23A58;--navy:#1B2A4A;--gold:#C9A24B;--gold-l:#E7C978;--cream:#FBF5EE;--blush:#F4E4E2;--ink:#2B1B23;--muted:#6E5D65;--line:#E8DAD3}
+:root{/*PALETTE*/--bur:#7B1E3A;--bur-d:#4E0F25;--bur-l:#A23A58;--navy:#1B2A4A;--gold:#C9A24B;--gold-l:#E7C978;--cream:#FBF5EE;--blush:#F4E4E2;--ink:#2B1B23;--muted:#6E5D65;--line:#E8DAD3;--shadow:78,15,37;--dots:123,30,58;/*END*/}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1414px;height:2000px;overflow:hidden}
 body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--cream);position:relative}
-body::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(123,30,58,.09) 1.3px,transparent 1.5px);background-size:24px 24px;-webkit-mask-image:linear-gradient(160deg,#000 0,transparent 45%)}
+body::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(var(--dots),.09) 1.3px,transparent 1.5px);background-size:24px 24px;-webkit-mask-image:linear-gradient(160deg,#000 0,transparent 45%)}
 .topline{position:absolute;left:0;right:0;top:0;height:12px;background:linear-gradient(90deg,var(--bur-d),var(--bur) 60%,var(--gold) 60% 62%,var(--bur) 62%)}
 
 /* ---------- top bar ---------- */
-.logos{position:absolute;left:72px;top:44px;display:flex;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:12px 22px;box-shadow:0 8px 22px rgba(78,15,37,.1);border:1px solid var(--line)}
+.logos{position:absolute;left:72px;top:44px;display:flex;align-items:center;gap:20px;background:#fff;border-radius:16px;padding:12px 22px;box-shadow:0 8px 22px rgba(var(--shadow),.1);border:1px solid var(--line)}
 .logos img{height:62px;width:auto;display:block}
 .logos img.u{height:66px}
 .logos i{width:2px;height:54px;background:var(--line)}
@@ -27,23 +27,27 @@ body::before{content:"";position:absolute;inset:0;background-image:radial-gradie
 .kick .n{font-family:'Bebas Neue';font-size:40px;line-height:1;background:var(--gold);color:var(--bur-d);border-radius:8px;padding:6px 12px 2px}
 .kick .n sup{font-size:.5em;vertical-align:top;position:relative;top:3px}
 .kick span{font-family:'Barlow Condensed';font-weight:700;font-size:30px;letter-spacing:.28em;color:var(--navy)}
-.title{position:absolute;left:68px;top:250px;font-family:'Bebas Neue';font-size:142px;line-height:.9;color:var(--navy);letter-spacing:.005em}
-.title em{font-style:normal;color:var(--bur);display:block}
-.title em i{font-style:normal;color:var(--gold)}
-.theme{position:absolute;left:72px;top:530px;width:760px;background:#fff;border-radius:18px;padding:20px 26px 20px 30px;box-shadow:0 10px 26px rgba(78,15,37,.08);border-left:8px solid var(--bur)}
+.title{position:absolute;left:64px;top:254px;display:flex;align-items:flex-end;gap:22px}
+.title .ac{font-family:'Bebas Neue';font-size:262px;line-height:.82;color:var(--bur);letter-spacing:.005em}
+.title .y{font-family:'Bebas Neue';font-size:104px;line-height:1;color:#fff;background:var(--navy);border-radius:18px;padding:12px 22px 2px;margin-bottom:10px;box-shadow:8px 8px 0 var(--gold)}
+.full{position:absolute;left:70px;top:488px;font-family:'Bebas Neue';font-size:64px;line-height:1;color:var(--navy);letter-spacing:.02em}
+.full i{font-style:normal;color:var(--gold)}
+.theme{position:absolute;left:72px;top:570px;width:760px;background:#fff;border-radius:18px;padding:20px 26px 20px 30px;box-shadow:0 10px 26px rgba(var(--shadow),.08);border-left:8px solid var(--bur)}
 .theme small{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:18px;letter-spacing:.32em;color:var(--gold)}
 .theme p{font-style:italic;font-weight:600;font-size:28px;line-height:1.28;color:var(--bur-d);margin-top:4px}
-.tag{position:absolute;left:72px;top:700px;display:flex;align-items:center;gap:10px}
+.tag{position:absolute;left:72px;top:726px;display:flex;align-items:center;gap:10px}
 .tag span{font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:.12em;color:var(--navy);background:var(--blush);border-radius:999px;padding:7px 16px 6px}
 .tag span b{color:var(--bur)}
 
 /* ---------- arch panel (right) ---------- */
-.arch{position:absolute;right:72px;top:150px;width:470px;height:640px;border-radius:235px 235px 26px 26px;background:linear-gradient(170deg,var(--bur-l) 0,var(--bur) 45%,var(--bur-d) 100%);overflow:hidden;box-shadow:0 24px 48px rgba(78,15,37,.3)}
-.arch::before{content:"";position:absolute;inset:14px;border-radius:221px 221px 16px 16px;border:2px solid rgba(231,201,120,.55)}
+.arch{position:absolute;right:72px;top:150px;width:470px;height:640px;border-radius:235px 235px 26px 26px;background:linear-gradient(170deg,var(--bur-l) 0,var(--bur) 45%,var(--bur-d) 100%);overflow:hidden;box-shadow:0 24px 48px rgba(var(--shadow),.3)}
+.arch::before{content:"";position:absolute;inset:14px;border-radius:221px 221px 16px 16px;border:2px solid rgba(255,255,255,.45)}
 .arch::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1.2px,transparent 1.4px);background-size:20px 20px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 60%)}
-.arch svg{position:absolute;left:59px;top:44px;width:352px;height:282px;z-index:1}
-.acr{position:absolute;left:0;right:0;bottom:118px;text-align:center;font-family:'Bebas Neue';font-size:186px;line-height:.8;color:#fff;z-index:1;letter-spacing:.01em}
-.yr{position:absolute;left:50%;bottom:48px;transform:translateX(-50%);font-family:'Bebas Neue';font-size:56px;line-height:1;color:var(--bur-d);background:var(--gold-l);border-radius:12px;padding:8px 26px 2px;z-index:1;letter-spacing:.08em}
+.arch svg{position:absolute;left:15px;top:96px;width:440px;height:352px;z-index:1}
+.host{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);white-space:nowrap;display:flex;align-items:center;gap:12px;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:.24em;color:var(--bur-d);background:#fff;border-radius:999px;padding:10px 24px 9px 14px;z-index:1}
+.thai2{display:inline-flex;width:40px;height:26px;border-radius:4px;overflow:hidden;flex-direction:column;box-shadow:0 0 0 1.5px #cfd5e2}
+.thai2 i{flex:1;background:#A51931}.thai2 i:nth-child(2),.thai2 i:nth-child(4){background:#fff}.thai2 i:nth-child(3){flex:2;background:#2D2A4A}
+.arch .ground{position:absolute;left:40px;right:40px;bottom:150px;height:3px;background:rgba(255,255,255,.35)}
 
 /* ---------- date / venue cards ---------- */
 .facts{position:absolute;left:72px;right:72px;top:802px;display:grid;grid-template-columns:1.05fr 1.25fr .9fr;gap:20px}
@@ -69,9 +73,9 @@ body::before{content:"";position:absolute;inset:0;background-image:radial-gradie
 /* ---------- tracks row ---------- */
 .tracks{position:absolute;left:72px;right:72px;top:958px}
 .trow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.tr{position:relative;background:#fff;border-radius:18px;padding:18px 24px 20px;border-top:6px solid var(--bur);box-shadow:0 10px 26px rgba(78,15,37,.08);overflow:hidden;min-height:0}
+.tr{position:relative;background:#fff;border-radius:18px;padding:18px 24px 20px;border-top:6px solid var(--bur);box-shadow:0 10px 26px rgba(var(--shadow),.08);overflow:hidden;min-height:0}
 .tr:nth-child(2){border-top-color:var(--navy)}.tr:nth-child(3){border-top-color:var(--gold)}
-.tr .no{position:absolute;right:14px;top:-8px;font-family:'Bebas Neue';font-size:120px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(123,30,58,.12)}
+.tr .no{position:absolute;right:14px;top:-8px;font-family:'Bebas Neue';font-size:120px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(var(--dots),.12)}
 .tr .ti{width:50px;height:50px;border-radius:14px;background:var(--blush);display:grid;place-items:center;margin-bottom:10px}
 .tr .ti svg{width:30px;height:30px;color:var(--bur)}
 .tr small{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:17px;letter-spacing:.26em;color:var(--gold)}
@@ -85,7 +89,7 @@ body::before{content:"";position:absolute;inset:0;background-image:radial-gradie
 
 /* ---------- lower two columns ---------- */
 .lower{position:absolute;left:72px;right:72px;top:1330px;height:532px;display:grid;grid-template-columns:690px 1fr;gap:24px}
-.box{background:#fff;border-radius:18px;box-shadow:0 10px 26px rgba(78,15,37,.08);padding:20px 26px}
+.box{background:#fff;border-radius:18px;box-shadow:0 10px 26px rgba(var(--shadow),.08);padding:20px 26px}
 .left{display:flex;flex-direction:column;gap:18px}
 .tl{display:grid;grid-template-columns:repeat(3,1fr);position:relative;margin-top:2px}
 .tl::before{content:"";position:absolute;left:12%;right:12%;top:15px;height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 16px)}
@@ -147,26 +151,26 @@ body::before{content:"";position:absolute;inset:0;background-image:radial-gradie
 <div class="cfp"><span>FULL PAPER DEADLINE<em>15 JAN 2027</em></span><b>CALL FOR PAPERS</b></div>
 
 <div class="kick"><div class="n">1<sup>ST</sup></div><span>INTERNATIONAL CONFERENCE ON</span></div>
-<div class="title">STUDENT LIVING<em><i>&amp;</i> WELL-BEING</em></div>
+<div class="title"><span class="ac">ICSLW</span><span class="y">2027</span></div>
+<div class="full">STUDENT LIVING <i>&amp;</i> WELL-BEING</div>
 <div class="theme"><small>CONFERENCE THEME</small><p>Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities</p></div>
 <div class="tag"><span><b>BETTER</b> LIVING</span><span><b>HEALTHIER</b> STUDENTS</span><span><b>STRONGER</b> COMMUNITIES</span></div>
 
 <div class="arch">
   <svg viewBox="0 0 400 320" aria-hidden="true">
-    <path d="M30 130C50 60 120 18 200 18s150 42 170 112" fill="none" stroke="#E7C978" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round"/>
-    <g fill="#FBF5EE" stroke="#4E0F25" stroke-width="3"><circle cx="34" cy="122" r="13"/><circle cx="96" cy="50" r="13"/><circle cx="200" cy="18" r="13"/><circle cx="304" cy="50" r="13"/><circle cx="366" cy="122" r="13"/></g>
-    <g fill="#C9A24B"><circle cx="34" cy="119" r="4.5"/><circle cx="96" cy="47" r="4.5"/><circle cx="200" cy="15" r="4.5"/><circle cx="304" cy="47" r="4.5"/><circle cx="366" cy="119" r="4.5"/></g>
-    <g fill="none" stroke="#FBF5EE" stroke-width="4" stroke-linejoin="round">
+    <path d="M30 130C50 60 120 18 200 18s150 42 170 112" fill="none" style="stroke:var(--gold-l)" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round"/>
+    <g style="fill:var(--cream);stroke:var(--bur-d)"  stroke-width="3"><circle cx="34" cy="122" r="13"/><circle cx="96" cy="50" r="13"/><circle cx="200" cy="18" r="13"/><circle cx="304" cy="50" r="13"/><circle cx="366" cy="122" r="13"/></g>
+    <g style="fill:var(--gold)"><circle cx="34" cy="119" r="4.5"/><circle cx="96" cy="47" r="4.5"/><circle cx="200" cy="15" r="4.5"/><circle cx="304" cy="47" r="4.5"/><circle cx="366" cy="119" r="4.5"/></g>
+    <g fill="none" style="stroke:var(--cream)" stroke-width="4" stroke-linejoin="round">
       <path d="M90 300V130l70-40 70 40v170"/><path d="M230 300V170h90v130"/><path d="M60 300h290"/>
     </g>
-    <g fill="rgba(251,245,238,.22)"><rect x="108" y="148" width="22" height="26" rx="3"/><rect x="190" y="148" width="22" height="26" rx="3"/><rect x="108" y="194" width="22" height="26" rx="3"/><rect x="149" y="194" width="22" height="26" rx="3"/><rect x="246" y="188" width="20" height="24" rx="3"/><rect x="284" y="230" width="20" height="24" rx="3"/></g>
-    <g fill="#E7C978"><rect x="149" y="148" width="22" height="26" rx="3"/><rect x="190" y="194" width="22" height="26" rx="3"/><rect x="284" y="188" width="20" height="24" rx="3"/><rect x="246" y="230" width="20" height="24" rx="3"/></g>
-    <path d="M140 300v-44a20 20 0 0 1 40 0v44" fill="none" stroke="#FBF5EE" stroke-width="4"/>
-    <g transform="translate(250 214)"><path d="M0 0l50-40 50 40v86H0z" fill="#FBF5EE" stroke="#4E0F25" stroke-width="4" stroke-linejoin="round"/>
-      <path d="M50 70c-22-14-32-26-32-39 0-9 7-15 15-15 7 0 13 4 17 10 4-6 10-10 17-10 8 0 15 6 15 15 0 13-10 25-32 39z" fill="#7B1E3A"/></g>
+    <g fill="rgba(255,255,255,.22)"><rect x="108" y="148" width="22" height="26" rx="3"/><rect x="190" y="148" width="22" height="26" rx="3"/><rect x="108" y="194" width="22" height="26" rx="3"/><rect x="149" y="194" width="22" height="26" rx="3"/><rect x="246" y="188" width="20" height="24" rx="3"/><rect x="284" y="230" width="20" height="24" rx="3"/></g>
+    <g style="fill:var(--gold-l)"><rect x="149" y="148" width="22" height="26" rx="3"/><rect x="190" y="194" width="22" height="26" rx="3"/><rect x="284" y="188" width="20" height="24" rx="3"/><rect x="246" y="230" width="20" height="24" rx="3"/></g>
+    <path d="M140 300v-44a20 20 0 0 1 40 0v44" fill="none" style="stroke:var(--cream)" stroke-width="4"/>
+    <g transform="translate(250 214)"><path d="M0 0l50-40 50 40v86H0z" style="fill:var(--cream);stroke:var(--bur-d)"  stroke-width="4" stroke-linejoin="round"/>
+      <path d="M50 70c-22-14-32-26-32-39 0-9 7-15 15-15 7 0 13 4 17 10 4-6 10-10 17-10 8 0 15 6 15 15 0 13-10 25-32 39z" style="fill:var(--bur)"/></g>
   </svg>
-  <div class="acr">ICSLW</div>
-  <div class="yr">2027</div>
+  <div class="host"><span class="thai2"><i></i><i></i><i></i><i></i><i></i></span>HOSTED IN BANGKOK</div>
 </div>
 
 <div class="facts">
