@@ -73,16 +73,16 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(
 .sl::after{content:"";flex:1;height:3px;background:linear-gradient(90deg,var(--red) 0 60px,var(--gold) 60px,transparent)}
 
 /* ---------- tracks ---------- */
-.flow{position:absolute;left:72px;right:72px;top:954px;bottom:134px;display:flex;flex-direction:column;gap:16px}
+.flow{position:absolute;left:72px;right:72px;top:954px;bottom:134px;display:flex;flex-direction:column;gap:18px}
 .trow{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.tr{position:relative;background:#fff;border-radius:20px;padding:20px 24px 22px;box-shadow:0 10px 26px rgba(122,15,58,.08);overflow:hidden;border-left:8px solid var(--bur)}
+.tr{position:relative;background:#fff;border-radius:20px;padding:26px 26px 30px;box-shadow:0 10px 26px rgba(122,15,58,.08);overflow:hidden;border-left:8px solid var(--bur)}
 .tr:nth-child(2){border-left-color:var(--red)}.tr:nth-child(3){border-left-color:var(--gold)}
 .tr .no{position:absolute;right:14px;top:-10px;font-family:'Bebas Neue';font-size:130px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(194,24,91,.14)}
 .tr .ti{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .tr .ti i{width:50px;height:50px;border-radius:14px;background:var(--blush);display:grid;place-items:center}
 .tr .ti svg{width:28px;height:28px;color:var(--bur)}
 .tr small{font-family:'Barlow Condensed';font-weight:700;font-size:21px;letter-spacing:.24em;color:var(--bur)}
-.tr b{display:block;font-size:23px;line-height:1.25;font-weight:800;color:var(--navy)}
+.tr b{display:block;font-size:27px;line-height:1.25;font-weight:800;color:var(--navy)}
 
 /* ---------- categories ---------- */
 .cats{background:var(--navy);border-radius:20px;padding:16px 24px;display:flex;align-items:center;gap:20px}
@@ -92,21 +92,21 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(
 
 /* ---------- lower ---------- */
 .lower{flex:1;min-height:0;display:grid;grid-template-columns:700px 1fr;gap:22px}
-.box{background:#fff;border-radius:20px;box-shadow:0 10px 26px rgba(122,15,58,.08);padding:16px 26px}
+.box{background:#fff;border-radius:20px;box-shadow:0 10px 26px rgba(122,15,58,.08);padding:20px 28px}
 .left{display:flex;flex-direction:column;gap:18px}
 .tl{display:grid;grid-template-columns:repeat(3,1fr);position:relative}
 .tl::before{content:"";position:absolute;left:14%;right:14%;top:15px;height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 10px,transparent 10px 16px)}
 .tl div{text-align:center;position:relative;padding:0 4px}
 .tl i{display:block;width:32px;height:32px;border-radius:50%;margin:0 auto 8px;background:#fff;border:4px solid var(--navy)}
 .tl div:first-child i{background:var(--red);border-color:var(--red);box-shadow:0 0 0 5px #ffd9d6}
-.tl b{display:block;font-family:'Bebas Neue';font-weight:400;font-size:38px;line-height:1;color:var(--navy)}
+.tl b{display:block;font-family:'Bebas Neue';font-weight:400;font-size:40px;line-height:1;color:var(--navy);white-space:nowrap}
 .tl div:first-child b{color:var(--red)}
-.tl span{display:block;font-size:17px;font-weight:600;line-height:1.3;color:var(--muted);margin-top:2px}
+.tl span{display:block;font-size:19px;font-weight:600;line-height:1.3;color:var(--muted);margin-top:2px}
 .guide{flex:1}
 .guide ul{list-style:none}
-.guide li{font-size:20.5px;line-height:1.44;padding-left:32px;position:relative;color:#3b2a32}
-.guide li::before{content:"";position:absolute;left:2px;top:7px;width:20px;height:20px;border-radius:50%;background:var(--blush)}
-.guide li::after{content:"";position:absolute;left:8px;top:12px;width:7px;height:4px;border-left:2.5px solid var(--bur);border-bottom:2.5px solid var(--bur);transform:rotate(-45deg)}
+.guide li{font-size:24px;line-height:1.54;padding-left:36px;position:relative;color:#3b2a32}
+.guide li::before{content:"";position:absolute;left:2px;top:9px;width:24px;height:24px;border-radius:50%;background:var(--blush)}
+.guide li::after{content:"";position:absolute;left:9px;top:16px;width:8px;height:4px;border-left:2.5px solid var(--bur);border-bottom:2.5px solid var(--bur);transform:rotate(-45deg)}
 .guide strong{color:var(--bur)}
 .pres{display:flex;gap:10px;margin-top:12px}
 .pres span{flex:1;text-align:center;font-family:'Barlow Condensed';font-weight:700;font-size:19px;letter-spacing:.1em;color:#fff;background:var(--navy);border-radius:10px;padding:8px 6px 7px}
@@ -116,20 +116,20 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(
 .right{display:grid;grid-template-rows:auto 1fr;gap:18px}
 .pub{background:linear-gradient(120deg,var(--navy),#33407A);color:#fff;border-radius:20px;padding:16px 24px;position:relative;overflow:hidden;border-top:6px solid var(--red)}
 .pub small{font-family:'Barlow Condensed';font-weight:700;font-size:20px;letter-spacing:.26em;color:var(--gold-l)}
-.pub b{display:block;font-family:'Bebas Neue';font-weight:400;font-size:66px;line-height:1;margin-top:2px}
+.pub b{display:block;font-family:'Bebas Neue';font-weight:400;font-size:74px;line-height:1;margin-top:2px}
 .pub b em{font-style:normal;color:var(--gold-l)}
-.pub p{font-size:17px;color:#d6dcf2;margin-top:2px;line-height:1.3}
-.pay{display:grid;grid-template-columns:1fr 200px;gap:16px}
+.pub p{font-size:19px;color:#d6dcf2;margin-top:2px;line-height:1.3}
+.pay{display:grid;grid-template-columns:1fr 220px;gap:16px}
 .fee{background:linear-gradient(160deg,var(--bur-l),var(--bur) 50%,var(--bur-d));color:#fff;border-radius:20px;padding:16px 20px;display:flex;flex-direction:column;justify-content:center}
-.fee small{font-family:'Barlow Condensed';font-weight:700;font-size:20px;letter-spacing:.22em;color:var(--gold-l)}
-.fee .r{border-top:1px solid rgba(255,255,255,.3);margin-top:9px;padding-top:8px}
-.fee .r span{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:20px;letter-spacing:.18em;color:#ffe0ea}
-.fee .r b{display:block;font-family:'Bebas Neue';font-weight:400;font-size:50px;line-height:1;margin-top:1px}
-.fee .r b em{font-style:normal;font-size:30px;color:var(--gold-l)}
-.fee p{font-size:15px;color:#ffe0ea;margin-top:6px}
+.fee small{font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:.22em;color:var(--gold-l)}
+.fee .r{border-top:1px solid rgba(255,255,255,.3);margin-top:14px;padding-top:12px}
+.fee .r span{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:20px;letter-spacing:.18em;color:#ffe0ea;font-size:22px}
+.fee .r b{display:block;font-family:'Bebas Neue';font-weight:400;font-size:66px;line-height:1;margin-top:2px}
+.fee .r b em{display:block;font-style:normal;font-size:34px;margin-top:2px;color:var(--gold-l)}
+.fee p{font-size:17px;color:#ffe0ea;margin-top:12px}
 .qr{background:#fff;border:4px solid var(--bur);border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 10px}
-.qr img{width:158px;height:158px;display:block;margin-bottom:8px}
-.qr b{font-family:'Bebas Neue';font-weight:400;font-size:34px;line-height:1;color:var(--navy)}
+.qr img{width:182px;height:182px;display:block;margin-bottom:8px}
+.qr b{font-family:'Bebas Neue';font-weight:400;font-size:40px;line-height:1;color:var(--navy)}
 .qr b em{font-style:normal;color:var(--red)}
 .qr span{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:16px;letter-spacing:.18em;color:var(--muted);margin-top:4px}
 
@@ -183,7 +183,6 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(
   </div>
 </section>
 
-<div class="cats"><h4>PAPER<br>CATEGORIES</h4><div><span>FULL RESEARCH PAPER</span><span>CONCEPTUAL &amp; THEORETICAL</span><span>EMPIRICAL RESEARCH</span><span>CASE STUDY &amp; BEST PRACTICE</span><span>INSTITUTIONAL POLICY &amp; PRACTICE</span><span>INNOVATION &amp; INDUSTRY</span></div></div>
 
 <section class="lower">
   <div class="left">
@@ -209,10 +208,10 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(
     <div class="pub"><small>PUBLICATION</small><b><em>E-</em>PROCEEDINGS</b><p>All accepted papers will be published in the conference e-Proceedings</p></div>
     <div class="pay">
       <div class="fee"><small>REGISTRATION FEE</small>
-        <div class="r"><span>PRESENTER</span><b>RM1,100 <em>/ USD250</em></b></div>
-        <div class="r"><span>PARTICIPANT</span><b>RM900 <em>/ USD200</em></b></div>
-        <p>*USD indicative</p></div>
-      <div class="qr"><img src="assets/qr.svg" alt="QR code to the registration and full paper submission form"><b>REGISTER &amp;<br><em>SUBMIT NOW</em></b><span>SCAN THE QR</span></div>
+        <div class="r"><span>PRESENTER</span><b>USD250<em>RM1,100</em></b></div>
+        <div class="r"><span>PARTICIPANT</span><b>USD200<em>RM900</em></b></div>
+        <p>*RM rate for payment in ringgit</p></div>
+      <div class="qr"><img src="assets/qr-web.svg" alt="QR code to the ICSLW 2027 website"><b>SCAN FOR<br><em>MORE INFO</em></b><span>ICSLW.NETLIFY.APP</span></div>
     </div>
   </div>
 </section>

@@ -5,14 +5,16 @@
 - Tagline: Better Living. Healthier Students. Stronger Communities.
 - 4–5 February 2027, BITEC, Bang Na, Bangkok, Thailand. Physical conference only.
 - Organised by: Universiti Malaysia Perlis (UniMAP logo, no department), WIIPA, NRCT. No co-organisers.
-- Fees: Presenter RM1,100 / USD250; Participant RM900 / USD200 (*USD indicative). Website only for bank details.
+- Fees (USD shown first, RM below): Presenter USD250 / RM1,100; Participant USD200 / RM900 (*RM rate for payment in ringgit). Website only for bank details.
 - Full paper only; deadline 15 Jan 2027; notification within 2 weeks. Poster shows no page count; website: 5–8 pages.
 - Publication: e-Proceedings. Ethics policy as ICPC.
 - Registration + full paper form: https://forms.gle/RHxBQxhFcxiMRrWu6 · Site: https://icslw.netlify.app
 - No speakers, no committee tab, no programme, no enquiry email.
-- 3 tracks; 20 scopes on the website; 6 paper categories ("Academic posters" dropped; poster is a presentation format).
+- 3 tracks; 20 scopes on the website.
+- Paper categories: WEBSITE ONLY, not on the poster. Use the 7 categories from the original proposal (the boss's guideline), unchanged: Full research papers; Conceptual and theoretical papers; Empirical research studies; Case studies and best practices; Institutional policies and professional practices; Innovation and industry-related papers; Academic posters.
+- Poster QR = website https://icslw.netlify.app ("Scan for more info", assets/qr-web.svg). The form QR (assets/qr.svg) is for the website.
 - Look: Berry & Sunshine with a touch of red: berry #C2185B / #7A0F3A, navy #1F2A55, sunshine #FFD54F / #F9A825, red #E53935 accents, cream #FFF9F5; Bebas Neue + Barlow Condensed + Plus Jakarta Sans.
-  Own identity, not the ICPC layout: ICSLW 2027 is the headline; full berry hero with sun rings; "doorway" arch with a real Grand Palace Bangkok photo (assets/art-bangkok.webp, cropped from the user's own IConGETech banner) and HOSTED IN BANGKOK; white fact cards over the hero edge; tracks in a row; navy categories strip. Text kept large (body 20 px+).
+  Own identity, not the ICPC layout: ICSLW 2027 is the headline; full berry hero with sun rings; "doorway" arch with a real Grand Palace Bangkok photo (assets/art-bangkok.webp, cropped from the user's own IConGETech banner) and HOSTED IN BANGKOK; white fact cards over the hero edge; tracks in a row; no categories strip. Text kept large (body 20 px+).
 
 ## Poster
 - `poster.html` → `node ../skills/unimap-conference-kit/scripts/render_poster.js poster.html ICSLW2027-poster.png 2`
