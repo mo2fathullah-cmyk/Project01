@@ -20,3 +20,16 @@
 ## Poster
 - `poster.html` → `node ../skills/unimap-conference-kit/scripts/render_poster.js poster.html ICSLW2027-poster.png 2`
 - `ICSLW2027-poster-whatsapp.jpg` is the 1414×2000 copy.
+
+## Decisions (Dec 2026, user agreed)
+- Abstract 250–300 words (from the proposal), state the track, purpose, methodology, findings, implications.
+- Poster says PEER REVIEWED (not double-blind). Ethics: peer review by at least two independent reviewers + Turnitin ≤ 15%.
+- Publication wording: "Accepted papers that are registered and presented will be published in the e-Proceedings."
+- Scope on the website = the proposal's original topics, unchanged (Track 1: 8, Track 2: 9, Track 3: 9 = 26).
+- Overview adds the proposal's aim, 8 objectives, Safe/Inclusive/Thriving and Who should attend (12 groups).
+
+## Website (site/)
+- `site/site.html` → `python3 ../skills/unimap-conference-kit/scripts/build_site.py site` → `site/index.html`.
+- Tabs: Overview, Conference scope, Submission & payment (no speakers, committee, programme or e-mail).
+- Form: https://forms.gle/RHxBQxhFcxiMRrWu6 (QR `site/img/qr.svg`). No proof-of-payment box.
+- Previews in `preview/`. Zip only after the user approves the preview.
