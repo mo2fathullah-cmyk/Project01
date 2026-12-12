@@ -62,13 +62,16 @@ img[hidden],[hidden]{display:none!important}
 .sun::before,.sun::after{content:"";position:absolute;inset:90px;border-radius:50%;border:2px solid rgba(255,213,79,.28)}
 .sun::after{inset:170px;border-color:rgba(255,255,255,.18)}
 .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.13) 1.2px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(120deg,transparent 40%,#000 85%);mask-image:linear-gradient(120deg,transparent 40%,#000 85%);pointer-events:none}
-.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:32px 56px;align-items:center;padding-top:clamp(36px,5vw,56px);padding-bottom:clamp(44px,6vw,72px)}
-.plate{display:inline-flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:8px 16px;box-shadow:6px 6px 0 rgba(42,10,26,.3);margin-bottom:clamp(22px,3vw,34px)}
+.htop{position:relative;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px 24px;padding-top:clamp(26px,3.5vw,40px)}
+.htop .plate{margin:0}
+.htop .cfp{margin:0;flex-direction:column;align-items:flex-end;gap:12px}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px 48px;align-items:center;padding-top:clamp(20px,3vw,34px);padding-bottom:clamp(110px,10vw,140px)}
+.plate{display:inline-flex;align-items:center;gap:14px;background:#fff;border-radius:16px;padding:8px 16px;box-shadow:6px 6px 0 rgba(42,10,26,.3)}
 .plate img{height:46px;width:auto;display:block}
 .plate img.u{height:50px}
 .plate i{width:2px;height:38px;background:#e2d3da}
-.cfp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px}
-.pill{display:inline-block;background:var(--gold-l);color:var(--bur-d);font:400 clamp(22px,2.4vw,28px)/1 var(--bebas);letter-spacing:.03em;padding:9px 20px 7px;border-radius:999px;box-shadow:5px 5px 0 var(--red)}
+.cfp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px}
+.pill{display:inline-block;background:var(--gold-l);color:var(--bur-d);font:400 clamp(24px,2.6vw,32px)/1 var(--bebas);letter-spacing:.03em;padding:10px 24px 8px;border-radius:999px;box-shadow:5px 5px 0 var(--red)}
 .cfp .lbl{color:#ffe0ea}.cfp .lbl em{font-style:normal;color:var(--gold-l)}
 .intl{display:flex;align-items:center;gap:14px;font:700 clamp(14px,1.8vw,22px)/1.2 var(--bar);letter-spacing:.24em;text-transform:uppercase}
 .intl .first{flex:none;background:var(--gold-l);color:var(--bur-d);font:400 clamp(22px,2.4vw,30px)/1 var(--bebas);letter-spacing:0;padding:5px 11px 3px;border-radius:8px}
@@ -80,21 +83,31 @@ h1 .yr{background:var(--gold-l);color:var(--bur-d);font:400 clamp(48px,7vw,100px
 .field i{font-style:normal;color:#fff}
 .theme{margin-top:16px;border-left:5px solid var(--gold-l);padding:2px 0 4px 18px}
 .theme .lbl{color:var(--gold-l);font-size:13px}
-.theme p{font-style:italic;font-weight:600;font-size:clamp(18px,2.1vw,26px);line-height:1.3;margin-top:4px}
+.theme p{font-style:italic;font-weight:600;font-size:clamp(18px,2.1vw,26px);line-height:1.3;margin-top:4px;max-width:34ch}
 .tagl{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:18px}
 .tagl span{font:700 clamp(13px,1.4vw,16px)/1 var(--bar);letter-spacing:.16em;text-transform:uppercase;border:2px solid rgba(255,255,255,.5);border-radius:999px;padding:8px 14px 7px}
 .tagl em{font-style:normal;color:var(--gold-l)}
 .hacts{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
-.pthumb{position:relative;justify-self:end;width:100%;max-width:380px;border:0;background:none;padding:0;cursor:zoom-in;transform:rotate(2.5deg);transition:transform .25s}
-.pthumb:hover{transform:rotate(0) scale(1.02)}
-.pthumb img{display:block;width:100%;height:auto;aspect-ratio:800/1131;border-radius:12px;box-shadow:0 24px 50px rgba(42,10,26,.5),0 0 0 5px #fff}
-.pthumb span{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:var(--gold-l);color:var(--bur-d);font:700 14px/1 var(--bar);letter-spacing:.2em;padding:10px 16px;border-radius:999px;white-space:nowrap;box-shadow:4px 4px 0 var(--red)}
+/* arch photo: Thailand as host (same idea as the poster) */
+.archp{position:relative;justify-self:end;width:100%;max-width:400px;aspect-ratio:450/560;border-radius:999px 999px 28px 28px;overflow:hidden;border:6px solid #fff;box-shadow:0 26px 50px rgba(42,10,26,.45),12px 12px 0 var(--gold-l)}
+.archp img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 70%}
+.archp::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(31,42,85,.05) 0,rgba(31,42,85,0) 55%,rgba(122,15,58,.4) 80%,rgba(122,15,58,.9) 100%)}
+.archp::after{content:"";position:absolute;inset:10px;z-index:1;border:2px solid rgba(255,213,79,.85);border-radius:999px 999px 20px 20px;pointer-events:none}
+.archp figcaption{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:10px;background:var(--navy);color:#fff;font:700 14px/1 var(--bar);letter-spacing:.22em;padding:10px 16px 10px 10px;border-radius:999px;white-space:nowrap}
+.thai{display:inline-flex;flex-direction:column;width:28px;height:18px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1.5px #fff;flex:none}
+.thai i{flex:1;background:#A51931}.thai i:nth-child(2),.thai i:nth-child(4){background:#fff}.thai i:nth-child(3){flex:2;background:#2D2A4A}
+.slash{position:absolute;left:-5%;right:-5%;bottom:34px;height:14px;background:var(--gold);transform:rotate(-2deg);box-shadow:0 18px 0 -8px var(--red)}
 
-.band{position:relative;background:#fff;color:var(--ink);border-top:5px solid var(--gold)}
-.band::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--bur) 0 60%,var(--red) 60%)}
-.band .wrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:14px 28px;padding-top:18px;padding-bottom:20px}
-.band .k{display:block;font:700 13px/1 var(--bar);letter-spacing:.22em;margin-bottom:6px;color:var(--bur)}
-.band b{display:block;font:400 clamp(22px,2.4vw,30px)/1.05 var(--bebas);color:var(--navy);letter-spacing:.02em}
+/* floating fact cards over the hero edge */
+.facts{position:relative;z-index:5;margin-top:-84px}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.fc{display:flex;align-items:center;gap:16px;background:#fff;border-radius:20px;padding:18px 22px;box-shadow:0 16px 34px rgba(122,15,58,.2);border-bottom:6px solid var(--bur)}
+.fc:nth-child(2){border-bottom-color:var(--navy)}.fc:nth-child(3){border-bottom-color:var(--gold)}
+.fi{width:58px;height:58px;border-radius:16px;background:var(--blush);display:grid;place-items:center;flex:none}
+.fi svg{width:30px;height:30px;color:var(--bur)}
+.fc small{display:block;font:700 14px/1 var(--bar);letter-spacing:.22em;color:var(--muted);text-transform:uppercase}
+.fc b{display:block;font:400 clamp(34px,3.4vw,46px)/1 var(--bebas);color:var(--navy);margin-top:4px;white-space:nowrap;letter-spacing:.01em}
+.fc span{display:block;font-size:14.5px;font-weight:600;color:var(--muted);margin-top:2px}
 
 /* ---------- tabs ---------- */
 .tabs{position:sticky;top:0;z-index:40;background:var(--bur-d);box-shadow:0 2px 14px rgba(42,10,26,.35);border-bottom:3px solid var(--gold)}
@@ -196,15 +209,22 @@ h3 em{font-style:normal;color:var(--bur)}
 .og3 img{height:66px;width:auto;max-width:100%;object-fit:contain}
 .og3 span{font-size:14px;line-height:1.4;font-weight:600;color:var(--ink)}
 
-.venue{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0;margin-top:24px;border-left:0}
-.venue .ph{position:relative;min-height:240px;background:var(--navy) center 70%/cover no-repeat}
-.venue .ph>span{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:9px;background:var(--navy);color:#fff;font:700 13px/1 var(--bar);letter-spacing:.2em;padding:8px 14px 8px 9px;border-radius:999px}
-.thai{display:inline-flex;flex-direction:column;width:26px;height:17px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1.5px #fff}
-.thai i{flex:1;background:#A51931}.thai i:nth-child(2),.thai i:nth-child(4){background:#fff}.thai i:nth-child(3){flex:2;background:#2D2A4A}
-.venue .vb{padding:clamp(22px,3vw,32px);display:flex;flex-direction:column;justify-content:center}
-.venue .vb p{margin-top:8px;font-size:16px;color:var(--txt)}
-.venue .vb p b{color:var(--ink)}
 
+.pv{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px;margin-top:24px}
+.postc{display:flex;gap:24px;align-items:center;padding:22px 26px;border-left:0;border-top:6px solid var(--bur)}
+.postc .lbl{display:block;color:var(--bur);margin-bottom:6px}
+.postc p{margin-top:6px;font-size:15px;color:var(--txt)}
+.pthumb{flex:none;width:140px;border:0;background:none;padding:0;cursor:zoom-in;transform:rotate(-3deg);transition:transform .2s}
+.pthumb:hover{transform:rotate(0) scale(1.03)}
+.pthumb img{display:block;width:100%;height:auto;aspect-ratio:800/1131;border-radius:8px;box-shadow:0 14px 26px rgba(42,10,26,.3),0 0 0 3px #fff,0 0 0 5px var(--line)}
+.pacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.pacts .btn{min-height:44px;padding:10px 20px;font-size:15px}
+.btn.o{border-color:var(--bur);color:var(--bur)}
+.btn.o:hover{background:var(--blush)}
+.vcard{padding:clamp(22px,3vw,30px);border-left-color:var(--navy);display:flex;flex-direction:column;justify-content:center}
+.vcard p{font-size:16px;color:var(--txt)}
+.vcard p+p{margin-top:8px}
+.vcard p b{color:var(--ink)}
 .cta{margin-top:40px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;padding:28px 32px;border-radius:20px;color:#fff;background:radial-gradient(120% 160% at 100% 0,var(--bur-l) 0,transparent 55%),linear-gradient(90deg,var(--bur-d),var(--bur));border-bottom:5px solid var(--gold)}
 .cta p{font:400 clamp(26px,2.8vw,36px)/1.1 var(--bebas);max-width:40ch;letter-spacing:.02em}
 .cta p em{font-style:normal;color:var(--gold-l)}
@@ -314,22 +334,24 @@ footer{background:radial-gradient(90% 140% at 0 100%,#9c1450 0,transparent 60%),
 
 @media (max-width:980px){
   .hgrid{grid-template-columns:minmax(0,1fr)}
-  .pthumb{justify-self:center;max-width:320px;margin-bottom:24px}
-  .band .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .archp{justify-self:center;max-width:340px}
+  .pv{grid-template-columns:minmax(0,1fr)}
   .ov,.feebox,.aim,.catwrap{grid-template-columns:minmax(0,1fr)}
   .pillars{grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:900px){
   .head,.step,.trk{grid-template-columns:minmax(0,1fr)}
   .tabs .btn{display:none}
-  .venue{grid-template-columns:minmax(0,1fr)}
 }
-@media (max-width:760px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}.obj,.topics{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:760px){.facts .wrap{grid-template-columns:minmax(0,1fr);gap:12px}.facts{margin-top:-70px}.htop .cfp{align-items:flex-start}.road{grid-template-columns:repeat(2,minmax(0,1fr))}.obj,.topics{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){
   .tablist{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
   .tablist .tab:last-child{margin-right:28px}
   .mark{font-size:24px;margin-right:6px}
   .hacts .btn{flex:1 1 100%}
+  .archp{max-width:280px}.archp figcaption{font-size:12px;letter-spacing:.16em;bottom:22px}
+  .postc{flex-direction:column;text-align:center}.pacts{justify-content:center}
+  .fc{padding:14px 16px}.fi{width:50px;height:50px}
   .plate{gap:10px;padding:7px 12px}.plate img{height:34px}.plate img.u{height:38px}.plate i{height:28px}
   .stats{gap:8px}
   .tiles{gap:8px}.tiles div{font-size:12.5px;letter-spacing:.06em}
@@ -365,35 +387,41 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <!-- ============ HERO ============ -->
 <header class="hero">
   <div class="sun ghost" aria-hidden="true"></div><div class="dots" aria-hidden="true"></div>
-  <div class="wrap hgrid">
-    <div>
+  <div class="wrap">
+    <div class="htop">
       <div class="plate"><img data-logo="unimap" class="u" alt="Universiti Malaysia Perlis (UniMAP)" width="150" height="70"><i></i><img data-logo="wiipa" alt="WIIPA" width="110" height="46"><i></i><img data-logo="nrct" alt="National Research Council of Thailand (NRCT)" width="40" height="46"></div>
       <div class="cfp"><span class="pill">CALL FOR PAPERS</span><span class="lbl">Full paper deadline · <em>15 Jan 2027</em></span></div>
-      <div class="intl"><span class="first">1<sup>ST</sup></span>International Conference on</div>
-      <h1><span class="ac">ICSLW</span><span class="yr">2027</span><span class="sr">1st International Conference on Student Living and Well-being</span></h1>
-      <div class="field" aria-hidden="true">STUDENT LIVING <i>&amp;</i> WELL-BEING</div>
-      <div class="theme"><span class="lbl">Conference theme</span><p>Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities</p></div>
-      <div class="tagl"><span><em>Better</em> Living</span><span><em>Healthier</em> Students</span><span><em>Stronger</em> Communities</span></div>
-      <div class="hacts">
-        <a class="btn y form-link" href="https://forms.gle/RHxBQxhFcxiMRrWu6" target="_blank" rel="noopener">Submit full paper / Register
-          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
-        <a class="btn w" href="#submission" onclick="go('submission');return false">Guidelines &amp; payment</a>
+    </div>
+    <div class="hgrid">
+      <div>
+        <div class="intl"><span class="first">1<sup>ST</sup></span>International Conference on</div>
+        <h1><span class="ac">ICSLW</span><span class="yr">2027</span><span class="sr">1st International Conference on Student Living and Well-being</span></h1>
+        <div class="field" aria-hidden="true">STUDENT LIVING <i>&amp;</i> WELL-BEING</div>
+        <div class="theme"><span class="lbl">Conference theme</span><p>Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities</p></div>
+        <div class="tagl"><span><em>Better</em> Living</span><span><em>Healthier</em> Students</span><span><em>Stronger</em> Communities</span></div>
+        <div class="hacts">
+          <a class="btn y form-link" href="https://forms.gle/RHxBQxhFcxiMRrWu6" target="_blank" rel="noopener">Submit full paper / Register
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
+          <a class="btn w" href="#submission" onclick="go('submission');return false">Guidelines &amp; payment</a>
+        </div>
       </div>
-    </div>
-    <button class="pthumb" type="button" id="pthumb" aria-label="Enlarge the ICSLW 2027 call for papers poster">
-      <img src="{{inline:img/poster.webp}}" width="800" height="1131" alt="ICSLW 2027 call for papers poster.">
-      <span>VIEW POSTER</span>
-    </button>
-  </div>
-  <div class="band">
-    <div class="wrap">
-      <div><span class="k">DATE</span><b>4–5 FEBRUARY 2027</b></div>
-      <div><span class="k">VENUE</span><b>BITEC, BANG NA, BANGKOK</b></div>
-      <div><span class="k">FULL PAPER DEADLINE</span><b>15 JANUARY 2027</b></div>
-      <div><span class="k">COUNTDOWN</span><b id="count">—</b></div>
+      <figure class="archp">
+        <img src="{{inline:img/bangkok.webp}}" width="600" height="746" alt="The Grand Palace, Bangkok, at night">
+        <figcaption><span class="thai" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>HOSTED IN BANGKOK</figcaption>
+      </figure>
     </div>
   </div>
+  <div class="slash ghost" aria-hidden="true"></div>
 </header>
+
+<!-- ============ KEY FACTS (floating cards over the hero edge) ============ -->
+<section class="facts" aria-label="Key facts">
+  <div class="wrap">
+    <div class="fc"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></div><div><small>Conference dates</small><b>4–5 FEB 2027</b><span id="count">Two days, physical</span></div></div>
+    <div class="fc"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><small>Venue</small><b>BITEC, BANG NA</b><span>Bangkok, Thailand</span></div></div>
+    <div class="fc"><div class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></div><div><small>Full paper deadline</small><b>15 JAN 2027</b><span>Result within 2 weeks</span></div></div>
+  </div>
+</section>
 
 <!-- ============ TABS ============ -->
 <nav class="tabs" id="nav" aria-label="Conference sections">
@@ -489,9 +517,17 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     </div>
     <div class="ethline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg><p><b>Peer review</b> by at least two independent reviewers · <b>Turnitin / iThenticate</b> screening (similarity ≤ 15%)</p><a href="#submission" onclick="return goEthics()">Read the ethics policy →</a></div>
 
-    <div class="card venue">
-      <div class="ph" style="background-image:url('{{inline:img/bangkok.webp}}')"><span><span class="thai" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>HOSTED IN BANGKOK</span></div>
-      <div class="vb"><span class="lbl" style="color:var(--bur)">Venue</span><h3>BITEC, <em>Bang Na</em></h3><p><b>Bangkok International Trade &amp; Exhibition Centre (BITEC)</b>, Bang Na, Bangkok, Thailand. ICSLW 2027 is a two-day, physical conference on <b>4–5 February 2027</b>.</p></div>
+    <div class="pv">
+      <div class="card postc">
+        <button class="pthumb" type="button" id="pthumb" aria-label="Enlarge the ICSLW 2027 call for papers poster"><img src="{{inline:img/poster.webp}}" width="800" height="1131" alt="ICSLW 2027 call for papers poster."></button>
+        <div><span class="lbl">Call for papers</span><h3>The <em>poster</em></h3><p>Share the ICSLW 2027 call for papers with your colleagues and students.</p>
+          <div class="pacts"><button class="btn b" type="button" id="pview">View poster</button><a class="btn o" href="ICSLW2027-Poster.jpg" download>Download</a></div></div>
+      </div>
+      <div class="card vcard">
+        <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><h3>Venue: BITEC, <em>Bang Na</em></h3></div>
+        <p><b>Bangkok International Trade &amp; Exhibition Centre (BITEC)</b>, Bang Na, Bangkok, Thailand.</p>
+        <p>ICSLW 2027 is a two-day, physical conference on <b>4–5 February 2027</b>.</p>
+      </div>
     </div>
 
     <div class="card orgc"><span class="lbl">Organised by</span>
@@ -739,7 +775,7 @@ document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',()=>{
 const lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),pt=document.getElementById('pthumb');
 const openLb=()=>{lbImg.src=pt.querySelector('img').src;lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lbClose').focus()};
 const closeLb=()=>{lb.hidden=true;document.body.style.overflow='';pt.focus()};
-pt.addEventListener('click',openLb);
+pt.addEventListener('click',openLb);document.getElementById('pview').addEventListener('click',openLb);
 document.getElementById('lbClose').addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});
@@ -763,7 +799,7 @@ const h=location.hash.slice(1);if(ids.includes(h))go(h,false);
 
 /* countdown */
 const d=Math.ceil((new Date(CONFERENCE_START)-new Date())/864e5);
-document.getElementById('count').textContent=d>1?d+' DAYS TO GO':(d===1?'TOMORROW':(d>=-1?'NOW IN SESSION':'CONCLUDED'));
+document.getElementById('count').textContent=d>1?d+' days to go · physical':(d===1?'Tomorrow':(d>=-1?'Now in session':'Concluded'));
 }
 </script>
 </body>

@@ -32,4 +32,5 @@
 - `site/site.html` → `python3 ../skills/unimap-conference-kit/scripts/build_site.py site` → `site/index.html`.
 - Tabs: Overview, Conference scope, Submission & payment (no speakers, committee, programme or e-mail).
 - Form: https://forms.gle/RHxBQxhFcxiMRrWu6 (QR `site/img/qr.svg`). No proof-of-payment box.
+- Hero: own layout (option A): logo plate + CALL FOR PAPERS on top row, arch photo of the Grand Palace with HOSTED IN BANGKOK on the right, white fact cards over the hero edge. The poster sits in Overview (View / Download, file ICSLW2027-Poster.jpg next to index.html).
 - Previews in `preview/`. Zip only after the user approves the preview.
