@@ -11,8 +11,8 @@
 - Registration + full paper form: https://forms.gle/RHxBQxhFcxiMRrWu6 · Site: https://icslw.netlify.app
 - No speakers, no committee tab, no programme, no enquiry email.
 - 3 tracks; 20 scopes on the website; 6 paper categories ("Academic posters" dropped; poster is a presentation format).
-- Look: burgundy #7B1E3A / navy #1B2A4A / gold #C9A24B / cream #FBF5EE; Bebas Neue + Barlow Condensed + Plus Jakarta Sans.
-  Own identity, not the ICPC layout: arch "doorway" panel with the acronym, full title as headline, fact cards, tracks in a row.
+- Look: Berry & Sunshine with a touch of red: berry #C2185B / #7A0F3A, navy #1F2A55, sunshine #FFD54F / #F9A825, red #E53935 accents, cream #FFF9F5; Bebas Neue + Barlow Condensed + Plus Jakarta Sans.
+  Own identity, not the ICPC layout: ICSLW 2027 is the headline; full berry hero with sun rings; white "doorway" arch with a residence illustration and HOSTED IN BANGKOK; white fact cards over the hero edge; tracks in a row; navy categories strip. Text kept large (body 20 px+).
 
 ## Poster
 - `poster.html` → `node ../skills/unimap-conference-kit/scripts/render_poster.js poster.html ICSLW2027-poster.png 2`
