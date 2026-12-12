@@ -114,6 +114,16 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
 .pub .isbn span{display:inline-block;transform:skewX(10deg)}
 .pub p{font-size:15.5px;line-height:1.45;color:#dbe6ff;max-width:310px}
 .pub p b{color:#fff}
+.pub .pubh{font-weight:600;color:#fff;font-size:15.5px;margin:4px 0 2px;max-width:none}
+.pubi{padding:6px 0 2px;border-top:1px solid rgba(255,255,255,.2);margin-top:5px}
+.duo .pub{padding:20px 22px 18px}
+.pubi .t{font-size:29px;margin-top:0}
+.pubi p{font-size:13px;margin-top:2px;letter-spacing:.05em}
+.pubi .idx{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin-top:5px}
+.pubi .idx em{font-style:normal;font-size:12px;color:#cfe0ff;margin-right:2px}
+.pubi.row{display:flex;align-items:center;gap:16px;padding-bottom:0}
+.pubi .idx span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 8px;font-size:12px;font-weight:600;color:#fff}
+.pubi .isbn{font-size:22px;margin:0}
 .pub svg.doc{position:absolute;right:-10px;bottom:-14px;width:120px;height:120px;color:rgba(255,255,255,.12)}
 .fee{margin-top:14px;background:linear-gradient(100deg,#FFD21F,#f5bd00);border-radius:16px;padding:16px 20px 14px;color:var(--ink);box-shadow:0 10px 24px rgba(160,120,0,.25)}
 .fee small{font-family:Oswald;font-weight:700;font-size:16px;letter-spacing:.3em}
@@ -132,9 +142,16 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
 .mail .ico{width:56px;height:56px;border-radius:50%;background:var(--yellow);display:grid;place-items:center}
 .mail .ico svg{width:28px;height:28px;color:var(--ink)}
 .mail small,.org small{display:block;font-family:Oswald;font-weight:600;font-size:17px;letter-spacing:.3em;color:#cfe0ff}
-.mail b{display:block;font-weight:700;font-size:31px;line-height:1.2}
-.org{text-align:right}
-.org b{display:block;font-family:Oswald;font-weight:700;font-size:23px;letter-spacing:.14em;color:var(--yellow);margin-top:6px}
+.mail b{display:block;font-weight:700;font-size:26px;line-height:1.2}
+.mail small{font-size:14px!important;letter-spacing:.22em!important}
+.org{text-align:left;border-left:2px solid rgba(255,255,255,.22);padding-left:28px}
+.org span{display:block;font-family:Oswald;font-weight:600;font-size:14px;letter-spacing:.2em;color:#cfe0ff;margin-top:3px}
+.coorg{border-left:2px solid rgba(255,255,255,.22);padding-left:28px}
+.coorg small{display:block;font-family:Oswald;font-weight:600;font-size:14px;letter-spacing:.3em;color:#cfe0ff;margin-bottom:6px}
+.coorg .lg{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:6px 12px}
+.coorg .lg img{height:44px;width:auto;display:block}
+.org b{display:block;font-family:Oswald;font-weight:700;font-size:24px;letter-spacing:.12em;color:var(--yellow);margin-top:4px;line-height:1.1}
+.org small{font-size:14px!important;letter-spacing:.3em!important}
 </style>
 </head>
 <body>
@@ -144,7 +161,7 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
   <div class="giant anton">2027</div>
   <div class="pin"></div><div class="pin p2"></div>
 
-  <div class="plate"><img src="assets/logo-unimap.png" alt="Universiti Malaysia Perlis"><i></i><div><b>PUSAT KAUNSELING</b><span>UNIVERSITI MALAYSIA PERLIS</span></div></div>
+  <div class="plate"><img src="assets/logo-unimap.png" alt="Universiti Malaysia Perlis"><i></i><div><b>COUNSELLING CENTRE</b><span>UNIVERSITI MALAYSIA PERLIS</span></div></div>
   <div class="cfp anton"><span>CALL FOR PAPERS</span></div>
   <div class="dl osw">FULL PAPER DEADLINE · <em>15 JAN 2027</em></div>
 
@@ -195,7 +212,7 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
   <div class="stats">
     <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><div><b>2 DAYS</b><span>ACADEMIC CONFERENCE</span></div></div>
     <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="8.5" r="2.6"/><path d="M3 19c.6-3.4 3-5.4 6-5.4s5.4 2 6 5.4M15 13.6c2.6.1 4.6 1.9 5.2 5"/></svg><div><b>DOUBLE-BLIND</b><span>PEER REVIEW</span></div></div>
-    <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><div><b>e-PROCEEDINGS</b><span>WITH ISBN</span></div></div>
+    <div class="stat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg><div><b>JOURNAL</b><span>+ BOOK CHAPTER</span></div></div>
   </div>
 </section>
 
@@ -239,11 +256,11 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
     <div class="card guide"><span class="wm">05</span>
       <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20l4-1L19 8l-3-3L5 16z"/><path d="M14 20h6"/></svg></div><h3>SUBMISSION GUIDELINES</h3></div>
       <ul>
-        <li><strong>Full paper only</strong>, no abstract-only submission</li>
-        <li><strong>6–10 pages</strong>, A4, Microsoft Word (.docx)</li>
-        <li>Times New Roman 12 pt, 1.5 spacing, justified</li>
-        <li><strong>APA 7th Edition</strong> referencing, written in English</li>
-        <li>All accepted papers are <strong>presented orally</strong></li>
+        <li><strong>Full paper only</strong>, 8–12 pages incl. references</li>
+        <li>Word template, <strong>Crown Quarto</strong> (189 × 246 mm)</li>
+        <li>Times New Roman 10 pt, single-spaced, in English</li>
+        <li><strong>Numbered citations</strong> [1], [2] by order of appearance</li>
+        <li>Abstract 150–250 words, <strong>3–5 keywords</strong></li>
       </ul>
       <div class="tiles">
         <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>KEYNOTE<br>ADDRESSES</div>
@@ -253,8 +270,9 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
     </div>
     <div class="duo">
       <div>
-        <div class="pub"><small>PUBLICATION</small><div class="t">e-PROCEEDINGS</div><div class="isbn"><span>WITH ISBN</span></div>
-          <p>All accepted papers will be published in the <b>ICPC 2027 e-Proceedings</b>.</p>
+        <div class="pub"><small>PUBLICATION</small><p class="pubh">All accepted papers will be published in:</p>
+          <div class="pubi"><div class="t">PEER-REVIEWED JOURNAL</div><div class="idx"><em>Indexed in</em><span>Google Scholar</span><span>Crossref</span><span>RePEc</span></div></div>
+          <div class="pubi row"><div class="t">BOOK CHAPTER</div><div class="isbn"><span>WITH ISBN</span></div></div>
           <svg class="doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 3h8l4 4v14H6z"/><path d="M9 12h6M9 16h6"/></svg></div>
         <div class="fee"><small>REGISTRATION FEE</small><div class="amt">RM550 <span>/ USD135</span></div><p>One fixed fee for all participants<br>*USD indicative</p></div>
       </div>
@@ -266,7 +284,8 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
 <footer class="foot">
   <div class="mail"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
     <div><small>ENQUIRIES · ICPC 2027 SECRETARIAT</small><b>icareconf@unimap.edu.my</b></div></div>
-  <div class="org"><small>ORGANISED BY</small><b>PUSAT KAUNSELING, UNIVERSITI MALAYSIA PERLIS</b></div>
+  <div class="org"><small>ORGANISED BY</small><b>COUNSELLING CENTRE</b><span>UNIVERSITI MALAYSIA PERLIS</span></div>
+  <div class="coorg"><small>CO-ORGANISED BY</small><div class="lg"><img src="assets/cegeogtech.png" alt="CEGeoGTech"><img src="assets/wiipa.png" alt="WIIPA"><img src="assets/nrct.png" alt="NRCT"><img src="assets/atip.png" alt="ATIP"></div></div>
 </footer>
 </body>
 </html>
