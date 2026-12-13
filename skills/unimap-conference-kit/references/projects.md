@@ -39,7 +39,8 @@ All in the GitHub repo `mo2fathullah-cmyk/project01`, branch `claude/bold-ptolem
 - Folder `combined/`: IConGETech on top, ICPC below, middle band "RUNNING IN PARALLEL · 4–5 FEBRUARY 2027 · BITEC, BANG NA".
 - No speakers, no payment details; website QR for each conference. Outputs: 2828×4000 PNG and 1414×2000 WhatsApp JPG.
 
-## ICSLW 2027 (1st International Conference on Student Living & Well-being)
+## IConGLOW 2027 (International Conference on Student Living & Well-being; renamed from ICSLW, Dec 2026)
+- Rename rules: acronym IConGLOW ("on" smaller in Bebas), no "1st", full name and theme unchanged, site iconglow.netlify.app (QR codes regenerated). Folder stays `icslw/`.
 - 4–5 Feb 2027, BITEC Bang Na, Bangkok, physical only. Organised by UniMAP, WIIPA, NRCT (no co-organiser, no department).
 - Theme "Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities"; tagline "Better Living. Healthier Students. Stronger Communities."
 - Fees shown USD first: Presenter USD250 / RM1,100; Participant USD200 / RM900 (RM rounded UP, never down). Same Koperasi UniMAP account, website only.

@@ -1,4 +1,6 @@
-# ICSLW 2027: 1st International Conference on Student Living & Well-being
+# IConGLOW 2027: International Conference on Student Living & Well-being
+
+Renamed from IConGLOW (Dec 2026, organiser's decision): acronym IConGLOW (the "on" is set smaller in Bebas Neue, which has no lowercase), no "1st", full name and theme unchanged, site https://iconglow.netlify.app. The folder keeps the old name `icslw/`.
 
 ## Facts (confirmed by the user)
 - Theme: Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities
@@ -8,18 +10,18 @@
 - Fees (USD shown first, RM below): Presenter USD250 / RM1,100; Participant USD200 / RM900 (*RM rate for payment in ringgit). Website only for bank details.
 - Full paper only; deadline 15 Jan 2027; notification within 2 weeks. Poster shows no page count; website: 5–8 pages.
 - Publication: e-Proceedings. Ethics policy as ICPC.
-- Registration + full paper form: https://forms.gle/RHxBQxhFcxiMRrWu6 · Site: https://icslw.netlify.app
+- Registration + full paper form: https://forms.gle/RHxBQxhFcxiMRrWu6 · Site: https://iconglow.netlify.app
 - No speakers, no committee tab, no programme, no enquiry email.
 - 3 tracks; 20 scopes on the website.
 - Submission guidelines: WEBSITE ONLY (removed from the poster to keep it clean; site states 5–8 pages).
 - Paper categories: WEBSITE ONLY, not on the poster. Use the 7 categories from the original proposal (the boss's guideline), unchanged: Full research papers; Conceptual and theoretical papers; Empirical research studies; Case studies and best practices; Institutional policies and professional practices; Innovation and industry-related papers; Academic posters.
-- Poster QR = website https://icslw.netlify.app ("Scan for more info", assets/qr-web.svg). The form QR (assets/qr.svg) is for the website.
+- Poster QR = website https://iconglow.netlify.app ("Scan for more info", assets/qr-web.svg). The form QR (assets/qr.svg) is for the website.
 - Look: Berry & Sunshine with a touch of red: berry #C2185B / #7A0F3A, navy #1F2A55, sunshine #FFD54F / #F9A825, red #E53935 accents, cream #FFF9F5; Bebas Neue + Barlow Condensed + Plus Jakarta Sans.
-  Own identity, not the ICPC layout: ICSLW 2027 is the headline; full berry hero with sun rings; "doorway" arch with a real Grand Palace Bangkok photo (assets/art-bangkok.webp, cropped from the user's own IConGETech banner) and HOSTED IN BANGKOK; white fact cards over the hero edge; tracks in a row; no categories strip. Text kept large (body 20 px+).
+  Own identity, not the ICPC layout: IConGLOW 2027 is the headline; full berry hero with sun rings; "doorway" arch with a real Grand Palace Bangkok photo (assets/art-bangkok.webp, cropped from the user's own IConGETech banner) and HOSTED IN BANGKOK; white fact cards over the hero edge; tracks in a row; no categories strip. Text kept large (body 20 px+).
 
 ## Poster
-- `poster.html` → `node ../skills/unimap-conference-kit/scripts/render_poster.js poster.html ICSLW2027-poster.png 2`
-- `ICSLW2027-poster-whatsapp.jpg` is the 1414×2000 copy.
+- `poster.html` → `node ../skills/unimap-conference-kit/scripts/render_poster.js poster.html IConGLOW2027-poster.png 2`
+- `IConGLOW2027-poster-whatsapp.jpg` is the 1414×2000 copy.
 
 ## Decisions (Dec 2026, user agreed)
 - Abstract 250–300 words (from the proposal), state the track, purpose, methodology, findings, implications.
@@ -32,5 +34,5 @@
 - `site/site.html` → `python3 ../skills/unimap-conference-kit/scripts/build_site.py site` → `site/index.html`.
 - Tabs: Overview, Conference scope, Submission & payment (no speakers, committee, programme or e-mail).
 - Form: https://forms.gle/RHxBQxhFcxiMRrWu6 (QR `site/img/qr.svg`). No proof-of-payment box.
-- Hero: own layout (option A): logo plate + CALL FOR PAPERS on top row, arch photo of the Grand Palace with HOSTED IN BANGKOK on the right, white fact cards over the hero edge. The poster sits in Overview (View / Download, file ICSLW2027-Poster.jpg next to index.html).
+- Hero: own layout (option A): logo plate + CALL FOR PAPERS on top row, arch photo of the Grand Palace with HOSTED IN BANGKOK on the right, white fact cards over the hero edge. The poster sits in Overview (View / Download, file IConGLOW2027-Poster.jpg next to index.html).
 - Previews in `preview/`. Zip only after the user approves the preview.

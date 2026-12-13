@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://icslw.netlify.app/sitemap.xml
+Sitemap: https://iconglow.netlify.app/sitemap.xml

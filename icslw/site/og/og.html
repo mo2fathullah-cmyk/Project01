@@ -11,7 +11,8 @@ body{position:relative;color:#fff;font-family:'Plus Jakarta Sans';background:rad
 .cfp{position:absolute;left:56px;top:128px;background:#FFD54F;color:#7A0F3A;font-family:'Bebas Neue';font-size:30px;padding:8px 20px 5px;border-radius:999px;box-shadow:5px 5px 0 #E53935}
 .intl{position:absolute;left:58px;top:192px;font-family:'Barlow Condensed';font-weight:700;font-size:22px;letter-spacing:.26em}
 .intl em{font-style:normal;background:#FFD54F;color:#7A0F3A;font-family:'Bebas Neue';font-size:26px;letter-spacing:0;padding:2px 9px 0;border-radius:6px;margin-right:12px}
-.name{position:absolute;left:50px;top:226px;font-family:'Bebas Neue';font-size:200px;line-height:1;text-shadow:6px 6px 0 rgba(42,10,26,.28)}
+.name small{font-size:.64em}
+.name{position:absolute;left:50px;top:236px;font-family:'Bebas Neue';font-size:176px;line-height:1;text-shadow:6px 6px 0 rgba(42,10,26,.28)}
 .year{position:absolute;left:470px;top:282px;background:#FFD54F;color:#7A0F3A;font-family:'Bebas Neue';font-size:84px;line-height:1;padding:6px 18px 0;border-radius:12px;box-shadow:7px 7px 0 #E53935}
 .field{position:absolute;left:58px;top:418px;font-family:'Bebas Neue';font-size:48px;line-height:1;color:#FFD54F}
 .field i{font-style:normal;color:#fff}
@@ -31,10 +32,11 @@ body{position:relative;color:#fff;font-family:'Plus Jakarta Sans';background:rad
 <div class="top"></div><div class="sun"></div><div class="slash"></div>
 <div class="plate"><img class="u" src="../../assets/logo-unimap.png" alt=""><i></i><img src="../../assets/wiipa.png" alt=""><i></i><img src="../../assets/nrct.png" alt=""></div>
 <div class="cfp">CALL FOR PAPERS</div>
-<div class="intl"><em>1ST</em>INTERNATIONAL CONFERENCE ON</div>
-<div class="name">ICSLW</div><div class="year">2027</div>
+<div class="intl">INTERNATIONAL CONFERENCE ON</div>
+<div class="name">IC<small>on</small>GLOW</div><div class="year">2027</div>
 <div class="field">STUDENT LIVING <i>&amp;</i> WELL-BEING</div>
 <div class="band"><div><small>CONFERENCE DATES</small><b>4–5 FEB 2027</b></div><i></i><div><small>VENUE</small><b>BITEC, BANGKOK</b></div><i></i><div><small>FULL PAPER DEADLINE</small><b>15 JAN 2027</b></div></div>
 <div class="arch"></div>
 <div class="host"><span><span class="thai"><em></em><em></em><em></em><em></em><em></em></span>HOSTED IN BANGKOK</span></div>
+<script>document.fonts.ready.then(()=>{const n=document.querySelector(".name"),y=document.querySelector(".year");y.style.left=(n.getBoundingClientRect().right+22)+"px"})</script>
 </body></html>
