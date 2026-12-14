@@ -17,8 +17,9 @@ When the user asks to humanize, rephrase, rewrite, or transform AI-generated tex
 - Combines segment scores into overall AI writing percentage
 - Score meanings: 0% ≠ proof of no AI; 20%+ shows exact percentage; *% (asterisk) means 0-20% less reliable range
 
-### 1.2 Banned Words & Phrases (AI Signatures)
-NEVER use these — they are strong AI signals:
+### 1.2 Banned Words, Phrases & Symbols (AI Signatures)
+NEVER use these, they are strong AI signals:
+- Em dash " — " or en dash " – " (STRICTLY BANNED, user pantang this symbol, use commas or parentheses instead)
 - "delve", "delves into"
 - "moreover" (at sentence start)
 - "furthermore" (overuse)
