@@ -49,4 +49,4 @@ All in the GitHub repo `mo2fathullah-cmyk/project01`, branch `claude/bold-ptolem
 - Look: "Berry & Sunshine" (#C2185B, #7A0F3A, #1F2A55, #F9A825/#FFD54F, a little #E53935), Bebas Neue + Barlow Condensed + Plus Jakarta Sans.
 - He asked that it must NOT look like ICPC: poster headline is ICSLW 2027 with an arch photo (Grand Palace) and HOSTED IN BANGKOK; site hero uses the arch photo + floating white fact cards, poster moved into Overview (View / Download).
 - Poster QR = website (more info); form QR only on the website. No speakers, committee, programme or enquiry e-mail.
-- Folder `icslw/`; ICSLW2027-netlify.zip contains `icslw-site/` (index.html, template docx, poster JPG, og-image.jpg, robots.txt, sitemap.xml).
+- Folder `icslw/`; IConGLOW2027-netlify.zip contains `iconglow-site/` (index.html, template docx, poster JPG, og-image.jpg, robots.txt, sitemap.xml).
