@@ -14,3 +14,8 @@ Rules agreed with the organiser:
 - Content follows each conference's own poster (IConGETech has no theme line; IConGLOW has no email).
 
 Render: `node skills/unimap-conference-kit/scripts/render_poster.js combined3/poster.html combined3/combined3-vertical.png 2`
+
+## Banner version (Dec 2026)
+`poster-banners.html` → `combined3-banners.png` / `combined3-banners-whatsapp.jpg` (1600 × 2000).
+Three banners in the style of the Google Form headers (`../form-headers/`), each with a QR on the right to its website.
+Shared CALL FOR PAPERS header with dates and venue on top. No fees, no deadlines.
