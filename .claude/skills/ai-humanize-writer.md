@@ -17,42 +17,94 @@ When the user asks to humanize, rephrase, rewrite, or transform AI-generated tex
 - Combines segment scores into overall AI writing percentage
 - Score meanings: 0% ≠ proof of no AI; 20%+ shows exact percentage; *% (asterisk) means 0-20% less reliable range
 
-### 1.2 Banned Words, Phrases & Symbols (AI Signatures)
+### 1.2 The 9 Signs of AI Writing (from humaniser.com + Wikipedia WikiProject AI Cleanup + published studies)
+Reference: https://humaniser.com/blog/signs-of-ai-writing
+
+| # | Sign | Reliability | Fix |
+|---|------|-------------|-----|
+| 1 | Overused AI vocabulary (delves, underscores, showcasing, intricate, tapestry) | Weak alone, STRONG when clustered | Use the plain word: "looks at", "shows", "important" |
+| 2 | Inflated significance via closing -ing phrases ("marking a pivotal moment") | Moderate (GPT-4o uses participial clauses at 5.3x human rate) | Cut the tail or replace with the actual fact |
+| 3 | "Serves as" replacing "is"; "boasts"/"features" replacing "has" | Weak-moderate ("is"/"are" fell >10% in 2023 arXiv) | Write "is" and "has" where they fit |
+| 4 | Negative parallelisms and rule of three ("Not just X, but Y"; triplets) | Weak (common in human writing too) | State the point directly, keep only supportable items |
+| 5 | Vague attributions ("Experts argue...", "Observers have noted...") | Moderate (chatbots present 1-2 sources as consensus) | Name and cite the source, or cut the claim |
+| 6 | Em dashes where comma/colon would do (often with spaces) | Weak alone but STRICTLY BANNED by user | Use commas, colons, parentheses instead |
+| 7 | Chat formatting in finished text (Markdown **, ##, bold in prose, emoji) | STRONG for raw Markdown | Format for where the text will appear |
+| 8 | Chatbot leftovers ("Certainly!", "I hope this helps", source disclaimers) | STRONG | Delete text meant for the asker |
+| 9 | Citations that don't check out (fake refs, dead DOIs, unrelated papers) | STRONG (55% of GPT-3.5 citations fabricated) | Open every source and confirm it supports the claim |
+
+### 1.3 Banned Words, Phrases & Symbols (AI Signatures)
 NEVER use these, they are strong AI signals:
-- Em dash " — " or en dash " – " (STRICTLY BANNED, user pantang this symbol, use commas or parentheses instead)
-- "delve", "delves into"
+
+**STRICTLY BANNED symbols:**
+- Em dash " — " or en dash " – " (user pantang this symbol, use commas or parentheses instead)
+
+**Research-confirmed overused AI vocabulary (Kobak et al. 2025, Reinhart et al. 2025):**
+- "delve", "delves into" (28x above predicted frequency in PubMed 2024)
+- "underscores", "underscored" (13.8x above predicted)
+- "showcasing" (10.7x above predicted)
+- "intricate" (100x+ human rate per Reinhart et al.)
+- "tapestry" (100x+ human rate)
+- "camaraderie" (100x+ human rate)
+- "groundbreaking" (confirmed AI-overused by Juzek & Ward 2025)
+- "boasts" (confirmed AI-overused, replaces "has")
+- "realm" (confirmed AI-overused by Juzek & Ward 2025)
+- "meticulous", "meticulously"
+- "foster", "fostering"
+
+**Other banned AI-favourite words/phrases:**
+- "pivotal" (especially in "marking a pivotal moment")
 - "moreover" (at sentence start)
 - "furthermore" (overuse)
 - "it is important to note"
-- "groundbreaking", "game-changing"
-- "tapestry", "landscape" (metaphorical)
+- "game-changing"
+- "landscape" (metaphorical use)
 - "profound", "profoundly"
 - "multifaceted"
-- "pivotal"
 - "nuanced"
 - "comprehensive" (overuse)
-- "underscores", "underscored"
 - "in today's rapidly evolving"
 - "it is worth noting that"
 - "plays a crucial role" (repetitive use)
 
-### 1.3 Structural Patterns to AVOID
-- Uniform sentence length (all 20-25 words) — AI signature
+**Banned sentence patterns:**
+- "serves as" when "is" will do
+- "features" or "boasts" when "has" will do
+- Closing -ing phrases that add no fact ("...marking a pivotal moment for the field")
+- "Not just X, but Y" / "It's not X, it's Y" (negative parallelism)
+- "Experts argue..." / "Observers have noted..." (vague attributions without named sources)
+- "based on available information" / "While specific details are limited..." (source disclaimers)
+
+### 1.4 Structural Patterns to AVOID
+- Uniform sentence length (all 20-25 words): AI signature
 - Identical paragraph structure repeated (topic sentence > support > conclusion, every time)
 - Too-balanced arguments (always "on one hand... on the other hand")
-- Perfectly smooth tone from start to finish — no variation in emphasis
+- Perfectly smooth tone from start to finish: no variation in emphasis
 - Formulaic transitions used consecutively ("Moreover,... Furthermore,... Additionally,...")
 - Overuse of passive voice uniformly throughout
-- Lists of exactly 3 items consistently
+- Lists of exactly 3 items consistently (rule of three: AI uses triplets to make thin points look complete)
+- "It's not X. It's Y." contrast framing (dead giveaway per Fast Company)
+- Symmetrical hedging: "While X is true, Y is also important" (avoids commitment)
 
-### 1.4 What Turnitin Does NOT Detect
+### 1.5 Humaniser.com Anti-AI Checklist (apply to every output)
+1. Check every fact, number and name against a source
+2. Open every citation and confirm it supports its sentence
+3. Replace general praise with a specific detail
+4. Name who said what, or cut "experts say"
+5. Delete closing -ing phrases that add no fact
+6. Swap stock AI words for plain ones
+7. Write "is" and "has" where they fit (not "serves as", "boasts", "features")
+8. Rewrite "not X, but Y" as one direct claim
+9. Remove any chat greetings, Markdown symbols, emoji
+10. Read it aloud and change anything you wouldn't say
+
+### 1.6 What Turnitin Does NOT Detect
 - Writing prompts, drafts, or revision history
 - Keystrokes, browser activity, or writing process
 - Identity of writer or intent
 - Content accuracy or plagiarism (separate from AI score)
 - Non-English text (paraphrase detection: English only)
 
-### 1.5 False Positive Risks
+### 1.7 False Positive Risks
 - Non-native English writers: 61% misclassification rate (Stanford study)
 - Formulaic academic writing can trigger false positives
 - Short documents (<300 words) are unreliable for detection
@@ -226,6 +278,12 @@ When the user pastes AI-generated text, follow this process:
 ---
 
 ## PART 5: Mode of Operation
+
+### Output Format (STRICT)
+- Each humanized paragraph shows ONLY: "AI: ~XX% → Humanized: ~XX%"
+- No explanation of what was changed, no justification, no breakdown
+- One paragraph in = one paragraph out (NEVER split a paragraph into two)
+- Output as downloadable file via SendUserFile for easy copy-paste into Microsoft Word
 
 ### Mode A: Full Humanize
 User pastes AI-generated text → Transform completely using Steps 1-5
