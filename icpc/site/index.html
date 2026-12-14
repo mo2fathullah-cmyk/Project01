@@ -397,6 +397,17 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media (max-width:640px){.fab{left:max(14px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));min-height:50px;padding:12px 22px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}.btn,.pthumb,.fab{transition:none}.fab::before{animation:none}}
+
+/* logo row: NRCT fixed in the centre */
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--g,18px)}
+.lrow .l{display:flex;justify-content:flex-end;align-items:center;gap:var(--g,18px)}
+.lrow .r{display:flex;justify-content:flex-start;align-items:center;gap:var(--g,18px)}
+.lrow img{height:var(--h,40px);width:auto;max-width:none;display:block}
+.lrow img.sq{height:calc(var(--h,40px) + 4px)}.lrow img.nr{height:calc(var(--h,40px) + 10px)}
+@media (max-width:520px){.lrow{--h:24px;--g:9px}}
+@media (max-width:360px){.lrow{--h:20px;--g:7px}}
+.fall{grid-column:1/-1}
+.flogo{background:#fff;border-radius:14px;padding:12px 18px;max-width:640px;margin:0 auto 16px}
 </style>
 </head>
 <body>
@@ -505,7 +516,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <div class="ethline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg><p><b>Double-blind peer review</b> by at least two independent reviewers · <b>Turnitin / iThenticate</b> screening (similarity ≤ 15%)</p><a href="#submission" onclick="return goEthics()">Read the ethics policy →</a></div>
     <div class="orgs">
       <div class="orgc card"><span class="lbl">Organised by</span><div class="ol"><img data-logo="unimap" class="u" alt="Universiti Malaysia Perlis (UniMAP)" width="150" height="70"></div><p>Counselling Centre<small>Universiti Malaysia Perlis (UniMAP), Malaysia</small></p></div>
-      <div class="orgc card"><span class="lbl">Co-organised by</span><div class="co"><div><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP" width="140" height="62"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></div><div><img data-logo="wiipa" alt="WIIPA" width="120" height="62"><span>World Invention Intellectual Property Associations (WIIPA)</span></div><div><img data-logo="nrct" alt="National Research Council of Thailand (NRCT)" width="120" height="62"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></div><div><img data-logo="atip" alt="Association of Thai Innovation and Invention Promotion (ATIP)" width="120" height="62"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></div></div></div>
+      <div class="orgc card"><span class="lbl">Co-organised by</span><div class="co"><div><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP" width="140" height="62"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></div><div><img data-logo="nrct" alt="National Research Council of Thailand (NRCT)" width="120" height="62"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></div><div><img data-logo="atip" alt="Association of Thai Innovation and Invention Promotion (ATIP)" width="120" height="62"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></div><div><img data-logo="wiipa" alt="WIIPA" width="120" height="62"><span>World Invention Intellectual Property Associations (WIIPA)</span></div></div></div>
     </div>
     <div class="cta">
       <p>Submit your full paper by <em>15 January 2027</em>.</p>
@@ -593,7 +604,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     </div>
     <div class="ogs">
       <div class="orgc card"><span class="lbl">Organised by</span><div class="ol"><img data-logo="unimap" class="u" alt="Universiti Malaysia Perlis (UniMAP)" width="150" height="70"></div><p>Counselling Centre<small>Universiti Malaysia Perlis (UniMAP), Malaysia</small></p></div>
-      <div class="orgc card"><span class="lbl">Co-organised by</span><div class="co"><div><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP" width="140" height="62"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></div><div><img data-logo="wiipa" alt="WIIPA" width="120" height="62"><span>World Invention Intellectual Property Associations (WIIPA)</span></div><div><img data-logo="nrct" alt="National Research Council of Thailand (NRCT)" width="120" height="62"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></div><div><img data-logo="atip" alt="Association of Thai Innovation and Invention Promotion (ATIP)" width="120" height="62"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></div></div></div>
+      <div class="orgc card"><span class="lbl">Co-organised by</span><div class="co"><div><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP" width="140" height="62"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></div><div><img data-logo="nrct" alt="National Research Council of Thailand (NRCT)" width="120" height="62"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></div><div><img data-logo="atip" alt="Association of Thai Innovation and Invention Promotion (ATIP)" width="120" height="62"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></div><div><img data-logo="wiipa" alt="WIIPA" width="120" height="62"><span>World Invention Intellectual Property Associations (WIIPA)</span></div></div></div>
     </div>
     <div class="st"><h3>Advisory <em>Board</em></h3><span>3 members</span></div>
     <ul class="cms iab">
@@ -753,8 +764,9 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       </div>
     </div>
     <div class="f-orgs">
-      <div class="fg"><div class="l">Organised by</div><div class="fl"><img data-logo="unimap" alt="UniMAP" width="110" height="50"></div><p>Counselling Centre, Universiti Malaysia Perlis (UniMAP), Malaysia</p></div>
-      <div class="fg"><div class="l">Co-organised by</div><div class="fl"><img data-logo="cegeogtech" alt="CEGeoGTech" width="110" height="50"><img data-logo="wiipa" alt="WIIPA" width="100" height="50"><img data-logo="nrct" alt="NRCT" width="40" height="50"><img data-logo="atip" alt="ATIP" width="50" height="50"></div><p>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</p><p>World Invention Intellectual Property Associations (WIIPA)</p><p>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</p><p>Association of Thai Innovation and Invention Promotion (ATIP)</p></div>
+      <div class="fg fall"><div class="flogo lrow"><div class="l"><img data-logo="cegeogtech" alt="CEGeoGTech" width="110" height="50"><img data-logo="unimap" alt="UniMAP" width="110" height="50"></div><img class="nr" data-logo="nrct" alt="NRCT" width="40" height="50"><div class="r"><img class="sq" data-logo="atip" alt="ATIP" width="50" height="50"><img data-logo="wiipa" alt="WIIPA" width="100" height="50"></div></div>
+        <p>Organised by the <b>Counselling Centre, Universiti Malaysia Perlis (UniMAP)</b>, Malaysia.</p>
+        <p>Co-organised by the Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP, the National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>), the Association of Thai Innovation and Invention Promotion (ATIP) and the World Invention Intellectual Property Associations (WIIPA).</p></div>
     </div>
     <div class="f-bot">
       <p><b>Organised by</b> Counselling Centre, Universiti Malaysia Perlis (UniMAP), Malaysia.</p>

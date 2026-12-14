@@ -306,6 +306,18 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
 footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 @media (max-width:640px){.fab{left:max(14px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));min-height:50px;padding:12px 22px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}.btn,.fab{transition:none}.fab::before{animation:none}}
+
+/* logo row: NRCT fixed in the centre */
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--g,18px)}
+.lrow .l{display:flex;justify-content:flex-end;align-items:center;gap:var(--g,18px)}
+.lrow .r{display:flex;justify-content:flex-start;align-items:center;gap:var(--g,18px)}
+.lrow img{height:var(--h,40px);width:auto;max-width:none;display:block}
+.lrow img.sq{height:calc(var(--h,40px) + 4px)}.lrow img.nr{height:calc(var(--h,40px) + 10px)}
+@media (max-width:520px){.lrow{--h:24px;--g:9px}}
+@media (max-width:360px){.lrow{--h:20px;--g:7px}}
+.orgstrip .lrow{--h:40px;margin-bottom:14px}
+.f-logos.lrow{background:#fff;border-radius:14px;padding:12px 18px;--h:46px;max-width:720px}
+.f-logos.lrow img{background:none;border-radius:0;padding:0}
 </style>
 </head>
 <body>
@@ -394,7 +406,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
         <p>The conference takes place on 04 – 05 February 2027 at the Bangkok International Trade &amp; Exhibition Centre (BITEC), Bang Na, Bangkok, Thailand. It brings together researchers, academics and industry practitioners working on green engineering, sustainable energy and materials, environmental engineering and the circular economy.</p>
       </div>
       <div>
-        <div class="orgstrip card"><span class="ol">Organized By</span><div class="ologos"><img data-logo="unimap" alt="Universiti Malaysia Perlis (UniMAP)"><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP"><img data-logo="wiipa" alt="WIIPA"><img data-logo="nrct" alt="National Research Council of Thailand (NRCT)"></div><span class="ol">Supporting Partners</span><div class="ologos sm"><img data-logo="tuiasi" alt="Gheorghe Asachi Technical University of Iași (TUIASI)"><img data-logo="atip" alt="Association of Thai Innovation and Invention Promotion (ATIP)"></div><a class="more" href="#committee" onclick="go('committee');return false">Organisers &amp; committee →</a></div>
+        <div class="orgstrip card"><div class="ologos lrow"><div class="l"><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP"><img data-logo="unimap" alt="Universiti Malaysia Perlis (UniMAP)"></div><img class="nr" data-logo="nrct" alt="National Research Council of Thailand (NRCT)"><div class="r"><img class="sq" data-logo="atip" alt="Association of Thai Innovation and Invention Promotion (ATIP)"><img data-logo="wiipa" alt="WIIPA"><img class="sq" data-logo="tuiasi" alt="Gheorghe Asachi Technical University of Iași (TUIASI)"></div></div><a class="more" href="#committee" onclick="go('committee');return false">Organisers &amp; committee →</a></div>
         <div class="facts">
           <div><b>2</b><span>Conference days</span></div>
           <div><b>11</b><span>Conference topics</span></div>
@@ -620,8 +632,8 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
       <p>IConGETech 2027 is organised by UniMAP, CEGeoGTech, WIIPA and NRCT, with an international advisory board and technical committee from Romania, Algeria, Indonesia, Vietnam and Malaysia.</p>
     </div>
     <div class="ogs">
-<div class="og card"><h4>Organized By</h4><ul><li><img data-logo="unimap" alt="" width="120" height="56"><span>Universiti Malaysia Perlis (UniMAP)</span></li><li><img data-logo="cegeogtech" alt="" width="120" height="56"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></li><li><img data-logo="wiipa" alt="" width="120" height="56"><span>World Invention Intellectual Property Associations (WIIPA)</span></li><li><img data-logo="nrct" alt="" width="120" height="56"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></li></ul></div>
-<div class="og card sp"><h4>Supporting Partners</h4><ul><li><img data-logo="tuiasi" alt="" width="120" height="56"><span>Gheorghe Asachi Technical University of Iași (TUIASI), Romania<small>(through the Faculty of Materials Science and Engineering)</small></span></li><li><img data-logo="atip" alt="" width="120" height="56"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></li></ul></div>
+<div class="og card"><h4>Organized By</h4><ul><li><img data-logo="cegeogtech" alt="" width="120" height="56"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></li><li><img data-logo="unimap" alt="" width="120" height="56"><span>Universiti Malaysia Perlis (UniMAP)</span></li><li><img data-logo="nrct" alt="" width="120" height="56"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></li><li><img data-logo="wiipa" alt="" width="120" height="56"><span>World Invention Intellectual Property Associations (WIIPA)</span></li></ul></div>
+<div class="og card sp"><h4>Supporting Partners</h4><ul><li><img data-logo="atip" alt="" width="120" height="56"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></li><li><img data-logo="tuiasi" alt="" width="120" height="56"><span>Gheorghe Asachi Technical University of Iași (TUIASI), Romania<small>(through the Faculty of Materials Science and Engineering)</small></span></li></ul></div>
     </div>
     <div class="st" style="margin-top:48px"><h3>Organising Committee</h3></div>
     <div class="chairs">
@@ -684,7 +696,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
       </div>
     </div>
     <div class="f-orgs">
-      <div class="f-logos"><img data-logo="unimap" alt="UniMAP"><img data-logo="cegeogtech" alt="CEGeoGTech"><img data-logo="wiipa" alt="WIIPA"><img data-logo="nrct" alt="NRCT"><img data-logo="tuiasi" alt="TUIASI"><img data-logo="atip" alt="ATIP"></div>
+      <div class="f-logos lrow"><div class="l"><img data-logo="cegeogtech" alt="CEGeoGTech"><img data-logo="unimap" alt="UniMAP"></div><img class="nr" data-logo="nrct" alt="NRCT"><div class="r"><img class="sq" data-logo="atip" alt="ATIP"><img data-logo="wiipa" alt="WIIPA"><img class="sq" data-logo="tuiasi" alt="TUIASI"></div></div>
       <div class="f-groups"><div class="fg"><div class="l">Organized By</div><p>Universiti Malaysia Perlis (UniMAP)</p><p>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</p><p>World Invention Intellectual Property Associations (WIIPA)</p><p>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</p></div><div class="fg"><div class="l">Supporting Partners</div><p>Gheorghe Asachi Technical University of Iași (TUIASI), Romania (through the Faculty of Materials Science and Engineering)</p><p>Association of Thai Innovation and Invention Promotion (ATIP)</p></div></div>
     </div>
     <div class="f-bot">
