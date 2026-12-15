@@ -30,9 +30,9 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name
 <tr><td style="height:3px;background:{RED};font-size:0;line-height:0">&nbsp;</td></tr>
 
 <tr><td class="pad" style="padding:30px 40px 6px;font-size:15.5px;line-height:1.65;color:#222">
-<p style="margin:0 0 14px">Dear Colleague,</p>
-<p style="margin:0 0 14px">Warm greetings from Universiti Malaysia Perlis (UniMAP), Malaysia.</p>
-<p style="margin:0 0 14px">I am Associate Professor Dr Mohd Fathullah Ghazali, Director of the Counselling Centre at UniMAP. Given your expertise and contribution to the field, I am pleased to invite you to join our <b>International Technical &amp; Scientific Committee</b> for the <b>1st International Conference on Psychology &amp; Counselling (ICPC 2027)</b>, held on <b>4–5 February 2027 at BITEC, Bangkok</b>, and to initiate a long-term partnership for our future annual series.</p>
+<p style="margin:0 0 14px">Dear Esteemed Colleagues,</p>
+<p style="margin:0 0 14px">Warm greetings from Universiti Malaysia Perlis (UniMAP), Malaysia, to our colleagues in <b>Thailand</b>.</p>
+<p style="margin:0 0 14px">I am Associate Professor Dr Mohd Fathullah Ghazali, Director of the Counselling Centre at UniMAP. Given your expertise and contribution to psychology and counselling in Thailand, I am pleased to invite you to join our <b>International Technical &amp; Scientific Committee</b> for the <b>1st International Conference on Psychology &amp; Counselling (ICPC 2027)</b>, held on <b>4–5 February 2027 at BITEC, Bangkok</b>, and to initiate a long-term partnership for our future annual series.</p>
 <p style="margin:0 0 20px">At this stage, we seek your kind agreement to feature your name and affiliation on our official conference website as a committee member.</p>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px"><tr>
