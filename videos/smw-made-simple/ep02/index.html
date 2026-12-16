@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sheet Metal Made Simple EP2 · Progressive Die</title>
+<script src="../shared/gsap.min.js"></script>
+<script src="../shared/three.min.js"></script>
+<script src="../shared/sim3d.js"></script>
+<script src="timing.js"></script>
+<link rel="stylesheet" href="../shared/frame.css">
+<style>
+#bars{left:830px;width:428px;top:300px;opacity:0;z-index:15;display:flex;flex-direction:column;gap:14px}
+#bars>div{border-radius:18px;background:rgba(255,244,224,.97);color:var(--ink);padding:16px 22px;box-shadow:0 8px 20px rgba(0,0,0,.4)}
+#bars b{display:block;font-family:"Inter Display";font-weight:800;font-size:28px}
+#bars small{display:block;margin-top:4px;font-weight:700;font-size:19px;color:#4A3A7A;line-height:1.3}
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="logo" class="abs"><img src="../shared/logo-unimap.png" alt="UniMAP"></div>
+  <div id="pill" class="abs"><span>Sheet Metal Made Simple</span></div>
+  <div id="tag" class="abs"><span>MMJ26103 · Design for Manufacture · EP 2</span></div>
+  <div id="wm" class="abs">DrFath</div>
+
+  <div class="hd abs" id="h1">One stroke. <span class="k">One part.</span></div>
+  <div class="hd abs" id="h2">The <span class="k">Progressive Die</span></div>
+  <div class="hd abs" id="h3">Every station works <span class="k">at once</span></div>
+  <div class="hd abs" id="h4">6 jobs inside the die</div>
+  <div class="hd abs" id="h5">Strip layout &amp; <span class="k">pitch</span></div>
+  <div class="hd abs" id="h6">Inside the die</div>
+  <div class="hd abs" id="h7">Follow <span class="k">one</span> bracket</div>
+  <div class="hd abs" id="h8">Is it worth it?</div>
+  <div class="hd abs" id="h9">Remember this.</div>
+  <div class="hd abs" id="h10">Your turn.</div>
+
+  <div id="v" class="abs"></div>
+  <svg id="ov" class="abs" width="810" height="524" viewBox="0 0 810 524"></svg>
+
+  <!-- station labels -->
+  <div class="lbl c" id="s1">S1 · Pierce</div>
+  <div class="lbl m" id="s2">S2 · Notch</div>
+  <div class="lbl s" id="s3">S3 · Pre-bend</div>
+  <div class="lbl b" id="s4">S4 · Bend</div>
+  <div class="lbl p" id="s5">S5 · Cut-off</div>
+  <!-- layout labels -->
+  <div class="lbl d" id="lp">Pitch</div>
+  <div class="lbl b" id="lc">Carrier</div>
+  <div class="lbl m" id="lh">Pilot holes</div>
+  <div class="lbl c" id="lk">Scrap skeleton</div>
+  <!-- die parts -->
+  <div class="lbl d" id="d1">Upper die shoe</div>
+  <div class="lbl c" id="d2">Punches</div>
+  <div class="lbl b" id="d3">Stripper plate</div>
+  <div class="lbl s" id="d4">Die block</div>
+  <div class="lbl m" id="d5">Guide pillars</div>
+  <div class="lbl p" id="d6">Lower die shoe</div>
+  <div class="lbl m" id="ob">Holes first: strip is still flat</div>
+
+  <!-- process cards -->
+  <div class="card abs" id="c1"><div class="n">PROCESS 1 / 6</div><div class="t">Piercing</div><div class="d">Punches the holes. The slug is scrap.</div></div>
+  <div class="card abs" id="c2"><div class="n">PROCESS 2 / 6</div><div class="t">Notching</div><div class="d">Cuts material away from the edge.</div></div>
+  <div class="card abs" id="c3"><div class="n">PROCESS 3 / 6</div><div class="t">Blanking</div><div class="d">Cuts the outline. The piece is the product.</div></div>
+  <div class="card abs" id="c4"><div class="n">PROCESS 4 / 6</div><div class="t">Bending</div><div class="d">Changes the angle along a straight line.</div></div>
+  <div class="card abs" id="c5"><div class="n">PROCESS 5 / 6</div><div class="t">Forming</div><div class="d">Pushes the sheet into a 3D shape.</div></div>
+  <div class="card abs" id="c6"><div class="n">PROCESS 6 / 6</div><div class="t">Cut-off</div><div class="d">Frees the finished part from the strip.</div></div>
+  <div class="card abs" id="cdef"><div class="n">DEFINITION</div><div class="t" style="font-size:34px">One tool. Many stations.</div><div class="d">The strip moves one step every stroke.</div></div>
+  <div id="bars" class="abs">
+    <div><b style="color:#8A62D9">Single-stage</b><small>One job per tool.<br>Cheaper tool. Slower.</small></div>
+    <div><b style="color:#D63E6B">Progressive</b><small>All jobs in one tool.<br>Costly tool. Very fast.</small></div>
+  </div>
+
+  <div id="eq" class="abs">
+    <span class="chip" style="background:#2B8FD6">Many stations</span><span class="op">+</span>
+    <span class="chip" style="background:#13A374">One strip</span><span class="op">=</span>
+    <span class="chip" style="background:#D63E6B">1 part / stroke</span>
+  </div>
+  <div id="key" class="abs"><em>KEY POINT</em> · Each station does one job. Together they make one part every stroke.</div>
+
+  <div id="quiz" class="abs">
+    <div class="q1">PAUSE &amp; TRY</div>
+    <div class="q2">Why are the holes pierced <span>BEFORE</span> the bending stations?</div>
+    <div class="q3">Hint: think about the shape of the strip.</div>
+  </div>
+  <div id="ring" class="abs">
+    <svg width="300" height="300" viewBox="0 0 300 300">
+      <circle cx="150" cy="150" r="128" fill="none" stroke="rgba(255,244,224,.18)" stroke-width="18"/>
+      <circle id="arc" cx="150" cy="150" r="128" fill="none" stroke="#FFD23F" stroke-width="18" stroke-linecap="round"
+        transform="rotate(-90 150 150)" stroke-dasharray="804.25" stroke-dashoffset="0"/>
+    </svg>
+    <div class="n" id="cd">5</div>
+  </div>
+  <div id="ans" class="abs"><div class="a1">A flat strip is easy to locate.</div><div class="a2">Holes stay accurate</div></div>
+
+  <div id="outro" class="abs">
+    <div class="o1">One tool.<br><span>Many stations.</span></div>
+    <div class="o2">MMJ26103 · Design for Manufacture · UniMAP</div>
+    <div class="o3"><b>SERIES</b> · Sheet Metal Made Simple · EP 2 of 2</div>
+  </div>
+
+  <div id="cap" class="abs"></div>
+  <svg id="grain" width="1280" height="720"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+
+<script src="../shared/frame.js"></script>
+<script>
+const DUR=146;
+const CAPS=[
+ [0.4,3.6,"One stroke. <span class=hl>One finished part.</span>"],
+ [3.6,6.8,"Again, and again, and again."],
+ [7.2,10.6,"This is a <span class=hl>progressive die</span>."],
+ [10.6,13.8,"One tool. Many <span class=hl>stations</span>."],
+ [13.8,16.8,"The copper strip moves forward <span class=hl>one step</span> at a time."],
+ [17.2,20.8,"Think of it as a production line inside one tool."],
+ [20.8,26.8,"Every stroke, <span class=hl>every station works</span>, each on a different part of the strip."],
+ [27.2,30.0,"<span class=hl>Piercing</span> punches the holes."],
+ [30.0,33.0,"The small round slug falls out as scrap."],
+ [33.2,36.2,"<span class=hl>Notching</span> cuts material away from the edge."],
+ [36.2,39.0,"It shapes the outline of the part."],
+ [39.2,42.2,"<span class=hl>Blanking</span> cuts the whole outline."],
+ [42.2,45.0,"Here, the piece that falls out is the <span class=hl>product</span>."],
+ [45.2,48.2,"<span class=hl>Bending</span> turns the sheet along a straight line."],
+ [48.2,51.0,"Flat becomes an angle."],
+ [51.2,54.2,"<span class=hl>Forming</span> pushes the sheet into a 3D shape."],
+ [54.2,57.0,"Like this dome."],
+ [57.2,60.2,"<span class=hl>Cut-off</span> is always the last job."],
+ [60.2,63.0,"It frees the finished part from the strip."],
+ [63.2,67.0,"The strip moves the same distance every stroke. That is the <span class=hl>pitch</span>."],
+ [67.0,71.0,"<span class=hl>Pilot holes</span> lock the strip in place, so every hole lands in the right spot."],
+ [71.0,74.8,"The <span class=hl>carrier</span> holds the parts until the very end."],
+ [75.2,78.8,"Now, let's open the die and look inside."],
+ [78.8,82.6,"<span class=hl>Punches</span> cut and bend. The <span class=hl>die block</span> supports the strip."],
+ [82.6,86.0,"The <span class=hl>stripper plate</span> pulls the strip off the punches."],
+ [86.0,88.8,"<span class=hl>Guide pillars</span> keep the top and bottom aligned."],
+ [89.2,92.6,"Now, follow one copper bracket. <span class=hl>Five stations</span>."],
+ [92.6,96.0,"Station one: <span class=hl>pierce</span> the holes."],
+ [96.0,99.4,"Station two: <span class=hl>notch</span> the outline."],
+ [99.4,102.8,"Station three: <span class=hl>pre-bend</span>, gently."],
+ [102.8,106.2,"Station four: the <span class=hl>final bend</span>."],
+ [106.2,109.6,"Station five: <span class=hl>cut off</span>. A finished bracket!"],
+ [109.6,113.0,"Notice: holes come first, while the strip is still <span class=hl>flat</span>."],
+ [113.2,116.6,"A progressive die costs more to make."],
+ [116.6,119.8,"But for <span class=hl>high volume</span>, it pays for itself."],
+ [120.2,125.8,"Remember: many stations, one strip, <span class=hl>one part every stroke</span>."],
+ [126.2,129.0,"Your turn. Pause the video and think."],
+ [133.8,137.8,"Answer: a <span class=hl>flat strip</span> keeps the holes accurate."],
+ [138.2,145.6,"One tool, many stations. See you in <span class=hl>class</span>."],
+];
+
+// ---------------- 3D world ----------------
+const ctx=S3.init($('#v'),{groundY:-1.4,fov:30}); const M=S3.mats(); const TH=THREE;
+const P=2.2, TT=0.14, R=0.15, LA=1.0, LB=0.55, LC=0.9, TW=1.2, Z0=-1.4, ZF=1.25;
+const DEG=Math.PI/180, A3=25*DEG, A4=50*DEG;
+const drop=a=>R*(1-Math.cos(a))+LB*Math.sin(a)+(R+TT)*(1-Math.cos(a));
+const adv=a=>R*Math.sin(a)+LB*Math.cos(a)+(R+TT)*Math.sin(a);
+const world=new TH.Group(), lower=new TH.Group(), ram=new TH.Group(), strip=new TH.Group(), mini=new TH.Group(), coil=new TH.Group(), strp=new TH.Group();
+ctx.scene.add(world); world.add(lower,ram,strip,coil,strp); ctx.scene.add(mini);
+const B=S3.box, Cy=S3.cyl;
+function buildDie(){
+  lower.add(B(13.2,.6,4.8,M.shoe,6.5,-1.1,-.4));
+  lower.add(B(4.6,.8,3.5,M.block,3.2,-.4,-.45));
+  lower.add(B(6.6,.8,1.85,M.block,8.8,-.4,-1.275));
+  [[3,A3],[4,A4]].forEach(([s,a])=>{const top=-drop(a), h=top+.8; lower.add(B(1.3,h,1.2,M.steel,s*P,-.8+h/2,-.4+adv(a)+.55));});
+  [[.55,-2.6],[12.45,-2.6],[.55,1.65],[12.45,1.65]].forEach(([x,z])=>{lower.add(Cy(.2,5.6,M.tool,x,2.0,z));});
+  // bin for finished parts
+  const bx=5*P+.2, bz=2.55;
+  lower.add(B(2.4,.08,1.6,M.yellow,bx,-1.36,bz));
+  lower.add(B(2.4,.9,.08,M.yellow,bx,-.95,bz-.8)); lower.add(B(2.4,.9,.08,M.yellow,bx,-.95,bz+.8));
+  lower.add(B(.08,.9,1.6,M.yellow,bx-1.2,-.95,bz)); lower.add(B(.08,.9,1.6,M.yellow,bx+1.2,-.95,bz));
+  for(let j=0;j<4;j++){const g=tongue(A4,true);g.position.set(bx-.7+j*.45,-1.25+j*.03,bz-.5);g.rotation.set(0,-Math.PI/2+j*.5,.1);lower.add(g);}
+  // upper die (ram), built for closed position
+  ram.add(B(13.2,.6,4.8,M.shoe,6.5,2.03,-.4));
+  ram.add(B(11.6,.35,3.6,M.block,6.5,1.555,-.45));
+  [[.55,-2.6],[12.45,-2.6],[.55,1.65],[12.45,1.65]].forEach(([x,z])=>ram.add(Cy(.32,.9,M.steel,x,2.0,z)));
+  const L=1.5, mid=-.12+L/2;
+  [Z0+.5, Z0+LA+LB+.45].forEach(z=>ram.add(Cy(.2,L,M.tool,P,mid,z)));
+  ram.add(Cy(.11,L,M.tool,P,mid,-1.7));
+  [2,3,4,5].forEach(s=>{ram.add(Cy(.1,L-.1,M.tool,s*P,mid+.05,-1.7));const c=S3.shad(new TH.Mesh(new TH.ConeGeometry(.1,.18,24),M.tool));c.rotation.x=Math.PI;c.position.set(s*P,-.21,-1.7);ram.add(c);});
+  [-1,1].forEach(sd=>ram.add(B(.48,L,2.7,M.tool,2*P+sd*.85,mid,-.05)));
+  [[3,A3],[4,A4]].forEach(([s,a])=>{const y0=TT-drop(a),h=1.38-y0;ram.add(B(1.3,h,1.2,M.tool,s*P,y0+h/2,-.4+adv(a)+.55));});
+  ram.add(B(1.4,L,.14,M.tool,5*P,mid,Z0-.07));
+  // stripper plate (only shown exploded)
+  strp.add(B(11.6,.22,3.6,M.steel,6.5,0,-.45)); strp.visible=false;
+  // coil
+  const cm=S3.shad(new TH.Mesh(new TH.CylinderGeometry(1.05,1.05,3.25,72),M.copper)); cm.rotation.x=Math.PI/2; cm.position.set(-3.3,1.12,-.075); coil.add(cm);
+  const hub=S3.shad(new TH.Mesh(new TH.CylinderGeometry(.32,.32,3.6,32),M.steel)); hub.rotation.x=Math.PI/2; hub.position.copy(cm.position); coil.add(hub);
+  coil.add(B(.3,2.4,.3,M.shoe,-3.3,-.1,-2.1)); coil.add(B(.3,2.4,.3,M.shoe,-3.3,-.1,1.95));
+}
+function tongue(a,keep){
+  return S3.bent({w:TW,t:TT,segs:[{L:LA,holes:[{x:.5,r:.2}]},{L:LB},{L:LC,holes:[{x:.45,r:.2}]}],bends:[{R,a,dir:-1},{R,a,dir:1}]},M.copper);
+}
+function cellGeo(holes){return S3.plateGeo(P,ZF-Z0,TT,holes?[{x:P/2,z:(Z0+.5)-(Z0+ZF)/2,r:.2},{x:P/2,z:(Z0+LA+LB+.45)-(Z0+ZF)/2,r:.2}]:[],null,0);}
+const ramY=ph=>{const S=2.3;if(ph<.38)return S;if(ph<.6)return S*(1-S3.ease((ph-.38)/.22));if(ph<.66)return 0;if(ph<.9)return S*S3.ease((ph-.66)/.24);return S;};
+let SIM={k:0,ph:0,open:null};
+function drawStrip(k,ph,opts={}){
+  S3.clear(strip);
+  const f=ph<.35?S3.ease(ph/.35):1, Y=opts.open??ramY(ph);
+  ram.position.y=Y;
+  coil.children[0].rotation.y=(k+f)*P/1.05;
+  const holes=[], i0=k-8, i1=k+3;
+  for(let i=i0;i<=i1;i++){
+    const x=(k+f-i)*P; if(x<-2.4||x>14) continue;
+    const n=k-i, sNow=n+1;
+    let st=n+((ph>=.56&&ph<1)?1:0); st=Math.max(0,st);
+    if(x>=P-.01||st>=1) if(st>=1) holes.push(x);
+    if(st>=5){ // cut: fall into the bin
+      const tau=((n-4)+ph-.56)*SIM.T; if(tau>1.4) continue;
+      const g=tongue(A4); const fall=Math.max(0,tau);
+      g.position.set(x,-Math.min(1.2,4*fall*fall),Z0+Math.min(2.3,fall*2.6)); g.rotation.set(-Math.min(1.2,fall*1.6),-Math.PI/2,0);
+      strip.add(g); continue;
+    }
+    if(st<=1){const m=S3.shad(new TH.Mesh(cellGeo(st>=1),M.copper)); m.position.set(x-P/2,0,(Z0+ZF)/2); strip.add(m);
+      if(st===1&&sNow===1&&ph>=.56&&ph<.95){ // slugs falling
+        const p=(ph-.56)/.39;[Z0+.5,Z0+LA+LB+.45,-1.7].forEach((z,j)=>{const s=Cy(j<2?.2:.11,TT,M.copperDark,x,TT/2-p*1.6,z,24);strip.add(s);});}
+      continue;}
+    let a=st>=4?A4:st>=3?A3:0;
+    if((sNow===3||sNow===4)&&ph>=.38&&ph<.66){const ap=sNow===3?0:A3, at=sNow===3?A3:A4, yc=drop(at)-drop(ap);a=ap+(at-ap)*clamp((yc-Y)/yc);}
+    const g=tongue(a); g.position.set(x,0,Z0); g.rotation.y=-Math.PI/2; strip.add(g);
+    if(sNow===2&&st===2&&ph>=.56&&ph<.95){const p=(ph-.56)/.39;[-1,1].forEach(sd=>strip.add(B(.48,TT,2.6,M.copperDark,x+sd*.85,TT/2-p*1.8,(Z0+ZF)/2)));}
+  }
+  // carrier rail with pilot holes
+  const cx0=-2.4, cx1=14;
+  const cg=S3.plateGeo(cx1-cx0,.6,TT,holes.filter(x=>x>cx0+.2&&x<cx1-.2).map(x=>({x:x-cx0,z:0,r:.11})),null,0);
+  const cm=S3.shad(new TH.Mesh(cg,M.copper)); cm.position.set(cx0,0,-1.7); strip.add(cm);
+  return {Y};
+}
+// ---- six mini processes ----
+function drawMini(t){
+  S3.clear(mini); const ops=[27,33,39,45,51,57]; const op=ops.findIndex(o=>t>=o&&t<o+6); if(op<0) return;
+  const tau=t-ops[op]; const Y=tau<1.2?1.6:tau<2.2?1.6*(1-S3.ease(tau-1.2)):tau<2.5?0:tau<3.4?1.6*S3.ease((tau-2.5)/.9):1.6;
+  const cut=tau>=2.1, pf=clamp((tau-2.1)/.8);
+  const die=(holes,outline)=>{const m=S3.shad(new TH.Mesh(S3.plateGeo(3.6,2.6,.8,holes||[],outline||null,.02),M.block));m.position.set(-1.8,-.8,0);mini.add(m);
+    mini.add(B(4.2,.5,3.2,M.shoe,0,-1.05,0));};
+  const sheet=(holes,outline,L=2.6,w=1.8,x0=-1.3)=>{const m=S3.shad(new TH.Mesh(S3.plateGeo(L,w,TT,holes||[],outline||null,.008),M.copper));m.position.set(x0,0,0);mini.add(m);};
+  ctx.setCam({r:7.4,theta:24+tau*2.5,phi:36,target:[0,-.1,0]});
+  if(op===0){ die([{x:1.8,z:0,r:.32}]); sheet(cut?[{x:1.3,z:0,r:.3}]:[]);
+    mini.add(Cy(.3,1.6,M.tool,0,-.05+Y+.8,0,48)); mini.add(B(2.6,.4,1.2,M.shoe,0,1.95+Y,0));
+    if(cut&&pf<1) mini.add(Cy(.3,TT,M.copperDark,0,TT/2-pf*1.4,0,48));
+  } else if(op===1){ die(); const o=[[0,-.9],[2.6,-.9],[2.6,.9],[1.7,.9],[1.7,.35],[.9,.35],[.9,.9],[0,.9]];
+    sheet([],cut?o:null); mini.add(B(.8,1.6,.9,M.tool,0,-.05+Y+.8,.8)); mini.add(B(2.6,.4,1.4,M.shoe,0,1.95+Y,.5));
+    if(cut&&pf<1) mini.add(B(.8,TT,.55,M.copperDark,0,TT/2-pf*1.6,.625));
+  } else if(op===2){ die(); const rr=(cx,cz,w,h)=>{const pts=[];for(let i=0;i<32;i++){const a=i/32*Math.PI*2;pts.push([cx+Math.sign(Math.cos(a))*Math.pow(Math.abs(Math.cos(a)),.35)*w/2,cz+Math.sign(Math.sin(a))*Math.pow(Math.abs(Math.sin(a)),.35)*h/2]);}return pts;};
+    const sh=new TH.Shape(); const ol=rr(1.3,0,1.5,1.0);
+    if(cut){ // skeleton with a hole shaped like the blank
+      const s=new TH.Shape();[[0,-.9],[2.6,-.9],[2.6,.9],[0,.9]].forEach(([x,z],i)=>i?s.lineTo(x,-z):s.moveTo(x,-z));
+      const h=new TH.Path(); ol.slice().reverse().forEach(([x,z],i)=>i?h.lineTo(x,-z):h.moveTo(x,-z)); s.holes.push(h);
+      const g=new TH.ExtrudeGeometry(s,{depth:TT,bevelEnabled:false}); g.rotateX(-Math.PI/2); const m=S3.shad(new TH.Mesh(g,M.copper)); m.position.set(-1.3,0,0); mini.add(m);
+      const lift=clamp((tau-3.6)/1.2), down=Math.min(pf,1)*.5*(1-lift);
+      const bl=S3.shad(new TH.Mesh(S3.plateGeo(1,1,TT,[],ol.map(([x,z])=>[x-1.3+.0,z]),.008),M.copper));
+      bl.position.set(lift*2.6,-down+lift*.05,lift*1.4); mini.add(bl);
+      if(lift>.5){const r=new TH.Mesh(new TH.RingGeometry(1.0,1.12,48),M.glowGreen);r.rotation.x=-Math.PI/2;r.position.set(2.6,.2,1.4);mini.add(r);}
+    } else sheet();
+    const pg=S3.plateGeo(1,1,1.6,[],ol.map(([x,z])=>[x-1.3,z]),.01); const pm=S3.shad(new TH.Mesh(pg,M.tool)); pm.position.set(0,-.05+Y,0); mini.add(pm);
+    mini.add(B(2.6,.4,1.6,M.shoe,0,1.95+Y,0));
+  } else if(op===3){ const m=S3.shad(new TH.Mesh(S3.plateGeo(2.2,2.6,.8,[],null,.02),M.block));m.position.set(-2.2,-.8,0);mini.add(m);mini.add(B(4.2,.5,3.2,M.shoe,-.4,-1.05,0));
+    const pb=-.05+Y; const a=Math.asin(clamp((TT+.0-pb)/1.0))||0; const ang=Math.max(0,Math.min(Math.PI/2,a));
+    const g=S3.bent({w:1.8,t:TT,segs:[{L:1.8},{L:1.0}],bends:[{R:.12,a:Math.max(.0001,ang),dir:-1}]},M.copper); g.position.set(-1.8,0,0); mini.add(g);
+    mini.add(B(.7,1.6,2.0,M.tool,.55,Math.max(pb,-1.0)+.8,0)); mini.add(B(1.6,.4,2.2,M.shoe,.4,Math.max(pb,-1)+1.8,0));
+  } else if(op===4){ die(); sheet(); const k=clamp((tau-1.9)/.6);
+    if(k>0){const cap=S3.shad(new TH.Mesh(new TH.SphereGeometry(.7,64,24,0,Math.PI*2,0,Math.PI/2),M.copper));cap.scale.set(1,.55*k,1);cap.position.set(0,TT,0);mini.add(cap);}
+    const ud=S3.shad(new TH.Mesh(S3.plateGeo(2.2,2.0,.7,[{x:1.1,z:0,r:.72}],null,.02),M.tool)); ud.position.set(-1.1,TT+.4*.55*0+.02+Math.max(0,Y-.02)*1+ .0,0); mini.add(ud);
+  } else if(op===5){ die(); sheet([{x:.6,z:0,r:.16}],null,1.3,1.8,-1.3);
+    const fall=cut?Math.max(0,tau-2.1):0; const g=tongue(A4); g.scale.set(.75,.75,.75);
+    g.position.set(fall*1.4,-Math.min(2.2,3*fall*fall),0); g.rotation.set(0,0,-Math.min(1.0,fall*1.2)); mini.add(g);
+    mini.add(B(.16,1.6,2.0,M.tool,-.08,-.05+Y+.8,0)); mini.add(B(1.6,.4,2.2,M.shoe,-.4,1.95+Y,0));
+  }
+}
+
+// ---- overlay arrows (pitch) ----
+function drawOverlay(t,on){
+  const o=$('#ov'); if(!on){o.innerHTML='';return;}
+  const a=ctx.project([2*P,TT,1.65]), b=ctx.project([3*P,TT,1.65]);
+  const k=clamp((t-63.4)/.6);
+  o.innerHTML=`<g opacity="${k}"><line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#FFD23F" stroke-width="5" stroke-linecap="round"/>
+   <circle cx="${a.x}" cy="${a.y}" r="8" fill="#FFD23F"/><circle cx="${b.x}" cy="${b.y}" r="8" fill="#FFD23F"/>
+   <line x1="${a.x}" y1="${a.y-22}" x2="${a.x}" y2="${a.y+22}" stroke="#FFD23F" stroke-width="5"/><line x1="${b.x}" y1="${b.y-22}" x2="${b.x}" y2="${b.y+22}" stroke="#FFD23F" stroke-width="5"/></g>`;
+}
+
+// ---- simulation clocks ----
+function clock(t){
+  if(t<27){const c=8+(t<7?t/1.2:7/1.2+(t-7)/2.4); return {c,T:t<7?1.2:2.4};}
+  if(t<89) return {c:14.0,T:2.4};
+  if(t<113) return {c:20+(t-92.6)/3.4,T:3.4};
+  return {c:24.6+(t-113)/1.1,T:1.1};
+}
+const LBL=['#s1','#s2','#s3','#s4','#s5'];
+function draw(t){
+  const sixOps=t>=27&&t<63, pitch=t>=63&&t<75, open=t>=75&&t<89, scene3d=t<120;
+  world.visible=scene3d&&!sixOps; mini.visible=sixOps;
+  const {c,T}=clock(t); SIM.T=T; const k=Math.floor(c), ph=c-k;
+  let Y=0;
+  if(world.visible){
+    ram.visible=!pitch; strp.visible=open;
+    if(pitch) Y=drawStrip(14,.3,{open:1.7}).Y;
+    else if(open){const ex=1.7+2.3*S3.seg(t,75.2,76.4); Y=drawStrip(14,.3,{open:ex}).Y; strp.position.y=.75+ex*.25;}
+    else Y=drawStrip(k,ph).Y;
+  }
+  if(sixOps) drawMini(t);
+  // cameras
+  if(t<7) ctx.setCam({r:17+t*.6,theta:34-t*2.2,phi:17,target:[6.6,-.5,0]});
+  else if(t<27) ctx.setCam({r:21.5,theta:12,phi:16,target:[6.2,-.6,0]});
+  else if(pitch) ctx.setCam({r:10.5,theta:6,phi:58,target:[5.2,0,-.3]});
+  else if(open){const p=S3.seg(t,76,82.5),L=(a,b)=>a+(b-a)*p;ctx.setCam({r:L(4.2,21.5),theta:L(-70,22),phi:L(8,22),target:[L(2.2,6.4),L(1.0,1.2),L(0,-.3)]});}
+  else if(t>=89&&t<113){const i0=20,f=ph<.35?S3.ease(ph/.35):1,x=Math.min(5*P,Math.max(0,(k+f-i0)*P));
+    ctx.setCam({r:14,theta:18,phi:22,target:[Math.max(3.2,x),-.6,0]});}
+  else if(t>=113) ctx.setCam({r:22,theta:14,phi:16,target:[6.3,-.6,0]});
+  if(scene3d) ctx.render();
+  drawOverlay(t,pitch);
+  // station labels
+  const showS=(t>=10.6&&t<27)||(t>=89&&t<113);
+  LBL.forEach((id,j)=>{const el=$(id); const x=(j+1)*P; lab(el,ctx,[x,-1.15,1.9],0,0);
+    let a=showS?1:0;
+    if(t>=10.6&&t<17) a=clamp((t-10.9-j*.35)/.3);
+    if(t>=89&&t<113){const s=Math.floor((t-92.6)/3.4); a=(t>=92.6&&s===j)?1:.0; if(t>=109.6) a=0;}
+    if(t>=20.8&&t<27){const p=ph; a=(p>.5&&p<.75)?1:.45;}
+    el.style.opacity=a; el.style.transform=`translate(-50%,-50%) scale(${a===1?1:.92})`;});
+  // layout labels
+  const L1=[['#lp',[2.5*P,TT,1.65],0,-34,64],['#lc',[1.2*P,TT,-1.7],0,-34,71],['#lh',[3*P,TT,-1.7],0,-34,67.6],['#lk',[4.5*P,TT,-.6],0,-36,71.4]];
+  L1.forEach(([id,p,dx,dy0,t0])=>0);L1.forEach(([id,p,dx,dy,t0])=>{lab($(id),ctx,p,dx,dy);$(id).style.opacity=pitch?clamp((t-t0)/.3):0;});
+  const L2=[['#d1',[5.5,Y+2.6,1.9],79],['#d2',[2.2,Y+.6,1.4],79.4],['#d3',[9,strp.position.y+.1,1.4],82.8],['#d4',[3,-.4,1.3],80],['#d5',[12.45,1.6,1.65],86.2],['#d6',[9,-1.1,2]  ,80.4]];
+  L2.forEach(([id,p,t0])=>{lab($(id),ctx,p);$(id).style.opacity=open&&t>82.6?clamp((t-Math.max(t0,82.7))/.3):0;});
+  lab($('#ob'),ctx,[P,.2,1.8],0,26); $('#ob').style.opacity=(t>=109.6&&t<113)?clamp((t-109.8)/.3):0;
+  drawRing(t,128.6);
+}
+function build(){
+  buildDie();
+  tl.fromTo('#logo,#pill,#tag',{opacity:0,y:-20},{opacity:1,y:0,stagger:.12,immediateRender:false},0);
+  tl.fromTo('#v',{opacity:0},{opacity:1,duration:.8},0);
+  [26.8,62.8,74.8,88.8,112.8].forEach(b=>{tl.to('#v',{opacity:0,duration:.3},b);tl.to('#v',{opacity:1,duration:.4},b+.35);});
+  tl.to('#v',{opacity:0,duration:.4},119.8);
+  hd('#h1',.3,6.8); hd('#h2',7.2,16.8); up('#cdef',7.6,16.8); hd('#h3',17.2,26.8);
+  hd('#h4',27.2,62.8); [1,2,3,4,5,6].forEach(i=>up('#c'+i,27.2+(i-1)*6,32.8+(i-1)*6));
+  hd('#h5',63.2,74.8); hd('#h6',75.2,88.8); hd('#h7',89.2,112.8); hd('#h8',113.2,119.8); up('#bars',113.6,119.8);
+  hd('#h9',120.2,125.8);
+  tl.set('#eq',{opacity:1},120.2); tl.fromTo('#eq .chip,#eq .op',{opacity:0,y:30},{opacity:1,y:0,stagger:.18,immediateRender:false},120.2);
+  up('#key',121.0,125.8); tl.to('#eq',{opacity:0,duration:.4},125.8);
+  hd('#h10',126.2,137.8); up('#quiz',126.3,137.8); pop('#ring',128.4,133.6); pop('#ans',133.8,137.8);
+  tl.fromTo('#outro',{opacity:0,y:40},{opacity:1,y:0,duration:.8,immediateRender:false},138.2);
+}
+startFrame(DUR,build,draw);
+</script>
+</body>
+</html>

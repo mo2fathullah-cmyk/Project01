@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sheet Metal Made Simple EP1 · Design Rules</title>
+<script src="../shared/gsap.min.js"></script>
+<script src="../shared/three.min.js"></script>
+<script src="../shared/sim3d.js"></script>
+<script src="timing.js"></script>
+<link rel="stylesheet" href="../shared/frame.css">
+<style>
+#chips{left:830px;width:428px;top:300px;display:flex;flex-direction:column;gap:12px;z-index:15}
+#chips .chip{opacity:0;font-size:30px;text-align:center}
+#rl{left:830px;width:428px;top:220px;border-radius:20px;background:rgba(255,244,224,.97);color:var(--ink);padding:16px 22px;opacity:0;z-index:15;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+#rl div{font-weight:800;font-size:22px;line-height:1.55;color:#3A2470}
+#rl b{display:inline-block;width:30px;height:30px;border-radius:50%;background:#D63E6B;color:#fff;text-align:center;line-height:30px;font-size:17px;margin-right:10px}
+.mk{opacity:0;transform:translate(-50%,-50%);z-index:14}
+.lbl{z-index:14}
+#rn{left:830px;top:100px;z-index:20;opacity:0;font-weight:800;font-size:18px;letter-spacing:.1em;color:var(--sky)}
+</style>
+</head>
+<body>
+<div id="frame">
+  <div id="logo" class="abs"><img src="../shared/logo-unimap.png" alt="UniMAP"></div>
+  <div id="pill" class="abs"><span>Sheet Metal Made Simple</span></div>
+  <div id="tag" class="abs"><span>MMJ26103 · Design for Manufacture · EP 1</span></div>
+  <div id="wm" class="abs">DrFath</div>
+
+  <div class="hd abs" id="h0">This bracket <span class="k">failed.</span></div>
+  <div class="hd abs" id="ha">Any shape we want?</div>
+  <div class="hd abs" id="hb"><span class="k">7 rules</span> to get it right</div>
+  <div class="hd abs" id="h1" style="top:132px">Hole <span class="k">size</span></div>
+  <div class="hd abs" id="h2" style="top:132px">Hole to <span class="k">edge</span></div>
+  <div class="hd abs" id="h3" style="top:132px">Hole to <span class="k">bend</span></div>
+  <div class="hd abs" id="h4" style="top:132px">Bend <span class="k">radius</span></div>
+  <div class="hd abs" id="h5" style="top:132px">Bend <span class="k">relief</span></div>
+  <div class="hd abs" id="h6" style="top:132px">Flange <span class="k">length</span></div>
+  <div class="hd abs" id="h7" style="top:132px">One <span class="k">thickness</span></div>
+  <div class="hd abs" id="h8">Put it <span class="k">together</span></div>
+  <div class="hd abs" id="h9">Remember this.</div>
+  <div class="hd abs" id="h10">Your turn.</div>
+  <div id="rn" class="abs">RULE 1 OF 7</div>
+
+  <div id="v" class="abs"></div>
+  <svg id="ov" class="abs" width="810" height="524" viewBox="0 0 810 524"></svg>
+
+  <div class="mk no" id="mL">✗</div><div class="mk ok" id="mR">✓</div>
+  <div class="lbl c" id="bL">Too small</div><div class="lbl m" id="bR">OK</div>
+  <!-- apply labels -->
+  <div class="lbl c" id="a1">Holes · Rules 1 &amp; 2</div>
+  <div class="lbl s" id="a2">Hole near bend · Rule 3</div>
+  <div class="lbl b" id="a3">Bend radius · Rule 4</div>
+  <div class="lbl p" id="a4">Bend relief · Rule 5</div>
+  <div class="lbl m" id="a5">Flange length · Rule 6</div>
+  <div class="lbl d" id="a6">One thickness · Rule 7</div>
+  <div class="lbl c" id="k1">Crack at a sharp bend</div><div class="lbl c" id="k2">Hole too close to edge</div>
+
+  <div id="chips" class="abs">
+    <span class="chip" style="background:#2B8FD6">the Process</span>
+    <span class="chip" style="background:#13A374">the Tools</span>
+    <span class="chip" style="background:#D63E6B">the Metal</span>
+  </div>
+  <div id="rl" class="abs">
+    <div><b>1</b>Hole size</div><div><b>2</b>Hole to edge</div><div><b>3</b>Hole to bend</div><div><b>4</b>Bend radius</div>
+    <div><b>5</b>Bend relief</div><div><b>6</b>Flange length</div><div><b>7</b>One thickness</div>
+  </div>
+
+  <div class="fx abs" id="f1"><div class="l1">MINIMUM HOLE DIAMETER</div><div class="l2">d ≥ t</div><div class="l3">t = 1.5 mm → d ≥ 1.5 mm</div></div>
+  <div class="fx abs" id="f2"><div class="l1">HOLE CENTRE TO EDGE</div><div class="l2">e ≥ 1.5d</div><div class="l3">Thin edges tear during piercing</div></div>
+  <div class="fx abs" id="f3"><div class="l1">HOLE EDGE TO BEND</div><div class="l2">L ≥ R + t</div><div class="l3">R = inside bend radius · t = thickness</div></div>
+  <div class="fx abs" id="f4"><div class="l1">MINIMUM BEND RADIUS</div><div class="l2">R ≈ t</div><div class="l3">Outside stretches · too sharp → cracks</div></div>
+  <div class="fx abs" id="f5"><div class="l1">BEND RELIEF</div><div class="l2" style="font-size:44px">Small notch</div><div class="l3">Cut where the bend meets a flat edge</div></div>
+  <div class="fx abs" id="f6"><div class="l1">MINIMUM FLANGE</div><div class="l2" style="font-size:40px">Sits on both sides</div><div class="l3">The flange must span the die opening</div></div>
+  <div class="fx abs" id="f7"><div class="l1">THICKNESS</div><div class="l2" style="font-size:44px">Same t everywhere</div><div class="l3">Tool clearance and force depend on t</div></div>
+
+  <div id="eq" class="abs">
+    <span class="chip" style="background:#2B8FD6">Feature</span><span class="op">→</span>
+    <span class="chip" style="background:#13A374">Operation</span><span class="op">→</span>
+    <span class="chip" style="background:#D63E6B">Design rule</span>
+  </div>
+  <div id="key" class="abs"><em>KEY POINT</em> · Every feature is made by an operation. Every operation has a rule.</div>
+
+  <div id="quiz" class="abs">
+    <div class="q1">PAUSE &amp; TRY</div>
+    <div class="q2">A hole is <span>6 mm</span> wide. How far should its centre be from the edge?</div>
+    <div class="q3">Hint: use Rule 2.</div>
+  </div>
+  <div id="ring" class="abs">
+    <svg width="240" height="240" viewBox="0 0 300 300">
+      <circle cx="150" cy="150" r="128" fill="none" stroke="rgba(255,244,224,.18)" stroke-width="18"/>
+      <circle id="arc" cx="150" cy="150" r="128" fill="none" stroke="#FFD23F" stroke-width="18" stroke-linecap="round"
+        transform="rotate(-90 150 150)" stroke-dasharray="804.25" stroke-dashoffset="0"/>
+    </svg>
+    <div class="n" id="cd">5</div>
+  </div>
+  <div id="ans" class="abs"><div class="a1">e ≥ 1.5 × 6 mm</div><div class="a2">e ≥ 9 mm</div></div>
+
+  <div id="outro" class="abs">
+    <div class="o1">Design it.<br><span>So it can be made.</span></div>
+    <div class="o2">MMJ26103 · Design for Manufacture · UniMAP</div>
+    <div class="o3"><b>NEXT</b> · EP 2 · Progressive Die</div>
+  </div>
+
+  <div id="cap" class="abs"></div>
+  <svg id="grain" width="1280" height="720"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+
+<script src="../shared/frame.js"></script>
+<script>
+const DUR=132;
+const CAPS=[
+ [0.4,3.4,"This copper bracket <span class=hl>failed</span>."],
+ [3.4,6.8,"Not because of the metal. Because of the <span class=hl>design</span>."],
+ [7.2,10.4,"Can we design any shape we want?"],
+ [10.4,14.4,"No. The shape must suit the <span class=hl>process</span>, the <span class=hl>tools</span> and the <span class=hl>metal</span>."],
+ [14.6,17.8,"Here are <span class=hl>seven rules</span> to get it right."],
+ [18.2,21.4,"Rule one: the hole must not be <span class=hl>too small</span>."],
+ [21.4,25.0,"A thin punch on thick metal will <span class=hl>break</span>."],
+ [25.0,28.8,"Keep the hole diameter at least the <span class=hl>sheet thickness</span>."],
+ [29.2,32.4,"Rule two: keep holes away from the <span class=hl>edge</span>."],
+ [32.4,36.0,"Too close, and the thin edge <span class=hl>tears</span>."],
+ [36.0,39.8,"Keep the hole centre at least <span class=hl>1.5 d</span> from the edge."],
+ [40.2,43.4,"Rule three: keep holes away from <span class=hl>bends</span>."],
+ [43.4,47.0,"Near the bend, the metal stretches. The hole turns <span class=hl>oval</span>."],
+ [47.0,50.8,"Leave a gap of at least the <span class=hl>bend radius plus the thickness</span>."],
+ [51.2,54.4,"Rule four: do not bend too <span class=hl>sharp</span>."],
+ [54.4,58.0,"A sharp bend stretches the outside until it <span class=hl>cracks</span>."],
+ [58.0,61.8,"Make the inside radius about the <span class=hl>sheet thickness</span> or more."],
+ [62.2,65.4,"Rule five: add a <span class=hl>bend relief</span>."],
+ [65.4,68.6,"Without it, the corner <span class=hl>tears</span>."],
+ [68.6,71.8,"A small notch lets the flange bend cleanly."],
+ [72.2,75.4,"Rule six: make the flange <span class=hl>long enough</span>."],
+ [75.4,78.6,"A short flange <span class=hl>slips</span> into the die."],
+ [78.6,81.8,"The flange must sit on <span class=hl>both sides</span> of the die opening."],
+ [82.2,85.4,"Rule seven: use <span class=hl>one thickness</span>."],
+ [85.4,88.6,"With two thicknesses, the punch cannot touch both."],
+ [88.6,91.8,"One sheet, one thickness. Tools and force stay <span class=hl>simple</span>."],
+ [92.2,95.6,"Now, let's design the bracket <span class=hl>the right way</span>."],
+ [95.6,99.4,"Holes: right size, away from the edge and the bend."],
+ [99.4,103.4,"A round bend, a relief notch, and a long flange."],
+ [103.4,107.8,"All from <span class=hl>one sheet</span>, one thickness."],
+ [108.2,113.8,"Remember: every feature has an operation, and every operation has a <span class=hl>rule</span>."],
+ [114.2,117.0,"Your turn. Pause the video and try."],
+ [121.8,125.8,"Answer: 1.5 times 6 is <span class=hl>9 millimetres</span> or more."],
+ [126.2,131.6,"Design it so it can be made. Next, the <span class=hl>progressive die</span>."],
+];
+
+// ---------------- 3D world ----------------
+const ctx=S3.init($('#v'),{groundY:-1.62,fov:30}); const M=S3.mats(); const TH=THREE;
+const G=new TH.Group(); ctx.scene.add(G);
+const B=S3.box, Cy=S3.cyl, DEG=Math.PI/180, TT=.14;
+const RULES=[[18,29],[29,40],[40,51],[51,62],[62,72],[72,82],[82,92]];
+const BAD=['d < t · punch breaks','Too close · edge tears','Too close · hole goes oval','Too sharp · cracks','No relief · corner tears','Too short · slips','Two thicknesses'];
+const GOOD=['d ≥ t · clean hole','e ≥ 1.5d · clean','L ≥ R + t · stays round','R ≈ t · clean bend','Relief notch · clean','Long flange · good bend','One thickness · full contact'];
+const CX=2.15;
+function side(cx){const g=new TH.Group();g.position.x=cx;G.add(g);return g;}
+function plate(g,L,w,t,holes,outline,mat,x,y,z){const m=S3.shad(new TH.Mesh(S3.plateGeo(L,w,t,holes||[],outline||null,.008),mat||M.copper));m.position.set(x,y,z);g.add(m);return m;}
+function ring(g,mat,r,x,y,z){const m=new TH.Mesh(new TH.RingGeometry(r,r+.1,48),mat);m.rotation.x=-Math.PI/2;m.position.set(x,y,z);g.add(m);return m;}
+// punch stroke: height above contact (1.4 → 0 → back)
+const stroke=tau=>{const H=1.4;if(tau<2.6)return H;if(tau<3.4)return H*(1-S3.ease((tau-2.6)/.8));if(tau<3.9)return 0;if(tau<4.7)return H*S3.ease((tau-3.9)/.8);return H;};
+function pressDie(g,holeR,hx=0){plate(g,3.0,2.4,.6,holeR?[{x:1.5+hx,z:0,r:holeR}]:[],null,M.block,-1.5,-.6,0);g.add(B(3.4,.4,2.8,M.shoe,0,-.8,0));}
+
+// ---- Rule 1: hole size ----
+function rule1(tau){
+  const T1=.32, Y=stroke(tau), hit=tau>=3.3;
+  [[-CX,.1,false],[CX,.32,true]].forEach(([cx,r,ok])=>{const g=side(cx);
+    pressDie(g,ok?r+.02:.09);
+    plate(g,2.6,2.0,T1,ok&&hit?[{x:1.3,z:0,r}]:[],null,M.copper,-1.3,0,0);
+    g.add(B(2.2,.35,1.4,M.shoe,0,T1+Math.max(Y,0)+1.6+.17,0));
+    if(ok){g.add(Cy(r,1.6,M.tool,0,T1+Y+.8-(hit&&tau<3.9?T1:0),0,48));
+      if(hit){const p=clamp((tau-3.4)/.8);if(p<1)g.add(Cy(r,T1,M.copperDark,0,T1/2-.6-p*.9,0,48));}}
+    else{ if(!hit) g.add(Cy(r,1.6,M.tool,0,T1+Y+.8,0,24));
+      else{ g.add(Cy(r,.9,M.tool,0,T1+Y+1.6-.45,0,24)); // stub stays in holder
+        const p=clamp((tau-3.3)/.9); const s=Cy(r,.7,M.tool,0,0,0,24); s.position.set(.25*p,T1+.35-.9*p*p,.3*p); s.rotation.set(.8*p,0,-1.2*p); g.add(s);
+        ring(g,M.glowRed,.12,0,T1+.01,0);} }
+  });
+}
+// ---- Rule 2: hole to edge ----
+function rule2(tau){
+  const Y=stroke(tau), hit=tau>=3.3, r=.22;
+  [[-CX,.33,false],[CX,.72,true]].forEach(([cx,hx,ok])=>{const g=side(cx);
+    pressDie(g,r+.02,hx-1.3);
+    plate(g,2.6,2.0,TT,hit?[{x:hx,z:0,r}]:[],null,M.copper,-1.3,0,0);
+    g.add(Cy(r,1.6,M.tool,hx-1.3,TT+Y+.8,0,48)); g.add(B(2.2,.35,1.4,M.shoe,hx-1.3,TT+Y+1.6+.17,0));
+    if(hit){const p=clamp((tau-3.4)/.8);if(p<1)g.add(Cy(r,TT,M.copperDark,hx-1.3,TT/2-.6-p*.9,0,48));
+      if(!ok){const c=S3.crack([[hx-r,0],[hx-r-.04,.05],[hx-r-.07,-.02],[0,.04]],TT+.006,.04);c.position.x=-1.3;g.add(c);
+        const c2=S3.crack([[hx-.15,.16],[hx-.2,.24],[hx-.27,.22],[0,.31]],TT+.006,.03);c2.position.x=-1.3;g.add(c2);
+        ring(g,M.glowRed,.32,hx-1.3,TT+.01,0);}
+      else ring(g,M.glowGreen,.3,hx-1.3,TT+.01,0);}
+  });
+}
+// ---- wipe-bend rig for rules 3 & 4: base on die block, flange folds down over the edge ----
+const bendA=tau=>90*DEG*S3.seg(tau,2.4,4.6);
+function wipeRig(g,a,R,L2){
+  g.add(B(1.6,1.2,2.2,M.block,-.6,-.6,0)); g.add(B(3.4,.4,2.8,M.shoe,0,-1.4,0));
+  [-.62,.62].forEach(z=>g.add(B(1.3,.3,.36,M.tool,-.7,TT+.15,z)));
+  const wx=.2+R+TT+.17, wy=TT+.02-(L2+R)*Math.sin(a)*.95;
+  g.add(B(.3,1.3,1.8,M.tool,wx,wy+.65,0)); g.add(B(1.0,.3,2.0,M.shoe,wx+.35,wy+1.45,0));
+}
+function rule3(tau){
+  const a=bendA(tau), R=.12;
+  [[-CX,false],[CX,true]].forEach(([cx,ok])=>{const g=side(cx);
+    const sx=ok?1:1+.6*(a/(90*DEG)), hx=ok?.55:1.12, hr=.16;
+    const part=S3.bent({w:1.6,t:TT,segs:[{L:1.4,holes:[{x:hx,z:0,r:hr,sx}]},{L:1.0}],bends:[{R,a,dir:-1}]},M.copper);
+    part.position.set(-1.2,0,0); g.add(part); wipeRig(g,a,R,1.0);
+    if(a>40*DEG) ring(g,ok?M.glowGreen:M.glowRed,.26,hx-1.2,TT+.32,0);
+  });
+}
+function rule4(tau){
+  const a=bendA(tau);
+  [[-CX,.006,false],[CX,.2,true]].forEach(([cx,R,ok])=>{const g=side(cx);
+    const part=S3.bent({w:1.6,t:TT,segs:[{L:1.4},{L:1.0}],bends:[{R,a,dir:-1}]},M.copper);
+    part.position.set(-1.2,0,0); g.add(part); wipeRig(g,a,R,1.0);
+    if(!ok&&a>55*DEG){const f=a/2, ro=R+TT; const cg=new TH.Group(); cg.position.set(.2+ro*Math.sin(f),-R+ro*Math.cos(f),0); cg.rotation.z=-f;
+      const pts=[];for(let i=0;i<=14;i++)pts.push([(i%2?.025:-.02)*(1+((i*7)%3)*.4),-.78+i*1.56/14]);
+      const c=S3.crack(pts,.004,.03); cg.add(c); g.add(cg);
+      const gl=new TH.Mesh(new TH.BoxGeometry(.18,.02,1.7),M.glowRed); gl.position.y=.01; cg.add(gl);}
+    if(ok&&a>80*DEG){const f=a/2, ro=R+TT; const gl=new TH.Mesh(new TH.BoxGeometry(.3,.02,1.7),M.glowGreen); gl.position.set(.2+ro*Math.sin(f),-R+ro*Math.cos(f)+.02,0); gl.rotation.z=-f; g.add(gl);}
+  });
+}
+// ---- Rule 5: bend relief ----
+function rule5(tau){
+  const a=bendA(tau);
+  [[-CX,false],[CX,true]].forEach(([cx,ok])=>{const g=side(cx);
+    const ol=ok?[[0,-1],[1.8,-1],[1.8,.2],[1.64,.2],[1.64,.36],[2.6,.36],[2.6,1],[0,1]]:[[0,-1],[1.8,-1],[1.8,.2],[2.6,.2],[2.6,1],[0,1]];
+    plate(g,2.6,2,TT,[],ol,M.copper,-1.4,0,0);
+    const fl=S3.bent({w:1.2,t:TT,segs:[{L:.02},{L:.8}],bends:[{R:.12,a:Math.max(.0001,a),dir:-1}]},M.copper); fl.position.set(-1.4+1.78,0,-.4); g.add(fl);
+    g.add(B(1.9,1.0,2.2,M.block,-1.4+.92,-.5,0)); g.add(B(.85,1.0,ok?.62:.78,M.block,-1.4+2.2,-.5,ok?.68:.6)); g.add(B(3.4,.4,2.8,M.shoe,0,-1.2,0));
+    g.add(B(1.6,.3,.7,M.tool,-1.4+.9,TT+.15,-.6));
+    if(!ok&&a>35*DEG){const c=S3.crack([[1.8,.2],[1.72,.26],[1.66,.18],[1.56,.27],[1.47,.21]],TT+.006,.04);c.position.x=-1.4;g.add(c); ring(g,M.glowRed,.2,-1.4+1.78,TT+.01,.2);}
+    if(ok&&a>60*DEG) ring(g,M.glowGreen,.2,-1.4+1.72,TT+.01,.28);
+  });
+}
+// ---- Rule 6: flange length in a V-die ----
+function rule6(tau){
+  const p=S3.seg(tau,2.4,4.6), a=90*DEG*p;
+  [[-CX,.5,false],[CX,1.15,true]].forEach(([cx,L2,ok])=>{const g=side(cx);
+    g.add(B(1.2,.9,2.0,M.block,-1.05,-.45,0)); g.add(B(1.2,.9,2.0,M.block,1.05,-.45,0)); g.add(B(3.4,.4,2.6,M.shoe,0,-1.1,0));
+    const L1=1.15; const part=S3.bent({w:1.6,t:TT,segs:[{L:L1},{L:L2}],bends:[{R:.1,a:Math.max(.0001,ok?a:a*.35),dir:1}]},M.copper);
+    const holder=new TH.Group(); part.position.set(-L1,0,0); holder.add(part); g.add(holder);
+    let depth=.45*Math.tan((ok?a:a*.35)/2);
+    if(ok){holder.rotation.z=-a/2; holder.position.set(0,-depth,0);}
+    else{const s=clamp((tau-3.0)/1.2); holder.rotation.z=-(a*.35)/2-1.0*s*s; holder.position.set(.25*s,-depth-.55*s*s,0);
+      if(s>.3) ring(g,M.glowRed,.35,.45,.02,0);}
+    const tipY=ok?-depth+TT:Math.max(-depth+TT,TT-.6*p);
+    const pc=S3.shad(new TH.Mesh(new TH.CylinderGeometry(.0,.32,.5,4,1),M.tool)); pc.rotation.set(Math.PI,Math.PI/4,0); pc.scale.set(1,1,4.4); pc.position.set(0,tipY+.25,0); g.add(pc);
+    g.add(B(.32,1.0,1.9,M.tool,0,tipY+1.0,0)); g.add(B(1.0,.3,2.0,M.shoe,0,tipY+1.65,0));
+    if(ok&&a>80*DEG) ring(g,M.glowGreen,.35,0,-depth-.1,0);
+  });
+}
+// ---- Rule 7: one thickness ----
+function rule7(tau){
+  const Y=Math.max(0,stroke(tau)-.0);
+  [[-CX,false],[CX,true]].forEach(([cx,ok])=>{const g=side(cx);
+    g.add(B(2.8,.6,2.2,M.block,0,-.3,0)); g.add(B(3.4,.4,2.8,M.shoe,0,-.8,0));
+    const top=ok?TT:.36;
+    if(ok) plate(g,2.6,1.8,TT,[],null,M.copper,-1.3,0,0);
+    else{plate(g,1.3,1.8,TT,[],null,M.copper,-1.3,0,0); plate(g,1.3,1.8,.36,[],null,M.copper,0,0,0);}
+    g.add(B(2.4,.5,1.6,M.tool,0,top+Y+.25,0)); g.add(B(2.6,.35,1.8,M.shoe,0,top+Y+.68,0));
+    if(Y<.05){ if(!ok){const m=new TH.Mesh(new TH.BoxGeometry(1.2,.2,1.6),M.glowRed); m.position.set(-.6,TT+.11,0); g.add(m);}
+      else {const m=new TH.Mesh(new TH.BoxGeometry(2.4,.04,1.7),M.glowGreen); m.position.set(0,TT+.02,0); g.add(m);} }
+  });
+}
+// ---- the bracket (bad for hook, good for apply) ----
+function bracket(bad){
+  const g=new TH.Group(); const R=bad?.01:.2;
+  const part=S3.bent({w:2.0,t:TT,segs:[{L:2.2,holes:bad?[{x:.2,z:-.5,r:.16},{x:.6,z:.5,r:.16}]:[{x:.65,z:-.5,r:.16},{x:.65,z:.5,r:.16}]},
+    {L:bad?.5:1.6,holes:bad?[]:[{x:.95,z:0,r:.2}]}],bends:[{R,a:90*DEG,dir:1}]},M.copper);
+  part.position.set(-1.8,0,0); g.add(part);
+  if(bad){
+    const c=S3.crack([[.04,-.5],[0,-.45],[-.01,-.52]].map(([x,z])=>[x-1.8,z]),TT+.006,.04); g.add(c);
+    const ro=R+TT, cg=new TH.Group(); cg.position.set(.4+ro*Math.sin(Math.PI/4),R-ro*Math.cos(Math.PI/4)+TT+.0,0); cg.rotation.z=Math.PI/4;
+    const pts=[];for(let i=0;i<=16;i++)pts.push([(i%2?.03:-.025),-.95+i*1.9/16]); cg.add(S3.crack(pts,-.0,.035)); g.add(cg);
+    const gl=new TH.Mesh(new TH.BoxGeometry(.22,.02,2.0),M.glowRed); gl.position.copy(cg.position); gl.rotation.z=Math.PI/4; g.add(gl);
+  }
+  return g;
+}
+let BR_BAD=null, BR_GOOD=null;
+function draw(t){
+  S3.clear(G);
+  const r=RULES.findIndex(([a,b])=>t>=a&&t<b);
+  const inHook=t<18, inApply=t>=92&&t<108, on3d=t<108;
+  BR_BAD.visible=inHook; BR_GOOD.visible=inApply;
+  if(r>=0){const tau=t-RULES[r][0]; [rule1,rule2,rule3,rule4,rule5,rule6,rule7][r](tau);
+    const th=[-8,-6,12,12,16,0,-6][r], ph=[24,34,32,26,40,14,20][r];
+    ctx.setCam({r:11.2,theta:th+tau*.8,phi:ph,target:[0,-.25,0]});}
+  if(inHook){ BR_BAD.rotation.y=-.5+t*.06; ctx.setCam({r:6.2-Math.min(t,7)*.08,theta:20,phi:24,target:[-.4,.2,0]});}
+  if(inApply){const p=S3.seg(t,92.2,99),L=(a,b)=>a+(b-a)*p; ctx.setCam({r:L(3.0,7.6),theta:L(-80,28),phi:L(8,26),target:[L(.3,-.3),L(.6,.35),0]});}
+  if(on3d) ctx.render();
+  // markers + side labels during rules
+  const mk=[['#mL',-CX],['#mR',CX]], lb=[['#bL',-CX],['#bR',CX]];
+  if(r>=0){const tau=t-RULES[r][0], a=clamp((tau-3.6)/.3)*clamp((RULES[r][1]-RULES[r][0]-.4-tau)/.3);
+    mk.forEach(([id,cx])=>{lab($(id),ctx,[cx,-1.0,1.5],0,0);$(id).style.opacity=a;});
+    $('#bL').textContent=BAD[r]; $('#bR').textContent=GOOD[r];
+    lb.forEach(([id,cx])=>{lab($(id),ctx,[cx,-1.0,1.5],0,40);$(id).style.opacity=a;$(id).style.transform='translate(-50%,-50%)';});
+    $('#rn').textContent='RULE '+(r+1)+' OF 7';
+  } else [...mk,...lb].forEach(([id])=>$(id).style.opacity=0);
+  // apply labels
+  const AL=[['#a1',[-1.15,TT,-.5],99.6,-34],['#a2',[.72,1.35,0],100.2,-30],['#a3',[.48,.12,1.0],100.8,30],['#a4',[.44,.1,-1.0],101.4,30],['#a5',[.7,1.95,0],102,-30],['#a6',[-1.8,TT/2,.9],104,30]];
+  AL.forEach(([id,p,t0,dy])=>{lab($(id),ctx,p,0,dy);$(id).style.transform='translate(-50%,-50%)';$(id).style.opacity=inApply?clamp((t-t0)/.3)*clamp((107.8-t)/.3):0;});
+  const KL=[['#k1',[.42,.2,.6],1.2,30],['#k2',[-1.6,TT,-.5],2.2,-30]];
+  KL.forEach(([id,p,t0,dy])=>{const q=BR_BAD.localToWorld(new TH.Vector3(...p));lab($(id),ctx,[q.x,q.y,q.z],0,dy);$(id).style.transform='translate(-50%,-50%)';$(id).style.opacity=inHook?clamp((t-t0)/.3)*clamp((6.8-t)/.3):0;});
+  drawRing(t,116.6);
+}
+function build(){
+  BR_BAD=bracket(true); BR_GOOD=bracket(false); ctx.scene.add(BR_BAD,BR_GOOD);
+  tl.fromTo('#logo,#pill,#tag',{opacity:0,y:-20},{opacity:1,y:0,stagger:.12,immediateRender:false},0);
+  tl.fromTo('#v',{opacity:0},{opacity:1,duration:.8},0);
+  [17.8,28.8,39.8,50.8,61.8,71.8,81.8,91.8].forEach(b=>{tl.to('#v',{opacity:0,duration:.3},b);tl.to('#v',{opacity:1,duration:.4},b+.35);});
+  tl.to('#v',{opacity:0,duration:.4},107.8);
+  hd('#h0',.3,6.8); hd('#ha',7.2,14.4);
+  [0,1,2].forEach(i=>tl.fromTo(`#chips .chip:nth-child(${i+1})`,{opacity:0,x:40},{opacity:1,x:0,immediateRender:false},10.8+i*.9));
+  tl.to('#chips',{opacity:0,duration:.4},14.4);
+  hd('#hb',14.6,17.8); up('#rl',15.0,17.8);
+  tl.fromTo('#rn',{opacity:0},{opacity:1,immediateRender:false},18.2); tl.to('#rn',{opacity:0,duration:.3},91.8);
+  RULES.forEach(([a,b],i)=>{hd('#h'+(i+1),a+.2,b-.2); up('#f'+(i+1),a+(i===0?6.8:3.6),b-.2);});
+  hd('#h8',92.2,107.8);
+  hd('#h9',108.2,113.8);
+  tl.set('#eq',{opacity:1},108.2); tl.fromTo('#eq .chip,#eq .op',{opacity:0,y:30},{opacity:1,y:0,stagger:.18,immediateRender:false},108.2);
+  up('#key',109.0,113.8); tl.to('#eq',{opacity:0,duration:.4},113.8);
+  hd('#h10',114.2,125.8); up('#quiz',114.3,125.8); pop('#ring',116.4,121.6); pop('#ans',121.8,125.8);
+  tl.fromTo('#outro',{opacity:0,y:40},{opacity:1,y:0,duration:.8,immediateRender:false},126.2);
+}
+startFrame(DUR,build,draw);
+</script>
+</body>
+</html>
