@@ -19,9 +19,9 @@ def base_doc():
     s.top_margin, s.bottom_margin = Cm(4.0), Cm(2.0)
     s.left_margin, s.right_margin = Cm(2.5), Cm(2.5)
     s.header_distance, s.footer_distance = Cm(0), Cm(0)
-    st = d.styles['Normal']; st.font.name = 'Arial'; st.font.size = Pt(10.5)
+    st = d.styles['Normal']; st.font.name = 'Arial'; st.font.size = Pt(11.5)
     st.element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial')
-    pf = st.paragraph_format; pf.space_after = Pt(5); pf.line_spacing = 1.1
+    pf = st.paragraph_format; pf.space_after = Pt(9); pf.line_spacing = 1.2
     # background picture in the header, converted from inline to a page-anchored image behind text
     hp = s.header.paragraphs[0]
     run = hp.add_run(); run.add_picture(BG, width=Cm(21.0), height=Cm(29.7))
@@ -86,12 +86,12 @@ def line(d, parts, align=WD_ALIGN_PARAGRAPH.JUSTIFY, after=None, bold_all=False)
 
 d = base_doc()
 L = WD_ALIGN_PARAGRAPH.LEFT
-line(d, ['[Date]'], align=L, after=8)
+line(d, ['[Date]'], align=L, after=14)
 for t in ['[Full Name of Professor]', '[Position / Title]', '[Department / Faculty]', '[University]', '[Country]']:
     line(d, [t], align=L, after=0)
 line(d, [''], align=L, after=0)
-line(d, ['Dear Professor [Surname],'], align=L, after=8)
-line(d, ['INVITATION AS KEYNOTE SPEAKER: IConGLOW 2027 AND ICPC 2027, 4–5 FEBRUARY 2027, BANGKOK, THAILAND'], bold_all=True, after=8)
+line(d, ['Dear Professor [Surname],'], align=L, after=12)
+line(d, ['INVITATION AS KEYNOTE SPEAKER: IConGLOW 2027 AND ICPC 2027, 4–5 FEBRUARY 2027, BANGKOK, THAILAND'], bold_all=True, after=12)
 line(d, ['Warm greetings from Universiti Malaysia Perlis (UniMAP), Malaysia.'])
 line(d, ['It is my great pleasure to invite you to deliver a ', ('Keynote Address', 'b'),
          ' at our international conferences, the ', ('International Conference on Student Living & Well-being (IConGLOW 2027)', 'b'),
@@ -100,11 +100,11 @@ line(d, ['It is my great pleasure to invite you to deliver a ', ('Keynote Addres
 line(d, ['Organised by UniMAP together with partners in Malaysia and Thailand, including the National Research Council of Thailand (NRCT), the conferences carry the themes ',
          ('“Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities”', 'i'), ' and ',
          ('“Psychology & Counselling in a Changing World”', 'i'), '.'])
-line(d, ['In recognition of your distinguished contributions to [field of expertise], we would be honoured if you could deliver a keynote address of approximately [duration] minutes, [in person / online], on a topic related to the conference themes.'])
+line(d, ['The keynote address will be approximately [duration] minutes, [in person / online], on a topic related to the conference themes.'])
 line(d, ['[Support provided by the organiser, e.g. registration fee waiver, accommodation or travel.]'])
 line(d, ['Kindly confirm your acceptance by ', ('[reply date]', 'b'), ', together with your ', ('presentation title and abstract', 'b'), ', a short biography and a photograph.'])
 line(d, ['We look forward to your favourable reply and to welcoming you to Bangkok.'], after=10)
-line(d, ['Yours sincerely,'], align=L, after=30)
+line(d, ['Yours sincerely,'], align=L, after=46)
 line(d, [('PROF. TS. DR. MOHD MUSTAFA AL BAKRI ABDULLAH', 'b')], align=L, after=0)
 for t in ['Honorary Chair', 'IConGLOW 2027 & ICPC 2027', 'Universiti Malaysia Perlis (UniMAP), Malaysia']:
     line(d, [t], align=L, after=0)
