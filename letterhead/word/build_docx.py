@@ -102,7 +102,7 @@ line(d, ['Organised by UniMAP together with partners in Malaysia and Thailand, i
          ('“Psychology & Counselling in a Changing World”', 'i'), '.'])
 line(d, ['In recognition of your distinguished contributions to [field of expertise], we would be honoured if you could deliver a keynote address of approximately [duration] minutes, [in person / online], on a topic related to the conference themes.'])
 line(d, ['[Support provided by the organiser, e.g. registration fee waiver, accommodation or travel.]'])
-line(d, ['Kindly confirm your acceptance by ', ('[reply date]', 'b'), ', together with your ', ('presentation title and abstract', 'b'), ', a short biography and a photograph. For enquiries, please contact [contact person] at [email address].'])
+line(d, ['Kindly confirm your acceptance by ', ('[reply date]', 'b'), ', together with your ', ('presentation title and abstract', 'b'), ', a short biography and a photograph.'])
 line(d, ['We look forward to your favourable reply and to welcoming you to Bangkok.'], after=10)
 line(d, ['Yours sincerely,'], align=L, after=30)
 line(d, [('PROF. TS. DR. MOHD MUSTAFA AL BAKRI ABDULLAH', 'b')], align=L, after=0)
