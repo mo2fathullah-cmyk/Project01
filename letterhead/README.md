@@ -13,3 +13,7 @@
 - Source: `footer.html` (1240 × 54 CSS px, rendered at 2x after `body[data-ready]`).
 - Content: the theme of each conference, IConGLOW on the left (magenta) and ICPC on the right (blue), split by the same gold slash as the letterhead.
 - `preview-on-A4.jpg` shows the letterhead and footer together on an A4 page.
+
+## A4 letter template
+
+- `IConGLOW-ICPC-A4-letter-template.png`: 2480 × 3508 px at 300 dpi (A4), letterhead at the top and footer at the bottom, blank in between.
