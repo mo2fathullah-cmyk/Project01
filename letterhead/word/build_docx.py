@@ -97,7 +97,7 @@ line(d, ['It is my great pleasure to invite you to deliver a ', ('Keynote Addres
          ' at our international conferences, the ', ('International Conference on Student Living & Well-being (IConGLOW 2027)', 'b'),
          ' and the ', ('1st International Conference on Psychology & Counselling (ICPC 2027)', 'b'),
          ', to be held on ', ('4–5 February 2027', 'b'), ' at ', ('BITEC, Bang Na, Bangkok, Thailand', 'b'), '.'])
-line(d, ['Organised by UniMAP together with partners in Malaysia and Thailand, including the National Research Council of Thailand (NRCT), the conferences carry the themes ',
+line(d, ['Organised by Universiti Malaysia Perlis (UniMAP) and the National Research Council of Thailand (NRCT), the conferences carry the themes ',
          ('“Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities”', 'i'), ' and ',
          ('“Psychology & Counselling in a Changing World”', 'i'), '.'])
 line(d, ['Kindly confirm your acceptance by ', ('[reply date]', 'b'), ', together with your ', ('presentation title and abstract', 'b'), ', a short biography and a photograph.'])
