@@ -21,7 +21,7 @@ def base_doc():
     s.header_distance, s.footer_distance = Cm(0), Cm(0)
     st = d.styles['Normal']; st.font.name = 'Arial'; st.font.size = Pt(11.5)
     st.element.rPr.rFonts.set(qn('w:eastAsia'), 'Arial')
-    pf = st.paragraph_format; pf.space_after = Pt(9); pf.line_spacing = 1.2
+    pf = st.paragraph_format; pf.space_after = Pt(11); pf.line_spacing = 1.3
     # background picture in the header, converted from inline to a page-anchored image behind text
     hp = s.header.paragraphs[0]
     run = hp.add_run(); run.add_picture(BG, width=Cm(21.0), height=Cm(29.7))
@@ -100,11 +100,9 @@ line(d, ['It is my great pleasure to invite you to deliver a ', ('Keynote Addres
 line(d, ['Organised by UniMAP together with partners in Malaysia and Thailand, including the National Research Council of Thailand (NRCT), the conferences carry the themes ',
          ('“Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities”', 'i'), ' and ',
          ('“Psychology & Counselling in a Changing World”', 'i'), '.'])
-line(d, ['The keynote address will be approximately [duration] minutes, [in person / online], on a topic related to the conference themes.'])
-line(d, ['[Support provided by the organiser, e.g. registration fee waiver, accommodation or travel.]'])
 line(d, ['Kindly confirm your acceptance by ', ('[reply date]', 'b'), ', together with your ', ('presentation title and abstract', 'b'), ', a short biography and a photograph.'])
 line(d, ['We look forward to your favourable reply and to welcoming you to Bangkok.'], after=10)
-line(d, ['Yours sincerely,'], align=L, after=46)
+line(d, ['Yours sincerely,'], align=L, after=56)
 line(d, [('PROF. TS. DR. MOHD MUSTAFA AL BAKRI ABDULLAH', 'b')], align=L, after=0)
 for t in ['Honorary Chair', 'IConGLOW 2027 & ICPC 2027', 'Universiti Malaysia Perlis (UniMAP), Malaysia']:
     line(d, [t], align=L, after=0)
