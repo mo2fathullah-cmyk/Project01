@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Footer A</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Poppins:ital,wght@1,600&display=block" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:1240px;height:54px;overflow:hidden;background:#fff}
+body{position:relative;font-family:'Barlow Condensed';color:#fff}
+.bar{position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#C2185B 0 47%,#FFD54F 47% 53%,#0A3CC8 53%)}
+.band{position:absolute;left:0;right:0;top:0;bottom:0}
+.pc{position:absolute;inset:0;background:radial-gradient(120% 300% at 90% 100%,#1F63F0 0,#0A3CC8 40%,#072787 80%)}
+.gl{position:absolute;left:0;top:0;bottom:0;width:650px;background:radial-gradient(120% 300% at 10% 100%,#E0457B 0,#C2185B 45%,#7A0F3A 100%);clip-path:polygon(0 0,100% 0,calc(100% - 36px) 100%,0 100%)}
+.sl{position:absolute;left:0;top:0;bottom:0;width:664px;background:#FFD54F;clip-path:polygon(650px 0,664px 0,628px 100%,614px 100%)}
+.h{position:absolute;top:0;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;z-index:2}
+.h.l{left:14px;width:590px}.h.r{left:654px;width:572px}
+.h b{font-weight:700;font-size:11.5px;letter-spacing:.24em;line-height:1.1}
+.h.l b{color:#FFE08A}.h.r b{color:#FFD21F}
+.h i{font-family:Poppins;font-style:italic;font-weight:600;font-size:15px;white-space:nowrap}
+</style></head><body>
+<div class="band"><div class="pc"></div><div class="gl"></div><div class="sl"></div>
+<div class="h l"><b>IConGLOW 2027 · THEME</b><i class="fit" data-w="560">Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities</i></div>
+<div class="h r"><b>ICPC 2027 · THEME</b><i class="fit" data-w="540">Psychology &amp; Counselling in a Changing World</i></div></div>
+<script>document.fonts.ready.then(()=>{document.querySelectorAll('.fit').forEach(e=>{let s=15;while(e.getBoundingClientRect().width>+e.dataset.w&&s>9){s-=.25;e.style.fontSize=s+'px'}});const m=Math.min(...[...document.querySelectorAll('.fit')].map(e=>parseFloat(getComputedStyle(e).fontSize)));document.querySelectorAll('.fit').forEach(e=>e.style.fontSize=m+'px');document.body.dataset.ready=1})</script>
+</body></html>
