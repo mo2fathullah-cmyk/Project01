@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Memahami LCA – Laporan Pengajaran Minggu 10–11</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+:root{ --ink:#1F2A44; --mut:#5B6478; --g:#1F6B4A; --g2:#2E8B57; --gl:#E3F1E8; --am:#D99A00; --aml:#FFF3D1; --rd:#C8442F; --rdl:#FBE3DE; --bl:#2F6DB5; --bll:#DCEAF8; --pp:#FBFAF5; --ln:#D9DCE3; }
+*{ box-sizing:border-box; }
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{ font-family:"Inter",sans-serif; color:var(--ink); font-size:10.6pt; line-height:1.5; margin:0; }
+h1{ font-family:"Inter Display","Inter",sans-serif; font-size:21pt; line-height:1.15; margin:0 0 4mm; color:var(--g); }
+h2{ font-family:"Inter Display","Inter",sans-serif; font-size:14pt; margin:6mm 0 2mm; color:var(--ink); }
+h3{ font-size:11.2pt; margin:4mm 0 1.5mm; color:var(--g); }
+p{ margin:0 0 2.4mm; }
+ul,ol{ margin:0 0 2.4mm 5mm; padding-left:3mm; }
+li{ margin-bottom:1mm; }
+.sec{ break-before:page; }
+.kick{ font-size:8.5pt; letter-spacing:.14em; text-transform:uppercase; color:var(--g2); font-weight:700; margin-bottom:1mm; }
+.box{ border-radius:3mm; padding:3mm 4mm; margin:3mm 0; break-inside:avoid; }
+.idea{ background:var(--gl); border-left:2mm solid var(--g2); }
+.idea b.t, .tip b.t, .warn b.t, .ex b.t{ display:block; font-size:8.6pt; letter-spacing:.1em; text-transform:uppercase; margin-bottom:1mm; }
+.idea b.t{ color:var(--g); }
+.tip{ background:var(--bll); border-left:2mm solid var(--bl); } .tip b.t{ color:var(--bl); }
+.warn{ background:var(--rdl); border-left:2mm solid var(--rd); } .warn b.t{ color:var(--rd); }
+.ex{ background:var(--aml); border-left:2mm solid var(--am); } .ex b.t{ color:#8A6200; }
+h2,h3{ break-after:avoid; } .keep{ break-inside:avoid; }
+figure{ margin:3mm 0; break-inside:avoid; text-align:center; }
+figure img{ max-width:100%; border-radius:2mm; display:block; margin:0 auto; }
+figcaption{ font-size:8.6pt; color:var(--mut); margin-top:1.2mm; text-align:left; }
+figcaption .cr{ display:block; font-size:7.4pt; color:#8A90A0; }
+svg{ max-width:100%; height:auto; }
+table{ border-collapse:collapse; width:100%; margin:2mm 0 3mm; font-size:9.4pt; break-inside:avoid; }
+th{ background:var(--ink); color:#fff; text-align:left; padding:1.6mm 2mm; font-weight:600; }
+td{ border-bottom:.3mm solid var(--ln); padding:1.4mm 2mm; vertical-align:top; }
+tr.hot td{ background:var(--rdl); font-weight:600; }
+td.n, th.n{ text-align:right; font-variant-numeric:tabular-nums; }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:5mm; align-items:start; }
+.two figure{ margin:0; }
+.photo{ display:grid; grid-template-columns:62mm 1fr; gap:4mm; align-items:start; margin:3mm 0; break-inside:avoid; }
+.photo img{ width:62mm; height:42mm; object-fit:cover; border-radius:2mm; }
+.photo .cr{ font-size:7pt; color:#8A90A0; margin-top:.8mm; line-height:1.3; }
+.stage{ font-weight:700; color:#fff; background:var(--g); border-radius:1.5mm; padding:.4mm 2mm; font-size:8.6pt; margin-right:1.5mm; }
+.calc{ font-family:"Inter",monospace; background:#fff; border:.3mm dashed #C9B26A; border-radius:2mm; padding:2mm 3mm; margin:2mm 0; font-size:9.6pt; font-variant-numeric:tabular-nums; }
+.small{ font-size:8.6pt; color:var(--mut); }
+.cover{ height:262mm; display:flex; flex-direction:column; justify-content:space-between; background:var(--pp); border-radius:4mm; padding:12mm; position:relative; overflow:hidden; }
+.cover h1{ font-size:34pt; color:var(--ink); }
+.cover .sub{ font-size:13pt; color:var(--g); font-weight:600; }
+.toc li{ margin-bottom:.6mm; }
+.ref li{ font-size:8.4pt; margin-bottom:.8mm; }
+.pill{ display:inline-block; background:var(--gl); color:var(--g); border-radius:10mm; padding:.2mm 2.4mm; font-size:8.4pt; font-weight:600; margin:0 1mm 1mm 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div>
+    <img src="logo.png" style="height:16mm">
+    <div class="kick" style="margin-top:10mm">MMJ46102 Design for Sustainability · Minggu 10–11 · Bab 6</div>
+    <h1>Memahami Life Cycle Assessment (LCA)</h1>
+    <div class="sub">Footprint Analysis · Impact Assessment di setiap peringkat kitaran hayat produk</div>
+    <p style="margin-top:6mm;max-width:150mm">Laporan pengajaran untuk pensyarah, disediakan sebelum slide 2 jam dan mini project dibina. Setiap konsep diterangkan langkah demi langkah dengan gambar sebenar, diagram dan contoh kiraan, serta dikaitkan dengan kajian dan amalan industri terkini (2022–2026).</p>
+  </div>
+  <figure style="margin:0"><img src="img/cover_furnace.jpg" style="height:88mm;width:100%;object-fit:cover"><figcaption>Relau bagas, kilang keluli Port Talbot (UK). Pemprosesan bahan ialah salah satu hotspot karbon terbesar dunia. <span class="cr">Sumber: Wikimedia Commons</span></figcaption></figure>
+  <div>
+    <div class="kick">Course Outcome</div>
+    <p style="font-size:12pt;font-weight:600;max-width:160mm">"Ability to evaluate the environmental problems and risks posed by a product throughout its entire life cycle."</p>
+    <span class="pill">Aras C5 – Evaluate</span><span class="pill">Aras C6 – Propose / Create</span><span class="pill">Mini project 15 markah</span>
+  </div>
+</div>
+
+<!-- ============ TOC ============ -->
+<div class="sec">
+  <div class="kick">Kandungan</div>
+  <h1>Peta laporan ini</h1>
+  <ol class="toc">
+    <li><b>Gambaran besar</b> – apa itu LCA dan kenapa industri sekarang wajib ambil tahu</li>
+    <li><b>Life-cycle thinking</b> – 6 peringkat hayat produk & sempadan sistem (cradle-to-gate, cradle-to-grave…)</li>
+    <li><b>Rangka ISO 14040/44</b> – 4 fasa LCA</li>
+    <li><b>Fasa 1: Goal & Scope</b> – functional unit dan system boundary</li>
+    <li><b>Fasa 2: Inventory (LCI)</b> – input & output, data primer vs sekunder</li>
+    <li><b>Fasa 3: Impact Assessment (LCIA)</b> – classification, characterisation, normalisation, weighting</li>
+    <li><b>Fasa 4: Interpretation</b> – hotspot, sensitivity, burden shifting</li>
+    <li><b>Footprint analysis</b> – carbon, water, material footprint & Scope 1/2/3</li>
+    <li><b>Impak di setiap peringkat</b> – masalah, risiko & tuas reka bentuk (dengan gambar sebenar)</li>
+    <li><b>Contoh kiraan penuh</b> – cerek elektrik vs botol keluli: produk "aktif" lawan "pasif"</li>
+    <li><b>Apa industri buat sekarang</b> – Malaysia (glove, SIRIM, NSRF, CBAM) & global (ISO 14067, PEF, DPP, Apple)</li>
+    <li><b>Alat percuma</b> – Excel, openLCA, Idemat</li>
+    <li><b>Implikasi untuk pengajaran</b> – apa kajian kata tentang cara ajar LCA, salah faham pelajar, idea mini project</li>
+    <li>Glosari & rujukan</li>
+  </ol>
+  <div class="box tip"><b class="t">Cara baca</b>
+  Kotak <b style="color:var(--g)">hijau</b> = idea teras (ingat ini). Kotak <b style="color:#8A6200">kuning</b> = contoh / kiraan. Kotak <b style="color:var(--bl)">biru</b> = tip mengajar. Kotak <b style="color:var(--rd)">merah</b> = salah faham biasa pelajar.</div>
+  <div class="box ex"><b class="t">Nota tentang nombor</b>
+  Nombor yang bertanda <i>"contoh"</i> ialah nilai ilustrasi yang dibulatkan supaya mudah dikira di kelas. Nombor dari kajian atau syarikat disebut sumbernya. Untuk projek sebenar, pelajar mesti guna faktor emisi rasmi terkini (cth. faktor grid Suruhanjaya Tenaga / MGTC, pangkalan data MyLCID atau Idemat).</div>
+</div>
+
+<!-- ============ 1 BIG PICTURE ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 1</div>
+  <h1>Gambaran besar: apa itu LCA?</h1>
+  <div class="box idea"><b class="t">Idea teras</b>
+  <b>Life Cycle Assessment (LCA)</b> ialah kaedah bersistem (ISO 14040 & 14044) untuk <b>mengira dan menilai semua impak alam sekitar sesebuah produk</b>, dari bahan mentah digali sampai produk itu dibuang atau dikitar semula, berdasarkan satu fungsi yang jelas (functional unit).</div>
+  <p>Bayangkan kita mahu tahu "berapa kotor" sebuah cerek elektrik. Kalau kita tengok kilang cerek sahaja, kita terlepas pandang lombong bijih besi, kilang keluli, kapal kontena, elektrik yang dipakai setiap pagi selama 5 tahun, dan tapak pelupusan di hujung hayat. LCA memaksa kita melihat <b>keseluruhan rantai</b>, bukan satu titik.</p>
+  <figure>
+  <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker></defs>
+    <rect x="10" y="20" width="400" height="260" rx="16" fill="#FBE3DE"/>
+    <text x="210" y="52" text-anchor="middle" font-size="20" font-weight="700" fill="#C8442F">Pandangan "kilang sahaja"</text>
+    <rect x="150" y="110" width="120" height="80" rx="10" fill="#fff" stroke="#C8442F" stroke-width="3"/>
+    <text x="210" y="148" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2A44">Kilang</text>
+    <text x="210" y="170" text-anchor="middle" font-size="13" fill="#5B6478">"kami hijau!"</text>
+    <text x="210" y="240" text-anchor="middle" font-size="14" fill="#1F2A44">Nampak ~5–10% impak sahaja</text>
+    <rect x="490" y="20" width="400" height="260" rx="16" fill="#E3F1E8"/>
+    <text x="690" y="52" text-anchor="middle" font-size="20" font-weight="700" fill="#1F6B4A">Pandangan LCA</text>
+    <g font-size="12.5" font-weight="600" fill="#1F2A44" text-anchor="middle">
+      <rect x="510" y="80" width="80" height="44" rx="8" fill="#fff" stroke="#2E8B57" stroke-width="2"/><text x="550" y="107">Lombong</text>
+      <rect x="610" y="80" width="80" height="44" rx="8" fill="#fff" stroke="#2E8B57" stroke-width="2"/><text x="650" y="107">Proses bahan</text>
+      <rect x="710" y="80" width="80" height="44" rx="8" fill="#fff" stroke="#2E8B57" stroke-width="2"/><text x="750" y="107">Kilang</text>
+      <rect x="790" y="150" width="80" height="44" rx="8" fill="#fff" stroke="#2E8B57" stroke-width="2"/><text x="830" y="177">Logistik</text>
+      <rect x="690" y="210" width="80" height="44" rx="8" fill="#fff" stroke="#2E8B57" stroke-width="2"/><text x="730" y="237">Guna 5 thn</text>
+      <rect x="560" y="210" width="90" height="44" rx="8" fill="#fff" stroke="#2E8B57" stroke-width="2"/><text x="605" y="237">Buang / kitar</text>
+    </g>
+    <g stroke="#1F2A44" stroke-width="2" fill="none" marker-end="url(#ar)">
+      <path d="M590,102 L608,102"/><path d="M690,102 L708,102"/><path d="M790,110 Q830,120 830,148"/><path d="M800,195 Q790,232 772,232"/><path d="M690,232 L652,232"/><path d="M560,225 Q520,180 545,128"/>
+    </g>
+    <text x="690" y="276" text-anchor="middle" font-size="14" fill="#1F2A44">Nampak 100% impak → boleh cari hotspot sebenar</text>
+  </svg>
+  <figcaption>Rajah 1.1 – Kenapa LCA perlu: fokus pada kilang sahaja menyembunyikan sebahagian besar impak (diagram oleh penulis).</figcaption>
+  </figure>
+  <h3>Tiga sebab LCA kini "wajib tahu" untuk jurutera Malaysia</h3>
+  <ol>
+    <li><b>Pembeli & pelabur minta nombor.</b> NSRF (selaras IFRS S1/S2) mula 2025 untuk syarikat besar Bursa, 2026 untuk baki Main Market dan 2027 untuk ACE & syarikat besar bukan tersenarai. Scope 3 (rantai bekalan) boleh jadi 70–90% jejak karbon syarikat, jadi pembekal PKS akan ditanya data karbon produk mereka.</li>
+    <li><b>Eksport ke EU.</b> CBAM masuk fasa definitif Januari 2026 (keluli, aluminium, simen dll). Malaysian Steel Institute anggar kos tambahan ~RM970.7 juta untuk keluli tahun 2026. EU juga memperkenalkan <i>Digital Product Passport</i> di bawah ESPR (bateri dulu, kemudian tekstil, keluli, aluminium, perabot).</li>
+    <li><b>Syarikat Malaysia sudah buat.</b> Top Glove dan Hartalega menerbitkan jejak karbon sarung tangan yang disahkan pihak ketiga (Bahagian 11). Ini contoh dekat untuk pelajar.</li>
+  </ol>
+  <div class="box warn"><b class="t">Salah faham biasa</b>
+  "LCA = kira karbon." Tidak. Karbon (GWP) hanya <b>satu</b> kategori impak. Kajian inverter 150 kW mendapati impak paling besar ialah <b>kehabisan sumber mineral</b>, bukan karbon (Baudais et al., 2023). Pelajar C5 mesti nilai lebih dari satu kategori.</div>
+</div>
+
+<!-- ============ 2 LIFE CYCLE THINKING ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 2</div>
+  <h1>Life-cycle thinking: 6 peringkat & sempadan sistem</h1>
+  <p>Hampir semua buku dan kursus membahagikan hayat produk kepada enam peringkat. Setiap peringkat ada <b>input</b> (bahan, tenaga, air) dan <b>output</b> (produk, emisi ke udara, sisa ke air, sisa pepejal).</p>
+  <figure>
+  <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker></defs>
+    <circle cx="450" cy="235" r="165" fill="none" stroke="#2E8B57" stroke-width="5" stroke-dasharray="14 10"/>
+    <g text-anchor="middle">
+      <circle cx="450" cy="70" r="56" fill="#1F6B4A"/><text x="450" y="64" fill="#fff" font-size="26" font-weight="800">1</text><text x="450" y="86" fill="#fff" font-size="12.5" font-weight="600">Bahan mentah</text>
+      <circle cx="593" cy="152" r="56" fill="#2E8B57"/><text x="593" y="146" fill="#fff" font-size="26" font-weight="800">2</text><text x="593" y="168" fill="#fff" font-size="12.5" font-weight="600">Proses bahan</text>
+      <circle cx="593" cy="318" r="56" fill="#2F6DB5"/><text x="593" y="312" fill="#fff" font-size="26" font-weight="800">3</text><text x="593" y="334" fill="#fff" font-size="12.5" font-weight="600">Pembuatan</text>
+      <circle cx="450" cy="400" r="56" fill="#D99A00"/><text x="450" y="394" fill="#fff" font-size="26" font-weight="800">4</text><text x="450" y="416" fill="#fff" font-size="12.5" font-weight="600">Bungkus & hantar</text>
+      <circle cx="307" cy="318" r="56" fill="#C8442F"/><text x="307" y="312" fill="#fff" font-size="26" font-weight="800">5</text><text x="307" y="334" fill="#fff" font-size="12.5" font-weight="600">Guna & servis</text>
+      <circle cx="307" cy="152" r="56" fill="#5B6478"/><text x="307" y="146" fill="#fff" font-size="26" font-weight="800">6</text><text x="307" y="168" fill="#fff" font-size="12.5" font-weight="600">Akhir hayat</text>
+      <text x="450" y="228" font-size="17" font-weight="800" fill="#1F2A44">PRODUK</text>
+      <text x="450" y="250" font-size="12.5" fill="#5B6478">cradle → grave</text>
+      <text x="450" y="268" font-size="12.5" fill="#5B6478">(atau → cradle)</text>
+    </g>
+    <g font-size="13" fill="#1F2A44">
+      <text x="680" y="60" font-weight="700">INPUT setiap peringkat</text>
+      <text x="680" y="82">• bahan / bahan api</text><text x="680" y="100">• tenaga elektrik</text><text x="680" y="118">• air</text>
+      <text x="680" y="380" font-weight="700">OUTPUT setiap peringkat</text>
+      <text x="680" y="402">• emisi ke udara (CO₂, SO₂…)</text><text x="680" y="420">• sisa cecair ke air</text><text x="680" y="438">• sisa pepejal, haba, bunyi</text>
+      <text x="20" y="60" font-weight="700" fill="#1F6B4A">Gelung kitar semula</text>
+      <text x="20" y="82">peringkat 6 → 1/2:</text><text x="20" y="100">bahan sekunder ganti</text><text x="20" y="118">bahan dara (virgin)</text>
+    </g>
+    <path d="M255,140 C190,120 190,80 380,62" fill="none" stroke="#2E8B57" stroke-width="3" marker-end="url(#a2)"/>
+  </svg>
+  <figcaption>Rajah 2.1 – Enam peringkat kitaran hayat produk, dengan input dan output (diagram oleh penulis).</figcaption>
+  </figure>
+  <h3>Sempadan sistem (system boundary): berapa jauh kita kira?</h3>
+  <figure>
+  <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <g font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+      <rect x="20" y="20" width="135" height="40" rx="6" fill="#1F6B4A"/><text x="87" y="45">1 Bahan mentah</text>
+      <rect x="165" y="20" width="135" height="40" rx="6" fill="#2E8B57"/><text x="232" y="45">2 Proses bahan</text>
+      <rect x="310" y="20" width="135" height="40" rx="6" fill="#2F6DB5"/><text x="377" y="45">3 Pembuatan</text>
+      <rect x="455" y="20" width="135" height="40" rx="6" fill="#D99A00"/><text x="522" y="45">4 Hantar</text>
+      <rect x="600" y="20" width="135" height="40" rx="6" fill="#C8442F"/><text x="667" y="45">5 Guna</text>
+      <rect x="745" y="20" width="135" height="40" rx="6" fill="#5B6478"/><text x="812" y="45">6 Akhir hayat</text>
+    </g>
+    <g font-size="13" fill="#1F2A44">
+      <rect x="310" y="78" width="135" height="26" rx="13" fill="#DCEAF8" stroke="#2F6DB5" stroke-width="2"/><text x="460" y="96">Gate-to-gate – dalam kilang sahaja (cth. satu lini)</text>
+      <rect x="20" y="118" width="425" height="26" rx="13" fill="#E3F1E8" stroke="#2E8B57" stroke-width="2"/><text x="460" y="136">Cradle-to-gate – hingga pagar kilang (Hartalega)</text>
+      <rect x="20" y="158" width="860" height="26" rx="13" fill="#FFF3D1" stroke="#D99A00" stroke-width="2"/><text x="450" y="176" text-anchor="middle">Cradle-to-grave – keseluruhan hayat termasuk guna & pelupusan (Apple PER, Top Glove LCA)</text>
+      <rect x="20" y="198" width="860" height="26" rx="13" fill="#fff" stroke="#1F6B4A" stroke-width="2" stroke-dasharray="8 5"/><text x="450" y="216" text-anchor="middle">Cradle-to-cradle – akhir hayat menjadi bahan mentah produk baharu (ekonomi kitaran, Bab 5)</text>
+    </g>
+  </svg>
+  <figcaption>Rajah 2.2 – Empat jenis sempadan sistem yang biasa digunakan (diagram oleh penulis).</figcaption>
+  </figure>
+  <div class="box ex"><b class="t">Contoh dekat: dua syarikat sarung tangan Malaysia</b>
+  Hartalega melaporkan ~0.034 kg CO₂e sehelai (<b>cradle-to-gate</b>, disemak TÜV SÜD, 2024). Top Glove melaporkan 0.0277 kg CO₂e sehelai (<b>bahan mentah hingga pelupusan</b>, disahkan SATRA), dan kemudian 26.27 kg CO₂e per 1,000 helai (<b>cradle-to-gate</b>, disahkan SGS, 2026). Berat sarung tangan pun berbeza (3.2 g vs 3.5 g).<br>
+  <b>Soalan C5 untuk pelajar:</b> "Bolehkah kita kata syarikat A lebih hijau daripada B?" Jawapan: tidak terus, sebab sempadan, functional unit dan tahun data tidak sama.</div>
+</div>
+
+<!-- ============ 3 ISO FRAMEWORK ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 3</div>
+  <h1>Rangka ISO 14040/44: empat fasa LCA</h1>
+  <figure>
+  <svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker></defs>
+    <rect x="20" y="20" width="560" height="320" rx="14" fill="#FBFAF5" stroke="#1F2A44" stroke-width="2"/>
+    <text x="300" y="44" text-anchor="middle" font-size="14" fill="#5B6478" font-weight="600">Rangka kerja LCA (ISO 14040)</text>
+    <g text-anchor="middle" font-weight="700">
+      <rect x="50" y="62" width="300" height="70" rx="10" fill="#1F6B4A"/><text x="200" y="92" fill="#fff" font-size="17">1 · Goal &amp; Scope</text><text x="200" y="114" fill="#E3F1E8" font-size="12.5" font-weight="500">kenapa, untuk siapa, FU, sempadan</text>
+      <rect x="50" y="152" width="300" height="70" rx="10" fill="#2F6DB5"/><text x="200" y="182" fill="#fff" font-size="17">2 · Inventory (LCI)</text><text x="200" y="204" fill="#DCEAF8" font-size="12.5" font-weight="500">senarai semua input &amp; output</text>
+      <rect x="50" y="242" width="300" height="70" rx="10" fill="#C8442F"/><text x="200" y="272" fill="#fff" font-size="17">3 · Impact Assessment (LCIA)</text><text x="200" y="294" fill="#FBE3DE" font-size="12.5" font-weight="500">tukar aliran → impak (CO₂e, air…)</text>
+      <rect x="400" y="62" width="160" height="250" rx="10" fill="#D99A00"/><text x="480" y="170" fill="#fff" font-size="17">4 · Interpretation</text><text x="480" y="194" fill="#FFF3D1" font-size="12" font-weight="500">hotspot, semak,</text><text x="480" y="210" fill="#FFF3D1" font-size="12" font-weight="500">had kajian</text>
+    </g>
+    <g stroke="#1F2A44" stroke-width="2.4" fill="none">
+      <path d="M200,132 L200,150" marker-end="url(#a3)"/><path d="M200,222 L200,240" marker-end="url(#a3)"/>
+      <path d="M352,97 L398,97" marker-end="url(#a3)" marker-start="url(#a3)"/><path d="M352,187 L398,187" marker-end="url(#a3)" marker-start="url(#a3)"/><path d="M352,277 L398,277" marker-end="url(#a3)" marker-start="url(#a3)"/>
+    </g>
+    <text x="740" y="44" text-anchor="middle" font-size="14" fill="#5B6478" font-weight="600">Kegunaan terus</text>
+    <g font-size="13.5" fill="#1F2A44">
+      <rect x="620" y="62" width="260" height="250" rx="10" fill="#E3F1E8"/>
+      <text x="640" y="96">• Reka bentuk semula produk</text>
+      <text x="640" y="130">• Pilih bahan / pembekal</text>
+      <text x="640" y="164">• Label karbon, EPD</text>
+      <text x="640" y="198">• Laporan NSRF / Scope 3</text>
+      <text x="640" y="232">• Polisi &amp; pembelian hijau</text>
+      <text x="640" y="266">• Pemasaran (tanpa</text><text x="652" y="284">greenwashing)</text>
+    </g>
+    <path d="M582,187 L616,187" stroke="#1F2A44" stroke-width="2.4" marker-end="url(#a3)"/>
+  </svg>
+  <figcaption>Rajah 3.1 – Empat fasa LCA. Anak panah dua hala bermaksud proses ini <b>berulang (iterative)</b>: dapatan interpretasi boleh memaksa kita betulkan skop atau kumpul data lagi (diagram oleh penulis, berdasarkan ISO 14040).</figcaption>
+  </figure>
+  <div class="box idea"><b class="t">Satu ayat untuk setiap fasa</b>
+  <ol style="margin-bottom:0">
+    <li><b>Goal & Scope</b> – "Apa soalan kita dan apa yang kita banding?"</li>
+    <li><b>LCI</b> – "Apa yang masuk dan keluar, berapa banyak?" (kg, kWh, L, km)</li>
+    <li><b>LCIA</b> – "Apa maksud semua aliran itu kepada alam?" (kg CO₂e, m³ air, kg Sb eq…)</li>
+    <li><b>Interpretation</b> – "Di mana hotspot, sejauh mana kita yakin, dan apa cadangan kita?"</li>
+  </ol></div>
+  <div class="box tip"><b class="t">Tip mengajar</b>
+  Petakan terus ke aras Bloom: fasa 1–3 melatih <b>apply/analyse</b>; fasa 4 + cadangan reka bentuk semula ialah <b>C5 (evaluate)</b> dan <b>C6 (propose)</b>. Jadi markah tertinggi dalam mini project patut pergi kepada interpretasi dan cadangan yang disokong nombor, bukan kepada jadual inventori yang panjang.</div>
+</div>
+
+<!-- ============ 4 GOAL & SCOPE ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 4 · Fasa 1</div>
+  <h1>Goal & Scope: functional unit dan sempadan</h1>
+  <p><b>Goal</b> menjawab: kenapa kajian dibuat, siapa yang akan guna keputusan, dan adakah ia akan dibandingkan secara awam. <b>Scope</b> menetapkan produk, <b>functional unit (FU)</b>, sempadan sistem, kategori impak, andaian dan had.</p>
+  <div class="box idea"><b class="t">Functional unit = "ukuran fungsi", bukan "satu produk"</b>
+  FU menerangkan <b>perkhidmatan</b> yang diberi oleh produk, dengan kuantiti, kualiti dan tempoh. Hanya produk yang memberi fungsi yang <b>sama</b> boleh dibandingkan.</div>
+  <figure>
+  <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <rect x="10" y="10" width="430" height="280" rx="14" fill="#FBE3DE"/>
+    <text x="225" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#C8442F">✗ FU lemah: "1 botol"</text>
+    <rect x="90" y="80" width="40" height="110" rx="10" fill="#fff" stroke="#5B6478" stroke-width="3"/><text x="110" y="215" text-anchor="middle" font-size="13">PET 0.5 L</text>
+    <rect x="280" y="70" width="56" height="130" rx="14" fill="#C9CED8" stroke="#5B6478" stroke-width="3"/><text x="308" y="225" text-anchor="middle" font-size="13">Keluli 0.75 L</text>
+    <text x="225" y="262" text-anchor="middle" font-size="13" fill="#1F2A44">Botol keluli nampak "lebih teruk" (lebih berat)</text>
+    <rect x="460" y="10" width="430" height="280" rx="14" fill="#E3F1E8"/>
+    <text x="675" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#1F6B4A">✓ FU baik</text>
+    <text x="675" y="72" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1F2A44">"Membekalkan 1 L air minuman sehari</text>
+    <text x="675" y="92" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1F2A44">kepada seorang pelajar selama 1 tahun"</text>
+    <g fill="#fff" stroke="#5B6478" stroke-width="1.5">
+      <rect x="490" y="118" width="10" height="26" rx="3"/><rect x="503" y="118" width="10" height="26" rx="3"/><rect x="516" y="118" width="10" height="26" rx="3"/><rect x="529" y="118" width="10" height="26" rx="3"/><rect x="542" y="118" width="10" height="26" rx="3"/><rect x="555" y="118" width="10" height="26" rx="3"/><rect x="568" y="118" width="10" height="26" rx="3"/><rect x="581" y="118" width="10" height="26" rx="3"/>
+      <rect x="490" y="150" width="10" height="26" rx="3"/><rect x="503" y="150" width="10" height="26" rx="3"/><rect x="516" y="150" width="10" height="26" rx="3"/><rect x="529" y="150" width="10" height="26" rx="3"/><rect x="542" y="150" width="10" height="26" rx="3"/><rect x="555" y="150" width="10" height="26" rx="3"/><rect x="568" y="150" width="10" height="26" rx="3"/><rect x="581" y="150" width="10" height="26" rx="3"/>
+    </g>
+    <text x="540" y="200" text-anchor="middle" font-size="13" fill="#1F2A44">730 botol PET</text>
+    <rect x="745" y="112" width="44" height="70" rx="12" fill="#C9CED8" stroke="#5B6478" stroke-width="3"/>
+    <text x="767" y="200" text-anchor="middle" font-size="13" fill="#1F2A44">1 botol keluli + basuh</text>
+    <text x="675" y="240" text-anchor="middle" font-size="13" fill="#1F2A44">Sekarang perbandingan adil:</text>
+    <text x="675" y="260" text-anchor="middle" font-size="13" fill="#1F2A44">fungsi sama, tempoh sama</text>
+  </svg>
+  <figcaption>Rajah 4.1 – Functional unit menentukan keputusan. Perbandingan "1 botol vs 1 botol" mengelirukan (diagram oleh penulis).</figcaption>
+  </figure>
+  <div class="box ex"><b class="t">Contoh kiraan ringkas (nilai contoh)</b>
+  <div class="calc">PET: 730 botol × 0.08 kg CO₂e/botol (bahan + buat + hantar) ≈ <b>58 kg CO₂e/tahun</b><br>
+  Keluli: 1 botol ≈ 3.0 kg CO₂e (bahan + buat) + basuh 1 tahun ≈ 1.5 kg ≈ <b>4.5 kg CO₂e/tahun</b><br>
+  Titik pulang modal: 3.0 ÷ 0.08 ≈ 38 botol → selepas ~5–6 minggu, botol keluli menang.</div>
+  Kalau pelajar hilangkan botol keluli selepas 2 minggu, keputusan terbalik. Inilah sebab FU dan andaian tempoh hayat mesti ditulis jelas.</div>
+  <div class="box ex"><b class="t">Contoh dari kajian: FU "per pemakaian"</b>
+  Marin et al. (2026) membandingkan T-shirt kapas dara dengan T-shirt 30% kapas kitar semula. FU ialah "satu T-shirt dipakai hingga akhir hayat, dinormalkan per pemakaian". Ujian <i>pilling</i> menunjukkan baju kitar semula lebih tahan, jadi per pemakaian ia lebih baik. Ketahanan produk dimasukkan terus ke dalam FU.</div>
+  <div class="keep"><h3>Senarai semak Scope (untuk pelajar)</h3>
+  <table><tr><th>Perkara</th><th>Soalan yang mesti dijawab</th></tr>
+  <tr><td>Produk & FU</td><td>Fungsi apa, berapa banyak, berapa lama, kualiti apa?</td></tr>
+  <tr><td>Sempadan</td><td>Peringkat mana masuk/keluar? Kenapa? (lukis rajah aliran)</td></tr>
+  <tr><td>Cut-off</td><td>Komponen kecil yang diabaikan (cth. &lt;1% jisim) – mesti dinyatakan</td></tr>
+  <tr><td>Kategori impak</td><td>Sekurang-kurangnya 2–3 (cth. GWP + air + sumber mineral)</td></tr>
+  <tr><td>Data & lokasi</td><td>Data primer dari mana? Faktor grid negara mana? Tahun bila?</td></tr>
+  <tr><td>Andaian</td><td>Tempoh hayat, kekerapan guna, jarak hantar, senario akhir hayat</td></tr></table></div>
+</div>
+
+<!-- ============ 5 LCI ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 5 · Fasa 2</div>
+  <h1>Inventory (LCI): apa yang masuk & keluar</h1>
+  <p>LCI ialah "akaun bank" bahan dan tenaga. Untuk setiap proses dalam sempadan, kita senaraikan <b>aliran masuk</b> dan <b>aliran keluar</b>, kemudian skalakan kepada FU.</p>
+  <figure>
+  <svg viewBox="0 0 900 290" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker></defs>
+    <rect x="330" y="80" width="240" height="130" rx="14" fill="#2F6DB5"/>
+    <text x="450" y="135" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Proses</text>
+    <text x="450" y="160" text-anchor="middle" fill="#DCEAF8" font-size="13">cth. mengacuan badan cerek</text>
+    <g font-size="14" fill="#1F2A44">
+      <text x="20" y="62" font-weight="700" fill="#2F6DB5">INPUT</text>
+      <text x="20" y="98">Bahan: 0.42 kg PP</text><text x="20" y="138">Tenaga: 0.9 kWh</text><text x="20" y="178">Air penyejuk: 3 L</text><text x="20" y="218">Bahan bantu: pelincir</text>
+      <text x="640" y="62" font-weight="700" fill="#C8442F">OUTPUT</text>
+      <text x="640" y="98">Produk: 0.40 kg badan cerek</text><text x="640" y="138">Sisa: 0.02 kg sprue/skrap</text><text x="640" y="178">Air sisa: 3 L (hangat)</text><text x="640" y="218">Emisi: haba, VOC kecil</text>
+    </g>
+    <g stroke="#1F2A44" stroke-width="2.4" marker-end="url(#a5)">
+      <path d="M210,93 L326,110"/><path d="M190,133 L326,135"/><path d="M190,173 L326,160"/><path d="M220,213 L326,185"/>
+      <path d="M574,110 L636,93"/><path d="M574,135 L636,133"/><path d="M574,160 L636,173"/><path d="M574,185 L636,213"/>
+    </g>
+    <text x="450" y="262" text-anchor="middle" font-size="13.5" fill="#5B6478">Imbangan jisim: 0.42 kg masuk = 0.40 kg produk + 0.02 kg sisa ✓ (semakan wajib)</text>
+  </svg>
+  <figcaption>Rajah 5.1 – Satu kotak proses dalam LCI. Ulang untuk setiap proses, kemudian jumlahkan (nilai contoh, diagram oleh penulis).</figcaption>
+  </figure>
+  <div class="keep"><h3>Data primer vs data sekunder</h3>
+  <table><tr><th>Jenis</th><th>Apa</th><th>Contoh dalam projek pelajar</th></tr>
+  <tr><td><b>Primer</b> (foreground)</td><td>Diukur atau diperoleh terus dari sistem yang dikaji</td><td>Timbang komponen, meter kuasa plug-in (kWh), bil elektrik bengkel, temu bual penyelia, log penghantaran, jumlah skrap seminggu</td></tr>
+  <tr><td><b>Sekunder</b> (background)</td><td>Dari pangkalan data/literatur</td><td>Faktor emisi bahan (kg CO₂e/kg keluli), faktor grid Malaysia, MyLCID, Idemat, ecoinvent, laporan syarikat</td></tr></table></div>
+  <div class="box ex"><b class="t">Contoh dari kajian lapangan</b>
+  <ul style="margin-bottom:0">
+  <li><b>Kilang jubin marmar (Pakistan):</b> data tinjauan lapangan di kawasan industri kecil + SimaPro. Air 3.62 m³/tan, GWP 388 kg CO₂e/tan. Hotspot: elektrik pemprosesan dan pengangkutan. Penyelidik juga jumpa air sisa terus ke sungai (Ahmad et al., 2022).</li>
+  <li><b>Industri tauhu (Indonesia):</b> semua 56 pengusaha ditemu bual dan diukur. Hotspot: ketoksikan dan eutrofikasi dari air sisa (Saud et al., 2026).</li>
+  <li><b>Kilang tin:</b> 5 lini pengeluaran dibanding; satu lini automatik jadi hotspot elektrik (Safitri et al., 2026).</li>
+  <li><b>Rangka casis kenderaan berat:</b> data "shop floor" → cadangan Green Manufacturing kurangkan impak sehingga 44% (Domiciano et al., 2026).</li></ul></div>
+  <div class="box tip"><b class="t">Tip mengajar</b>
+  Inilah "pengalaman lapangan" yang kau mahu. Pelajar <b>wajib ada sekurang-kurangnya 3 data primer</b> (cth. jisim bahan, kWh mesin, jarak penghantaran). Bakinya boleh dari data sekunder yang dirujuk.</div>
+  <div class="box warn"><b class="t">Salah faham biasa</b>
+  Pelajar campur unit (W dengan kWh, g dengan kg) dan lupa skalakan kepada FU. Minta mereka tulis <b>satu baris imbangan jisim</b> untuk setiap proses.</div>
+</div>
+
+<!-- ============ 6 LCIA ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 6 · Fasa 3</div>
+  <h1>Impact Assessment (LCIA)</h1>
+  <p>LCI memberi senarai panjang aliran (kg CO₂, kg CH₄, kg SO₂, L air…). LCIA menukar senarai itu menjadi beberapa <b>nombor impak</b> yang bermakna. Ada empat langkah; dua yang pertama <b>wajib</b> mengikut ISO, dua yang terakhir <b>pilihan</b>.</p>
+  <figure>
+  <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <defs><marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker></defs>
+    <g text-anchor="middle">
+      <rect x="10" y="40" width="200" height="150" rx="12" fill="#1F6B4A"/><text x="110" y="76" fill="#fff" font-size="16" font-weight="700">1 Classification</text><text x="110" y="104" fill="#E3F1E8" font-size="12.5">masukkan setiap aliran</text><text x="110" y="122" fill="#E3F1E8" font-size="12.5">ke kategori impak</text><text x="110" y="156" fill="#fff" font-size="12">CO₂, CH₄ → Iklim</text><text x="110" y="174" fill="#fff" font-size="12">SO₂ → Pengasidan</text>
+      <rect x="235" y="40" width="200" height="150" rx="12" fill="#2E8B57"/><text x="335" y="76" fill="#fff" font-size="16" font-weight="700">2 Characterisation</text><text x="335" y="104" fill="#E3F1E8" font-size="12.5">darab dengan faktor</text><text x="335" y="122" fill="#E3F1E8" font-size="12.5">→ satu unit sepunya</text><text x="335" y="160" fill="#fff" font-size="12">kg CO₂e, kg SO₂e…</text>
+      <rect x="460" y="40" width="200" height="150" rx="12" fill="#2F6DB5"/><text x="560" y="76" fill="#fff" font-size="16" font-weight="700">3 Normalisation</text><text x="560" y="104" fill="#DCEAF8" font-size="12.5">bahagi dengan impak</text><text x="560" y="122" fill="#DCEAF8" font-size="12.5">rujukan (cth. seorang</text><text x="560" y="140" fill="#DCEAF8" font-size="12.5">setahun) → tanpa unit</text>
+      <rect x="685" y="40" width="200" height="150" rx="12" fill="#D99A00"/><text x="785" y="76" fill="#fff" font-size="16" font-weight="700">4 Weighting</text><text x="785" y="104" fill="#FFF3D1" font-size="12.5">beri pemberat ikut</text><text x="785" y="122" fill="#FFF3D1" font-size="12.5">kepentingan → skor</text><text x="785" y="140" fill="#FFF3D1" font-size="12.5">tunggal (cth. EF, eco-cost)</text>
+    </g>
+    <g stroke="#1F2A44" stroke-width="2.4" marker-end="url(#a6)"><path d="M212,115 L232,115"/><path d="M437,115 L457,115"/><path d="M662,115 L682,115"/></g>
+    <rect x="10" y="205" width="425" height="30" rx="15" fill="#E3F1E8"/><text x="222" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#1F6B4A">WAJIB (ISO 14044)</text>
+    <rect x="460" y="205" width="425" height="30" rx="15" fill="#FFF3D1"/><text x="672" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#8A6200">PILIHAN – subjektif, nyatakan kaedah</text>
+  </svg>
+  <figcaption>Rajah 6.1 – Empat langkah LCIA (diagram oleh penulis, berdasarkan ISO 14044).</figcaption>
+  </figure>
+  <div class="box ex"><b class="t">Contoh kiraan characterisation (GWP100, nilai IPCC AR6)</b>
+  Sebuah proses melepaskan 100 kg CO₂, 2 kg CH₄ (fosil) dan 0.1 kg N₂O.
+  <div class="calc">Faktor: CO₂ = 1 · CH₄ fosil ≈ 29.8 · N₂O ≈ 273<br>
+  GWP = 100×1 + 2×29.8 + 0.1×273 = 100 + 59.6 + 27.3 = <b>186.9 kg CO₂e</b></div>
+  Hanya 2 kg metana menyumbang hampir 60 kg CO₂e. Inilah sebab tapak pelupusan (yang menghasilkan metana) penting dalam peringkat akhir hayat.</div>
+  <figure><img src="img/landfill_penang.jpg" style="height:62mm;width:100%;object-fit:cover"><figcaption>Tapak pelupusan Jelutong, Pulau Pinang. Sisa organik yang reput tanpa oksigen menghasilkan metana (CH₄). Itulah sebab akhir hayat boleh menyumbang GWP yang besar. <span class="cr">Sumber: Wikimedia Commons</span></figcaption></figure>
+<div class="keep"><h3>Kategori impak yang patut pelajar kenal</h3>
+  <table><tr><th>Kategori (midpoint)</th><th>Unit biasa</th><th>Punca utama</th><th>Risiko kepada</th></tr>
+  <tr><td>Perubahan iklim (GWP)</td><td>kg CO₂e</td><td>Bahan api fosil, elektrik grid, metana tapak pelupusan</td><td>Iklim, banjir, haba</td></tr>
+  <tr><td>Pengasidan (AP)</td><td>kg SO₂e / mol H⁺e</td><td>SO₂, NOₓ dari loji kuasa & kapal</td><td>Tanah, hutan, struktur</td></tr>
+  <tr><td>Eutrofikasi (EP)</td><td>kg PO₄e / kg Ne</td><td>Baja, air sisa organik</td><td>Sungai, tasik, laut</td></tr>
+  <tr><td>Kekurangan air</td><td>m³ world-eq</td><td>Penyejukan, pencelupan, pertanian</td><td>Komuniti setempat</td></tr>
+  <tr><td>Kehabisan sumber mineral (ADP)</td><td>kg Sb eq</td><td>Kuprum, timah, emas, unsur nadir</td><td>Bekalan masa depan</td></tr>
+  <tr><td>Ketoksikan manusia / eko</td><td>CTUh / CTUe</td><td>Logam berat, bahan kimia, e-waste dibakar</td><td>Kesihatan pekerja & penduduk</td></tr>
+  <tr><td>Zarah halus (PM)</td><td>kg PM2.5e / kematian</td><td>Pembakaran, lombong, jalan</td><td>Paru-paru</td></tr></table></div>
+  <p class="small"><b>Midpoint vs endpoint:</b> midpoint berhenti pada "masalah" (cth. kg CO₂e). Endpoint pergi lebih jauh ke "kerosakan" (kesihatan manusia dalam DALY, ekosistem, sumber). Kaedah popular: ReCiPe 2016, CML-IA, EF 3.1 (kaedah rasmi EU PEF, 16 kategori).</p>
+  <div class="box ex"><b class="t">Contoh normalisation (anggaran)</b>
+  186.9 kg CO₂e ÷ ~8,000 kg CO₂e (purata seorang setahun, nilai rujukan EF yang dibulatkan) ≈ 0.023. Maksudnya, impak ini ≈ 2.3% impak iklim tahunan seorang. Ini memudahkan perbandingan antara kategori yang unitnya berbeza.</div>
+</div>
+
+<!-- ============ 7 INTERPRETATION ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 7 · Fasa 4</div>
+  <h1>Interpretation: hotspot, sensitivity & burden shifting</h1>
+  <p>Inilah fasa C5/C6. Pelajar bukan sekadar melaporkan nombor; mereka mesti <b>menilai</b> apa yang penting dan <b>mencadangkan</b> perubahan.</p>
+  <div class="keep"><h3>Tiga alat interpretasi</h3>
+  <table><tr><th>Alat</th><th>Soalan</th><th>Cara mudah</th></tr>
+  <tr><td><b>Hotspot analysis</b></td><td>Peringkat/komponen mana paling besar?</td><td>Carta bar % ikut peringkat; fokus pada ≥ 20–30%</td></tr>
+  <tr><td><b>Sensitivity analysis</b></td><td>Kalau andaian berubah, adakah kesimpulan berubah?</td><td>Ubah satu andaian ±20–50% (tempoh hayat, faktor grid, jarak)</td></tr>
+  <tr><td><b>Burden shifting check</b></td><td>Adakah penyelesaian memindahkan masalah ke tempat lain?</td><td>Semak sekurang-kurangnya 2 kategori impak dan 2 peringkat</td></tr></table></div>
+  <figure>
+  <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <text x="20" y="28" font-size="15" font-weight="700" fill="#1F2A44">Burden shifting: tiga contoh dari kajian</text>
+    <g font-size="13">
+      <rect x="20" y="45" width="270" height="235" rx="12" fill="#FBFAF5" stroke="#D9DCE3" stroke-width="2"/>
+      <text x="155" y="74" text-anchor="middle" font-weight="700" fill="#1F6B4A">Antara kategori</text>
+      <text x="40" y="104">Kurangkan bahan api fosil</text><text x="40" y="124">(cth. elektrik solar) …</text>
+      <text x="155" y="160" text-anchor="middle" font-size="30" fill="#C8442F">⇅</text>
+      <text x="40" y="196">… tapi permintaan mineral</text><text x="40" y="216">(silikon, perak, kuprum) naik</text>
+      <text x="40" y="256" font-size="11" fill="#5B6478">Xu et al., 2026 (EF 3.1)</text>
+      <rect x="315" y="45" width="270" height="235" rx="12" fill="#FBFAF5" stroke="#D9DCE3" stroke-width="2"/>
+      <text x="450" y="74" text-anchor="middle" font-weight="700" fill="#1F6B4A">Antara peringkat</text>
+      <text x="335" y="104">Ringankan kereta dengan</text><text x="335" y="124">aluminium / CFRP …</text>
+      <text x="450" y="160" text-anchor="middle" font-size="30" fill="#C8442F">⇅</text>
+      <text x="335" y="196">… fasa guna turun, tapi</text><text x="335" y="216">fasa bahan naik banyak</text>
+      <text x="335" y="256" font-size="11" fill="#5B6478">Klasik dalam LCA automotif</text>
+      <rect x="610" y="45" width="270" height="235" rx="12" fill="#FBFAF5" stroke="#D9DCE3" stroke-width="2"/>
+      <text x="745" y="74" text-anchor="middle" font-weight="700" fill="#1F6B4A">Antara komponen</text>
+      <text x="630" y="104">Pakaian pintar: elektronik</text><text x="630" y="124">hanya 1.4% jisim …</text>
+      <text x="745" y="160" text-anchor="middle" font-size="30" fill="#C8442F">⇅</text>
+      <text x="630" y="196">… tapi punca utama</text><text x="630" y="216">ketoksikan</text>
+      <text x="630" y="256" font-size="11" fill="#5B6478">Kajian smart clothing, 2026</text>
+    </g>
+  </svg>
+  <figcaption>Rajah 7.1 – Burden shifting: menyelesaikan satu masalah boleh mencipta masalah lain (diagram oleh penulis).</figcaption>
+  </figure>
+  <div class="box idea"><b class="t">Formula jawapan C5 → C6</b>
+  <b>Hotspot</b> (nombor + %) → <b>kenapa</b> ia berlaku (punca fizikal) → <b>risiko</b> kepada alam/manusia → <b>cadangan</b> reka bentuk → <b>kiraan semula</b> (% pengurangan) → <b>trade-off</b> yang perlu diawasi.</div>
+  <div class="box ex"><b class="t">Rumus % pengurangan</b>
+  <div class="calc">% pengurangan = (Asal − Baharu) ÷ Asal × 100<br>cth. (12.0 − 9.0) ÷ 12.0 × 100 = 25%</div></div>
+  <div class="box warn"><b class="t">Salah faham biasa</b>
+  "Hotspot = peringkat yang kita boleh ubah dengan mudah." Tidak. Hotspot ialah peringkat yang <b>paling besar</b>. Kadang-kadang hotspot (cth. elektrik grid semasa guna) di luar kawalan pereka. Cadangan C6 yang baik menyebut cara reka bentuk boleh <b>mempengaruhi</b>nya (cth. mod ECO, penebat, had paras air).</div>
+</div>
+
+<!-- ============ 8 FOOTPRINT ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 8</div>
+  <h1>Footprint analysis</h1>
+  <p><b>Footprint</b> ialah LCA yang difokuskan pada <b>satu</b> isu, supaya mudah difahami pengguna dan pengurus. Tiga yang paling banyak digunakan:</p>
+  <table><tr><th>Footprint</th><th>Mengukur</th><th>Unit</th><th>Standard / rujukan</th></tr>
+  <tr><td><b>Carbon footprint (PCF)</b></td><td>Semua gas rumah hijau sepanjang hayat produk</td><td>kg CO₂e per FU</td><td>ISO 14067, GHG Protocol Product Standard, PAS 2050</td></tr>
+  <tr><td><b>Water footprint</b></td><td>Air yang digunakan & dicemari (langsung + tak langsung)</td><td>L atau m³ per FU</td><td>ISO 14046, Water Footprint Network</td></tr>
+  <tr><td><b>Material footprint</b></td><td>Jumlah bahan mentah yang diekstrak untuk produk</td><td>kg bahan mentah per FU</td><td>Penunjuk SDG 12.2.1, kaedah MIPS</td></tr></table>
+  <h3>Water footprint: biru, hijau, kelabu</h3>
+  <figure>
+  <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <g font-size="13" text-anchor="middle">
+      <path d="M150,30 C110,90 90,120 90,150 A60,60 0 0 0 210,150 C210,120 190,90 150,30 z" fill="#2F6DB5"/><text x="150" y="160" fill="#fff" font-weight="700" font-size="16">BIRU</text>
+      <text x="150" y="200" fill="#1F2A44">air permukaan / bawah tanah</text><text x="150" y="216" fill="#1F2A44">yang diambil & tidak kembali</text>
+      <path d="M450,30 C410,90 390,120 390,150 A60,60 0 0 0 510,150 C510,120 490,90 450,30 z" fill="#2E8B57"/><text x="450" y="160" fill="#fff" font-weight="700" font-size="16">HIJAU</text>
+      <text x="450" y="200" fill="#1F2A44">air hujan dalam tanah yang</text><text x="450" y="216" fill="#1F2A44">digunakan tumbuhan (kapas, sawit)</text>
+      <path d="M750,30 C710,90 690,120 690,150 A60,60 0 0 0 810,150 C810,120 790,90 750,30 z" fill="#8A90A0"/><text x="750" y="160" fill="#fff" font-weight="700" font-size="16">KELABU</text>
+      <text x="750" y="200" fill="#1F2A44">air bersih yang diperlukan untuk</text><text x="750" y="216" fill="#1F2A44">mencairkan pencemaran ke paras selamat</text>
+    </g>
+  </svg>
+  <figcaption>Rajah 8.1 – Tiga warna water footprint (diagram oleh penulis, berdasarkan Water Footprint Network).</figcaption>
+  </figure>
+  <div class="box ex"><b class="t">"Air maya" (virtual water) – contoh kajian</b>
+  Untuk serbuk gipsum, kira-kira <b>97% air biru</b> sebenarnya datang dari proses hulu (penjanaan tenaga, bahan api, bahan mentah), bukan dari paip kilang (Shams et al., 2026). Pelajar selalu kira air paip sahaja, padahal elektrik pun "minum" air.</div>
+  <h3>Carbon footprint dan Scope 1, 2, 3</h3>
+  <figure>
+  <svg viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <defs><marker id="a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker></defs>
+    <g text-anchor="middle">
+      <rect x="10" y="40" width="250" height="150" rx="12" fill="#DCEAF8"/><text x="135" y="72" font-size="16" font-weight="700" fill="#2F6DB5">Scope 3 hulu</text><text x="135" y="100" font-size="12.5">bahan yang dibeli, pembekal,</text><text x="135" y="118" font-size="12.5">pengangkutan masuk,</text><text x="135" y="136" font-size="12.5">perjalanan & ulang-alik staf</text>
+      <rect x="325" y="40" width="250" height="150" rx="12" fill="#1F6B4A"/><text x="450" y="72" font-size="16" font-weight="700" fill="#fff">Syarikat</text><text x="450" y="104" font-size="13" fill="#fff"><tspan font-weight="700">Scope 1</tspan>: bahan api sendiri</text><text x="450" y="124" font-size="13" fill="#fff">(dandang, forklift diesel)</text><text x="450" y="156" font-size="13" fill="#fff"><tspan font-weight="700">Scope 2</tspan>: elektrik dibeli</text>
+      <rect x="640" y="40" width="250" height="150" rx="12" fill="#FFF3D1"/><text x="765" y="72" font-size="16" font-weight="700" fill="#8A6200">Scope 3 hilir</text><text x="765" y="100" font-size="12.5">pengedaran, penggunaan</text><text x="765" y="118" font-size="12.5">produk oleh pelanggan,</text><text x="765" y="136" font-size="12.5">rawatan akhir hayat</text>
+    </g>
+    <g stroke="#1F2A44" stroke-width="2.4" marker-end="url(#a8)"><path d="M262,115 L321,115"/><path d="M577,115 L636,115"/></g>
+    <text x="450" y="218" text-anchor="middle" font-size="13" fill="#5B6478">Scope 3 = 70–90% jejak kebanyakan syarikat → sebab pembekal PKS kini ditanya data karbon (NSRF)</text>
+  </svg>
+  <figcaption>Rajah 8.2 – Scope 1, 2, 3 (GHG Protocol). Jejak karbon produk (PCF) merentasi ketiga-tiganya (diagram oleh penulis).</figcaption>
+  </figure>
+  <div class="box tip"><b class="t">Tip mengajar: bezakan dua jenis jejak</b>
+  <b>Jejak organisasi</b> (Scope 1/2/3, laporan NSRF) = semua aktiviti syarikat setahun. <b>Jejak produk</b> (PCF, ISO 14067) = satu FU produk sepanjang hayat. Mini project pelajar ialah <b>jejak produk</b>.</div>
+</div>
+
+<!-- ============ 9 STAGES ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 9</div>
+  <h1>Impak di setiap peringkat: masalah, risiko & tuas reka bentuk</h1>
+  <p>Bahagian ini paling penting untuk CO kursus: <i>"evaluate the environmental problems and risks … throughout its entire life cycle."</i> Untuk setiap peringkat: apa masalahnya, apa risikonya, dan apa yang pereka boleh buat.</p>
+
+  <div class="photo"><div><img src="img/s1_mine.jpg"><div class="cr">Lombong kuprum terbuka Chuquicamata, Chile. Foto: Diego Delso, Wikimedia Commons</div></div><div><span class="stage">1</span><b>Pengekstrakan bahan mentah</b>
+  <p><b>Masalah:</b> lombong terbuka (bauksit, bijih besi, timah), penebangan, penggunaan tanah, air sisa berlumpur, debu.</p>
+  <p><b>Risiko:</b> kehilangan biodiversiti, hakisan, sungai keruh (kes bauksit Kuantan 2015–2016), kehabisan sumber mineral, isu sosial komuniti.</p>
+  <p><b>Tuas reka bentuk:</b> kurangkan jisim, guna bahan kitar semula, elak unsur nadir/kritikal, pilih bahan diperakui.</p></div></div>
+
+  <div class="photo"><div><img src="img/s2_smelter.jpg"><div class="cr">Kilang peleburan aluminium TRIMET, Essen (Jerman), pandangan udara. Wikimedia Commons</div></div><div><span class="stage">2</span><b>Pemprosesan bahan</b>
+  <p><b>Masalah:</b> peleburan dan penapisan intensif tenaga: keluli (relau bagas), aluminium (elektrolisis), plastik (petrokimia).</p>
+  <p><b>Risiko:</b> GWP tinggi, SO₂/NOₓ (pengasidan), zarah halus; kos CBAM untuk eksport keluli/aluminium ke EU.</p>
+  <p><b>Tuas reka bentuk:</b> aluminium kitar semula (~5–8% tenaga aluminium dara), keluli EAF, bahan bio/semula jadi (Bab 3).</p></div></div>
+
+  <div class="photo"><div><img src="img/s3_factory.jpg"><div class="cr">Lini pemasangan kilang elektronik, Shenzhen. Wikimedia Commons</div></div><div><span class="stage">3</span><b>Pembuatan & pemasangan</b>
+  <p><b>Masalah:</b> elektrik mesin, udara termampat, haba proses, skrap, bahan kimia (pelincir, cat, pelarut), air penyejuk.</p>
+  <p><b>Risiko:</b> Scope 1 & 2 kilang, air sisa, VOC, keselamatan pekerja.</p>
+  <p><b>Tuas reka bentuk:</b> near-net-shape, kurangkan bilangan bahagian, elak salutan toksik, reka bentuk untuk proses cekap tenaga (Bab 4).</p></div></div>
+
+  <div class="photo"><div><img src="img/s4_port.jpg"><div class="cr">Kontena di Pelabuhan Klang, Malaysia. Wikimedia Commons</div></div><div><span class="stage">4</span><b>Pembungkusan & pengedaran</b>
+  <p><b>Masalah:</b> bahan bungkusan sekali guna, pengangkutan lori/kapal/udara, gudang berhawa dingin.</p>
+  <p><b>Risiko:</b> biasanya kecil (1–10%) untuk produk tahan lama, tetapi besar untuk produk ringan bernilai rendah atau yang dihantar dengan kapal terbang.</p>
+  <p><b>Tuas reka bentuk:</b> flat-pack, bungkusan boleh guna semula/mono-bahan, rekabentuk muat palet, pengeluaran setempat.</p></div></div>
+
+  <div class="photo"><div><img src="img/s5_washer.jpg"><div class="cr">Mesin basuh muatan atas; mesin basuh 533–1375 kg CO₂e sepanjang hayat. Wikimedia Commons</div></div><div><span class="stage">5</span><b>Penggunaan, operasi & penyelenggaraan</b>
+  <p><b>Masalah:</b> elektrik, air, bahan habis guna (penapis, detergen), alat ganti.</p>
+  <p><b>Risiko:</b> untuk produk elektrik, ini hampir selalu hotspot: mesin basuh 533–1375 kg CO₂e sepanjang hayat (Alejandre et al., 2022); cerek, fasa guna 48–64% di Eropah (Sandez et al., 2024); freezer makmal 97% (Cimprich, 2026). Tabiat pengguna boleh beza ~2× (Sugiyama, 2026, air-cond).</p>
+  <p><b>Tuas reka bentuk:</b> kecekapan tenaga, mod ECO, penebat, maklum balas kepada pengguna, reka bentuk untuk dibaiki (repair cerek boleh kurangkan impak sehingga 35%).</p></div></div>
+
+  <div class="photo"><div><img src="img/s6_ewaste.jpg"><div class="cr">Pembakaran kabel e-waste untuk ambil kuprum, Agbogbloshie, Ghana (2019). Foto: Muntaka Chasant, Wikimedia Commons</div></div><div><span class="stage">6</span><b>Akhir hayat</b>
+  <p><b>Masalah:</b> tapak pelupusan (metana, larut resap), pembakaran terbuka e-waste, plastik ke sungai & laut.</p>
+  <p><b>Risiko:</b> ketoksikan (logam berat), kesihatan pekerja tidak formal, kehilangan bahan bernilai. Di Malaysia, e-waste isi rumah masih banyak ke sektor tidak formal.</p>
+  <p><b>Tuas reka bentuk:</b> Design for Disassembly, label bahan, mono-bahan, modul boleh ganti, program ambil balik (Bab 5).</p></div></div>
+</div>
+
+<!-- ============ 10 WORKED EXAMPLE ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 10</div>
+  <h1>Contoh kiraan penuh: produk "aktif" lawan "pasif"</h1>
+  <p>Kajian menunjukkan satu corak yang sangat berguna untuk pelajar: <b>produk yang guna tenaga</b> (aktif) biasanya hotspot di fasa guna, manakala <b>produk tanpa tenaga</b> (pasif) biasanya hotspot di fasa bahan. Mari kira dua contoh mudah (semua nilai contoh, dibulatkan).</p>
+  <h3>A. Cerek elektrik 1.8 kW (FU: mendidih air untuk satu isi rumah selama 5 tahun)</h3>
+  <div class="calc">Bahan: keluli tahan karat 0.6 kg×6.0 + PP 0.4 kg×2.0 + kuprum 0.05 kg×4.0 + elektronik/lain 0.15 kg×5.0 = 3.6+0.8+0.2+0.75 = 5.35 kg CO₂e<br>
+  Pembuatan: 2 kWh × 0.70 = 1.4 kg CO₂e · Bungkus & hantar: 0.6 kg CO₂e · Akhir hayat: 0.5 kg CO₂e<br>
+  Guna: 1.8 kW × 5 min/hari = 0.15 kWh/hari × 365 × 5 thn = 274 kWh × 0.70 kg CO₂e/kWh = <b>192 kg CO₂e</b><br>
+  Jumlah ≈ <b>200 kg CO₂e</b> → fasa guna ≈ <b>96%</b></div>
+  <h3>B. Botol air keluli tahan karat 0.75 L (FU: 1 L air sehari selama 2 tahun)</h3>
+  <div class="calc">Bahan: 0.35 kg × 6.0 = 2.1 · Pembuatan: 0.5 · Hantar: 0.3 · Guna (basuh): 0.2 · Akhir hayat: 0.05<br>
+  Jumlah ≈ <b>3.15 kg CO₂e</b> → fasa bahan ≈ <b>67%</b></div>
+  <figure>
+  <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <text x="20" y="26" font-size="15" font-weight="700" fill="#1F2A44">Sumbangan setiap peringkat (% jumlah GWP)</text>
+    <text x="230" y="56" font-size="13.5" font-weight="700" fill="#1F2A44">A · Cerek elektrik (aktif)</text>
+    <text x="680" y="56" font-size="13.5" font-weight="700" fill="#1F2A44">B · Botol keluli (pasif)</text>
+    <g font-size="12.5" fill="#1F2A44">
+      <text x="20" y="92">Bahan</text><text x="20" y="132">Pembuatan</text><text x="20" y="172">Bungkus &amp; hantar</text><text x="20" y="212">Guna</text><text x="20" y="252">Akhir hayat</text>
+    </g>
+    <g fill="#8FB9A1">
+      <rect x="140" y="78" width="9" height="20" rx="3"/><rect x="140" y="118" width="3" height="20" rx="1.5"/><rect x="140" y="158" width="2" height="20" rx="1"/><rect x="140" y="238" width="2" height="20" rx="1"/>
+    </g>
+    <rect x="140" y="198" width="288" height="20" rx="4" fill="#C8442F"/>
+    <g font-size="12.5" fill="#1F2A44"><text x="156" y="93">2.7%</text><text x="150" y="133">0.7%</text><text x="150" y="173">0.3%</text><text x="436" y="213" font-weight="700">96%</text><text x="150" y="253">0.3%</text></g>
+    <line x1="140" y1="68" x2="140" y2="266" stroke="#5B6478" stroke-width="1.5"/>
+    <g fill="#8FB9A1">
+      <rect x="590" y="118" width="48" height="20" rx="4"/><rect x="590" y="158" width="29" height="20" rx="4"/><rect x="590" y="198" width="19" height="20" rx="4"/><rect x="590" y="238" width="5" height="20" rx="2"/>
+    </g>
+    <rect x="590" y="78" width="201" height="20" rx="4" fill="#C8442F"/>
+    <g font-size="12.5" fill="#1F2A44"><text x="799" y="93" font-weight="700">67%</text><text x="646" y="133">16%</text><text x="627" y="173">10%</text><text x="617" y="213">6%</text><text x="603" y="253">2%</text></g>
+    <line x1="590" y1="68" x2="590" y2="266" stroke="#5B6478" stroke-width="1.5"/>
+    <rect x="140" y="288" width="14" height="14" rx="3" fill="#C8442F"/><text x="160" y="300" font-size="12.5" fill="#1F2A44">hotspot</text>
+    <rect x="240" y="288" width="14" height="14" rx="3" fill="#8FB9A1"/><text x="260" y="300" font-size="12.5" fill="#1F2A44">peringkat lain</text>
+    <text x="20" y="324" font-size="11.5" fill="#5B6478">Nilai contoh oleh penulis; skala bar setiap produk relatif kepada jumlahnya sendiri.</text>
+  </svg>
+  <figcaption>Rajah 10.1 – Corak hotspot: produk aktif didominasi fasa guna, produk pasif didominasi fasa bahan.</figcaption>
+  </figure>
+  <div class="box idea"><b class="t">Sensitivity: kenapa lokasi penting</b>
+  Kalau cerek yang sama digunakan di negara dengan grid bersih (0.10 kg CO₂e/kWh), fasa guna = 274×0.10 = 27 kg, dan bahagiannya turun daripada 96% kepada ~78%. Kajian Eropah melaporkan 48–64% kerana grid mereka lebih bersih dan corak guna berbeza. <b>Grid Malaysia yang masih banyak arang batu & gas menjadikan fasa guna lebih dominan</b>. Ini point C5 yang bagus.</div>
+  <div class="box ex"><b class="t">Cadangan C6 untuk cerek (dengan kiraan semula)</b>
+  Penanda paras "1 cawan / 2 cawan" + badan dwi-dinding bertebat → pengguna didih 30% kurang air.
+  <div class="calc">Guna baharu = 192 × 0.70 = 134 kg · Bahan tambah (dinding kedua) ≈ +1.5 kg<br>
+  Jumlah baharu ≈ 200 − 192 + 134 + 1.5 ≈ 143.5 kg → pengurangan ≈ (200 − 143.5)/200 = <b>28%</b><br>
+  Trade-off: jisim & kos naik sedikit; burden kecil di fasa bahan, untung besar di fasa guna.</div></div>
+  <div class="box ex"><b class="t">Bukti dunia sebenar: iPhone (produk aktif tapi kecil)</b>
+  Laporan Apple (iPhone 17, 2025): bahan ~53%, elektrik pembuatan ~23%, cas ~18%, pengangkutan ~4%, akhir hayat ~1% (pecahan yang diterbitkan semula pihak ketiga; jumlah iPhone 17 Pro 64 kg CO₂e). Telefon guna sangat sedikit tenaga, jadi corak "aktif" tidak berlaku. Pelajar mesti <b>kira</b>, bukan meneka.</div>
+</div>
+
+<!-- ============ 11 INDUSTRY ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 11</div>
+  <h1>Apa industri buat sekarang (2024–2026)</h1>
+  <h3>Malaysia</h3>
+  <div class="box ex"><b class="t">Industri sarung tangan Malaysia</b><b>Industri sarung tangan</b> – Hartalega (2024) pemain pertama mendedahkan data jejak karbon sarung tangan yang disemak TÜV SÜD (~0.034 kg CO₂e/helai, cradle-to-gate). Top Glove menerbitkan LCA (0.0277 kg CO₂e/helai; versi biodegradable 0.0254) disahkan SATRA, dan PCF 26.27 kg CO₂e/1,000 helai disahkan SGS (2026). Pemacu: pembeli hospital Eropah & AS yang minta data Scope 3.</div>
+  <table><tr><th>Inisiatif</th><th>Apa</th><th>Kaitan dengan topik</th></tr>
+  <tr><td>SIRIM Carbon Footprint Labelling Scheme (dengan Carbon Trust)</td><td>Label jejak karbon produk buatan Malaysia</td><td>PCF ikut ISO 14067</td></tr>
+  <tr><td>MyHIJAU Mark (MGTC)</td><td>Pensijilan produk hijau; terima label karbon SIRIM</td><td>Perolehan hijau kerajaan</td></tr>
+  <tr><td>MyLCID (SIRIM)</td><td>Pangkalan data inventori kitaran hayat Malaysia</td><td>Data sekunder tempatan</td></tr>
+  <tr><td>MGTC LCOS – SME Carbon Footprint Snapshot</td><td>Alat jejak karbon ringkas untuk PKS</td><td>Contoh streamlined assessment</td></tr>
+  <tr><td>NSRF (SC) – IFRS S1/S2</td><td>Pelaporan kelestarian wajib berperingkat 2025–2027; Bursa CSI ada kalkulator Scope 1/2 & anggaran Scope 3; SEDG untuk PKS</td><td>Data karbon dari pembekal</td></tr>
+  <tr><td>CBAM (EU) & cukai karbon Malaysia</td><td>CBAM definitif Jan 2026; cukai karbon dirancang 2026 (besi, keluli, tenaga)</td><td>Harga kepada karbon bahan</td></tr></table>
+  <div class="keep"><h3>Global</h3>
+  <table><tr><th>Amalan</th><th>Penerangan ringkas</th></tr>
+  <tr><td>ISO 14040/44, ISO 14067, ISO 14046</td><td>Standard LCA, jejak karbon produk, jejak air</td></tr>
+  <tr><td>EU PEF / EF 3.1</td><td>Kaedah rasmi EU, 16 kategori impak, peraturan kategori produk (PEFCR)</td></tr>
+  <tr><td>ESPR & Digital Product Passport</td><td>Pasport digital produk: bateri dulu (guna PEF), kemudian tekstil, keluli, aluminium, perabot (2026–2028). Offset tidak dikira dalam jejak.</td></tr>
+  <tr><td>EPD (Environmental Product Declaration)</td><td>Ringkasan LCA yang disahkan pihak ketiga, banyak dalam bahan binaan; tiada EPD perkakas buatan Malaysia ditemui dalam carian ini</td></tr>
+  <tr><td>Apple Product Environmental Report</td><td>Setiap produk ada pecahan impak per peringkat; sasaran −75% berbanding 2015 menjelang 2030</td></tr>
+  <tr><td>Carbon Catalogue</td><td>Pangkalan data 866 PCF produk komersial dari pelbagai syarikat (penyelidikan)</td></tr>
+  <tr><td>Streamlined LCA + AI</td><td>Kajian 2026: LCA dipermudah dengan AI menjimatkan ~91% masa dalam pembangunan produk</td></tr></table></div>
+  <div class="box tip"><b class="t">Tip mengajar</b>
+  Tunjuk kepada pelajar dokumen sebenar (contoh: laporan alam sekitar iPhone, kenyataan media Hartalega) dan minta mereka cari: FU, sempadan, peringkat hotspot, dan siapa yang mengesahkan. Ini aktiviti 15 minit yang kuat dalam kelas.</div>
+</div>
+
+<!-- ============ 12 TOOLS ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 12</div>
+  <h1>Alat percuma untuk pelajar</h1>
+  <table><tr><th>Alat</th><th>Kos</th><th>Kelebihan</th><th>Kelemahan</th><th>Sesuai untuk</th></tr>
+  <tr><td><b>Excel / Google Sheets</b> + faktor emisi awam</td><td>Percuma</td><td>Telus, pelajar faham setiap nombor, mudah dinilai</td><td>Kategori impak terhad (biasanya GWP + air)</td><td><b>Mini project 15 markah</b> (disyorkan)</td></tr>
+  <tr><td><b>openLCA</b> (GreenDelta)</td><td>Percuma, open source</td><td>Software LCA sebenar, banyak kategori impak</td><td>Lengkung belajar; ecoinvent berbayar</td><td>Demo kelas, FYP</td></tr>
+  <tr><td><b>Idemat</b> dalam openLCA</td><td>Percuma untuk akademik</td><td>Data bahan + eco-cost (skor tunggal dalam €)</td><td>Versi terkini eco-cost perlu lesen</td><td>Banding bahan</td></tr>
+  <tr><td>openLCA Nexus (data percuma)</td><td>Percuma (sebahagian)</td><td>Pelbagai pangkalan data</td><td>Liputan Malaysia terhad</td><td>Data sekunder</td></tr>
+  <tr><td>Sphera / One Click LCA (lesen pendidikan)</td><td>Percuma terhad</td><td>Alat industri</td><td>Pangkalan data terhad, perlu daftar</td><td>Pendedahan sahaja</td></tr></table>
+  <div class="box idea"><b class="t">Kenapa Excel paling sesuai untuk 15 markah</b>
+  Kajian pengajaran LCA (Shinde et al., 2025) menyatakan software komersial mahal dan "kotak hitam" yang menghalang kefahaman. Reich et al. (2025) mencadangkan <b>"initial simplification"</b> dahulu, kemudian <b>"assumption challenging"</b>. Excel memaksa pelajar memahami setiap langkah: inventori → faktor → jumlah → % → sensitivity.</div>
+</div>
+
+<!-- ============ 13 TEACHING ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 13</div>
+  <h1>Implikasi untuk pengajaran</h1>
+  <div class="keep"><h3>Apa kajian kata tentang cara terbaik mengajar LCA (2022–2025)</h3>
+  <table><tr><th>Dapatan</th><th>Sumber</th></tr>
+  <tr><td>Projek "learning-by-doing" dengan industri sebenar paling berkesan</td><td>Rumayor et al., 2024</td></tr>
+  <tr><td>Urutan berjaya: banding 2 bahan untuk komponen sama → banding senario akhir hayat</td><td>Navajas et al., 2024</td></tr>
+  <tr><td>PBL dengan data ukuran sebenar di tapak (jejak karbon jambatan "as-built")</td><td>Quilligan et al., 2024</td></tr>
+  <tr><td>Mula ringkas, kemudian cabar andaian</td><td>Reich et al., 2025</td></tr>
+  <tr><td>Pejabat kelestarian kampus sebagai "klien" projek</td><td>Malladi et al., 2024</td></tr>
+  <tr><td>Pelajar lebih terlibat dengan produk harian mereka</td><td>Silva et al., 2022</td></tr>
+  <tr><td>Projek pelajar: LCA berus gigi elektrik</td><td>Wurst et al., 2023</td></tr></table></div>
+  <h3>Salah faham pelajar yang paling kerap</h3>
+  <ol>
+    <li>LCA = karbon sahaja → wajibkan ≥ 2 kategori impak.</li>
+    <li>"Kitar semula = sentiasa terbaik" → tunjuk bahawa untuk produk aktif, fasa guna lebih besar.</li>
+    <li>Banding produk dengan FU berbeza → semak FU dalam rubrik.</li>
+    <li>Data tanpa sumber → setiap faktor mesti ada rujukan.</li>
+    <li>Cadangan tanpa nombor → C6 mesti ada kiraan semula dan % pengurangan.</li>
+    <li>Lupa burden shifting → wajib satu perenggan trade-off.</li>
+  </ol>
+  <h3>Idea awal mini project (belum muktamad, untuk dibincang)</h3>
+  <div class="box ex"><b class="t">"Field LCA: Evaluate & Redesign" (cadangan)</b>
+  Kumpulan kecil memilih satu produk sebenar yang boleh dipegang dan diukur (cth. perkakas dapur, alat di bengkel UniMAP, produk PKS tempatan). Mereka:
+  <ol style="margin-bottom:0">
+    <li>tetapkan goal, FU dan sempadan (rajah aliran);</li>
+    <li>kumpul ≥ 3 data primer di lapangan (timbang, meter kuasa, temu bual, log penghantaran) + data sekunder bersumber;</li>
+    <li>kira jejak karbon (dan satu footprint lain) dalam Excel ikut 6 peringkat;</li>
+    <li>kenal pasti hotspot, risiko & buat satu sensitivity analysis (C5);</li>
+    <li>cadang reka bentuk semula, kira semula % pengurangan, nyatakan trade-off (C6).</li>
+  </ol></div>
+  <p class="small">Bentuk akhir (individu/kumpulan, laporan/poster/video, pecahan 15 markah, lokasi lapangan) akan ditentukan selepas sesi soal jawab dengan pensyarah.</p>
+</div>
+
+<!-- ============ 14 GLOSSARY & REFS ============ -->
+<div class="sec">
+  <div class="kick">Bahagian 14</div>
+  <h1>Glosari & rujukan</h1>
+  <table><tr><th>Istilah</th><th>Maksud ringkas</th></tr>
+  <tr><td>Functional unit (FU)</td><td>Ukuran fungsi yang dibandingkan (kuantiti + kualiti + tempoh)</td></tr>
+  <tr><td>System boundary</td><td>Peringkat/proses yang dimasukkan dalam kajian</td></tr>
+  <tr><td>LCI</td><td>Senarai semua input & output yang diskala kepada FU</td></tr>
+  <tr><td>LCIA</td><td>Penukaran aliran inventori kepada impak alam sekitar</td></tr>
+  <tr><td>Characterisation factor</td><td>Pendarab yang menukar aliran kepada unit kategori (cth. CH₄ → 29.8 kg CO₂e)</td></tr>
+  <tr><td>Hotspot</td><td>Peringkat/komponen yang menyumbang impak terbesar</td></tr>
+  <tr><td>Burden shifting</td><td>Masalah berpindah ke peringkat/kategori/tempat lain</td></tr>
+  <tr><td>PCF</td><td>Product Carbon Footprint (ISO 14067)</td></tr>
+  <tr><td>Scope 1/2/3</td><td>Emisi langsung / elektrik dibeli / rantai nilai (GHG Protocol)</td></tr>
+  <tr><td>EPD</td><td>Environmental Product Declaration, ringkasan LCA yang disahkan</td></tr>
+  <tr><td>PEF / EF 3.1</td><td>Kaedah jejak alam sekitar produk rasmi EU</td></tr>
+  <tr><td>DPP</td><td>Digital Product Passport (EU ESPR)</td></tr>
+  <tr><td>CBAM</td><td>Carbon Border Adjustment Mechanism (EU)</td></tr></table>
+  <h3>Rujukan terpilih</h3>
+  <ol class="ref">
+    <li>Alejandre, C. et al. (2022). Household appliance LCA and optimal lifespan (microwave, dishwasher, washing machine).</li>
+    <li>Ahmad, T. et al. (2022). Environmental, energy and water footprints of marble tile production. <i>Sustainability</i>.</li>
+    <li>Baudais, B. et al. (2023). LCA of a 150 kW power inverter.</li>
+    <li>Cimprich, A. (2026). LCA of laboratory equipment.</li>
+    <li>Domiciano, W.M.A. et al. (2026). Life cycle-based Green Manufacturing framework, chassis frame rail. <i>Int J Adv Manuf Technol</i>.</li>
+    <li>Imran, S. et al. (2023). Carbon, energy and water footprints of the textile sector. <i>Heliyon</i>.</li>
+    <li>Koech, (2026). LCA of an EV traction inverter (Si vs SiC).</li>
+    <li>Malladi, S. et al. (2024). LCA module with campus sustainability office. ASEE.</li>
+    <li>Marin, I.-E. et al. (2026). Life cycle and durability of cotton and recycled-cotton T-shirts.</li>
+    <li>Navajas, A. et al. (2024). Teaching sequence for LCA in engineering. <i>Sustainability</i>.</li>
+    <li>Quilligan, et al. (2024). PBL as-built carbon footprint of a bridge.</li>
+    <li>Reich, et al. (2025). Circular economy and life cycle thinking in PBL.</li>
+    <li>Rumayor, M. et al. (2024). Learning-by-doing LCA projects with industry. <i>Education for Chemical Engineers</i>.</li>
+    <li>Safitri, B.F.S. et al. (2026). Integrasi LCA dan S-LCA industri manufaktur kaleng. <i>Matrik</i>.</li>
+    <li>Sandez, et al. (2024). LCA of electric kettles and the role of repair.</li>
+    <li>Saud, M.N.I.L. et al. (2026). LCA of the tofu industry in SSIC Balikpapan.</li>
+    <li>Shams, A. et al. (2026). Water–carbon footprint nexus in gypsum powder production.</li>
+    <li>Shinde, et al. (2025). Redesigning an open LCA tool for engineering education.</li>
+    <li>Silva, et al. (2022). Student engagement in LCA with daily-life products.</li>
+    <li>Sugiyama, (2026). Air-conditioner LCA from big data.</li>
+    <li>Viere, T. et al. (2024). Global state of LCA teaching. <i>Int J LCA</i>.</li>
+    <li>Wurst, et al. (2023). Student project: electric toothbrush LCA.</li>
+    <li>Xu, X. et al. (2026). Dynamic product environmental footprints model (EF 3.1). <i>J Cleaner Production</i>.</li>
+    <li>Zhou, Y. et al. (2023). Carbon and water footprint of down jackets. <i>AATCC J Res</i>.</li>
+    <li>Industri & polisi: The Star (Hartalega, 7 Jun 2024); European Rubber Journal & Top Glove (LCA nitrile gloves); SC Malaysia – NSRF; eco-business (Scope 3); Crowe Malaysia – CBAM guide; Carbon Trust – Malaysian carbon footprinting scheme; MGTC – LCOS SME Carbon Footprint Snapshot; Apple – iPhone 17 Product Environmental Report (2025); openLCA.org; ecocostsvalue.com (Idemat).</li>
+    <li>Standard: ISO 14040:2006, ISO 14044:2006, ISO 14046:2014, ISO 14067:2018; IPCC AR6 (2021) nilai GWP100.</li>
+  </ol>
+  <h3>Kredit gambar</h3>
+  <div class="small">Semua foto dari Wikimedia Commons (untuk kegunaan pengajaran dalam kelas): Port talbot large.jpg · Mina de Chuquicamata, Calama, Chile, 2016-02-01, DD 121.JPG (Diego Delso) · Alu Hütte Essen Trimet Luftaufnahme 2014.jpg · Electronics factory in Shenzhen.jpg · 090301.020.PortKlang.jpg · Open top-loading washing machine.jpg · Agbogbloshie, Ghana - September 2019.jpg (Muntaka Chasant) · Landfill at Jelutong Expressway - panoramio.jpg. Semua diagram dilukis oleh penulis.</div>
+</div>
+
+</body>
+</html>
