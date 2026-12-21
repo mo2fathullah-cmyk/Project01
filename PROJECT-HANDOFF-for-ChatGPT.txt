@@ -1,0 +1,167 @@
+PROJECT HANDOFF: UniMAP CONFERENCES 2027 (IConGETech, ICPC, IConGLOW)
+Last updated: 21 December 2026
+Purpose: give an AI assistant (e.g. ChatGPT) enough context to continue this project.
+This is a summary of a long working session with Claude Code, not a word-for-word transcript.
+
+======================================================================
+1. WHO AND HOW TO WORK
+======================================================================
+- Owner: Dr Fathullah (Assoc. Prof. Dr Mohd Fathullah Ghazali), Director of the
+  Counselling Centre, Universiti Malaysia Perlis (UniMAP), Malaysia.
+- Chat with him in Bahasa Melayu (casual). All posters, websites, broadcasts, emails
+  and letters are in ENGLISH with BRITISH spelling (organised, programme, well-being).
+- His boss: Prof. Ts. Dr. Mohd Mustafa Al Bakri Abdullah (UniMAP), now titled
+  "Honorary Chair" of IConGLOW 2027 & ICPC 2027 (agreed 20 Dec 2026).
+
+STANDING RULES (keep all of them)
+- Show a PREVIEW first. Build a final zip or final file only after he says "setuju" / approves.
+- If information is missing or unclear, ASK first. Do not build something new without proposing it.
+  His words: "Apa maklumat yang tak ada, engkau tanyakan aku dulu. Jangan terus buat."
+- NEVER invent facts: dates, fees, emails, links, names, criteria, statistics.
+  Use clear placeholders like [reply date] instead.
+- The POSTER is the source of truth. Websites must not conflict with it.
+- Payment details go on WEBSITES only, never on posters.
+- Websites must be mobile friendly and keep the floating "SUBMIT NOW" button at bottom-left.
+- In joint (combined) materials, do NOT show fees for any conference.
+- Do not spend his paid credits (ElevenLabs, Canva) without permission.
+- Keep his personal email private. Conference emails below are fine to use.
+
+LOGO ORDER RULE (applies to posters, banner poster, Google Form headers, websites, letterhead)
+- NRCT is always in the CENTRE.
+- UniMAP directly LEFT of NRCT. ATIP directly RIGHT of NRCT.
+- CEGeoGTech second to the left (if that conference has it).
+- All other logos go to the right after ATIP.
+- No group labels ("Organised by", "Supported by") in logo rows.
+- Orders in use:
+    IConGETech: CEGeoGTech, UniMAP | NRCT | ATIP, WIIPA, TUIASI
+    ICPC:       CEGeoGTech, UniMAP | NRCT | ATIP, WIIPA
+    IConGLOW:   UniMAP | NRCT | WIIPA
+    Joint IConGLOW + ICPC letterhead: CEGeoGTech, UniMAP | NRCT | ATIP, WIIPA
+- On joint/announcement materials ICPC uses the plain UniMAP logo (no "Counselling Centre" text).
+- On the ICPC WhatsApp poster the top plate has the logo row only; a small line in the footer says
+  "ORGANISED BY COUNSELLING CENTRE · UNIVERSITI MALAYSIA PERLIS".
+
+======================================================================
+2. CONFERENCE FACTS (all three: 4-5 February 2027, BITEC, Bang Na, Bangkok, Thailand)
+======================================================================
+IConGETech 2027 - International Conference on Green Engineering & Technology
+- Organised by UniMAP, CEGeoGTech, WIIPA and NRCT. Supporting partners: TUIASI, ATIP.
+- All accepted papers published in Scopus indexed proceedings / journals.
+- Paper submission (extended) 15 Jan 2027; acceptance within two weeks;
+  camera-ready paper & registration 30 Jan 2027. No theme.
+- Website: https://icongetech.netlify.app   Email: icongetech@unimap.edu.my
+- Its main poster is an image he supplied (icongetech/img/poster.webp, 720x1040, no HTML source).
+  It shows fees and bank payment details and the website icongetech.unimap.edu.my;
+  he has not yet decided whether to remove those.
+
+ICPC 2027 - 1st International Conference on Psychology & Counselling
+- Organised by the Counselling Centre, UniMAP. Co-organised by CEGeoGTech, WIIPA, NRCT, ATIP.
+- Theme: "Psychology & Counselling in a Changing World".
+- Publication: peer-reviewed journal (indexed in Google Scholar, Crossref, RePEc) or book chapter with ISBN.
+- Full paper deadline 15 Jan 2027; notification within 2 weeks.
+- Fee shown on its own poster: RM550 / USD135 (one fixed fee). Bundle offer used in an email:
+  4 papers, pay for 3 (USD 135 x 3 = USD 405).
+- Website: https://icpcconference.netlify.app   Email: icareconf@unimap.edu.my
+- Submission form (QR on poster): https://forms.gle/paxA6Nt3BAkY11eG9
+
+IConGLOW 2027 - International Conference on Student Living & Well-being
+(renamed from "ICSLW"; written IConGLOW with a smaller "on"; no "1st")
+- Organised by UniMAP, WIIPA, NRCT. No co-organisers or partners.
+- Theme: "Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities".
+- Peer reviewed; accepted, registered and presented papers go into the e-Proceedings.
+- Full paper deadline 15 Jan 2027; notification within 2 weeks. No email address.
+- 3 tracks (8 / 9 / 9 topics = 26 topics): student accommodation & residential environments;
+  student well-being & holistic development; leadership, policy & international collaboration.
+- Website: https://iconglow.netlify.app (folder in repo is still named icslw/).
+
+======================================================================
+3. WHAT HAS BEEN MADE (repository folders)
+======================================================================
+Repository: GitHub mo2fathullah-cmyk/project01, branch claude/bold-ptolemy-jpts0w.
+
+icslw/        IConGLOW poster (poster.html -> PNG + WhatsApp JPG), website (site/site.html ->
+              site/index.html), Netlify zip IConGLOW2027-netlify.zip, WhatsApp broadcast text.
+              The website overview has a "Conference tracks" block with 3 cards.
+icpc/         ICPC poster (poster.html), website (site/), Netlify zip (NOT rebuilt after the
+              latest logo-order change), committee invitation email:
+              email-invite/ICPC2027-committee-invitation.html (general, for colleagues in Thailand,
+              "Dear Esteemed Colleagues", committee benefits + 4-paper bundle, reply by 17 Dec 2026).
+icongetech/   Website (site.html -> index.html via build.py), Netlify zip (NOT rebuilt after the
+              logo change), WhatsApp poster with re-ordered logos: poster-wa/ (relogo.py).
+combined3/    Joint 3-conference materials: banner poster (poster-banners.html, 3 banners with a QR
+              each), older vertical poster, WhatsApp broadcasts, and the joint announcement email
+              (email/email-announcement.html, 70% width on desktop, full width on phones, with a
+              banner per conference and quick-facts boxes; a standalone version embeds the images).
+form-headers/ Google Form header images, 1600x400, one per conference (no QR, no deadline).
+letterhead/   Joint IConGLOW + ICPC letterhead and footer:
+              - IConGLOW-ICPC-letterhead.png (2480x392, 300 dpi, A4 width): IConGLOW left (magenta),
+                ICPC right (blue), gold diagonal in the middle, logo row on top with NRCT centred,
+                bottom line: iconglow.netlify.app | 4-5 February 2027 · BITEC, Bang Na, Bangkok,
+                Thailand | icpcconference.netlify.app (the ICPC email was removed on request).
+              - IConGLOW-ICPC-footer.png (2480x108): theme of each conference.
+              - IConGLOW-ICPC-A4-letter-template.png: full A4 page with both.
+              - word/IConGLOW-ICPC-Letter-Template.docx: blank Word template, the A4 PNG sits
+                behind the text on every page; margins top 4.0 cm, bottom 2.0 cm, sides 2.5 cm.
+              - word/Keynote-Invitation-Letter-DRAFT.docx: keynote invitation (see section 4).
+              - word/build_docx.py rebuilds both Word files.
+skills/unimap-conference-kit/scripts/  Helper scripts (render_poster.js, build_site.py,
+              test_site.js, make_qr.py, make_netlify_zip.sh).
+
+Useful commands (Node + Playwright + Python/PIL):
+- Render a poster:  node skills/unimap-conference-kit/scripts/render_poster.js <html> <out.png> 2 [w] [h]
+- Build IConGLOW site: python3 skills/unimap-conference-kit/scripts/build_site.py icslw/site
+- Build IConGETech site: python3 icongetech/build.py ; ICPC site: (cd icpc/site && python3 build.py)
+- Test a site on 6 devices: node skills/unimap-conference-kit/scripts/test_site.js <abs path index.html>
+
+======================================================================
+4. CURRENT WORK: KEYNOTE INVITATION LETTER (Word, on the joint letterhead)
+======================================================================
+Purpose: his boss invites a professor abroad as Keynote Speaker. The keynote serves both
+IConGLOW and ICPC, but the letter must NOT say it runs for both at the same time.
+Red text = parts the boss must fill in (then change to black).
+
+Current text:
+  [Date]
+  [Full Name of Professor] / [Position / Title] / [Department / Faculty] / [University] / [Country]
+  Dear Professor [Surname],
+  INVITATION AS KEYNOTE SPEAKER: IConGLOW 2027 AND ICPC 2027, 4–5 FEBRUARY 2027, BANGKOK, THAILAND
+  Warm greetings from Universiti Malaysia Perlis (UniMAP), Malaysia.
+  It is my great pleasure to invite you to deliver a Keynote Address at our international
+  conferences, the International Conference on Student Living & Well-being (IConGLOW 2027) and the
+  1st International Conference on Psychology & Counselling (ICPC 2027), to be held on
+  4–5 February 2027 at BITEC, Bang Na, Bangkok, Thailand.
+  Organised by Universiti Malaysia Perlis (UniMAP) in strong partnership with the National Research
+  Council of Thailand (NRCT), the conferences carry the themes "Beyond Accommodation: Creating Safe,
+  Inclusive and Thriving Student Communities" and "Psychology & Counselling in a Changing World".
+  Kindly confirm your acceptance by [reply date], together with your presentation title and
+  abstract, a short biography and a photograph.
+  We look forward to your favourable reply and to welcoming you to Bangkok.
+  Yours sincerely,
+  PROF. TS. DR. MOHD MUSTAFA AL BAKRI ABDULLAH
+  Honorary Chair
+  IConGLOW 2027 & ICPC 2027
+  Universiti Malaysia Perlis (UniMAP), Malaysia
+
+Changes he asked for, in order: no "Our Ref"; placeholders in red; text cut by about 20%;
+removed "In recognition of your contributions to [field]..."; removed the duration/mode paragraph
+and the organiser-support paragraph; removed "For enquiries, please contact..."; added
+"presentation title and abstract"; organiser sentence = "UniMAP in strong partnership with NRCT".
+Layout: Arial 11.5 pt, line spacing 1.3, fits one A4 page.
+
+Suggested email subject used for the ICPC committee invitation:
+  "Invitation to Join the International Technical & Scientific Committee | ICPC 2027, Bangkok"
+
+======================================================================
+5. OPEN QUESTIONS / PENDING (ask him before doing)
+======================================================================
+- Email banner images do not show in Gmail unless hosted online. Proposal: put the banners into
+  each Netlify site and link to them. Not yet answered.
+- IConGETech WhatsApp poster: remove fees and bank details, and change the website to
+  icongetech.netlify.app? Not yet answered.
+- ICPC committee letter: is the committee called "International Technical & Scientific
+  Committee" or "International Technical Committee"? (Both appear in his draft.)
+- ICPC Google Form header still shows "Counselling Centre" next to UniMAP; change to UniMAP only?
+- Rebuild the IConGETech and ICPC Netlify zips after the logo-order changes.
+- Add an abstract word limit to the keynote letter? Not yet answered.
+- Confirm the boss's current official position (a UniMAP senate page lists him as Deputy
+  Vice-Chancellor (Student Affairs & Alumni); not confirmed as current, so not used in the letter).
