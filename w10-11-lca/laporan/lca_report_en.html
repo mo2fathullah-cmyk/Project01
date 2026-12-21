@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Understanding LCA – Teaching Report Weeks 10–11</title>
+<style>
+@page { size: A4; margin: 16mm 15mm 16mm 15mm; }
+:root{ --ink:#1F2A44; --mut:#5B6478; --g:#1F6B4A; --g2:#2E8B57; --gl:#E3F1E8; --am:#D99A00; --aml:#FFF3D1; --rd:#C8442F; --rdl:#FBE3DE; --bl:#2F6DB5; --bll:#DCEAF8; --pp:#FBFAF5; --ln:#D9DCE3; }
+*{ box-sizing:border-box; }
+html{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+body{ font-family:"Inter",sans-serif; color:var(--ink); font-size:10.6pt; line-height:1.5; margin:0; }
+h1{ font-family:"Inter Display","Inter",sans-serif; font-size:21pt; line-height:1.15; margin:0 0 4mm; color:var(--g); }
+h2{ font-family:"Inter Display","Inter",sans-serif; font-size:14pt; margin:6mm 0 2mm; color:var(--ink); }
+h3{ font-size:11.2pt; margin:4mm 0 1.5mm; color:var(--g); }
+p{ margin:0 0 2.4mm; }
+ul,ol{ margin:0 0 2.4mm 5mm; padding-left:3mm; }
+li{ margin-bottom:1mm; }
+.sec{ break-before:page; }
+.kick{ font-size:8.5pt; letter-spacing:.14em; text-transform:uppercase; color:var(--g2); font-weight:700; margin-bottom:1mm; }
+.box{ border-radius:3mm; padding:3mm 4mm; margin:3mm 0; break-inside:avoid; }
+.idea{ background:var(--gl); border-left:2mm solid var(--g2); }
+.idea b.t, .tip b.t, .warn b.t, .ex b.t{ display:block; font-size:8.6pt; letter-spacing:.1em; text-transform:uppercase; margin-bottom:1mm; }
+.idea b.t{ color:var(--g); }
+.tip{ background:var(--bll); border-left:2mm solid var(--bl); } .tip b.t{ color:var(--bl); }
+.warn{ background:var(--rdl); border-left:2mm solid var(--rd); } .warn b.t{ color:var(--rd); }
+.ex{ background:var(--aml); border-left:2mm solid var(--am); } .ex b.t{ color:#8A6200; }
+h2,h3{ break-after:avoid; } .keep{ break-inside:avoid; }
+figure{ margin:3mm 0; break-inside:avoid; text-align:center; }
+figure img{ max-width:100%; border-radius:2mm; display:block; margin:0 auto; }
+figcaption{ font-size:8.6pt; color:var(--mut); margin-top:1.2mm; text-align:left; }
+figcaption .cr{ display:block; font-size:7.4pt; color:#8A90A0; }
+svg{ max-width:100%; height:auto; }
+table{ border-collapse:collapse; width:100%; margin:2mm 0 3mm; font-size:9.4pt; break-inside:avoid; }
+th{ background:var(--ink); color:#fff; text-align:left; padding:1.6mm 2mm; font-weight:600; }
+td{ border-bottom:.3mm solid var(--ln); padding:1.4mm 2mm; vertical-align:top; }
+tr.hot td{ background:var(--rdl); font-weight:600; }
+td.n, th.n{ text-align:right; font-variant-numeric:tabular-nums; }
+.two{ display:grid; grid-template-columns:1fr 1fr; gap:5mm; align-items:start; }
+.two figure{ margin:0; }
+.photo{ display:grid; grid-template-columns:62mm 1fr; gap:4mm; align-items:start; margin:3mm 0; break-inside:avoid; }
+.photo img{ width:62mm; height:42mm; object-fit:cover; border-radius:2mm; }
+.photo .cr{ font-size:7pt; color:#8A90A0; margin-top:.8mm; line-height:1.3; }
+.stage{ font-weight:700; color:#fff; background:var(--g); border-radius:1.5mm; padding:.4mm 2mm; font-size:8.6pt; margin-right:1.5mm; }
+.calc{ font-family:"Inter",monospace; background:#fff; border:.3mm dashed #C9B26A; border-radius:2mm; padding:2mm 3mm; margin:2mm 0; font-size:9.6pt; font-variant-numeric:tabular-nums; }
+.small{ font-size:8.6pt; color:var(--mut); }
+.cover{ height:262mm; display:flex; flex-direction:column; justify-content:space-between; background:var(--pp); border-radius:4mm; padding:12mm; position:relative; overflow:hidden; }
+.cover h1{ font-size:34pt; color:var(--ink); }
+.cover .sub{ font-size:13pt; color:var(--g); font-weight:600; }
+.toc li{ margin-bottom:.6mm; }
+.ref li{ font-size:8.4pt; margin-bottom:.8mm; }
+.pill{ display:inline-block; background:var(--gl); color:var(--g); border-radius:10mm; padding:.2mm 2.4mm; font-size:8.4pt; font-weight:600; margin:0 1mm 1mm 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="cover">
+  <div>
+    <img src="logo.png" style="height:16mm">
+    <div class="kick" style="margin-top:10mm">MMJ46102 Design for Sustainability · Weeks 10–11 · Chapter 6</div>
+    <h1>Understanding Life Cycle Assessment (LCA)</h1>
+    <div class="sub">Footprint Analysis · Impact assessment at each stage of the product life cycle</div>
+    <p style="margin-top:6mm;max-width:150mm">A teaching report for the lecturer, prepared before the 2-hour slides and the mini project are built. Each concept is explained step by step with real photos, diagrams and worked calculations, and is linked to recent research and current industry practice (2022–2026).</p>
+  </div>
+  <figure style="margin:0"><img src="img/cover_furnace.jpg" style="height:88mm;width:100%;object-fit:cover"><figcaption>Blast furnace at the Port Talbot steelworks (UK). Material processing is one of the largest carbon hotspots in the world. <span class="cr">Source: Wikimedia Commons</span></figcaption></figure>
+  <div>
+    <div class="kick">Course Outcome</div>
+    <p style="font-size:12pt;font-weight:600;max-width:160mm">"Ability to evaluate the environmental problems and risks posed by a product throughout its entire life cycle."</p>
+    <span class="pill">Level C5 – Evaluate</span><span class="pill">Level C6 – Propose / Create</span><span class="pill">Mini project 15 marks</span>
+  </div>
+</div>
+
+<!-- ============ TOC ============ -->
+<div class="sec">
+  <div class="kick">Contents</div>
+  <h1>Map of this report</h1>
+  <ol class="toc">
+    <li><b>The big picture</b> – what LCA is and why industry must know it now</li>
+    <li><b>Life-cycle thinking</b> – the 6 life-cycle stages and system boundaries (cradle-to-gate, cradle-to-grave…)</li>
+    <li><b>The ISO 14040/44 framework</b> – the 4 phases of LCA</li>
+    <li><b>Phase 1: Goal & Scope</b> – functional unit and system boundary</li>
+    <li><b>Phase 2: Inventory (LCI)</b> – inputs and outputs, primary vs secondary data</li>
+    <li><b>Phase 3: Impact Assessment (LCIA)</b> – classification, characterisation, normalisation, weighting</li>
+    <li><b>Phase 4: Interpretation</b> – hotspots, sensitivity, burden shifting</li>
+    <li><b>Footprint analysis</b> – carbon, water and material footprints, Scope 1/2/3</li>
+    <li><b>Impacts at each stage</b> – problems, risks and design levers (with real photos)</li>
+    <li><b>Full worked example</b> – electric kettle vs steel bottle: "active" vs "passive" products</li>
+    <li><b>What industry does now</b> – Malaysia (gloves, SIRIM, NSRF, CBAM) and global (ISO 14067, PEF, DPP, Apple)</li>
+    <li><b>Free tools</b> – Excel, openLCA, Idemat</li>
+    <li><b>Implications for teaching</b> – what research says about teaching LCA, common student mistakes, mini project ideas</li>
+    <li>Glossary and references</li>
+  </ol>
+  <div class="box tip"><b class="t">How to read</b>
+  <b style="color:var(--g)">Green</b> boxes = core idea (remember this). <b style="color:#8A6200">Yellow</b> boxes = examples and calculations. <b style="color:var(--bl)">Blue</b> boxes = teaching tips. <b style="color:var(--rd)">Red</b> boxes = common student mistakes.</div>
+  <div class="box ex"><b class="t">A note on numbers</b>
+  Numbers marked <i>"example"</i> are rounded illustrative values that are easy to calculate in class. Numbers from studies or companies name their source. For real projects, students must use the latest official emission factors (e.g. the grid factor from the Energy Commission / MGTC, the MyLCID database or Idemat).</div>
+</div>
+
+<!-- ============ 1 BIG PICTURE ============ -->
+<div class="sec">
+  <div class="kick">Part 1</div>
+  <h1>The big picture: what is LCA?</h1>
+  <div class="box idea"><b class="t">Core idea</b>
+  <b>Life Cycle Assessment (LCA)</b> is a systematic method (ISO 14040 & 14044) to <b>quantify and evaluate all the environmental impacts of a product</b>, from the moment raw materials are extracted until the product is thrown away or recycled, based on one clearly defined function (the functional unit).</div>
+  <p>Imagine we want to know "how dirty" an electric kettle is. If we only look at the kettle factory, we miss the iron ore mine, the steel mill, the container ship, the electricity used every morning for 5 years, and the landfill at the end of its life. LCA forces us to look at the <b>whole chain</b>, not just one point.</p>
+  <figure>
+  <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker></defs>
+    <rect x="10" y="20" width="400" height="260" rx="16" fill="#FBE3DE"/>
+    <text x="210" y="52" text-anchor="middle" font-size="20" font-weight="700" fill="#C8442F">"Factory only" view</text>
+    <rect x="150" y="110" width="120" height="80" rx="10" fill="#fff" stroke="#C8442F" stroke-width="3"/>
+    <text x="210" y="148" text-anchor="middle" font-size="16" font-weight="700" fill="#1F2A44">Factory</text>
+    <text x="210" y="170" text-anchor="middle" font-size="13" fill="#5B6478">"we are green!"</text>
+    <text x="210" y="240" text-anchor="middle" font-size="14" fill="#1F2A44">Sees only ~5–10% of the impact</text>
+    <rect x="490" y="20" width="400" height="260" rx="16" fill="#E3F1E8"/>
+    <text x="690" y="52" text-anchor="middle" font-size="20" font-weight="700" fill="#1F6B4A">LCA view</text>
+    <g font-size="12.5" font-weight="600" fill="#1F2A44" text-anchor="middle">
+      <rect x="510" y="80" width="80" height="44" rx="8" fill="#fff" stroke="#2E8B57" stroke-width="2"/><text x="550" y="107">Mine</text>
+      <rect x="610" y="80" width="80" height="44" rx="8" fill="#fff" stroke="#2E8B57" stroke-width="2"/><text x="650" y="107">Processing</text>
+      <rect x="710" y="80" width="80" height="44" rx="8" fill="#fff" stroke="#2E8B57" stroke-width="2"/><text x="750" y="107">Factory</text>
+      <rect x="790" y="150" width="80" height="44" rx="8" fill="#fff" stroke="#2E8B57" stroke-width="2"/><text x="830" y="177">Logistics</text>
+      <rect x="690" y="210" width="80" height="44" rx="8" fill="#fff" stroke="#2E8B57" stroke-width="2"/><text x="730" y="237">Use 5 yrs</text>
+      <rect x="560" y="210" width="90" height="44" rx="8" fill="#fff" stroke="#2E8B57" stroke-width="2"/><text x="605" y="237">Dispose/recycle</text>
+    </g>
+    <g stroke="#1F2A44" stroke-width="2" fill="none" marker-end="url(#ar)">
+      <path d="M590,102 L608,102"/><path d="M690,102 L708,102"/><path d="M790,110 Q830,120 830,148"/><path d="M800,195 Q790,232 772,232"/><path d="M690,232 L652,232"/><path d="M560,225 Q520,180 545,128"/>
+    </g>
+    <text x="690" y="276" text-anchor="middle" font-size="14" fill="#1F2A44">Sees 100% of the impact → finds the real hotspot</text>
+  </svg>
+  <figcaption>Figure 1.1 – Why LCA is needed: looking only at the factory hides most of the impact (diagram by the author).</figcaption>
+  </figure>
+  <h3>Three reasons LCA is now a "must know" for Malaysian engineers</h3>
+  <ol>
+    <li><b>Buyers and investors are asking for numbers.</b> The NSRF (aligned with IFRS S1/S2) started in 2025 for large Bursa companies, 2026 for the rest of the Main Market and 2027 for ACE Market and large non-listed companies. Scope 3 (the supply chain) can be 70–90% of a company's carbon footprint, so SME suppliers will be asked for product carbon data.</li>
+    <li><b>Exports to the EU.</b> CBAM entered its definitive phase in January 2026 (steel, aluminium, cement, etc.). The Malaysian Steel Institute estimates an extra cost of about RM970.7 million for steel in 2026. The EU is also introducing the <i>Digital Product Passport</i> under the ESPR (batteries first, then textiles, steel, aluminium, furniture).</li>
+    <li><b>Malaysian companies already do it.</b> Top Glove and Hartalega have published third-party verified carbon footprints for their gloves (Part 11). This is a close-to-home example for students.</li>
+  </ol>
+  <div class="box warn"><b class="t">Common mistake</b>
+  "LCA = counting carbon." No. Carbon (GWP) is only <b>one</b> impact category. A study of a 150 kW power inverter found the biggest impact was <b>mineral resource depletion</b>, not carbon (Baudais et al., 2023). C5 students must evaluate more than one category.</div>
+</div>
+
+<!-- ============ 2 LIFE CYCLE THINKING ============ -->
+<div class="sec">
+  <div class="kick">Part 2</div>
+  <h1>Life-cycle thinking: 6 stages and the system boundary</h1>
+  <p>Almost every textbook and course divides a product's life into six stages. Each stage has <b>inputs</b> (materials, energy, water) and <b>outputs</b> (product, emissions to air, waste to water, solid waste).</p>
+  <figure>
+  <svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2E8B57"/></marker></defs>
+    <circle cx="450" cy="235" r="165" fill="none" stroke="#2E8B57" stroke-width="5" stroke-dasharray="14 10"/>
+    <g text-anchor="middle">
+      <circle cx="450" cy="70" r="56" fill="#1F6B4A"/><text x="450" y="64" fill="#fff" font-size="26" font-weight="800">1</text><text x="450" y="86" fill="#fff" font-size="12.5" font-weight="600">Raw materials</text>
+      <circle cx="593" cy="152" r="56" fill="#2E8B57"/><text x="593" y="146" fill="#fff" font-size="26" font-weight="800">2</text><text x="593" y="168" fill="#fff" font-size="12.5" font-weight="600">Processing</text>
+      <circle cx="593" cy="318" r="56" fill="#2F6DB5"/><text x="593" y="312" fill="#fff" font-size="26" font-weight="800">3</text><text x="593" y="334" fill="#fff" font-size="12.5" font-weight="600">Manufacturing</text>
+      <circle cx="450" cy="400" r="56" fill="#D99A00"/><text x="450" y="394" fill="#fff" font-size="26" font-weight="800">4</text><text x="450" y="416" fill="#fff" font-size="12.5" font-weight="600">Pack &amp; deliver</text>
+      <circle cx="307" cy="318" r="56" fill="#C8442F"/><text x="307" y="312" fill="#fff" font-size="26" font-weight="800">5</text><text x="307" y="334" fill="#fff" font-size="12.5" font-weight="600">Use &amp; service</text>
+      <circle cx="307" cy="152" r="56" fill="#5B6478"/><text x="307" y="146" fill="#fff" font-size="26" font-weight="800">6</text><text x="307" y="168" fill="#fff" font-size="12.5" font-weight="600">End of life</text>
+      <text x="450" y="228" font-size="17" font-weight="800" fill="#1F2A44">PRODUCT</text>
+      <text x="450" y="250" font-size="12.5" fill="#5B6478">cradle → grave</text>
+      <text x="450" y="268" font-size="12.5" fill="#5B6478">(or → cradle)</text>
+    </g>
+    <g font-size="13" fill="#1F2A44">
+      <text x="680" y="60" font-weight="700">INPUTS at every stage</text>
+      <text x="680" y="82">• materials / fuel</text><text x="680" y="100">• electricity</text><text x="680" y="118">• water</text>
+      <text x="680" y="380" font-weight="700">OUTPUTS at every stage</text>
+      <text x="680" y="402">• emissions to air (CO₂, SO₂…)</text><text x="680" y="420">• liquid waste to water</text><text x="680" y="438">• solid waste, heat, noise</text>
+      <text x="20" y="60" font-weight="700" fill="#1F6B4A">Recycling loop</text>
+      <text x="20" y="82">stage 6 → 1/2:</text><text x="20" y="100">secondary material</text><text x="20" y="118">replaces virgin material</text>
+    </g>
+    <path d="M255,140 C190,120 190,80 380,62" fill="none" stroke="#2E8B57" stroke-width="3" marker-end="url(#a2)"/>
+  </svg>
+  <figcaption>Figure 2.1 – The six stages of the product life cycle, with inputs and outputs (diagram by the author).</figcaption>
+  </figure>
+  <h3>System boundary: how far do we count?</h3>
+  <figure>
+  <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <g font-size="13" font-weight="700" fill="#fff" text-anchor="middle">
+      <rect x="20" y="20" width="135" height="40" rx="6" fill="#1F6B4A"/><text x="87" y="45">1 Raw materials</text>
+      <rect x="165" y="20" width="135" height="40" rx="6" fill="#2E8B57"/><text x="232" y="45">2 Processing</text>
+      <rect x="310" y="20" width="135" height="40" rx="6" fill="#2F6DB5"/><text x="377" y="45">3 Manufacturing</text>
+      <rect x="455" y="20" width="135" height="40" rx="6" fill="#D99A00"/><text x="522" y="45">4 Delivery</text>
+      <rect x="600" y="20" width="135" height="40" rx="6" fill="#C8442F"/><text x="667" y="45">5 Use</text>
+      <rect x="745" y="20" width="135" height="40" rx="6" fill="#5B6478"/><text x="812" y="45">6 End of life</text>
+    </g>
+    <g font-size="13" fill="#1F2A44">
+      <rect x="310" y="78" width="135" height="26" rx="13" fill="#DCEAF8" stroke="#2F6DB5" stroke-width="2"/><text x="460" y="96">Gate-to-gate – inside the factory only (e.g. one line)</text>
+      <rect x="20" y="118" width="425" height="26" rx="13" fill="#E3F1E8" stroke="#2E8B57" stroke-width="2"/><text x="460" y="136">Cradle-to-gate – up to the factory gate (Hartalega)</text>
+      <rect x="20" y="158" width="860" height="26" rx="13" fill="#FFF3D1" stroke="#D99A00" stroke-width="2"/><text x="450" y="176" text-anchor="middle">Cradle-to-grave – the whole life including use and disposal (Apple PER, Top Glove LCA)</text>
+      <rect x="20" y="198" width="860" height="26" rx="13" fill="#fff" stroke="#1F6B4A" stroke-width="2" stroke-dasharray="8 5"/><text x="450" y="216" text-anchor="middle">Cradle-to-cradle – end of life becomes raw material for a new product (circular economy, Ch. 5)</text>
+    </g>
+  </svg>
+  <figcaption>Figure 2.2 – Four common types of system boundary (diagram by the author).</figcaption>
+  </figure>
+  <div class="box ex"><b class="t">Close-to-home example: two Malaysian glove companies</b>
+  Hartalega reports ~0.034 kg CO₂e per glove (<b>cradle-to-gate</b>, reviewed by TÜV SÜD, 2024). Top Glove reports 0.0277 kg CO₂e per glove (<b>raw materials to disposal</b>, verified by SATRA), and later 26.27 kg CO₂e per 1,000 gloves (<b>cradle-to-gate</b>, verified by SGS, 2026). The glove weights also differ (3.2 g vs 3.5 g).<br>
+  <b>C5 question for students:</b> "Can we say company A is greener than company B?" Answer: not directly, because the boundary, functional unit and data year are not the same.</div>
+</div>
+
+<!-- ============ 3 ISO FRAMEWORK ============ -->
+<div class="sec">
+  <div class="kick">Part 3</div>
+  <h1>The ISO 14040/44 framework: four phases of LCA</h1>
+  <figure>
+  <svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <defs><marker id="a3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker></defs>
+    <rect x="20" y="20" width="560" height="320" rx="14" fill="#FBFAF5" stroke="#1F2A44" stroke-width="2"/>
+    <text x="300" y="44" text-anchor="middle" font-size="14" fill="#5B6478" font-weight="600">LCA framework (ISO 14040)</text>
+    <g text-anchor="middle" font-weight="700">
+      <rect x="50" y="62" width="300" height="70" rx="10" fill="#1F6B4A"/><text x="200" y="92" fill="#fff" font-size="17">1 · Goal &amp; Scope</text><text x="200" y="114" fill="#E3F1E8" font-size="12.5" font-weight="500">why, for whom, FU, boundary</text>
+      <rect x="50" y="152" width="300" height="70" rx="10" fill="#2F6DB5"/><text x="200" y="182" fill="#fff" font-size="17">2 · Inventory (LCI)</text><text x="200" y="204" fill="#DCEAF8" font-size="12.5" font-weight="500">list all inputs &amp; outputs</text>
+      <rect x="50" y="242" width="300" height="70" rx="10" fill="#C8442F"/><text x="200" y="272" fill="#fff" font-size="17">3 · Impact Assessment (LCIA)</text><text x="200" y="294" fill="#FBE3DE" font-size="12.5" font-weight="500">turn flows → impacts (CO₂e, water…)</text>
+      <rect x="400" y="62" width="160" height="250" rx="10" fill="#D99A00"/><text x="480" y="170" fill="#fff" font-size="17">4 · Interpretation</text><text x="480" y="194" fill="#FFF3D1" font-size="12" font-weight="500">hotspots, checks,</text><text x="480" y="210" fill="#FFF3D1" font-size="12" font-weight="500">limitations</text>
+    </g>
+    <g stroke="#1F2A44" stroke-width="2.4" fill="none">
+      <path d="M200,132 L200,150" marker-end="url(#a3)"/><path d="M200,222 L200,240" marker-end="url(#a3)"/>
+      <path d="M352,97 L398,97" marker-end="url(#a3)" marker-start="url(#a3)"/><path d="M352,187 L398,187" marker-end="url(#a3)" marker-start="url(#a3)"/><path d="M352,277 L398,277" marker-end="url(#a3)" marker-start="url(#a3)"/>
+    </g>
+    <text x="740" y="44" text-anchor="middle" font-size="14" fill="#5B6478" font-weight="600">Direct applications</text>
+    <g font-size="13.5" fill="#1F2A44">
+      <rect x="620" y="62" width="260" height="250" rx="10" fill="#E3F1E8"/>
+      <text x="640" y="96">• Product redesign</text>
+      <text x="640" y="130">• Choosing materials / suppliers</text>
+      <text x="640" y="164">• Carbon labels, EPDs</text>
+      <text x="640" y="198">• NSRF / Scope 3 reporting</text>
+      <text x="640" y="232">• Policy &amp; green purchasing</text>
+      <text x="640" y="266">• Marketing (without</text><text x="652" y="284">greenwashing)</text>
+    </g>
+    <path d="M582,187 L616,187" stroke="#1F2A44" stroke-width="2.4" marker-end="url(#a3)"/>
+  </svg>
+  <figcaption>Figure 3.1 – The four phases of LCA. The two-way arrows mean the process is <b>iterative</b>: findings from interpretation can force us to revise the scope or collect more data (diagram by the author, based on ISO 14040).</figcaption>
+  </figure>
+  <div class="box idea"><b class="t">One sentence for each phase</b>
+  <ol style="margin-bottom:0">
+    <li><b>Goal & Scope</b> – "What is our question, and what are we comparing?"</li>
+    <li><b>LCI</b> – "What goes in and what comes out, and how much?" (kg, kWh, L, km)</li>
+    <li><b>LCIA</b> – "What do all those flows mean for the environment?" (kg CO₂e, m³ water, kg Sb eq…)</li>
+    <li><b>Interpretation</b> – "Where is the hotspot, how confident are we, and what do we propose?"</li>
+  </ol></div>
+  <div class="box tip"><b class="t">Teaching tip</b>
+  Map this directly to Bloom's levels: phases 1–3 train <b>apply/analyse</b>; phase 4 plus a redesign proposal is <b>C5 (evaluate)</b> and <b>C6 (propose)</b>. So the highest marks in the mini project should go to interpretation and proposals backed by numbers, not to a long inventory table.</div>
+</div>
+
+<!-- ============ 4 GOAL & SCOPE ============ -->
+<div class="sec">
+  <div class="kick">Part 4 · Phase 1</div>
+  <h1>Goal & Scope: functional unit and boundary</h1>
+  <p>The <b>goal</b> answers: why the study is done, who will use the results, and whether it will be compared in public. The <b>scope</b> sets the product, the <b>functional unit (FU)</b>, the system boundary, the impact categories, the assumptions and the limitations.</p>
+  <div class="box idea"><b class="t">Functional unit = "a measure of function", not "one product"</b>
+  The FU describes the <b>service</b> the product gives, with quantity, quality and duration. Only products that give the <b>same</b> function can be compared.</div>
+  <figure>
+  <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <rect x="10" y="10" width="430" height="280" rx="14" fill="#FBE3DE"/>
+    <text x="225" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#C8442F">✗ Weak FU: "1 bottle"</text>
+    <rect x="90" y="80" width="40" height="110" rx="10" fill="#fff" stroke="#5B6478" stroke-width="3"/><text x="110" y="215" text-anchor="middle" font-size="13">PET 0.5 L</text>
+    <rect x="280" y="70" width="56" height="130" rx="14" fill="#C9CED8" stroke="#5B6478" stroke-width="3"/><text x="308" y="225" text-anchor="middle" font-size="13">Steel 0.75 L</text>
+    <text x="225" y="262" text-anchor="middle" font-size="13" fill="#1F2A44">The steel bottle looks "worse" (it is heavier)</text>
+    <rect x="460" y="10" width="430" height="280" rx="14" fill="#E3F1E8"/>
+    <text x="675" y="42" text-anchor="middle" font-size="17" font-weight="700" fill="#1F6B4A">✓ Good FU</text>
+    <text x="675" y="72" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1F2A44">"Supply 1 L of drinking water per day</text>
+    <text x="675" y="92" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1F2A44">to one student for 1 year"</text>
+    <g fill="#fff" stroke="#5B6478" stroke-width="1.5">
+      <rect x="490" y="118" width="10" height="26" rx="3"/><rect x="503" y="118" width="10" height="26" rx="3"/><rect x="516" y="118" width="10" height="26" rx="3"/><rect x="529" y="118" width="10" height="26" rx="3"/><rect x="542" y="118" width="10" height="26" rx="3"/><rect x="555" y="118" width="10" height="26" rx="3"/><rect x="568" y="118" width="10" height="26" rx="3"/><rect x="581" y="118" width="10" height="26" rx="3"/>
+      <rect x="490" y="150" width="10" height="26" rx="3"/><rect x="503" y="150" width="10" height="26" rx="3"/><rect x="516" y="150" width="10" height="26" rx="3"/><rect x="529" y="150" width="10" height="26" rx="3"/><rect x="542" y="150" width="10" height="26" rx="3"/><rect x="555" y="150" width="10" height="26" rx="3"/><rect x="568" y="150" width="10" height="26" rx="3"/><rect x="581" y="150" width="10" height="26" rx="3"/>
+    </g>
+    <text x="540" y="200" text-anchor="middle" font-size="13" fill="#1F2A44">730 PET bottles</text>
+    <rect x="745" y="112" width="44" height="70" rx="12" fill="#C9CED8" stroke="#5B6478" stroke-width="3"/>
+    <text x="767" y="200" text-anchor="middle" font-size="13" fill="#1F2A44">1 steel bottle + washing</text>
+    <text x="675" y="240" text-anchor="middle" font-size="13" fill="#1F2A44">Now the comparison is fair:</text>
+    <text x="675" y="260" text-anchor="middle" font-size="13" fill="#1F2A44">same function, same period</text>
+  </svg>
+  <figcaption>Figure 4.1 – The functional unit decides the result. A "1 bottle vs 1 bottle" comparison is misleading (diagram by the author).</figcaption>
+  </figure>
+  <div class="box ex"><b class="t">Short calculation (example values)</b>
+  <div class="calc">PET: 730 bottles × 0.08 kg CO₂e/bottle (material + making + delivery) ≈ <b>58 kg CO₂e/year</b><br>
+  Steel: 1 bottle ≈ 3.0 kg CO₂e (material + making) + washing for 1 year ≈ 1.5 kg ≈ <b>4.5 kg CO₂e/year</b><br>
+  Break-even point: 3.0 ÷ 0.08 ≈ 38 bottles → after ~5–6 weeks the steel bottle wins.</div>
+  If a student loses the steel bottle after 2 weeks, the result flips. This is why the FU and the lifetime assumption must be written clearly.</div>
+  <div class="box ex"><b class="t">Example from research: an FU "per wear"</b>
+  Marin et al. (2026) compared a virgin cotton T-shirt with a T-shirt containing 30% recycled cotton. The FU was "one T-shirt worn until the end of its useful life, normalised per wear". A <i>pilling</i> test showed the recycled-blend shirt lasted longer, so per wear it performed better. Product durability was built directly into the FU.</div>
+  <div class="keep"><h3>Scope checklist (for students)</h3>
+  <table><tr><th>Item</th><th>Question that must be answered</th></tr>
+  <tr><td>Product & FU</td><td>What function, how much, how long, what quality?</td></tr>
+  <tr><td>Boundary</td><td>Which stages are in or out? Why? (draw a flow diagram)</td></tr>
+  <tr><td>Cut-off</td><td>Small components that are ignored (e.g. &lt;1% of mass) – must be stated</td></tr>
+  <tr><td>Impact categories</td><td>At least 2–3 (e.g. GWP + water + mineral resources)</td></tr>
+  <tr><td>Data & location</td><td>Where does the primary data come from? Which country's grid factor? Which year?</td></tr>
+  <tr><td>Assumptions</td><td>Lifetime, frequency of use, delivery distance, end-of-life scenario</td></tr></table></div>
+</div>
+
+<!-- ============ 5 LCI ============ -->
+<div class="sec">
+  <div class="kick">Part 5 · Phase 2</div>
+  <h1>Inventory (LCI): what goes in and what comes out</h1>
+  <p>The LCI is the "bank account" of materials and energy. For every process inside the boundary, we list the <b>inflows</b> and <b>outflows</b>, then scale them to the FU.</p>
+  <figure>
+  <svg viewBox="0 0 900 290" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <defs><marker id="a5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker></defs>
+    <rect x="330" y="80" width="240" height="130" rx="14" fill="#2F6DB5"/>
+    <text x="450" y="135" text-anchor="middle" fill="#fff" font-size="19" font-weight="700">Process</text>
+    <text x="450" y="160" text-anchor="middle" fill="#DCEAF8" font-size="13">e.g. moulding the kettle body</text>
+    <g font-size="14" fill="#1F2A44">
+      <text x="20" y="62" font-weight="700" fill="#2F6DB5">INPUTS</text>
+      <text x="20" y="98">Material: 0.42 kg PP</text><text x="20" y="138">Energy: 0.9 kWh</text><text x="20" y="178">Cooling water: 3 L</text><text x="20" y="218">Auxiliaries: lubricant</text>
+      <text x="640" y="62" font-weight="700" fill="#C8442F">OUTPUTS</text>
+      <text x="640" y="98">Product: 0.40 kg kettle body</text><text x="640" y="138">Waste: 0.02 kg sprue/scrap</text><text x="640" y="178">Waste water: 3 L (warm)</text><text x="640" y="218">Emissions: heat, small VOC</text>
+    </g>
+    <g stroke="#1F2A44" stroke-width="2.4" marker-end="url(#a5)">
+      <path d="M210,93 L326,110"/><path d="M190,133 L326,135"/><path d="M190,173 L326,160"/><path d="M220,213 L326,185"/>
+      <path d="M574,110 L636,93"/><path d="M574,135 L636,133"/><path d="M574,160 L636,173"/><path d="M574,185 L636,213"/>
+    </g>
+    <text x="450" y="262" text-anchor="middle" font-size="13.5" fill="#5B6478">Mass balance: 0.42 kg in = 0.40 kg product + 0.02 kg waste ✓ (compulsory check)</text>
+  </svg>
+  <figcaption>Figure 5.1 – One process box in the LCI. Repeat for every process, then add them up (example values, diagram by the author).</figcaption>
+  </figure>
+  <div class="keep"><h3>Primary vs secondary data</h3>
+  <table><tr><th>Type</th><th>What</th><th>Examples in a student project</th></tr>
+  <tr><td><b>Primary</b> (foreground)</td><td>Measured or obtained directly from the system being studied</td><td>Weighing parts, a plug-in power meter (kWh), the workshop's electricity bill, interviewing a supervisor, delivery logs, scrap collected in a week</td></tr>
+  <tr><td><b>Secondary</b> (background)</td><td>From databases or literature</td><td>Material emission factors (kg CO₂e/kg steel), the Malaysian grid factor, MyLCID, Idemat, ecoinvent, company reports</td></tr></table></div>
+  <div class="box ex"><b class="t">Examples from field studies</b>
+  <ul style="margin-bottom:0">
+  <li><b>Marble tile factory (Pakistan):</b> field survey data from a small industrial estate + SimaPro. Water 3.62 m³/tonne, GWP 388 kg CO₂e/tonne. Hotspots: processing electricity and transport. The researchers also found waste water flowing straight into rivers (Ahmad et al., 2022).</li>
+  <li><b>Tofu industry (Indonesia):</b> all 56 producers were interviewed and measured. Hotspots: toxicity and eutrophication from waste water (Saud et al., 2026).</li>
+  <li><b>Can factory:</b> 5 production lines compared; one automated line was the electricity hotspot (Safitri et al., 2026).</li>
+  <li><b>Heavy-vehicle chassis frame rail:</b> shop-floor data → a Green Manufacturing proposal cut impacts by up to 44% (Domiciano et al., 2026).</li></ul></div>
+  <div class="box tip"><b class="t">Teaching tip</b>
+  This is the "field experience" you want. Students <b>must have at least 3 pieces of primary data</b> (e.g. material mass, machine kWh, delivery distance). The rest can come from cited secondary data.</div>
+  <div class="box warn"><b class="t">Common mistake</b>
+  Students mix units (W with kWh, g with kg) and forget to scale to the FU. Ask them to write <b>one mass-balance line</b> for every process.</div>
+</div>
+
+<!-- ============ 6 LCIA ============ -->
+<div class="sec">
+  <div class="kick">Part 6 · Phase 3</div>
+  <h1>Impact Assessment (LCIA)</h1>
+  <p>The LCI gives a long list of flows (kg CO₂, kg CH₄, kg SO₂, L of water…). The LCIA turns that list into a few meaningful <b>impact numbers</b>. There are four steps; the first two are <b>mandatory</b> under ISO, the last two are <b>optional</b>.</p>
+  <figure>
+  <svg viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <defs><marker id="a6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker></defs>
+    <g text-anchor="middle">
+      <rect x="10" y="40" width="200" height="150" rx="12" fill="#1F6B4A"/><text x="110" y="76" fill="#fff" font-size="16" font-weight="700">1 Classification</text><text x="110" y="104" fill="#E3F1E8" font-size="12.5">put each flow into</text><text x="110" y="122" fill="#E3F1E8" font-size="12.5">an impact category</text><text x="110" y="156" fill="#fff" font-size="12">CO₂, CH₄ → Climate</text><text x="110" y="174" fill="#fff" font-size="12">SO₂ → Acidification</text>
+      <rect x="235" y="40" width="200" height="150" rx="12" fill="#2E8B57"/><text x="335" y="76" fill="#fff" font-size="16" font-weight="700">2 Characterisation</text><text x="335" y="104" fill="#E3F1E8" font-size="12.5">multiply by a factor</text><text x="335" y="122" fill="#E3F1E8" font-size="12.5">→ one common unit</text><text x="335" y="160" fill="#fff" font-size="12">kg CO₂e, kg SO₂e…</text>
+      <rect x="460" y="40" width="200" height="150" rx="12" fill="#2F6DB5"/><text x="560" y="76" fill="#fff" font-size="16" font-weight="700">3 Normalisation</text><text x="560" y="104" fill="#DCEAF8" font-size="12.5">divide by a reference</text><text x="560" y="122" fill="#DCEAF8" font-size="12.5">impact (e.g. one person</text><text x="560" y="140" fill="#DCEAF8" font-size="12.5">per year) → no unit</text>
+      <rect x="685" y="40" width="200" height="150" rx="12" fill="#D99A00"/><text x="785" y="76" fill="#fff" font-size="16" font-weight="700">4 Weighting</text><text x="785" y="104" fill="#FFF3D1" font-size="12.5">give weights by</text><text x="785" y="122" fill="#FFF3D1" font-size="12.5">importance → single</text><text x="785" y="140" fill="#FFF3D1" font-size="12.5">score (e.g. EF, eco-cost)</text>
+    </g>
+    <g stroke="#1F2A44" stroke-width="2.4" marker-end="url(#a6)"><path d="M212,115 L232,115"/><path d="M437,115 L457,115"/><path d="M662,115 L682,115"/></g>
+    <rect x="10" y="205" width="425" height="30" rx="15" fill="#E3F1E8"/><text x="222" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#1F6B4A">MANDATORY (ISO 14044)</text>
+    <rect x="460" y="205" width="425" height="30" rx="15" fill="#FFF3D1"/><text x="672" y="225" text-anchor="middle" font-size="13" font-weight="700" fill="#8A6200">OPTIONAL – subjective, state the method</text>
+  </svg>
+  <figcaption>Figure 6.1 – The four steps of LCIA (diagram by the author, based on ISO 14044).</figcaption>
+  </figure>
+  <div class="box ex"><b class="t">Characterisation example (GWP100, IPCC AR6 values)</b>
+  A process emits 100 kg CO₂, 2 kg CH₄ (fossil) and 0.1 kg N₂O.
+  <div class="calc">Factors: CO₂ = 1 · fossil CH₄ ≈ 29.8 · N₂O ≈ 273<br>
+  GWP = 100×1 + 2×29.8 + 0.1×273 = 100 + 59.6 + 27.3 = <b>186.9 kg CO₂e</b></div>
+  Just 2 kg of methane adds almost 60 kg CO₂e. This is why landfills (which produce methane) matter at the end-of-life stage.</div>
+  <figure><img src="img/landfill_penang.jpg" style="height:62mm;width:100%;object-fit:cover"><figcaption>Jelutong landfill, Penang. Organic waste that rots without oxygen produces methane (CH₄). That is why end of life can add a large GWP. <span class="cr">Source: Wikimedia Commons</span></figcaption></figure>
+  <div class="keep"><h3>Impact categories students should know</h3>
+  <table><tr><th>Category (midpoint)</th><th>Common unit</th><th>Main causes</th><th>Risk to</th></tr>
+  <tr><td>Climate change (GWP)</td><td>kg CO₂e</td><td>Fossil fuels, grid electricity, landfill methane</td><td>Climate, floods, heat</td></tr>
+  <tr><td>Acidification (AP)</td><td>kg SO₂e / mol H⁺e</td><td>SO₂, NOₓ from power plants and ships</td><td>Soil, forests, structures</td></tr>
+  <tr><td>Eutrophication (EP)</td><td>kg PO₄e / kg Ne</td><td>Fertiliser, organic waste water</td><td>Rivers, lakes, sea</td></tr>
+  <tr><td>Water scarcity</td><td>m³ world-eq</td><td>Cooling, dyeing, agriculture</td><td>Local communities</td></tr>
+  <tr><td>Mineral resource depletion (ADP)</td><td>kg Sb eq</td><td>Copper, tin, gold, rare earths</td><td>Future supply</td></tr>
+  <tr><td>Human / eco-toxicity</td><td>CTUh / CTUe</td><td>Heavy metals, chemicals, burnt e-waste</td><td>Health of workers and residents</td></tr>
+  <tr><td>Particulate matter (PM)</td><td>kg PM2.5e / deaths</td><td>Burning, mining, roads</td><td>Lungs</td></tr></table></div>
+  <p class="small"><b>Midpoint vs endpoint:</b> midpoint stops at the "problem" (e.g. kg CO₂e). Endpoint goes further to the "damage" (human health in DALY, ecosystems, resources). Popular methods: ReCiPe 2016, CML-IA, EF 3.1 (the official EU PEF method, 16 categories).</p>
+  <div class="box ex"><b class="t">Normalisation example (approximate)</b>
+  186.9 kg CO₂e ÷ ~8,000 kg CO₂e (the average for one person per year, a rounded EF reference value) ≈ 0.023. This means the impact is ≈ 2.3% of one person's yearly climate impact. This makes it easier to compare categories that have different units.</div>
+</div>
+
+<!-- ============ 7 INTERPRETATION ============ -->
+<div class="sec">
+  <div class="kick">Part 7 · Phase 4</div>
+  <h1>Interpretation: hotspots, sensitivity and burden shifting</h1>
+  <p>This is the C5/C6 phase. Students do not just report numbers; they must <b>evaluate</b> what matters and <b>propose</b> changes.</p>
+  <div class="keep"><h3>Three interpretation tools</h3>
+  <table><tr><th>Tool</th><th>Question</th><th>Simple method</th></tr>
+  <tr><td><b>Hotspot analysis</b></td><td>Which stage/component is the largest?</td><td>Bar chart of % by stage; focus on ≥ 20–30%</td></tr>
+  <tr><td><b>Sensitivity analysis</b></td><td>If an assumption changes, does the conclusion change?</td><td>Change one assumption by ±20–50% (lifetime, grid factor, distance)</td></tr>
+  <tr><td><b>Burden-shifting check</b></td><td>Does the solution move the problem somewhere else?</td><td>Check at least 2 impact categories and 2 stages</td></tr></table></div>
+  <figure>
+  <svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <text x="20" y="28" font-size="15" font-weight="700" fill="#1F2A44">Burden shifting: three examples from research</text>
+    <g font-size="13">
+      <rect x="20" y="45" width="270" height="235" rx="12" fill="#FBFAF5" stroke="#D9DCE3" stroke-width="2"/>
+      <text x="155" y="74" text-anchor="middle" font-weight="700" fill="#1F6B4A">Between categories</text>
+      <text x="40" y="104">Reduce fossil fuel</text><text x="40" y="124">(e.g. solar electricity) …</text>
+      <text x="155" y="160" text-anchor="middle" font-size="30" fill="#C8442F">⇅</text>
+      <text x="40" y="196">… but demand for minerals</text><text x="40" y="216">(silicon, silver, copper) rises</text>
+      <text x="40" y="256" font-size="11" fill="#5B6478">Xu et al., 2026 (EF 3.1)</text>
+      <rect x="315" y="45" width="270" height="235" rx="12" fill="#FBFAF5" stroke="#D9DCE3" stroke-width="2"/>
+      <text x="450" y="74" text-anchor="middle" font-weight="700" fill="#1F6B4A">Between stages</text>
+      <text x="335" y="104">Make a car lighter with</text><text x="335" y="124">aluminium / CFRP …</text>
+      <text x="450" y="160" text-anchor="middle" font-size="30" fill="#C8442F">⇅</text>
+      <text x="335" y="196">… the use phase falls, but the</text><text x="335" y="216">material phase rises a lot</text>
+      <text x="335" y="256" font-size="11" fill="#5B6478">A classic case in automotive LCA</text>
+      <rect x="610" y="45" width="270" height="235" rx="12" fill="#FBFAF5" stroke="#D9DCE3" stroke-width="2"/>
+      <text x="745" y="74" text-anchor="middle" font-weight="700" fill="#1F6B4A">Between components</text>
+      <text x="630" y="104">Smart clothing: electronics</text><text x="630" y="124">are only 1.4% of the mass …</text>
+      <text x="745" y="160" text-anchor="middle" font-size="30" fill="#C8442F">⇅</text>
+      <text x="630" y="196">… but they are the main</text><text x="630" y="216">source of toxicity</text>
+      <text x="630" y="256" font-size="11" fill="#5B6478">Smart clothing study, 2026</text>
+    </g>
+  </svg>
+  <figcaption>Figure 7.1 – Burden shifting: solving one problem can create another (diagram by the author).</figcaption>
+  </figure>
+  <div class="box idea"><b class="t">The C5 → C6 answer formula</b>
+  <b>Hotspot</b> (number + %) → <b>why</b> it happens (physical cause) → <b>risk</b> to the environment/people → design <b>proposal</b> → <b>recalculation</b> (% reduction) → the <b>trade-off</b> to watch.</div>
+  <div class="box ex"><b class="t">Percentage reduction formula</b>
+  <div class="calc">% reduction = (Original − New) ÷ Original × 100<br>e.g. (12.0 − 9.0) ÷ 12.0 × 100 = 25%</div></div>
+  <div class="box warn"><b class="t">Common mistake</b>
+  "The hotspot is the stage we can change easily." No. The hotspot is the <b>largest</b> stage. Sometimes the hotspot (e.g. grid electricity during use) is outside the designer's control. A good C6 proposal explains how the design can <b>influence</b> it (e.g. an ECO mode, insulation, a water-level limit).</div>
+</div>
+
+<!-- ============ 8 FOOTPRINT ============ -->
+<div class="sec">
+  <div class="kick">Part 8</div>
+  <h1>Footprint analysis</h1>
+  <p>A <b>footprint</b> is an LCA focused on <b>one</b> issue, so that consumers and managers can understand it easily. The three most widely used are:</p>
+  <table><tr><th>Footprint</th><th>Measures</th><th>Unit</th><th>Standard / reference</th></tr>
+  <tr><td><b>Carbon footprint (PCF)</b></td><td>All greenhouse gases over the product's life</td><td>kg CO₂e per FU</td><td>ISO 14067, GHG Protocol Product Standard, PAS 2050</td></tr>
+  <tr><td><b>Water footprint</b></td><td>Water used and polluted (direct + indirect)</td><td>L or m³ per FU</td><td>ISO 14046, Water Footprint Network</td></tr>
+  <tr><td><b>Material footprint</b></td><td>Total raw materials extracted for the product</td><td>kg raw material per FU</td><td>SDG indicator 12.2.1, MIPS method</td></tr></table>
+  <h3>Water footprint: blue, green, grey</h3>
+  <figure>
+  <svg viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <g font-size="13" text-anchor="middle">
+      <path d="M150,30 C110,90 90,120 90,150 A60,60 0 0 0 210,150 C210,120 190,90 150,30 z" fill="#2F6DB5"/><text x="150" y="160" fill="#fff" font-weight="700" font-size="16">BLUE</text>
+      <text x="150" y="200" fill="#1F2A44">surface / ground water that is</text><text x="150" y="216" fill="#1F2A44">taken and not returned</text>
+      <path d="M450,30 C410,90 390,120 390,150 A60,60 0 0 0 510,150 C510,120 490,90 450,30 z" fill="#2E8B57"/><text x="450" y="160" fill="#fff" font-weight="700" font-size="16">GREEN</text>
+      <text x="450" y="200" fill="#1F2A44">rainwater in the soil used</text><text x="450" y="216" fill="#1F2A44">by plants (cotton, oil palm)</text>
+      <path d="M750,30 C710,90 690,120 690,150 A60,60 0 0 0 810,150 C810,120 790,90 750,30 z" fill="#8A90A0"/><text x="750" y="160" fill="#fff" font-weight="700" font-size="16">GREY</text>
+      <text x="750" y="200" fill="#1F2A44">clean water needed to dilute</text><text x="750" y="216" fill="#1F2A44">pollution to a safe level</text>
+    </g>
+  </svg>
+  <figcaption>Figure 8.1 – The three colours of the water footprint (diagram by the author, based on the Water Footprint Network).</figcaption>
+  </figure>
+  <div class="box ex"><b class="t">"Virtual water" – an example from research</b>
+  For gypsum powder, about <b>97% of the blue water</b> actually comes from upstream processes (energy generation, fuel, raw materials), not from the factory tap (Shams et al., 2026). Students often count only tap water, but electricity also "drinks" water.</div>
+  <h3>Carbon footprint and Scope 1, 2, 3</h3>
+  <figure>
+  <svg viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <defs><marker id="a8" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1F2A44"/></marker></defs>
+    <g text-anchor="middle">
+      <rect x="10" y="40" width="250" height="150" rx="12" fill="#DCEAF8"/><text x="135" y="72" font-size="16" font-weight="700" fill="#2F6DB5">Upstream Scope 3</text><text x="135" y="100" font-size="12.5">purchased materials, suppliers,</text><text x="135" y="118" font-size="12.5">inbound transport,</text><text x="135" y="136" font-size="12.5">business travel &amp; commuting</text>
+      <rect x="325" y="40" width="250" height="150" rx="12" fill="#1F6B4A"/><text x="450" y="72" font-size="16" font-weight="700" fill="#fff">Company</text><text x="450" y="104" font-size="13" fill="#fff"><tspan font-weight="700">Scope 1</tspan>: own fuel</text><text x="450" y="124" font-size="13" fill="#fff">(boilers, diesel forklifts)</text><text x="450" y="156" font-size="13" fill="#fff"><tspan font-weight="700">Scope 2</tspan>: purchased electricity</text>
+      <rect x="640" y="40" width="250" height="150" rx="12" fill="#FFF3D1"/><text x="765" y="72" font-size="16" font-weight="700" fill="#8A6200">Downstream Scope 3</text><text x="765" y="100" font-size="12.5">distribution, use of the</text><text x="765" y="118" font-size="12.5">product by customers,</text><text x="765" y="136" font-size="12.5">end-of-life treatment</text>
+    </g>
+    <g stroke="#1F2A44" stroke-width="2.4" marker-end="url(#a8)"><path d="M262,115 L321,115"/><path d="M577,115 L636,115"/></g>
+    <text x="450" y="218" text-anchor="middle" font-size="13" fill="#5B6478">Scope 3 = 70–90% of most companies' footprint → why SME suppliers are now asked for carbon data (NSRF)</text>
+  </svg>
+  <figcaption>Figure 8.2 – Scope 1, 2, 3 (GHG Protocol). A product carbon footprint (PCF) cuts across all three (diagram by the author).</figcaption>
+  </figure>
+  <div class="box tip"><b class="t">Teaching tip: separate two kinds of footprint</b>
+  An <b>organisational footprint</b> (Scope 1/2/3, NSRF reporting) = all of a company's activities in a year. A <b>product footprint</b> (PCF, ISO 14067) = one FU of a product over its whole life. The students' mini project is a <b>product footprint</b>.</div>
+</div>
+
+<!-- ============ 9 STAGES ============ -->
+<div class="sec">
+  <div class="kick">Part 9</div>
+  <h1>Impacts at each stage: problems, risks and design levers</h1>
+  <p>This part matters most for the course outcome: <i>"evaluate the environmental problems and risks … throughout its entire life cycle."</i> For each stage: what the problem is, what the risk is, and what the designer can do.</p>
+
+  <div class="photo"><div><img src="img/s1_mine.jpg"><div class="cr">Chuquicamata open-pit copper mine, Chile. Photo: Diego Delso, Wikimedia Commons</div></div><div><span class="stage">1</span><b>Raw material extraction</b>
+  <p><b>Problems:</b> open-pit mines (bauxite, iron ore, tin), logging, land use, muddy waste water, dust.</p>
+  <p><b>Risks:</b> loss of biodiversity, erosion, polluted rivers (the Kuantan bauxite case, 2015–2016), mineral resource depletion, social issues for communities.</p>
+  <p><b>Design levers:</b> reduce mass, use recycled material, avoid rare/critical elements, choose certified materials.</p></div></div>
+
+  <div class="photo"><div><img src="img/s2_smelter.jpg"><div class="cr">TRIMET aluminium smelter, Essen (Germany), aerial view. Wikimedia Commons</div></div><div><span class="stage">2</span><b>Material processing</b>
+  <p><b>Problems:</b> energy-intensive smelting and refining: steel (blast furnace), aluminium (electrolysis), plastics (petrochemicals).</p>
+  <p><b>Risks:</b> high GWP, SO₂/NOₓ (acidification), fine particles; CBAM costs for steel/aluminium exports to the EU.</p>
+  <p><b>Design levers:</b> recycled aluminium (~5–8% of the energy of virgin aluminium), EAF steel, bio-based/natural materials (Ch. 3).</p></div></div>
+
+  <div class="photo"><div><img src="img/s3_factory.jpg"><div class="cr">Electronics factory assembly line, Shenzhen. Wikimedia Commons</div></div><div><span class="stage">3</span><b>Manufacturing & assembly</b>
+  <p><b>Problems:</b> machine electricity, compressed air, process heat, scrap, chemicals (lubricants, paint, solvents), cooling water.</p>
+  <p><b>Risks:</b> the factory's Scope 1 & 2, waste water, VOCs, worker safety.</p>
+  <p><b>Design levers:</b> near-net-shape, fewer parts, avoid toxic coatings, design for energy-efficient processes (Ch. 4).</p></div></div>
+
+  <div class="photo"><div><img src="img/s4_port.jpg"><div class="cr">Containers at Port Klang, Malaysia. Wikimedia Commons</div></div><div><span class="stage">4</span><b>Packaging & distribution</b>
+  <p><b>Problems:</b> single-use packaging, transport by lorry/ship/air, air-conditioned warehouses.</p>
+  <p><b>Risks:</b> usually small (1–10%) for durable products, but large for light, low-value products or anything sent by air freight.</p>
+  <p><b>Design levers:</b> flat-pack, reusable/mono-material packaging, design to fit a pallet, local production.</p></div></div>
+
+  <div class="photo"><div><img src="img/s5_washer.jpg"><div class="cr">Top-loading washing machine; a washing machine emits 533–1375 kg CO₂e over its life. Wikimedia Commons</div></div><div><span class="stage">5</span><b>Use, operation & maintenance</b>
+  <p><b>Problems:</b> electricity, water, consumables (filters, detergent), spare parts.</p>
+  <p><b>Risks:</b> for electrical products this is almost always the hotspot: washing machines 533–1375 kg CO₂e over their life (Alejandre et al., 2022); kettles, use phase 48–64% in Europe (Sandez et al., 2024); lab freezers 97% (Cimprich, 2026). User habits can make a ~2× difference (Sugiyama, 2026, air-conditioners).</p>
+  <p><b>Design levers:</b> energy efficiency, ECO mode, insulation, feedback to the user, design for repair (repairing a kettle can cut impacts by up to 35%).</p></div></div>
+
+  <div class="photo"><div><img src="img/s6_ewaste.jpg"><div class="cr">Burning e-waste cables to recover copper, Agbogbloshie, Ghana (2019). Photo: Muntaka Chasant, Wikimedia Commons</div></div><div><span class="stage">6</span><b>End of life</b>
+  <p><b>Problems:</b> landfill (methane, leachate), open burning of e-waste, plastics entering rivers and the sea.</p>
+  <p><b>Risks:</b> toxicity (heavy metals), health of informal workers, loss of valuable materials. In Malaysia, a lot of household e-waste still goes to the informal sector.</p>
+  <p><b>Design levers:</b> Design for Disassembly, material labels, mono-materials, replaceable modules, take-back programmes (Ch. 5).</p></div></div>
+</div>
+
+<!-- ============ 10 WORKED EXAMPLE ============ -->
+<div class="sec">
+  <div class="kick">Part 10</div>
+  <h1>Full worked example: "active" vs "passive" products</h1>
+  <p>Research shows a very useful pattern for students: <b>products that use energy</b> (active) usually have their hotspot in the use phase, while <b>products that use no energy</b> (passive) usually have their hotspot in the material phase. Let's calculate two simple examples (all example values, rounded).</p>
+  <h3>A. 1.8 kW electric kettle (FU: boiling water for one household for 5 years)</h3>
+  <div class="calc">Materials: stainless steel 0.6 kg×6.0 + PP 0.4 kg×2.0 + copper 0.05 kg×4.0 + electronics/other 0.15 kg×5.0 = 3.6+0.8+0.2+0.75 = 5.35 kg CO₂e<br>
+  Manufacturing: 2 kWh × 0.70 = 1.4 kg CO₂e · Packaging & delivery: 0.6 kg CO₂e · End of life: 0.5 kg CO₂e<br>
+  Use: 1.8 kW × 5 min/day = 0.15 kWh/day × 365 × 5 yrs = 274 kWh × 0.70 kg CO₂e/kWh = <b>192 kg CO₂e</b><br>
+  Total ≈ <b>200 kg CO₂e</b> → use phase ≈ <b>96%</b></div>
+  <h3>B. 0.75 L stainless steel water bottle (FU: 1 L of water a day for 2 years)</h3>
+  <div class="calc">Materials: 0.35 kg × 6.0 = 2.1 · Manufacturing: 0.5 · Delivery: 0.3 · Use (washing): 0.2 · End of life: 0.05<br>
+  Total ≈ <b>3.15 kg CO₂e</b> → material phase ≈ <b>67%</b></div>
+  <figure>
+  <svg viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" font-family="Inter">
+    <text x="20" y="26" font-size="15" font-weight="700" fill="#1F2A44">Contribution of each stage (% of total GWP)</text>
+    <text x="230" y="56" font-size="13.5" font-weight="700" fill="#1F2A44">A · Electric kettle (active)</text>
+    <text x="680" y="56" font-size="13.5" font-weight="700" fill="#1F2A44">B · Steel bottle (passive)</text>
+    <g font-size="12.5" fill="#1F2A44">
+      <text x="20" y="92">Materials</text><text x="20" y="132">Manufacturing</text><text x="20" y="172">Pack &amp; deliver</text><text x="20" y="212">Use</text><text x="20" y="252">End of life</text>
+    </g>
+    <g fill="#8FB9A1">
+      <rect x="140" y="78" width="9" height="20" rx="3"/><rect x="140" y="118" width="3" height="20" rx="1.5"/><rect x="140" y="158" width="2" height="20" rx="1"/><rect x="140" y="238" width="2" height="20" rx="1"/>
+    </g>
+    <rect x="140" y="198" width="288" height="20" rx="4" fill="#C8442F"/>
+    <g font-size="12.5" fill="#1F2A44"><text x="156" y="93">2.7%</text><text x="150" y="133">0.7%</text><text x="150" y="173">0.3%</text><text x="436" y="213" font-weight="700">96%</text><text x="150" y="253">0.3%</text></g>
+    <line x1="140" y1="68" x2="140" y2="266" stroke="#5B6478" stroke-width="1.5"/>
+    <g fill="#8FB9A1">
+      <rect x="590" y="118" width="48" height="20" rx="4"/><rect x="590" y="158" width="29" height="20" rx="4"/><rect x="590" y="198" width="19" height="20" rx="4"/><rect x="590" y="238" width="5" height="20" rx="2"/>
+    </g>
+    <rect x="590" y="78" width="201" height="20" rx="4" fill="#C8442F"/>
+    <g font-size="12.5" fill="#1F2A44"><text x="799" y="93" font-weight="700">67%</text><text x="646" y="133">16%</text><text x="627" y="173">10%</text><text x="617" y="213">6%</text><text x="603" y="253">2%</text></g>
+    <line x1="590" y1="68" x2="590" y2="266" stroke="#5B6478" stroke-width="1.5"/>
+    <rect x="140" y="288" width="14" height="14" rx="3" fill="#C8442F"/><text x="160" y="300" font-size="12.5" fill="#1F2A44">hotspot</text>
+    <rect x="240" y="288" width="14" height="14" rx="3" fill="#8FB9A1"/><text x="260" y="300" font-size="12.5" fill="#1F2A44">other stages</text>
+    <text x="20" y="324" font-size="11.5" fill="#5B6478">Example values by the author; each product's bars are scaled to its own total.</text>
+  </svg>
+  <figcaption>Figure 10.1 – Hotspot pattern: active products are dominated by the use phase, passive products by the material phase.</figcaption>
+  </figure>
+  <div class="box idea"><b class="t">Sensitivity: why location matters</b>
+  If the same kettle is used in a country with a clean grid (0.10 kg CO₂e/kWh), the use phase = 274×0.10 = 27 kg, and its share drops from 96% to ~78%. European studies report 48–64% because their grids are cleaner and usage patterns differ. <b>Malaysia's grid, still heavy on coal and gas, makes the use phase even more dominant</b>. This is a good C5 point.</div>
+  <div class="box ex"><b class="t">C6 proposal for the kettle (with recalculation)</b>
+  A "1 cup / 2 cups" level marker + an insulated double-wall body → users boil 30% less water.
+  <div class="calc">New use = 192 × 0.70 = 134 kg · Extra material (second wall) ≈ +1.5 kg<br>
+  New total ≈ 200 − 192 + 134 + 1.5 ≈ 143.5 kg → reduction ≈ (200 − 143.5)/200 = <b>28%</b><br>
+  Trade-off: mass and cost rise slightly; a small burden in the material phase, a big gain in the use phase.</div></div>
+  <div class="box ex"><b class="t">Real-world evidence: the iPhone (active but small)</b>
+  Apple's report (iPhone 17, 2025): materials ~53%, manufacturing electricity ~23%, charging ~18%, transport ~4%, end of life ~1% (breakdown as republished by a third party; the iPhone 17 Pro total is 64 kg CO₂e). A phone uses very little energy, so the "active" pattern does not apply. Students must <b>calculate</b>, not guess.</div>
+</div>
+
+<!-- ============ 11 INDUSTRY ============ -->
+<div class="sec">
+  <div class="kick">Part 11</div>
+  <h1>What industry does now (2024–2026)</h1>
+  <h3>Malaysia</h3>
+  <div class="box ex"><b class="t">The Malaysian glove industry</b>
+  <b>Glove industry</b> – Hartalega (2024) was the first player to disclose glove carbon footprint data reviewed by TÜV SÜD (~0.034 kg CO₂e/glove, cradle-to-gate). Top Glove published an LCA (0.0277 kg CO₂e/glove; biodegradable version 0.0254) verified by SATRA, and a PCF of 26.27 kg CO₂e/1,000 gloves verified by SGS (2026). The driver: European and US hospital buyers asking for Scope 3 data.</div>
+  <div class="keep"><table><tr><th>Initiative</th><th>What</th><th>Link to this topic</th></tr>
+  <tr><td>SIRIM Carbon Footprint Labelling Scheme (with the Carbon Trust)</td><td>Carbon footprint label for Malaysian-made products</td><td>PCF following ISO 14067</td></tr>
+  <tr><td>MyHIJAU Mark (MGTC)</td><td>Green product certification; accepts the SIRIM carbon label</td><td>Government green procurement</td></tr>
+  <tr><td>MyLCID (SIRIM)</td><td>Malaysian life cycle inventory database</td><td>Local secondary data</td></tr>
+  <tr><td>MGTC LCOS – SME Carbon Footprint Snapshot</td><td>A simple carbon footprint tool for SMEs</td><td>An example of a streamlined assessment</td></tr>
+  <tr><td>NSRF (SC) – IFRS S1/S2</td><td>Phased mandatory sustainability reporting 2025–2027; Bursa CSI has a Scope 1/2 calculator and Scope 3 estimates; SEDG for SMEs</td><td>Carbon data from suppliers</td></tr>
+  <tr><td>CBAM (EU) and the Malaysian carbon tax</td><td>CBAM definitive from Jan 2026; carbon tax planned for 2026 (iron, steel, energy)</td><td>A price on material carbon</td></tr></table></div>
+  <div class="keep"><h3>Global</h3>
+  <table><tr><th>Practice</th><th>Short description</th></tr>
+  <tr><td>ISO 14040/44, ISO 14067, ISO 14046</td><td>Standards for LCA, product carbon footprint, water footprint</td></tr>
+  <tr><td>EU PEF / EF 3.1</td><td>The official EU method, 16 impact categories, product category rules (PEFCR)</td></tr>
+  <tr><td>ESPR & Digital Product Passport</td><td>A digital passport for products: batteries first (using PEF), then textiles, steel, aluminium, furniture (2026–2028). Offsets do not count in the footprint.</td></tr>
+  <tr><td>EPD (Environmental Product Declaration)</td><td>A third-party verified LCA summary, common for building materials; no EPD for a Malaysian-made appliance was found in this search</td></tr>
+  <tr><td>Apple Product Environmental Report</td><td>Every product has an impact breakdown by stage; target −75% vs 2015 by 2030</td></tr>
+  <tr><td>Carbon Catalogue</td><td>A database of 866 commercial product PCFs from many companies (research)</td></tr>
+  <tr><td>Streamlined LCA + AI</td><td>A 2026 study: LCA simplified with AI saved ~91% of the time in product development</td></tr></table></div>
+  <div class="box tip"><b class="t">Teaching tip</b>
+  Show students real documents (e.g. the iPhone environmental report, Hartalega's press release) and ask them to find: the FU, the boundary, the hotspot stage, and who verified it. This is a strong 15-minute class activity.</div>
+</div>
+
+<!-- ============ 12 TOOLS ============ -->
+<div class="sec">
+  <div class="kick">Part 12</div>
+  <h1>Free tools for students</h1>
+  <table><tr><th>Tool</th><th>Cost</th><th>Strengths</th><th>Weaknesses</th><th>Best for</th></tr>
+  <tr><td><b>Excel / Google Sheets</b> + public emission factors</td><td>Free</td><td>Transparent, students understand every number, easy to mark</td><td>Limited impact categories (usually GWP + water)</td><td><b>15-mark mini project</b> (recommended)</td></tr>
+  <tr><td><b>openLCA</b> (GreenDelta)</td><td>Free, open source</td><td>Real LCA software, many impact categories</td><td>Learning curve; ecoinvent is paid</td><td>Class demo, final-year projects</td></tr>
+  <tr><td><b>Idemat</b> in openLCA</td><td>Free for academics</td><td>Material data + eco-cost (a single score in €)</td><td>The latest eco-cost version needs a licence</td><td>Comparing materials</td></tr>
+  <tr><td>openLCA Nexus (free data)</td><td>Free (partly)</td><td>Many databases</td><td>Limited coverage of Malaysia</td><td>Secondary data</td></tr>
+  <tr><td>Sphera / One Click LCA (education licence)</td><td>Free, limited</td><td>Industry tools</td><td>Limited databases, registration needed</td><td>Exposure only</td></tr></table>
+  <div class="box idea"><b class="t">Why Excel suits a 15-mark project best</b>
+  A study on teaching LCA (Shinde et al., 2025) says commercial software is expensive and a "black box" that blocks understanding. Reich et al. (2025) recommend <b>"initial simplification"</b> first, then <b>"assumption challenging"</b>. Excel forces students to understand every step: inventory → factors → totals → % → sensitivity.</div>
+</div>
+
+<!-- ============ 13 TEACHING ============ -->
+<div class="sec">
+  <div class="kick">Part 13</div>
+  <h1>Implications for teaching</h1>
+  <div class="keep"><h3>What research says about the best way to teach LCA (2022–2025)</h3>
+  <table><tr><th>Finding</th><th>Source</th></tr>
+  <tr><td>"Learning-by-doing" projects with real industry work best</td><td>Rumayor et al., 2024</td></tr>
+  <tr><td>A successful sequence: compare 2 materials for the same part → compare end-of-life scenarios</td><td>Navajas et al., 2024</td></tr>
+  <tr><td>PBL with real measured data on site ("as-built" carbon footprint of a bridge)</td><td>Quilligan et al., 2024</td></tr>
+  <tr><td>Start simple, then challenge the assumptions</td><td>Reich et al., 2025</td></tr>
+  <tr><td>The campus sustainability office as the project "client"</td><td>Malladi et al., 2024</td></tr>
+  <tr><td>Students are more engaged with their own everyday products</td><td>Silva et al., 2022</td></tr>
+  <tr><td>Student project: LCA of an electric toothbrush</td><td>Wurst et al., 2023</td></tr></table></div>
+  <h3>The most common student mistakes</h3>
+  <ol>
+    <li>LCA = carbon only → require ≥ 2 impact categories.</li>
+    <li>"Recycling is always best" → show that for active products the use phase is larger.</li>
+    <li>Comparing products with different FUs → check the FU in the rubric.</li>
+    <li>Data with no source → every factor must have a reference.</li>
+    <li>Proposals with no numbers → C6 must include a recalculation and a % reduction.</li>
+    <li>Forgetting burden shifting → require one paragraph on trade-offs.</li>
+  </ol>
+  <h3>Early mini project idea (not final, for discussion)</h3>
+  <div class="box ex"><b class="t">"Field LCA: Evaluate & Redesign" (proposal)</b>
+  Small groups choose one real product that they can hold and measure (e.g. a kitchen appliance, a tool in a UniMAP workshop, a local SME product). They:
+  <ol style="margin-bottom:0">
+    <li>set the goal, FU and boundary (flow diagram);</li>
+    <li>collect ≥ 3 pieces of primary data in the field (weighing, power meter, interviews, delivery logs) + cited secondary data;</li>
+    <li>calculate the carbon footprint (and one other footprint) in Excel across the 6 stages;</li>
+    <li>identify the hotspot and risks, and do one sensitivity analysis (C5);</li>
+    <li>propose a redesign, recalculate the % reduction and state the trade-offs (C6).</li>
+  </ol></div>
+  <p class="small">The final format (individual/group, report/poster/video, split of the 15 marks, field location) will be decided after a Q&A session with the lecturer.</p>
+</div>
+
+<!-- ============ 14 GLOSSARY & REFS ============ -->
+<div class="sec">
+  <div class="kick">Part 14</div>
+  <h1>Glossary and references</h1>
+  <table><tr><th>Term</th><th>Short meaning</th></tr>
+  <tr><td>Functional unit (FU)</td><td>The measure of function being compared (quantity + quality + duration)</td></tr>
+  <tr><td>System boundary</td><td>The stages/processes included in the study</td></tr>
+  <tr><td>LCI</td><td>A list of all inputs and outputs scaled to the FU</td></tr>
+  <tr><td>LCIA</td><td>Converting inventory flows into environmental impacts</td></tr>
+  <tr><td>Characterisation factor</td><td>A multiplier that converts a flow into the category unit (e.g. CH₄ → 29.8 kg CO₂e)</td></tr>
+  <tr><td>Hotspot</td><td>The stage/component that contributes the largest impact</td></tr>
+  <tr><td>Burden shifting</td><td>A problem moving to another stage/category/place</td></tr>
+  <tr><td>PCF</td><td>Product Carbon Footprint (ISO 14067)</td></tr>
+  <tr><td>Scope 1/2/3</td><td>Direct emissions / purchased electricity / value chain (GHG Protocol)</td></tr>
+  <tr><td>EPD</td><td>Environmental Product Declaration, a verified LCA summary</td></tr>
+  <tr><td>PEF / EF 3.1</td><td>The official EU product environmental footprint method</td></tr>
+  <tr><td>DPP</td><td>Digital Product Passport (EU ESPR)</td></tr>
+  <tr><td>CBAM</td><td>Carbon Border Adjustment Mechanism (EU)</td></tr></table>
+  <h3>Selected references</h3>
+  <ol class="ref">
+    <li>Alejandre, C. et al. (2022). Household appliance LCA and optimal lifespan (microwave, dishwasher, washing machine).</li>
+    <li>Ahmad, T. et al. (2022). Environmental, energy and water footprints of marble tile production. <i>Sustainability</i>.</li>
+    <li>Baudais, B. et al. (2023). LCA of a 150 kW power inverter.</li>
+    <li>Cimprich, A. (2026). LCA of laboratory equipment.</li>
+    <li>Domiciano, W.M.A. et al. (2026). Life cycle-based Green Manufacturing framework, chassis frame rail. <i>Int J Adv Manuf Technol</i>.</li>
+    <li>Imran, S. et al. (2023). Carbon, energy and water footprints of the textile sector. <i>Heliyon</i>.</li>
+    <li>Koech (2026). LCA of an EV traction inverter (Si vs SiC).</li>
+    <li>Malladi, S. et al. (2024). LCA module with the campus sustainability office. ASEE.</li>
+    <li>Marin, I.-E. et al. (2026). Life cycle and durability of cotton and recycled-cotton T-shirts.</li>
+    <li>Navajas, A. et al. (2024). A teaching sequence for LCA in engineering. <i>Sustainability</i>.</li>
+    <li>Quilligan et al. (2024). PBL as-built carbon footprint of a bridge.</li>
+    <li>Reich et al. (2025). Circular economy and life cycle thinking in PBL.</li>
+    <li>Rumayor, M. et al. (2024). Learning-by-doing LCA projects with industry. <i>Education for Chemical Engineers</i>.</li>
+    <li>Safitri, B.F.S. et al. (2026). Integrating LCA and S-LCA in a can manufacturing industry. <i>Matrik</i>.</li>
+    <li>Sandez et al. (2024). LCA of electric kettles and the role of repair.</li>
+    <li>Saud, M.N.I.L. et al. (2026). LCA of the tofu industry in SSIC Balikpapan.</li>
+    <li>Shams, A. et al. (2026). Water–carbon footprint nexus in gypsum powder production.</li>
+    <li>Shinde et al. (2025). Redesigning an open LCA tool for engineering education.</li>
+    <li>Silva et al. (2022). Student engagement in LCA with everyday products.</li>
+    <li>Sugiyama (2026). Air-conditioner LCA from big data.</li>
+    <li>Viere, T. et al. (2024). The global state of LCA teaching. <i>Int J LCA</i>.</li>
+    <li>Wurst et al. (2023). Student project: electric toothbrush LCA.</li>
+    <li>Xu, X. et al. (2026). Dynamic product environmental footprints model (EF 3.1). <i>J Cleaner Production</i>.</li>
+    <li>Zhou, Y. et al. (2023). Carbon and water footprint of down jackets. <i>AATCC J Res</i>.</li>
+    <li>Industry and policy: The Star (Hartalega, 7 Jun 2024); European Rubber Journal & Top Glove (LCA of nitrile gloves); SC Malaysia – NSRF; eco-business (Scope 3); Crowe Malaysia – CBAM guide; Carbon Trust – Malaysian carbon footprinting scheme; MGTC – LCOS SME Carbon Footprint Snapshot; Apple – iPhone 17 Product Environmental Report (2025); openLCA.org; ecocostsvalue.com (Idemat).</li>
+    <li>Standards: ISO 14040:2006, ISO 14044:2006, ISO 14046:2014, ISO 14067:2018; IPCC AR6 (2021) GWP100 values.</li>
+  </ol>
+  <h3>Photo credits</h3>
+  <div class="small">All photos from Wikimedia Commons (for classroom teaching): Port talbot large.jpg · Mina de Chuquicamata, Calama, Chile, 2016-02-01, DD 121.JPG (Diego Delso) · Alu Hütte Essen Trimet Luftaufnahme 2014.jpg · Electronics factory in Shenzhen.jpg · 090301.020.PortKlang.jpg · Open top-loading washing machine.jpg · Agbogbloshie, Ghana - September 2019.jpg (Muntaka Chasant) · Landfill at Jelutong Expressway - panoramio.jpg. All diagrams drawn by the author.</div>
+</div>
+
+</body>
+</html>
