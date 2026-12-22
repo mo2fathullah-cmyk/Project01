@@ -4,7 +4,6 @@
   Live site: https://icpcconference.netlify.app
   Images are referenced by file path here (img/...). In the deployed index.html they are embedded as base64.
 -->
-
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -27,7 +26,7 @@
 <meta name="twitter:title" content="1st International Conference on Psychology &amp; Counselling (ICPC 2027) | UniMAP">
 <meta name="twitter:description" content="ICPC 2027, the 1st International Conference on Psychology &amp; Counselling, 4–5 February 2027 at BITEC, Bangkok, Thailand. Organised by the Counselling Centre, Universiti Malaysia Perlis (UniMAP).">
 <meta name="twitter:image" content="https://icpcconference.netlify.app/og-image.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "1st International Conference on Psychology & Counselling (ICPC 2027)", "alternateName": "ICPC 2027", "description": "An international conference for academicians, researchers, psychologists, counsellors and practitioners. Theme: Psychology & Counselling in a Changing World.", "startDate": "2027-02-04", "endDate": "2027-02-05", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Bangkok International Trade & Exhibition Centre (BITEC)", "address": {"@type": "PostalAddress", "addressLocality": "Bang Na, Bangkok", "addressCountry": "TH"}}, "image": ["https://icpcconference.netlify.app/og-image.jpg"], "url": "https://icpcconference.netlify.app/", "organizer": {"@type": "Organization", "name": "Counselling Centre, Universiti Malaysia Perlis (UniMAP)", "url": "https://icpcconference.netlify.app/"}, "offers": {"@type": "Offer", "price": "550", "priceCurrency": "MYR", "url": "https://forms.gle/paxA6Nt3BAkY11eG9", "availability": "https://schema.org/InStock"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Event", "name": "1st International Conference on Psychology & Counselling (ICPC 2027)", "alternateName": "ICPC 2027", "description": "An international conference for academicians, researchers, psychologists, counsellors and practitioners. Theme: Psychology & Counselling in a Changing World.", "startDate": "2027-02-04", "endDate": "2027-02-05", "eventStatus": "https://schema.org/EventScheduled", "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode", "location": {"@type": "Place", "name": "Bangkok International Trade & Exhibition Centre (BITEC)", "address": {"@type": "PostalAddress", "addressLocality": "Bang Na, Bangkok", "addressCountry": "TH"}}, "image": ["https://icpcconference.netlify.app/og-image.jpg"], "url": "https://icpcconference.netlify.app/", "organizer": {"@type": "Organization", "name": "Counselling Centre, Universiti Malaysia Perlis (UniMAP)", "url": "https://icpcconference.netlify.app/"}, "offers": [{"@type": "Offer", "name": "Presenter", "price": "250", "priceCurrency": "USD", "url": "https://forms.gle/paxA6Nt3BAkY11eG9", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Non-Presenting", "price": "200", "priceCurrency": "USD", "url": "https://forms.gle/paxA6Nt3BAkY11eG9", "availability": "https://schema.org/InStock"}]}</script>
 <meta name="theme-color" content="#041244">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,6 +153,11 @@ h3{font:400 clamp(24px,2.6vw,32px)/1.1 var(--anton);color:var(--blue);text-trans
 .fee .amt{font:400 clamp(40px,5vw,60px)/1.05 var(--anton);margin-top:6px}
 .fee .amt span{font-size:.6em}
 .fee p{font-weight:600;font-size:14.5px}
+.fr{display:flex;align-items:baseline;justify-content:space-between;gap:8px 16px;flex-wrap:wrap;border-top:1px solid rgba(4,18,68,.22);margin-top:12px;padding-top:12px}
+.fr span{font:700 15px/1 var(--osw,Oswald);letter-spacing:.18em;color:var(--navy);text-transform:uppercase}
+.fr b{font:400 clamp(40px,5vw,54px)/1 var(--anton);letter-spacing:.01em;color:var(--navy)}
+.fr b em{font-style:normal;font-size:.58em;color:#9a1b1f;margin-left:8px}
+.fee p{margin-top:10px}
 .pub{position:relative;background:radial-gradient(120% 120% at 100% 0,var(--blue-l),var(--blue) 45%,var(--navy2));color:#fff;border-radius:16px;padding:24px 26px;box-shadow:0 10px 28px rgba(4,18,68,.2)}
 .pub .lbl{color:#cfe0ff}
 .pub .t{font:400 clamp(34px,4vw,46px)/1.05 var(--anton);color:var(--yellow);margin-top:6px}
@@ -196,6 +200,11 @@ h3{font:400 clamp(24px,2.6vw,32px)/1.1 var(--anton);color:var(--blue);text-trans
 .step p{max-width:60ch;margin-bottom:16px;color:#2b3a63}
 .step p strong{color:var(--ink)}
 .note{font-size:14px;color:var(--muted);margin-top:12px}
+.fees{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px;max-width:600px;padding:0}
+.fees li{background:radial-gradient(120% 140% at 100% 0,var(--blue-l),var(--blue) 50%,var(--navy2));color:#fff;border-radius:14px;padding:14px 18px;border-bottom:4px solid var(--yellow)}
+.fees span{display:block;font:700 14px/1 var(--osw,Oswald);letter-spacing:.18em;color:#cfe0ff;text-transform:uppercase}
+.fees b{display:block;font:400 40px/1 var(--anton);margin-top:6px}
+.fees b em{font-style:normal;font-size:.6em;color:var(--yellow);margin-left:6px}
 .kv{border-top:1px solid var(--line);max-width:600px}
 .kv div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
 .kv dt{color:var(--muted)}
@@ -386,6 +395,7 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
 @media (max-width:520px){
   .btn{white-space:normal;text-align:center;line-height:1.25}.step .btn{width:100%}
   .kv div{flex-direction:column;gap:2px}.kv dd{text-align:left}
+  .fees{grid-template-columns:minmax(0,1fr)}
   .f-top{grid-template-columns:minmax(0,1fr)}
   .dates .row{grid-template-columns:78px 20px minmax(0,1fr);column-gap:10px}
   .when{font-size:21px}
@@ -403,6 +413,17 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
 footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 @media (max-width:640px){.fab{left:max(14px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));min-height:50px;padding:12px 22px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}.btn,.pthumb,.fab{transition:none}.fab::before{animation:none}}
+
+/* logo row: NRCT fixed in the centre */
+.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--g,18px)}
+.lrow .l{display:flex;justify-content:flex-end;align-items:center;gap:var(--g,18px)}
+.lrow .r{display:flex;justify-content:flex-start;align-items:center;gap:var(--g,18px)}
+.lrow img{height:var(--h,40px);width:auto;max-width:none;display:block}
+.lrow img.sq{height:calc(var(--h,40px) + 4px)}.lrow img.nr{height:calc(var(--h,40px) + 10px)}
+@media (max-width:520px){.lrow{--h:24px;--g:9px}}
+@media (max-width:360px){.lrow{--h:20px;--g:7px}}
+.fall{grid-column:1/-1}
+.flogo{background:#fff;border-radius:14px;padding:12px 18px;max-width:640px;margin:0 auto 16px}
 </style>
 </head>
 <body>
@@ -416,7 +437,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <div class="ghost" aria-hidden="true">2027</div>
   <div class="wrap hgrid">
     <div>
-      <div class="plate"><img src="img/logo-unimap.webp" width="360" height="168" alt="Universiti Malaysia Perlis"><i></i><div><b>COUNSELLING CENTRE</b><span>UNIVERSITI MALAYSIA PERLIS</span></div></div>
+      <div class="plate"><img src="__LOGO__" width="360" height="168" alt="Universiti Malaysia Perlis"><i></i><div><b>COUNSELLING CENTRE</b><span>UNIVERSITI MALAYSIA PERLIS</span></div></div>
       <div class="cfp"><span class="chip"><span>CALL FOR PAPERS</span></span><span class="lbl">Full paper deadline · <em>15 Jan 2027</em></span></div>
       <div class="intl"><span class="first">1<sup>ST</sup></span>International Conference on</div>
       <h1><span class="icpc">ICPC</span><span class="yr"><span>2027</span></span><span class="sr">1st International Conference on Psychology and Counselling</span></h1>
@@ -429,7 +450,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       </div>
     </div>
     <button class="pthumb" type="button" id="pthumb" aria-label="Enlarge the ICPC 2027 call for papers poster">
-      <img src="img/poster.webp" width="800" height="1131" alt="ICPC 2027 call for papers poster.">
+      <img src="__POSTER__" width="800" height="1131" alt="ICPC 2027 call for papers poster.">
       <span>VIEW POSTER</span>
     </button>
   </div>
@@ -503,7 +524,10 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       </div>
     </div>
     <div class="feebox">
-      <div class="fee"><span class="lbl">Registration fee</span><div class="amt">RM550 <span>/ USD135</span></div><p>One fixed fee for all participants · *USD indicative</p></div>
+      <div class="fee"><span class="lbl">Registration fee</span>
+        <div class="fr"><span>Presenter</span><b>USD250<em>RM1,100</em></b></div>
+        <div class="fr"><span>Non-Presenting</span><b>USD200<em>RM900</em></b></div>
+        <p>*RM rate for payment in ringgit</p></div>
       <div class="pub"><span class="lbl">Publication</span><p class="pubh">All accepted papers will be published in:</p>
         <div class="pubi"><div class="t">Peer-Reviewed Journal</div><p>Indexed in</p><div class="idx"><span>Google Scholar</span><span>Crossref</span><span>RePEc</span></div></div>
         <div class="pubi"><div class="t">Book Chapter</div><div class="isbn"><span>WITH ISBN</span></div></div></div>
@@ -511,7 +535,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     <div class="ethline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg><p><b>Double-blind peer review</b> by at least two independent reviewers · <b>Turnitin / iThenticate</b> screening (similarity ≤ 15%)</p><a href="#submission" onclick="return goEthics()">Read the ethics policy →</a></div>
     <div class="orgs">
       <div class="orgc card"><span class="lbl">Organised by</span><div class="ol"><img data-logo="unimap" class="u" alt="Universiti Malaysia Perlis (UniMAP)" width="150" height="70"></div><p>Counselling Centre<small>Universiti Malaysia Perlis (UniMAP), Malaysia</small></p></div>
-      <div class="orgc card"><span class="lbl">Co-organised by</span><div class="co"><div><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP" width="140" height="62"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></div><div><img data-logo="wiipa" alt="WIIPA" width="120" height="62"><span>World Invention Intellectual Property Associations (WIIPA)</span></div><div><img data-logo="nrct" alt="National Research Council of Thailand (NRCT)" width="120" height="62"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></div><div><img data-logo="atip" alt="Association of Thai Innovation and Invention Promotion (ATIP)" width="120" height="62"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></div></div></div>
+      <div class="orgc card"><span class="lbl">Co-organised by</span><div class="co"><div><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP" width="140" height="62"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></div><div><img data-logo="nrct" alt="National Research Council of Thailand (NRCT)" width="120" height="62"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></div><div><img data-logo="atip" alt="Association of Thai Innovation and Invention Promotion (ATIP)" width="120" height="62"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></div><div><img data-logo="wiipa" alt="WIIPA" width="120" height="62"><span>World Invention Intellectual Property Associations (WIIPA)</span></div></div></div>
     </div>
     <div class="cta">
       <p>Submit your full paper by <em>15 January 2027</em>.</p>
@@ -562,7 +586,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     </div>
     <div class="spks">
       <article class="spk card">
-        <div class="ph"><img id="sp-ks2" src="img/speakers/ks2.webp" width="400" height="500" alt="Prof. Dr. Huzili bin Hussin" loading="lazy"><span class="flag-pill"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-my"/></svg>MALAYSIA</span></div>
+        <div class="ph"><img id="sp-ks2" src="{{inline:img/speakers/ks2.webp}}" width="400" height="500" alt="Prof. Dr. Huzili bin Hussin" loading="lazy"><span class="flag-pill"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-my"/></svg>MALAYSIA</span></div>
         <div class="spk-b">
           <span class="spk-l">Keynote speaker 1</span>
           <h4>Prof. Dr. Huzili bin Hussin</h4>
@@ -572,7 +596,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         </div>
       </article>
       <article class="spk card">
-        <div class="ph"><img id="sp-ks1" src="img/speakers/ks1.webp" width="400" height="500" alt="Dr. Ninik Setiyowati, S.Psi., M.Psi., Psikolog" loading="lazy"><span class="flag-pill"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-id"/></svg>INDONESIA</span></div>
+        <div class="ph"><img id="sp-ks1" src="{{inline:img/speakers/ks1.webp}}" width="400" height="500" alt="Dr. Ninik Setiyowati, S.Psi., M.Psi., Psikolog" loading="lazy"><span class="flag-pill"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-id"/></svg>INDONESIA</span></div>
         <div class="spk-b">
           <span class="spk-l">Keynote speaker 2</span>
           <h4>Dr. Ninik Setiyowati, S.Psi., M.Psi., Psikolog</h4>
@@ -599,7 +623,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
     </div>
     <div class="ogs">
       <div class="orgc card"><span class="lbl">Organised by</span><div class="ol"><img data-logo="unimap" class="u" alt="Universiti Malaysia Perlis (UniMAP)" width="150" height="70"></div><p>Counselling Centre<small>Universiti Malaysia Perlis (UniMAP), Malaysia</small></p></div>
-      <div class="orgc card"><span class="lbl">Co-organised by</span><div class="co"><div><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP" width="140" height="62"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></div><div><img data-logo="wiipa" alt="WIIPA" width="120" height="62"><span>World Invention Intellectual Property Associations (WIIPA)</span></div><div><img data-logo="nrct" alt="National Research Council of Thailand (NRCT)" width="120" height="62"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></div><div><img data-logo="atip" alt="Association of Thai Innovation and Invention Promotion (ATIP)" width="120" height="62"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></div></div></div>
+      <div class="orgc card"><span class="lbl">Co-organised by</span><div class="co"><div><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP" width="140" height="62"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></div><div><img data-logo="nrct" alt="National Research Council of Thailand (NRCT)" width="120" height="62"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></div><div><img data-logo="atip" alt="Association of Thai Innovation and Invention Promotion (ATIP)" width="120" height="62"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></div><div><img data-logo="wiipa" alt="WIIPA" width="120" height="62"><span>World Invention Intellectual Property Associations (WIIPA)</span></div></div></div>
     </div>
     <div class="st"><h3>Advisory <em>Board</em></h3><span>3 members</span></div>
     <ul class="cms iab">
@@ -680,7 +704,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
           <p>Submit your full paper by <strong>15 January 2027</strong>. The same form is also your registration.</p>
           <div class="qrrow">
             <a class="btn y form-link" href="https://forms.gle/paxA6Nt3BAkY11eG9" target="_blank" rel="noopener">Submit full paper / Register <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
-            <div class="qrbox"><img src="img/qr-submit.svg" width="132" height="132" alt="QR code for the submission and registration form"><p><b>Or scan</b>Submission &amp; registration form</p></div>
+            <div class="qrbox"><img src="__QR__" width="132" height="132" alt="QR code for the submission and registration form"><p><b>Or scan</b>Submission &amp; registration form</p></div>
           </div>
         </div>
       </div>
@@ -712,7 +736,11 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <div class="card pad step" id="s4">
         <div><div class="num">04</div><h3>Pay &amp; upload proof</h3></div>
         <div>
-          <p>Registration fee: <strong>RM550 / USD135</strong>, one fixed fee for all participants (*USD indicative). Pay by bank transfer:</p>
+          <p>After acceptance, pay the registration fee by bank transfer.</p>
+          <ul class="fees">
+            <li><span>Presenter</span><b>USD250<em>RM1,100</em></b></li>
+            <li><span>Non-Presenting</span><b>USD200<em>RM900</em></b></li>
+          </ul>
           <dl class="kv">
             <div><dt>Account name</dt><dd>Koperasi UniMAP Perlis (kounimap) Berhad</dd></div>
             <div><dt>Bank</dt><dd>Bank Islam Malaysia Berhad</dd></div>
@@ -723,9 +751,10 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
             <div class="upl-t"><b>Then upload your proof of payment</b><span>Receipt or bank-transfer slip, through the payment form.</span></div>
             <div class="qrrow">
               <a class="btn b pay-link" href="https://forms.gle/Fej5bibE4Xwqy8Eb9" target="_blank" rel="noopener">Upload proof of payment <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
-              <div class="qrbox"><img src="img/qr-payment.svg" width="132" height="132" alt="QR code for the proof of payment form"><p><b>Or scan</b>Proof of payment form</p></div>
+              <div class="qrbox"><img src="{{inline:img/qr-payment.svg}}" width="132" height="132" alt="QR code for the proof of payment form"><p><b>Or scan</b>Proof of payment form</p></div>
             </div>
           </div>
+          <p class="note">*RM rate for payment in ringgit.</p>
           <p class="note">Questions: <a href="mailto:icareconf@unimap.edu.my">icareconf@unimap.edu.my</a></p>
         </div>
       </div>
@@ -733,7 +762,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   </div>
 </section>
 
-<div hidden id="logoStore"><img id="lg-cegeogtech" src="img/orgs/cegeogtech.webp" alt=""><img id="lg-wiipa" src="img/orgs/wiipa.webp" alt=""><img id="lg-nrct" src="img/orgs/nrct.webp" alt=""><img id="lg-atip" src="img/orgs/atip.webp" alt=""><img id="lg-unimap" src="img/logo-unimap.webp" alt=""></div>
+<div hidden id="logoStore"><img id="lg-cegeogtech" src="{{inline:img/orgs/cegeogtech.webp}}" alt=""><img id="lg-wiipa" src="{{inline:img/orgs/wiipa.webp}}" alt=""><img id="lg-nrct" src="{{inline:img/orgs/nrct.webp}}" alt=""><img id="lg-atip" src="{{inline:img/orgs/atip.webp}}" alt=""><img id="lg-unimap" src="__LOGO__" alt=""></div>
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -741,7 +770,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   <div class="wrap">
     <div class="f-top">
       <div><h5>ICPC 2027<span>1st International Conference on Psychology &amp; Counselling<br>4–5 February 2027 · BITEC, Bang Na, Bangkok, Thailand</span></h5>
-        <div class="fplate"><img src="img/logo-unimap.webp" width="360" height="168" alt="Universiti Malaysia Perlis"><i></i><b>COUNSELLING CENTRE</b></div></div>
+        <div class="fplate"><img src="__LOGO__" width="360" height="168" alt="Universiti Malaysia Perlis"><i></i><b>COUNSELLING CENTRE</b></div></div>
       <div class="f-col">
         <span class="lbl">Enquiries · Secretariat</span>
         <a href="mailto:icareconf@unimap.edu.my">icareconf@unimap.edu.my</a>
@@ -759,8 +788,9 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       </div>
     </div>
     <div class="f-orgs">
-      <div class="fg"><div class="l">Organised by</div><div class="fl"><img data-logo="unimap" alt="UniMAP" width="110" height="50"></div><p>Counselling Centre, Universiti Malaysia Perlis (UniMAP), Malaysia</p></div>
-      <div class="fg"><div class="l">Co-organised by</div><div class="fl"><img data-logo="cegeogtech" alt="CEGeoGTech" width="110" height="50"><img data-logo="wiipa" alt="WIIPA" width="100" height="50"><img data-logo="nrct" alt="NRCT" width="40" height="50"><img data-logo="atip" alt="ATIP" width="50" height="50"></div><p>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</p><p>World Invention Intellectual Property Associations (WIIPA)</p><p>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</p><p>Association of Thai Innovation and Invention Promotion (ATIP)</p></div>
+      <div class="fg fall"><div class="flogo lrow"><div class="l"><img data-logo="cegeogtech" alt="CEGeoGTech" width="110" height="50"><img data-logo="unimap" alt="UniMAP" width="110" height="50"></div><img class="nr" data-logo="nrct" alt="NRCT" width="40" height="50"><div class="r"><img class="sq" data-logo="atip" alt="ATIP" width="50" height="50"><img data-logo="wiipa" alt="WIIPA" width="100" height="50"></div></div>
+        <p>Organised by the <b>Counselling Centre, Universiti Malaysia Perlis (UniMAP)</b>, Malaysia.</p>
+        <p>Co-organised by the Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP, the National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>), the Association of Thai Innovation and Invention Promotion (ATIP) and the World Invention Intellectual Property Associations (WIIPA).</p></div>
     </div>
     <div class="f-bot">
       <p><b>Organised by</b> Counselling Centre, Universiti Malaysia Perlis (UniMAP), Malaysia.</p>
