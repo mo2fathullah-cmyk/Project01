@@ -7,6 +7,7 @@ Renamed from IConGLOW (Dec 2026, organiser's decision): acronym IConGLOW (the "o
 - Tagline: Better Living. Healthier Students. Stronger Communities.
 - 4–5 February 2027, BITEC, Bang Na, Bangkok, Thailand. Physical conference only.
 - Organised by: Universiti Malaysia Perlis (UniMAP logo, no department), WIIPA, NRCT. No co-organisers.
+- Enquiries email: icareconf@unimap.edu.my (same as ICPC), on the site (step 4 and footer) and the poster footer.
 - Fees (USD shown first, RM below): Presenter USD250 / RM1,100; Non-Presenting USD200 / RM900 (*RM rate for payment in ringgit). Website only for bank details.
 - Full paper only; deadline 15 Jan 2027; notification within 2 weeks. Poster shows no page count; website: 5–8 pages.
 - Publication: e-Proceedings. Ethics policy as ICPC.
@@ -26,7 +27,7 @@ Renamed from IConGLOW (Dec 2026, organiser's decision): acronym IConGLOW (the "o
 ## Decisions (Dec 2026, user agreed)
 - Abstract 250–300 words (from the proposal), state the track, purpose, methodology, findings, implications.
 - Poster says PEER REVIEWED (not double-blind). Ethics: peer review by at least two independent reviewers + Turnitin ≤ 15%.
-- Publication wording: "Accepted papers that are registered and presented will be published in the e-Proceedings."
+- Publication wording: "Accepted and registered papers will be published in the e-Proceedings."
 - Scope on the website = the proposal's original topics, unchanged (Track 1: 8, Track 2: 9, Track 3: 9 = 26).
 - Overview adds the proposal's aim, 8 objectives, Safe/Inclusive/Thriving and Who should attend (12 groups).
 

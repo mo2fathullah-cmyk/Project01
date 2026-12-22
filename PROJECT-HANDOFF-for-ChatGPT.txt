@@ -70,8 +70,8 @@ IConGLOW 2027 - International Conference on Student Living & Well-being
 (renamed from "ICSLW"; written IConGLOW with a smaller "on"; no "1st")
 - Organised by UniMAP, WIIPA, NRCT. No co-organisers or partners.
 - Theme: "Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities".
-- Peer reviewed; accepted, registered and presented papers go into the e-Proceedings.
-- Full paper deadline 15 Jan 2027; notification within 2 weeks. No email address.
+- Peer reviewed; accepted and registered papers go into the e-Proceedings (presenting not required: Non-Presenting fee USD200 / RM900).
+- Full paper deadline 15 Jan 2027; notification within 2 weeks. Enquiries email icareconf@unimap.edu.my (same as ICPC).
 - 3 tracks (8 / 9 / 9 topics = 26 topics): student accommodation & residential environments;
   student well-being & holistic development; leadership, policy & international collaboration.
 - Website: https://iconglow.netlify.app (folder in repo is still named icslw/).

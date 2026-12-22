@@ -142,7 +142,8 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(
 .web .ico{width:58px;height:58px;border-radius:50%;background:var(--gold-l);display:grid;place-items:center}
 .web .ico svg{width:30px;height:30px;color:var(--bur-d)}
 .web small,.org small{display:block;font-family:'Barlow Condensed';font-weight:700;font-size:19px;letter-spacing:.28em;color:var(--gold-l)}
-.web b{display:block;font-weight:800;font-size:34px;line-height:1.15}
+.web b{display:block;font-weight:800;font-size:31px;line-height:1.1;margin-top:3px}
+.web .em{display:block;font-weight:600;font-size:22px;line-height:1.2;color:#ffe0ea;margin-top:2px}
 .org{display:flex;align-items:center;gap:22px}
 .org .lg{display:flex;align-items:center;gap:18px;background:#fff;border-radius:12px;padding:8px 18px}
 .org .lg img{height:52px;width:auto;display:block}
@@ -197,7 +198,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(
     </div>
   </div>
   <div class="right">
-    <div class="pub"><small>PUBLICATION</small><b><em>E-</em>PROCEEDINGS</b><p>Accepted papers that are registered and presented will be published in the e-Proceedings</p></div>
+    <div class="pub"><small>PUBLICATION</small><b><em>E-</em>PROCEEDINGS</b><p>Accepted and registered papers will be published in the <span style="white-space:nowrap">e-Proceedings</span></p></div>
     <div class="pay">
       <div class="fee"><small>REGISTRATION FEE</small>
         <div class="r"><span>PRESENTER</span><b>USD250<em>RM1,100</em></b></div>
@@ -211,7 +212,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(
 
 <footer class="foot">
   <div class="web"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></div>
-    <div><small>CONFERENCE WEBSITE</small><b>iconglow.netlify.app</b></div></div>
+    <div><small>WEBSITE · ENQUIRIES</small><b>iconglow.netlify.app</b><span class="em">icareconf@unimap.edu.my</span></div></div>
   <div class="org"><small>ORGANISED BY</small><div class="lg"><img src="assets/logo-unimap.png" alt="Universiti Malaysia Perlis"><i></i><img src="assets/nrct.png" alt="NRCT"><i></i><img src="assets/wiipa.png" alt="WIIPA"></div></div>
 </footer>
 <script>document.fonts.ready.then(()=>{const t=document.querySelector(".title"),a=t.querySelector(".ac");let f=parseFloat(getComputedStyle(a).fontSize);while(t.getBoundingClientRect().right>1414-72-450-36&&f>120){f-=2;a.style.fontSize=f+"px"}});</script>
