@@ -36,14 +36,14 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name
 <p style="margin:0 0 20px">At this stage, we seek your kind agreement to feature your name and affiliation on our official conference website as a committee member.</p>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 24px"><tr>
-{fact('CONFERENCE','4–5 Feb 2027','#eef3ff')}{fact('VENUE','BITEC, Bangkok','#fff6df')}{fact('FULL PAPER DEADLINE','15 Jan 2027','#ffecee')}{fact('PUBLICATION','Journal / ISBN Chapter','#eaf8f0')}
+{fact('CONFERENCE','4–5 Feb 2027','#eef3ff')}{fact('VENUE','BITEC, Bangkok','#fff6df')}{fact('FULL PAPER DEADLINE','15 Jan 2027','#ffecee')}{fact('PUBLICATION','Proceedings / ISBN Chapter','#eaf8f0')}
 </tr></table>
 
 <div style="font-size:20px;font-weight:900;color:{NAVY};margin:0 0 12px">Your involvement</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
 {item(1,'RECOGNITION','Official Appointment Letter as a Member of the International Technical Committee.')}
 {item(2,'LIGHT REVIEW SUPPORT','You may only be invited to review manuscripts if needed, and the workload will be kept very minimal.')}
-{item(3,'PAPER CONTRIBUTION &amp; PUBLICATION','Committee members are required to submit at least <b>1 full paper</b> (deadline: <b style="color:#c8201b">15 January 2027</b>). Accepted papers will be published in our <b>Peer-Reviewed Journal</b> or <b>ISBN Book Chapter</b>.')}
+{item(3,'PAPER CONTRIBUTION &amp; PUBLICATION','Committee members are required to submit at least <b>1 full paper</b> (deadline: <b style="color:#c8201b">15 January 2027</b>). Accepted papers will be published in the <b>ICPC 2027 Conference Proceedings</b> or an <b>ISBN Book Chapter</b>.')}
 </table>
 
 <div style="font-size:20px;font-weight:900;color:{NAVY};margin:16px 0 4px">Optional institutional bundle</div>
@@ -52,7 +52,7 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name
 <td class="pad" style="padding:22px 26px;color:#fff">
 <span style="display:inline-block;background:{YEL};color:{NAVY};font-weight:900;font-size:13px;letter-spacing:1.5px;padding:5px 12px;border-radius:4px">4-PAPER BUNDLE · 3 + 1</span>
 <div style="font-size:24px;font-weight:900;margin-top:12px">Submit 4 full papers, pay for only 3</div>
-<div style="font-size:15px;line-height:1.6;margin-top:6px;color:#dfe7ff">USD 135 × 3 = <b style="color:{YEL}">USD 405 total</b>; the 4th paper is <b style="color:{YEL}">free of charge</b>.</div>
+<div style="font-size:15px;line-height:1.6;margin-top:6px;color:#dfe7ff">USD 250 × 3 = <b style="color:{YEL}">USD 750 total</b>; the 4th paper is <b style="color:{YEL}">free of charge</b>.</div>
 </td></tr></table>
 
 <p style="margin:0 0 14px">Please find attached the official ICPC 2027 Call for Papers poster, and feel free to review our full conference details on the official website:</p>

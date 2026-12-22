@@ -62,7 +62,7 @@ ICPC 2027 - 1st International Conference on Psychology & Counselling
 - Fees (updated 22 Dec 2026, same amounts as IConGLOW): Presenter USD250 / RM1,100 (attends and
   presents); Non-Presenting USD200 / RM900 (paper reviewed and published, does not attend).
   Note "*RM rate for payment in ringgit". The old fee RM550 / USD135 is no longer used.
-  The committee invitation email still shows an old bundle (USD 135 x 3 = USD 405): needs a decision.
+  Committee invitation email bundle updated: 4 papers, pay for 3 (USD 250 x 3 = USD 750).
 - Website: https://icpcconference.netlify.app   Email: icareconf@unimap.edu.my
 - Submission form (QR on poster): https://forms.gle/paxA6Nt3BAkY11eG9
 
