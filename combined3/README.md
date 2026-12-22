@@ -22,6 +22,6 @@ Shared CALL FOR PAPERS header with dates and venue on top. No fees, no deadlines
 
 ## Two-conference banner version (22 Dec 2026)
 IConGETech is no longer held in Bangkok at that time, so a two-conference version was made: ICPC 2027 + IConGLOW 2027.
-`poster-banners-2.html` → `combined2-banners.png` / `combined2-banners-whatsapp.jpg` (1600 × 1465). Both QR codes decode.
+`poster-banners-2.html` → `combined2-banners.png` / `combined2-banners-whatsapp.jpg` (1600 × 1465). One organiser logo strip at the top only; a gold/red/white diagonal slash divides the two banners. Both QR codes decode.
 Render: `node skills/unimap-conference-kit/scripts/render_poster.js combined3/poster-banners-2.html combined3/combined2-banners.png 2 1600 1465`
 The three-conference files are kept unchanged for reference.
