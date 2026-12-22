@@ -69,7 +69,7 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
 /* ---------- lower cards ---------- */
 .grid{position:absolute;left:72px;right:72px;top:854px;height:1008px;display:grid;grid-template-columns:618px 618px;column-gap:34px}
 .grid::before{content:"";position:absolute;inset:0 -72px -200px;background-image:linear-gradient(rgba(10,60,200,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(10,60,200,.05) 1px,transparent 1px);background-size:28px 28px;z-index:-1}
-.col{display:flex;flex-direction:column;justify-content:space-between}
+.col{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .card{position:relative;background:#fff;border-radius:16px;box-shadow:0 10px 28px rgba(4,18,68,.12);border-left:6px solid var(--blue);padding:20px 28px 20px 28px;color:var(--ink);overflow:hidden}
 .card .wm{position:absolute;right:-4px;top:-8px;font-family:Anton;font-size:112px;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(10,60,200,.08)}
 .hd{display:flex;align-items:center;gap:16px;margin-bottom:10px}
@@ -79,12 +79,15 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
 .about p{font-size:19.5px;line-height:1.48;color:#2b3a63}
 .about strong{color:var(--blue);font-weight:700}
 .scope ul{list-style:none}
-.scope li{font-size:19px;line-height:1.6;font-weight:500;padding-left:26px;position:relative;color:#1b2a55}
-.scope li::before{content:"";position:absolute;left:3px;top:11px;width:11px;height:11px;background:#f5b800;transform:rotate(45deg)}
+.col>.scope{flex:1;display:flex;flex-direction:column}
+.scope ul{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;margin-top:4px}
+.scope li{font-size:20.5px;line-height:1.35;font-weight:500;padding:7px 0 7px 30px;position:relative;color:#1b2a55;border-bottom:1.5px dashed rgba(10,60,200,.14)}
+.scope li:last-child{border-bottom:0}
+.scope li::before{content:"";position:absolute;left:3px;top:16px;width:11px;height:11px;background:#f5b800;transform:rotate(45deg)}
 .chips{display:flex;flex-wrap:wrap;gap:10px 8px}
 .chips span{font-family:Oswald;font-weight:600;font-size:18px;letter-spacing:.06em;color:var(--blue);background:#eef3ff;border:2px solid #d6e1fb;border-radius:8px;padding:4px 10px}
 
-.dates .row{display:grid;grid-template-columns:110px 22px 1fr;column-gap:14px;align-items:center;margin-bottom:10px}
+.dates .row{display:grid;grid-template-columns:110px 22px 1fr;column-gap:14px;align-items:center;margin-bottom:6px}
 .dates .when{text-align:right;font-family:Anton;font-size:31px;line-height:1;color:var(--blue)}
 .dates .when small{display:block;font-family:Oswald;font-weight:600;font-size:13px;letter-spacing:.2em;color:#55627a;margin-top:2px}
 .dates .dot{width:20px;height:20px;border-radius:50%;border:4px solid var(--blue);background:#fff;position:relative}
@@ -95,8 +98,8 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
 .dates .hl{background:linear-gradient(90deg,var(--navy2),var(--blue));color:#fff;border-radius:8px;padding:8px 16px;font-weight:700}
 .dates .hl em{font-style:normal;color:var(--yellow)}
 
-.guide ul{list-style:none;margin-bottom:12px}
-.guide li{font-size:18.6px;line-height:1.58;padding-left:30px;position:relative;color:#2b3a63}
+.guide ul{list-style:none;margin-bottom:10px}
+.guide li{font-size:18.6px;line-height:1.42;padding-left:30px;position:relative;color:#2b3a63}
 .guide li::before{content:"";position:absolute;left:4px;top:10px;width:13px;height:7px;border-left:3px solid #e0a800;border-bottom:3px solid #e0a800;transform:rotate(-45deg)}
 .guide strong{color:var(--blue);font-weight:700}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -114,7 +117,7 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
 .pub p b{color:#fff}
 .pub .pubh{font-weight:600;color:#fff;font-size:15.5px;margin:4px 0 2px;max-width:none}
 .pubi{padding:6px 0 2px;border-top:1px solid rgba(255,255,255,.2);margin-top:5px}
-.duo .pub{padding:20px 22px 18px}
+.duo .pub{padding:17px 22px 15px}
 .pubi .t{font-size:29px;margin-top:0}
 .pubi p{font-size:13px;margin-top:2px;letter-spacing:.05em}
 .pubi .idx{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;margin-top:5px}
@@ -123,7 +126,7 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
 .pubi .idx span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 8px;font-size:12px;font-weight:600;color:#fff}
 .pubi .isbn{font-size:22px;margin:0}
 .pub svg.doc{position:absolute;right:-10px;bottom:-14px;width:120px;height:120px;color:rgba(255,255,255,.12)}
-.fee{margin-top:14px;background:linear-gradient(100deg,#FFD21F,#f5bd00);border-radius:16px;padding:16px 20px 14px;color:var(--ink);box-shadow:0 10px 24px rgba(160,120,0,.25)}
+.fee{margin-top:14px;background:linear-gradient(100deg,#FFD21F,#f5bd00);border-radius:16px;padding:14px 20px 12px;color:var(--ink);box-shadow:0 10px 24px rgba(160,120,0,.25)}
 .fee small{font-family:Oswald;font-weight:700;font-size:16px;letter-spacing:.3em}
 .fee .amt{font-family:Anton;font-size:44px;line-height:1.05;margin-top:2px}
 .fee .amt span{font-size:31px}
@@ -232,18 +235,13 @@ body{font-family:Poppins,sans-serif;color:#fff;background:var(--pale);position:r
       <div class="hd"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 7h14M5 12h14M5 17h9"/></svg></div><h3>CONFERENCE SCOPE</h3></div>
       <ul>
         <li>Mental Health &amp; Psychological Wellbeing</li>
-        <li>Counselling Theories, Approaches &amp; Practices</li>
         <li>University Student Mental Health &amp; Wellbeing</li>
-        <li>Career Counselling &amp; Career Development</li>
-        <li>Psychological Assessment &amp; Intervention</li>
+        <li>Counselling Theories, Practices &amp; Innovations</li>
+        <li>Psychological Assessment, Crisis Intervention &amp; Resilience</li>
+        <li>Career Development &amp; Workplace Psychology</li>
         <li>Digital Psychology, AI &amp; Technology in Counselling</li>
-        <li>Crisis Intervention, Trauma &amp; Resilience</li>
-        <li>Inclusive Counselling, Disability &amp; Special Needs</li>
-        <li>Cross-Cultural Psychology &amp; Counselling</li>
-        <li>Organisational Psychology &amp; Workplace Wellbeing</li>
+        <li>Inclusive, Cross-Cultural &amp; Community Psychology</li>
         <li>Counsellor Development, Ethics &amp; Supervision</li>
-        <li>Community Psychology &amp; Social Wellbeing</li>
-        <li>Best Practices &amp; Innovations in Counselling</li>
       </ul>
     </div>
     <div class="card cats"><span class="wm">03</span>
