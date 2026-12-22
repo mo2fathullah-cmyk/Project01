@@ -167,3 +167,6 @@ Suggested email subject used for the ICPC committee invitation:
 - Add an abstract word limit to the keynote letter? Not yet answered.
 - Confirm the boss's current official position (a UniMAP senate page lists him as Deputy
   Vice-Chancellor (Student Affairs & Alumni); not confirmed as current, so not used in the letter).
+
+UPDATE 22 Dec 2026: IConGETech 2027 will NOT be held in Bangkok at that time. Joint materials now cover only
+ICPC 2027 + IConGLOW 2027 (combined3/poster-banners-2.html -> combined2-banners.png). Three-conference files kept for reference.
