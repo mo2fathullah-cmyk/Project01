@@ -11,7 +11,7 @@ Organised by Pusat Kaunseling, Universiti Malaysia Perlis. 4–5 Feb 2027, BITEC
 ## Fixed details
 - Fees: Presenter USD250 / RM1,100 (attend and present); Non-Presenting USD200 / RM900 (paper published, no attendance). *RM rate for payment in ringgit.
 - Full paper deadline: 15 Jan 2027. Acceptance within 2 weeks.
-- Publication: Peer-Reviewed Journal (indexed in Google Scholar, Crossref, RePEc) + Book Chapter (with ISBN).
+- Publication: Conference Proceedings (indexed in Google Scholar, Crossref, RePEc) + Book Chapter (with ISBN).
 - Keynote speakers: 1) Prof. Dr. Huzili bin Hussin (Universiti Malaysia Kelantan, UMK, Malaysia); 2) Dr. Ninik Setiyowati, S.Psi., M.Psi., Psikolog (Universitas Negeri Malang, Indonesia). Photos upscaled 4x (Real-ESRGAN ONNX, tiled) and background replaced with ICPC brand-blue gradient (rembg isnet-general-use); ks1.webp = Ninik, ks2.webp = Huzili. Site has a Speakers tab + arch strip on Overview (same concept as IConGETech).
 - Enquiries: icareconf@unimap.edu.my
 
@@ -32,7 +32,7 @@ The whole workflow (poster template, site template, build/render/QR/test/zip scr
 - Organiser name is now **Counselling Centre, Universiti Malaysia Perlis (UniMAP), Malaysia** (British spelling), on the site, the ICPC poster and the joint poster.
 - **Co-organised by:** CEGeoGTech (UniMAP), WIIPA, NRCT (วช.), ATIP. Logos in `site/img/orgs/` (site) and `assets/` (poster). TUIASI (Romania) is not included.
 - New **Committee Members** tab: Advisory Board (3, with flags), Organising Committee (Chairman), Technical Committee (13, no flags). Titles standardised (Assoc. Prof., Ir., Dr.; "Mr." dropped).
-- **Peer-Review & Publication Ethics Policy:** full card in Submission & payment (`#ethics`), one-line summary + link on Overview, footer quick link. Submission text now says journal **or** book chapter, matching the policy.
+- **Peer-Review & Publication Ethics Policy:** full card in Submission & payment (`#ethics`), one-line summary + link on Overview, footer quick link. Submission text now says conference proceedings **or** book chapter, matching the policy.
 - Dr. Ninik's talk: "Leading Minds in a Digital Campus: A Systematic Review of Digital Leadership and Lecturers' Psychological Wellbeing" (new abstract).
 - `<head>`: title "1st International Conference on Psychology & Counselling (ICPC 2027) | UniMAP", meta description, robots index/follow, canonical, Open Graph + Twitter card (`og-image.jpg`, 1200x630, source `site/og/og.html`), JSON-LD Event.
 - Crawlable without JavaScript: scope list, paper categories and form links are now static HTML. `robots.txt` (allow all) and `sitemap.xml` ship with the site.

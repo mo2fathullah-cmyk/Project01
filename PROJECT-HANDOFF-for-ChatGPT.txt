@@ -57,7 +57,7 @@ IConGETech 2027 - International Conference on Green Engineering & Technology
 ICPC 2027 - 1st International Conference on Psychology & Counselling
 - Organised by the Counselling Centre, UniMAP. Co-organised by CEGeoGTech, WIIPA, NRCT, ATIP.
 - Theme: "Psychology & Counselling in a Changing World".
-- Publication: peer-reviewed journal (indexed in Google Scholar, Crossref, RePEc) or book chapter with ISBN.
+- Publication: peer-reviewed conference proceedings (indexed in Google Scholar, Crossref, RePEc) or book chapter with ISBN. Paper length 5–7 pages. Scope: 8 broad areas.
 - Full paper deadline 15 Jan 2027; notification within 2 weeks.
 - Fees (updated 22 Dec 2026, same amounts as IConGLOW): Presenter USD250 / RM1,100 (attends and
   presents); Non-Presenting USD200 / RM900 (paper reviewed and published, does not attend).
