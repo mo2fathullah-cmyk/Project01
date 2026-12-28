@@ -5,7 +5,8 @@ Organised by Pusat Kaunseling, Universiti Malaysia Perlis. 4–5 Feb 2027, BITEC
 ## Poster
 - `poster.html` is the source (1414x2000, brand: navy/blue/yellow, Anton/Oswald/Poppins).
 - `ICPC2027-poster.png` is the render (2828x4000, rendered at deviceScaleFactor 2 after `document.fonts.ready`).
-- `assets/qr.svg` links to https://forms.gle/paxA6Nt3BAkY11eG9 (generated with segno).
+- Poster QR: `assets/qr-web.svg` → https://icpcconference.netlify.app ("SCAN TO SUBMIT & INFO"), since 28 Dec 2026. The old `assets/qr.svg` (Google Form) is no longer used.
+- Paper submission (since 28 Dec 2026): ScholarFlow portal https://scholarflow-submission.web.app, replacing the Google Form.
 - Rebuilt from the earlier ISPC 2027 poster: "Symposium" was changed to "Conference", ISPC to ICPC, and the venue to BITEC, Bang Na.
 
 ## Fixed details
@@ -47,7 +48,7 @@ The whole workflow (poster template, site template, build/render/QR/test/zip scr
 ## Update (Dec 2026): Submission tab simplified + proof of payment
 - Submission tab is now "Four steps to ICPC 2027": a 4-tile roadmap (Prepare · Submit · Review · Pay) linking to 4 step cards.
   01 Prepare: 5-point checklist + Download template; the full 7-point proceedings guidelines sit in a collapsible "Read the full proceedings guidelines".
-  02 Submit & register: button + QR (forms.gle/paxA6Nt3BAkY11eG9).
+  02 Submit & register: button only → https://scholarflow-submission.web.app (no QR).
   03 Review & result: one sentence + collapsible ethics policy (`#ethics`, opened by `goEthics()` from Overview and footer).
   04 Pay & upload proof: fee, bank details, then **Upload proof of payment** button + QR → https://forms.gle/Fej5bibE4Xwqy8Eb9 (`site/img/qr-payment.svg`, verified to decode). Payment details stay off the poster.
 - `build.py` `{{inline:...}}` now picks the MIME type from the file extension (svg/png/jpg/webp).

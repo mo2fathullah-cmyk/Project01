@@ -11,7 +11,7 @@ Renamed from IConGLOW (Dec 2026, organiser's decision): acronym IConGLOW (the "o
 - Fees (USD shown first, RM below): Presenter USD250 / RM1,100; Non-Presenting USD200 / RM900 (*RM rate for payment in ringgit). Website only for bank details.
 - Full paper only; deadline 15 Jan 2027; notification within 2 weeks. Poster shows no page count; website: 5–8 pages.
 - Publication: e-Proceedings. Ethics policy as ICPC.
-- Registration + full paper form: https://forms.gle/RHxBQxhFcxiMRrWu6 · Site: https://iconglow.netlify.app
+- Paper submission (since 28 Dec 2026): ScholarFlow portal https://scholarflow-submission.web.app (replaced the Google Form) · Site: https://iconglow.netlify.app
 - No speakers, no committee tab, no programme, no enquiry email.
 - 3 tracks; 20 scopes on the website.
 - Submission guidelines: WEBSITE ONLY (removed from the poster to keep it clean; site states 5–8 pages).
@@ -34,6 +34,6 @@ Renamed from IConGLOW (Dec 2026, organiser's decision): acronym IConGLOW (the "o
 ## Website (site/)
 - `site/site.html` → `python3 ../skills/unimap-conference-kit/scripts/build_site.py site` → `site/index.html`.
 - Tabs: Overview, Conference scope, Submission & payment (no speakers, committee, programme or e-mail).
-- Form: https://forms.gle/RHxBQxhFcxiMRrWu6 (QR `site/img/qr.svg`). No proof-of-payment box.
+- Submission: https://scholarflow-submission.web.app (button only; the old form QR was removed from Step 2). No proof-of-payment box.
 - Hero: own layout (option A): logo plate + CALL FOR PAPERS on top row, arch photo of the Grand Palace with HOSTED IN BANGKOK on the right, white fact cards over the hero edge. The poster sits in Overview (View / Download, file IConGLOW2027-Poster.jpg next to index.html).
 - Previews in `preview/`. Zip only after the user approves the preview.
