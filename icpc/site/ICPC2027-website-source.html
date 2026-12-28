@@ -660,7 +660,7 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <li><a href="#s1" onclick="return toStep('s1')"><b>01</b><span>Prepare</span><small>Use the template</small></a></li>
       <li><a href="#s2" onclick="return toStep('s2')"><b>02</b><span>Submit</span><small>By 15 Jan 2027</small></a></li>
       <li><a href="#s3" onclick="return toStep('s3')"><b>03</b><span>Review</span><small>Result within 2 weeks</small></a></li>
-      <li><a href="#s4" onclick="return toStep('s4')"><b>04</b><span>Pay</span><small>Upload proof of payment</small></a></li>
+      <li><a href="#s4" onclick="return toStep('s4')"><b>04</b><span>Pay</span><small>Proof via portal</small></a></li>
     </ol>
 
     <div class="steps">
@@ -742,11 +742,8 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
             <div><dt>SWIFT code</dt><dd><span class="acct">BIMBMYKL</span><button class="copy" type="button" data-copy="BIMBMYKL">COPY</button></dd></div>
           </dl>
           <div class="upl">
-            <div class="upl-t"><b>Then upload your proof of payment</b><span>Receipt or bank-transfer slip, through the payment form.</span></div>
-            <div class="qrrow">
-              <a class="btn b pay-link" href="https://forms.gle/Fej5bibE4Xwqy8Eb9" target="_blank" rel="noopener">Upload proof of payment <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
-              <div class="qrbox"><img src="{{inline:img/qr-payment.svg}}" width="132" height="132" alt="QR code for the proof of payment form"><p><b>Or scan</b>Proof of payment form</p></div>
-            </div>
+            <div class="upl-t"><b>Then upload your proof of payment</b><span>Receipt or bank-transfer slip, through the same submission portal.</span></div>
+            <a class="btn b form-link" href="https://scholarflow-submission.web.app" target="_blank" rel="noopener">Go to submission portal <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
           </div>
           <p class="note">*RM rate for payment in ringgit.</p>
           <p class="note">Questions: <a href="mailto:icareconf@unimap.edu.my">icareconf@unimap.edu.my</a></p>
@@ -776,7 +773,6 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
         <a href="#committee" onclick="go('committee');return false">Committee members</a>
         <a href="#submission" onclick="return goEthics()">Peer-review &amp; ethics policy</a>
         <a href="ICPC2027-Paper-Template.docx" download>Paper template (.docx)</a>
-        <a href="https://forms.gle/Fej5bibE4Xwqy8Eb9" target="_blank" rel="noopener">Upload proof of payment</a>
         <a href="#submission" onclick="go('submission');return false">Submission &amp; payment</a>
         <a class="form-link" href="https://scholarflow-submission.web.app" target="_blank" rel="noopener">Submit full paper / Register</a>
       </div>

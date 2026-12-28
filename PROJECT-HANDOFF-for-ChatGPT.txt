@@ -172,4 +172,4 @@ UPDATE 22 Dec 2026: IConGETech 2027 will NOT be held in Bangkok at that time. Jo
 ICPC 2027 + IConGLOW 2027 (combined3/poster-banners-2.html -> combined2-banners.png). Three-conference files kept for reference.
 
 
-UPDATE 28 Dec 2026: ICPC and IConGLOW websites now send authors to the ScholarFlow submission portal https://scholarflow-submission.web.app (all buttons, footer links and the floating SUBMIT NOW). Submission QR boxes were removed from Step 2. ICPC poster QR changed to the ICPC website. The ICPC proof-of-payment Google Form (forms.gle/Fej5bibE4Xwqy8Eb9) is unchanged.
+UPDATE 28 Dec 2026: ICPC and IConGLOW websites now send authors to the ScholarFlow submission portal https://scholarflow-submission.web.app (all buttons, footer links and the floating SUBMIT NOW). Submission QR boxes were removed from Step 2. ICPC poster QR changed to the ICPC website. Proof of payment is now also uploaded in the portal: the ICPC payment Google Form (forms.gle/Fej5bibE4Xwqy8Eb9) and its QR were removed, and both sites show a "Then upload your proof of payment" box with a "Go to submission portal" button in Step 4.

@@ -50,5 +50,5 @@ The whole workflow (poster template, site template, build/render/QR/test/zip scr
   01 Prepare: 5-point checklist + Download template; the full 7-point proceedings guidelines sit in a collapsible "Read the full proceedings guidelines".
   02 Submit & register: button only → https://scholarflow-submission.web.app (no QR).
   03 Review & result: one sentence + collapsible ethics policy (`#ethics`, opened by `goEthics()` from Overview and footer).
-  04 Pay & upload proof: fee, bank details, then **Upload proof of payment** button + QR → https://forms.gle/Fej5bibE4Xwqy8Eb9 (`site/img/qr-payment.svg`, verified to decode). Payment details stay off the poster.
+  04 Pay & upload proof: fee, bank details, then "Then upload your proof of payment" box with a "Go to submission portal" button (proof is uploaded in the ScholarFlow portal since 28 Dec 2026; the old payment Google Form and its QR were removed). Payment details stay off the poster.
 - `build.py` `{{inline:...}}` now picks the MIME type from the file extension (svg/png/jpg/webp).
