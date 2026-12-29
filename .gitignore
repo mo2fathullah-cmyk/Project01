@@ -7,3 +7,4 @@ videos/**/audio/cues.json
 !videos/**/final/*.mp4
 *.skill
 *.mp3
+handover/*.zip
