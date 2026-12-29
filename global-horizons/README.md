@@ -16,7 +16,7 @@ MAKUMA (Majlis Kaunseling Universiti Awam Malaysia), MAPENA and MAPUM. Made 29 D
   - Full Board (with return flight): twin RM3,500, single RM3,900.
   - Ground Only (without flight and baggage). No travel insurance in any package: twin RM2,250, single RM2,650.
   - Paper Only (publication without attending): RM900 (Non-Presenting rate) struck through → RM500 per paper (special rate, user's request).
-  - Included table (conference fee shown as "worth RM1,100"), Ground Only arrival note, how to confirm (form, passport copy, by 5 Jan 2027), payment methods.
+  - Included table with columns 1 Full Board, 2 Ground Only, 3 Paper Only (rows: MAS flight, hotel, meals, bus, conference fee worth RM1,100, publication in proceedings & book chapter = Paper Only only; no baggage or insurance rows), Ground Only arrival note, how to confirm (form, passport copy, by 5 Jan 2027), payment methods.
 - No organiser line on the poster (user: "kami sendiri anjur").
 
 ## Participation form (Word)

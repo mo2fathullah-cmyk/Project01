@@ -15,6 +15,7 @@ body{font-family:Arial,'Liberation Sans',Helvetica,sans-serif;-webkit-print-colo
 /* page 3 */
 :root{--navy:#071B3C;--navy2:#0B2A5B;--yel:#FFCF37;--crim:#B0123F;--ink:#13213F;--mut:#55617A;--line:#D9DEE8;--cream:#FFFDF6}
 .p3{background:var(--cream);display:flex;flex-direction:column}
+.p3 .top,.p3 .strip,.p3 .foot{flex-shrink:0}
 .p3 .top{background:var(--navy);height:72pt;padding:0 25.4pt 0 28.4pt;display:flex;align-items:center;justify-content:space-between}
 .p3 .top h1{font-family:Impact,Anton,sans-serif;font-weight:400;font-size:33pt;color:#fff;letter-spacing:.01em;line-height:1}
 .p3 .top h1 em{font-style:normal;color:var(--yel)}
@@ -26,12 +27,12 @@ body{font-family:Arial,'Liberation Sans',Helvetica,sans-serif;-webkit-print-colo
 .intro b{color:var(--navy2)}
 .pk{display:grid;grid-template-columns:1fr 1fr;gap:12pt;margin-bottom:9pt}
 .card{border-radius:8pt;overflow:hidden;border:1.2pt solid var(--line);background:#fff}
-.card .hd{padding:8pt 13pt 7pt;color:#fff}
+.card .hd{padding:7pt 13pt 6pt;color:#fff}
 .card.fb .hd{background:linear-gradient(135deg,#0B2A5B,#123D86)}
 .card.go .hd{background:linear-gradient(135deg,#8E0F35,#B0123F)}
 .card .hd b{display:block;font-family:Impact,Anton,sans-serif;font-weight:400;font-size:21pt;letter-spacing:.02em;line-height:1}
 .card .hd span{display:inline-block;margin-top:5pt;background:var(--yel);color:var(--navy);font-weight:700;font-size:8.2pt;letter-spacing:.12em;padding:2.5pt 7pt;border-radius:3pt}
-.card .rw{display:flex;align-items:center;justify-content:space-between;padding:6pt 13pt;border-top:1pt solid var(--line)}
+.card .rw{display:flex;align-items:center;justify-content:space-between;padding:4pt 13pt;border-top:1pt solid var(--line)}
 .card .rw:first-of-type{border-top:0}
 .card .rw i{font-style:normal;font-weight:700;font-size:10.4pt;color:var(--ink)}
 .card .rw i small{display:block;font-weight:400;font-size:8.4pt;color:var(--mut);margin-top:1pt}
@@ -39,7 +40,7 @@ body{font-family:Arial,'Liberation Sans',Helvetica,sans-serif;-webkit-print-colo
 .card.go .rw em{color:var(--crim)}
 .card .rw em sup{font-family:Arial,sans-serif;font-weight:700;font-size:9pt;vertical-align:8pt;margin-right:2pt}
 .po{display:flex;align-items:stretch;border-radius:8pt;overflow:hidden;border:1.6pt solid #E0B530;background:#FFF8E1;margin-bottom:10pt;position:relative}
-.po .l{flex:1;padding:8pt 13pt}
+.po .l{flex:1;padding:7pt 13pt}
 .po .l b{display:inline-block;font-family:Impact,Anton,sans-serif;font-weight:400;font-size:19pt;color:var(--navy);letter-spacing:.02em;line-height:1;margin-right:7pt}
 .po .l span.chip{display:inline-block;vertical-align:4pt;background:var(--navy);color:var(--yel);font-weight:700;font-size:7.8pt;letter-spacing:.12em;padding:2.5pt 7pt;border-radius:3pt}
 .po .l p{font-size:9pt;line-height:1.38;color:var(--ink);margin-top:4pt}
@@ -54,21 +55,25 @@ body{font-family:Arial,'Liberation Sans',Helvetica,sans-serif;-webkit-print-colo
 .po .tag{position:absolute;top:-1pt;right:8pt;background:var(--crim);color:#fff;font-weight:700;font-size:7pt;letter-spacing:.14em;padding:2pt 6pt 2.5pt;border-radius:0 0 4pt 4pt}
 .per{font-size:8.4pt;color:var(--mut);margin:-8pt 0 12pt;text-align:right}
 table.cmp{width:100%;border-collapse:collapse;border:1.2pt solid var(--line);background:#fff;font-size:10pt;color:var(--ink);margin-bottom:8pt}
-table.cmp th{background:var(--navy);color:#fff;font-weight:700;font-size:8.6pt;letter-spacing:.1em;white-space:nowrap;padding:5pt 10pt;text-align:center}
+table.cmp th{background:var(--navy);color:#fff;font-weight:700;font-size:8pt;letter-spacing:.06em;white-space:nowrap;padding:5pt 10pt;text-align:center}
 table.cmp th:first-child{text-align:left}
-table.cmp td{padding:5.6pt 10pt;border-top:1pt solid var(--line)}
+table.cmp td{padding:5.4pt 10pt;border-top:1pt solid var(--line)}
 table.cmp tr:nth-child(even) td{background:#F3F6FB}
-table.cmp td.c{text-align:center;width:17%;font-weight:700;font-size:12pt}
+table.cmp td.c{text-align:center;width:12.5%;font-weight:700;font-size:12pt}
 .no{display:inline-block;width:21pt;height:21pt;line-height:21pt;border-radius:50%;background:var(--yel);color:var(--navy);font-style:normal;font-family:Impact,Anton,sans-serif;font-size:14pt;text-align:center;vertical-align:2pt;margin-right:7pt;box-shadow:0 0 0 1.5pt rgba(255,255,255,.35)}
 .po .no{background:var(--navy);color:var(--yel);box-shadow:none}
+.tn{display:inline-block;width:12pt;height:12pt;line-height:12pt;border-radius:50%;background:var(--yel);color:var(--navy);font-style:normal;font-size:7.6pt;text-align:center;margin-right:4pt;vertical-align:.5pt}
+table.cmp tr.pub td{background:#FFF6D6!important;font-weight:700}
+.hn{display:inline-block;width:12pt;height:12pt;line-height:12pt;border-radius:50%;background:var(--yel);color:var(--navy);font-style:normal;font-size:7.6pt;text-align:center;margin-right:4pt;letter-spacing:0}
+table.cmp tr:last-child td{background:#FFF8E1}
 .worth{color:var(--crim);font-weight:700;white-space:nowrap}
 .y{color:#13853F}.n{color:#C3203F}
 .note{font-size:9pt;line-height:1.4;color:var(--mut);margin-bottom:9pt}
 .note b{color:var(--crim)}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:9pt;margin-bottom:8pt}
-.st{background:#fff;border:1.2pt solid var(--line);border-left:4pt solid var(--yel);border-radius:6pt;padding:7pt 10pt}
-.st b{display:block;font-family:Impact,Anton,sans-serif;font-weight:400;font-size:17pt;color:var(--navy2);line-height:1}
-.st p{font-size:9.2pt;line-height:1.38;color:var(--ink);margin-top:4pt}
+.st{background:#fff;border:1.2pt solid var(--line);border-left:4pt solid var(--yel);border-radius:6pt;padding:6pt 9pt;display:flex;gap:7pt;align-items:center}
+.st b{display:block;flex-shrink:0;font-family:Impact,Anton,sans-serif;font-weight:400;font-size:19pt;color:var(--navy2);line-height:1}
+.st p{font-size:8.8pt;line-height:1.32;color:var(--ink)}
 .st p strong{color:var(--crim)}
 .pay{display:flex;align-items:center;gap:8pt;flex-wrap:wrap;font-size:9pt;color:var(--ink);padding:8pt 11pt;border-radius:6pt;background:#FFF3C9;border:1pt dashed #E0B530}
 .pay b{font-size:8.4pt;letter-spacing:.14em;color:var(--crim);margin-right:2pt}
@@ -118,15 +123,15 @@ a.hot{position:absolute;display:block}
     </div>
     <div class="sec">WHAT IS INCLUDED</div>
     <table class="cmp">
-      <tr><th>ITEM</th><th>FULL BOARD</th><th>GROUND ONLY</th></tr>
-      <tr><td>Malaysia Airlines return flight, KL–Bangkok–KL (economy)</td><td class="c y">✓</td><td class="c n">✗</td></tr>
-      <tr><td>30 kg checked baggage</td><td class="c y">✓</td><td class="c n">✗</td></tr>
-      <tr><td>3-star hotel or equivalent</td><td class="c y">✓</td><td class="c y">✓</td></tr>
-      <tr><td>Meals and refreshments</td><td class="c y">✓</td><td class="c y">✓</td></tr>
-      <tr><td>Air-conditioned bus</td><td class="c y">✓</td><td class="c y">✓</td></tr>
-      <tr><td>International conference fee (ICPC / IConGLOW 2027), <b class="worth">worth RM1,100</b></td><td class="c y">✓</td><td class="c y">✓</td></tr>
+      <tr><th>ITEM</th><th><i class="hn">1</i>FULL BOARD</th><th><i class="hn">2</i>GROUND ONLY</th><th><i class="hn">3</i>PAPER ONLY</th></tr>
+      <tr><td>MAS return flight KL–Bangkok–KL (economy)</td><td class="c y">✓</td><td class="c n">✗</td><td class="c n">✗</td></tr>
+      <tr><td>3-star hotel or equivalent</td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">✗</td></tr>
+      <tr><td>Meals and refreshments</td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">✗</td></tr>
+      <tr><td>Air-conditioned bus</td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">✗</td></tr>
+      <tr><td>ICPC / IConGLOW conference fee, <b class="worth">worth RM1,100</b></td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">✗</td></tr>
+      <tr><td>Publication in proceedings &amp; book chapter</td><td class="c n">✗</td><td class="c n">✗</td><td class="c y">✓</td></tr>
     </table>
-    <p class="note"><b>Ground Only:</b> participants arrange their own return flight and should arrive in Bangkok on 2 February 2027 in time for the 16:00 briefing.</p>
+    <p class="note"><b>Ground Only:</b> arrange your own return flight and arrive in Bangkok on 2 February 2027 before the 16:00 briefing.</p>
     <div class="sec">HOW TO CONFIRM</div>
     <div class="how">
       <div class="st"><b>01</b><p>Complete the <strong>Participation Confirmation Form</strong> and choose your package.</p></div>
