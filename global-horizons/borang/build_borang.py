@@ -88,7 +88,7 @@ def opt(text, sub=None, sz=9.5):
 add(table([FULL], [row([cell(FULL, [
     para(run('BORANG PENGESAHAN PENYERTAAN', sz=15, bold=True, color='FFFFFF'), align='center'),
     para(run('PROGRAM GLOBAL HORIZONS: ADVANCING STUDENT EXPERIENCE & INCLUSION 2027 – THAILAND', sz=9.5, bold=True, color=GOLD), align='center', before=60),
-    para(run('2 – 6 Februari 2027  |  Bangkok, Thailand  |  Khas untuk Ahli MAKUMA, MAPENA & MAPUM', sz=9, color='FFFFFF'), align='center', before=40),
+    para(run('2 – 6 Februari 2027  |  Bangkok, Thailand  |  Khas untuk Ahli MAPENA, MAPUM & MAKUMA', sz=9, color='FFFFFF'), align='center', before=40),
 ], fill=NAVY, mar=(170, 170, 200, 200))])], color=NAVY))
 gap(8)
 # ---------- Summary ----------
@@ -98,7 +98,7 @@ vc = lambda a, b: cell(3360, [para(run(a, sz=10, bold=True, color='1E1E1E'), ali
 add(table(w3, [row([hd('PAKEJ PENYERTAAN'), hd('TARIKH TUTUP PENGESAHAN'), hd('SASARAN PESERTA')]),
                row([vc('RM2,250 – RM3,900 / seorang', 'Full Board atau Ground Only (termasuk yuran persidangan). Hantar kertas sahaja: RM500 / kertas'),
                     vc('5 Januari 2027', '(Tempat terhad & tertakluk kepada kekosongan)'),
-                    vc('Ahli MAKUMA, MAPENA & MAPUM', '(Universiti Awam Malaysia)')], h=760)], color=NAVY, sz=6))
+                    vc('Ahli MAPENA, MAPUM & MAKUMA', '(Universiti Awam Malaysia)')], h=760)], color=NAVY, sz=6))
 gap(10)
 # ---------- A ----------
 section('BAHAGIAN A : MAKLUMAT PERIBADI PESERTA')
@@ -110,7 +110,7 @@ kv([('Nama Penuh', '(mengikut pasport)', T(tag='Nama'), 440),
     ('Jawatan & Gred', None, T(tag='Jawatan'), 400),
     ('Universiti / Institusi', None, T(tag='Universiti'), 400),
     ('Keahlian', '(tandakan yang berkenaan)',
-     [para(box() + run('  MAKUMA', color='1E1E1E') + run('\u00a0' * 10) + box() + run('  MAPENA', color='1E1E1E') + run('\u00a0' * 10) + box() + run('  MAPUM', color='1E1E1E'), before=20, after=40),
+     [para(box() + run('  MAPENA', color='1E1E1E') + run('\u00a0' * 10) + box() + run('  MAPUM', color='1E1E1E') + run('\u00a0' * 10) + box() + run('  MAKUMA', color='1E1E1E'), before=20, after=40),
       para(box() + run('  Lain-lain:  ', color='1E1E1E') + text_cc('nyatakan', tag='Keahlian lain'), after=20)], 600),
     ('Alamat E-mel Rasmi', None, T(tag='Emel'), 400),
     ('No. Telefon Bimbit', None, T(tag='Telefon bimbit'), 400),
@@ -134,7 +134,7 @@ rows_ = [row([th('PILIH', 760, 'center'), th('PAKEJ', 2620), th('JENIS BILIK', 2
          prow('1.  FULL BOARD', 'Single room (1 orang sebilik)', 'RM3,900.00', 'Termasuk tiket penerbangan', 'FFFFFF'),
          prow('2.  GROUND ONLY', 'Twin sharing (2 orang sebilik)', 'RM2,250.00', 'Tidak termasuk tiket penerbangan', 'FBF3F5'),
          prow('2.  GROUND ONLY', 'Single room (1 orang sebilik)', 'RM2,650.00', 'Tidak termasuk tiket penerbangan', 'FBF3F5'),
-         prow('3.  HANTAR KERTAS SAHAJA', 'Tanpa hadir (penerbitan sahaja)', 'RM500.00', 'Setiap kertas. Harga khas ahli MAKUMA, MAPENA & MAPUM', 'FFF8E6'),
+         prow('3.  HANTAR KERTAS SAHAJA', 'Tanpa hadir (penerbitan sahaja)', 'RM500.00', 'Setiap kertas. Harga khas ahli MAPENA, MAPUM & MAKUMA', 'FFF8E6'),
          row([cell(FULL, [
              para(run('Full Board merangkumi: ', sz=8.5, bold=True, color=NAVY) + run('tiket penerbangan Malaysia Airlines (MAS) bagi laluan Kuala Lumpur–Bangkok–Kuala Lumpur, kelas ekonomi (termasuk bagasi 30 kg), penginapan hotel 3 bintang/setaraf, makan minum sepanjang program, pengangkutan darat menggunakan bas berhawa dingin sepanjang program dan yuran Persidangan Antarabangsa (bernilai RM1,100), termasuk penerbitan kertas dalam prosiding dan bab buku.', sz=8.5)),
              para(run('Ground Only merangkumi: ', sz=8.5, bold=True, color='B40000') + run('penginapan hotel 3 bintang/setaraf, makan minum sepanjang program, pengangkutan darat menggunakan bas berhawa dingin sepanjang program dan yuran Persidangan Antarabangsa (bernilai RM1,100), termasuk penerbitan kertas dalam prosiding dan bab buku. Tidak termasuk tiket penerbangan.', sz=8.5), before=50),
@@ -163,7 +163,7 @@ NB = '<w:tcBorders><w:top w:val="nil"/></w:tcBorders>'
 NT = '<w:tcBorders><w:bottom w:val="nil"/></w:tcBorders>'
 add(table([half, FULL - half], [
     row([cell(half, sign_top('PERAKUAN PESERTA', 'Saya dengan ini mengesahkan bahawa maklumat yang diberikan adalah benar dan bersetuju mematuhi syarat penyertaan program.'), valign='top', mar=M, borders=NT),
-         cell(FULL - half, sign_top('PENGESAHAN KETUA JABATAN / DEKAN / PENDAFTAR', 'Adalah disahkan bahawa pegawai di atas merupakan ahli MAKUMA / MAPENA / MAPUM dan dibenarkan untuk menyertai program ini.'), valign='top', mar=M, borders=NT)]),
+         cell(FULL - half, sign_top('PENGESAHAN KETUA JABATAN / DEKAN / PENDAFTAR', 'Adalah disahkan bahawa pegawai di atas merupakan ahli MAPENA / MAPUM / MAKUMA dan dibenarkan untuk menyertai program ini.'), valign='top', mar=M, borders=NT)]),
     row([cell(half, sign_bot('Nama :'), valign='bottom', mar=M, borders=NB), cell(FULL - half, sign_bot('Nama & Cop :'), valign='bottom', mar=M, borders=NB)])]))
 gap(10)
 # ---------- Notes ----------
@@ -171,11 +171,11 @@ notes = ['Sila kembalikan borang yang telah lengkap diisi selewat-lewatnya pada 
          'Sila lampirkan bersama salinan muka depan pasport antarabangsa yang masih sah tempoh.',
          'Tempat adalah terhad dan penyertaan adalah tertakluk kepada kekosongan.',
          'Peserta pakej Ground Only perlu menguruskan tiket penerbangan sendiri, dan tiba di Bangkok pada 2 Februari 2027 sebelum taklimat jam 4.00 petang.',
-         'Pilihan Hantar Kertas Sahaja (RM500 / kertas) adalah harga khas untuk ahli MAKUMA, MAPENA & MAPUM. Kertas penuh perlu dihantar melalui laman web persidangan selewat-lewatnya pada 15 Januari 2027.']
+         'Pilihan Hantar Kertas Sahaja (RM500 / kertas) adalah harga khas untuk ahli MAPENA, MAPUM & MAKUMA. Kertas penuh perlu dihantar melalui laman web persidangan selewat-lewatnya pada 15 Januari 2027.']
 add(table([FULL], [row([cell(FULL, [para(run('NOTA PENTING', sz=9, bold=True, color='B40000'))] +
     [para(run(f'{i}.  ', sz=8.8, bold=True, color='1E1E1E') + run(n, sz=8.8, color='282828'), before=50) for i, n in enumerate(notes, 1)],
     fill='FFF8E6', mar=(110, 110, 160, 160))])], color=GOLD, sz=6))
 
 # settings: keep form fields visible; no protection so anyone can type
-doc.core_properties.title = 'Borang Pengesahan Penyertaan Global Horizons 2027 (MAKUMA · MAPENA · MAPUM)'
+doc.core_properties.title = 'Borang Pengesahan Penyertaan Global Horizons 2027 (MAPENA · MAPUM · MAKUMA)'
 doc.save(OUT); print('saved', OUT)

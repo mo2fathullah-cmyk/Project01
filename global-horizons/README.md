@@ -1,4 +1,4 @@
-# Global Horizons 2027 – Thailand (MAKUMA · MAPENA · MAPUM edition)
+# Global Horizons 2027 – Thailand (MAPENA · MAPUM · MAKUMA edition)
 
 Special edition of the Global Horizons delegation poster and participation form for members of
 MAKUMA (Majlis Kaunseling Universiti Awam Malaysia), MAPENA and MAPUM. Made 29 Dec 2026.
@@ -7,8 +7,8 @@ MAKUMA (Majlis Kaunseling Universiti Awam Malaysia), MAPENA and MAPUM. Made 29 D
 - `poster.html` → `node render.js` → `Global-Horizons-2027-MAKUMA-MAPENA-MAPUM.pdf` + `Global-Horizons-2027-page1..3.jpg`.
 - Pages 1–2 are the original PDF (`src/original-Global-Horizons-2027_Tentative.pdf`) rasterised at 300 dpi
   (`src/page1-bg.png`, `src/page2-bg.png`) with text changed by inpainting + HTML overlay:
-  - p1: 4 Feb visit changed from Mahidol University to Kasem Bundit University (heading re-typed in Noto Sans Bold, close to the original Segoe UI). Label: "SPECIAL INVITATION FOR MEMBERS OF / MAKUMA · MAPENA · MAPUM"; page numbers 01/03, 02/03.
-  - p2 header: "MAKUMA · MAPENA · MAPUM"; registration-fee line replaced by
+  - p1: 4 Feb visit changed from Mahidol University to Kasem Bundit University (heading re-typed in Noto Sans Bold, close to the original Segoe UI). Label: "SPECIAL INVITATION FOR MEMBERS OF / MAPENA · MAPUM · MAKUMA"; page numbers 01/03, 02/03.
+  - p2 header: "MAPENA · MAPUM · MAKUMA"; registration-fee line replaced by
     "Conference fee: included in every delegation package • Paper only: RM500 per paper (page 03)".
   - p2 keeps clickable links (both websites, both QR areas, icareconf email) in the PDF.
 - Page 3 (new): Delegation packages, per person.
