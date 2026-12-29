@@ -130,11 +130,11 @@ def prow(name, room, price, note, fill):
                 pk(1700, [para(run(price, sz=11, bold=True, color='1E1E1E'), align='right')], fill=fill),
                 pk(2580, [para(run(note, sz=8.5, color='3C3C3C'))], fill=fill)], h=420)
 rows_ = [row([th('PILIH', 760, 'center'), th('PAKEJ', 2620), th('JENIS BILIK', 2420), th('HARGA', 1700, 'right'), th('CATATAN', 2580)], header=True),
-         prow('FULL BOARD', 'Twin sharing (2 orang sebilik)', 'RM3,500.00', 'Termasuk tiket penerbangan', 'FFFFFF'),
-         prow('FULL BOARD', 'Single room (1 orang sebilik)', 'RM3,900.00', 'Termasuk tiket penerbangan', 'FFFFFF'),
-         prow('GROUND ONLY', 'Twin sharing (2 orang sebilik)', 'RM2,250.00', 'Tidak termasuk tiket penerbangan', 'FBF3F5'),
-         prow('GROUND ONLY', 'Single room (1 orang sebilik)', 'RM2,650.00', 'Tidak termasuk tiket penerbangan', 'FBF3F5'),
-         prow('HANTAR KERTAS SAHAJA', 'Tanpa hadir (penerbitan sahaja)', 'RM500.00', 'Setiap kertas. Harga khas ahli MAKUMA, MAPENA & MAPUM', 'FFF8E6'),
+         prow('1.  FULL BOARD', 'Twin sharing (2 orang sebilik)', 'RM3,500.00', 'Termasuk tiket penerbangan', 'FFFFFF'),
+         prow('1.  FULL BOARD', 'Single room (1 orang sebilik)', 'RM3,900.00', 'Termasuk tiket penerbangan', 'FFFFFF'),
+         prow('2.  GROUND ONLY', 'Twin sharing (2 orang sebilik)', 'RM2,250.00', 'Tidak termasuk tiket penerbangan', 'FBF3F5'),
+         prow('2.  GROUND ONLY', 'Single room (1 orang sebilik)', 'RM2,650.00', 'Tidak termasuk tiket penerbangan', 'FBF3F5'),
+         prow('3.  HANTAR KERTAS SAHAJA', 'Tanpa hadir (penerbitan sahaja)', 'RM500.00', 'Setiap kertas. Harga khas ahli MAKUMA, MAPENA & MAPUM', 'FFF8E6'),
          row([cell(FULL, [
              para(run('Full Board merangkumi: ', sz=8.5, bold=True, color=NAVY) + run('tiket MAS KL–Bangkok–KL kelas ekonomi, bagasi 30 kg, penginapan hotel 3 bintang/setaraf, makan & minum, bas berhawa dingin dan yuran Persidangan Antarabangsa.', sz=8.5)),
              para(run('Ground Only merangkumi: ', sz=8.5, bold=True, color='B40000') + run('penginapan hotel 3 bintang/setaraf, makan & minum, bas berhawa dingin dan yuran Persidangan Antarabangsa. Tidak termasuk tiket penerbangan dan bagasi.', sz=8.5), before=50),

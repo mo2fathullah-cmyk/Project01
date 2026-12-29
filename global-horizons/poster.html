@@ -54,11 +54,14 @@ body{font-family:Arial,'Liberation Sans',Helvetica,sans-serif;-webkit-print-colo
 .po .tag{position:absolute;top:-1pt;right:8pt;background:var(--crim);color:#fff;font-weight:700;font-size:7pt;letter-spacing:.14em;padding:2pt 6pt 2.5pt;border-radius:0 0 4pt 4pt}
 .per{font-size:8.4pt;color:var(--mut);margin:-8pt 0 12pt;text-align:right}
 table.cmp{width:100%;border-collapse:collapse;border:1.2pt solid var(--line);background:#fff;font-size:10pt;color:var(--ink);margin-bottom:8pt}
-table.cmp th{background:var(--navy);color:#fff;font-weight:700;font-size:8.6pt;letter-spacing:.16em;padding:5pt 10pt;text-align:center}
+table.cmp th{background:var(--navy);color:#fff;font-weight:700;font-size:8.6pt;letter-spacing:.1em;white-space:nowrap;padding:5pt 10pt;text-align:center}
 table.cmp th:first-child{text-align:left}
 table.cmp td{padding:5.6pt 10pt;border-top:1pt solid var(--line)}
 table.cmp tr:nth-child(even) td{background:#F3F6FB}
-table.cmp td.c{text-align:center;width:22%;font-weight:700;font-size:12pt}
+table.cmp td.c{text-align:center;width:17%;font-weight:700;font-size:12pt}
+.no{display:inline-block;width:21pt;height:21pt;line-height:21pt;border-radius:50%;background:var(--yel);color:var(--navy);font-style:normal;font-family:Impact,Anton,sans-serif;font-size:14pt;text-align:center;vertical-align:2pt;margin-right:7pt;box-shadow:0 0 0 1.5pt rgba(255,255,255,.35)}
+.po .no{background:var(--navy);color:var(--yel);box-shadow:none}
+.worth{color:var(--crim);font-weight:700;white-space:nowrap}
 .y{color:#13853F}.n{color:#C3203F}
 .note{font-size:9pt;line-height:1.4;color:var(--mut);margin-bottom:9pt}
 .note b{color:var(--crim)}
@@ -101,15 +104,15 @@ a.hot{position:absolute;display:block}
     <div class="sec">CHOOSE YOUR PACKAGE &nbsp;/&nbsp; PER PERSON</div>
     <p class="intro">Members of <b>MAKUMA</b> (Majlis Kaunseling Universiti Awam Malaysia), <b>MAPENA</b> and <b>MAPUM</b> are invited to join the delegation. Choose the package that suits you: with return flight, ground only, or paper only.</p>
     <div class="pk">
-      <div class="card fb"><div class="hd"><b>FULL BOARD</b><span>WITH RETURN FLIGHT</span></div>
+      <div class="card fb"><div class="hd"><b><i class="no">1</i>FULL BOARD</b><span>WITH RETURN FLIGHT</span></div>
         <div class="rw"><i>Twin sharing<small>2 persons per room</small></i><em><sup>RM</sup>3,500</em></div>
         <div class="rw"><i>Single room<small>1 person per room</small></i><em><sup>RM</sup>3,900</em></div></div>
-      <div class="card go"><div class="hd"><b>GROUND ONLY</b><span>WITHOUT FLIGHT</span></div>
+      <div class="card go"><div class="hd"><b><i class="no">2</i>GROUND ONLY</b><span>WITHOUT FLIGHT</span></div>
         <div class="rw"><i>Twin sharing<small>2 persons per room</small></i><em><sup>RM</sup>2,250</em></div>
         <div class="rw"><i>Single room<small>1 person per room</small></i><em><sup>RM</sup>2,650</em></div></div>
     </div>
     <div class="po">
-      <div class="l"><b>PAPER ONLY</b><span class="chip">PUBLICATION WITHOUT ATTENDING</span>
+      <div class="l"><b><i class="no">3</i>PAPER ONLY</b><span class="chip">PUBLICATION WITHOUT ATTENDING</span>
         <p>Can't travel? Submit your full paper to <strong>ICPC 2027</strong> or <strong>IConGLOW 2027</strong> by <strong>15 January 2027</strong>. Accepted papers are published without attending the conference.</p></div>
       <div class="r"><span class="tag">SPECIAL RATE</span><span class="was"><sup>RM</sup>900</span><span class="now"><sup>RM</sup>500<small>PER PAPER</small></span></div>
     </div>
@@ -121,7 +124,7 @@ a.hot{position:absolute;display:block}
       <tr><td>3-star hotel or equivalent</td><td class="c y">✓</td><td class="c y">✓</td></tr>
       <tr><td>Meals and refreshments</td><td class="c y">✓</td><td class="c y">✓</td></tr>
       <tr><td>Air-conditioned bus</td><td class="c y">✓</td><td class="c y">✓</td></tr>
-      <tr><td>International conference fee (ICPC 2027 / IConGLOW 2027)</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+      <tr><td>International conference fee (ICPC / IConGLOW 2027), <b class="worth">worth RM1,100</b></td><td class="c y">✓</td><td class="c y">✓</td></tr>
     </table>
     <p class="note"><b>Ground Only:</b> participants arrange their own return flight and should arrive in Bangkok on 2 February 2027 in time for the 16:00 briefing.</p>
     <div class="sec">HOW TO CONFIRM</div>
