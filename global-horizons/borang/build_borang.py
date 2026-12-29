@@ -136,8 +136,8 @@ rows_ = [row([th('PILIH', 760, 'center'), th('PAKEJ', 2620), th('JENIS BILIK', 2
          prow('GROUND ONLY', 'Single room (1 orang sebilik)', 'RM2,650.00', 'Tidak termasuk tiket penerbangan', 'FBF3F5'),
          prow('HANTAR KERTAS SAHAJA', 'Tanpa hadir (penerbitan sahaja)', 'RM500.00', 'Setiap kertas. Harga khas ahli MAKUMA, MAPENA & MAPUM', 'FFF8E6'),
          row([cell(FULL, [
-             para(run('Full Board merangkumi: ', sz=8.5, bold=True, color=NAVY) + run('tiket MAS KL–Bangkok–KL kelas ekonomi, bagasi 30 kg, insurans perjalanan, penginapan hotel 3 bintang/setaraf, makan & minum, bas berhawa dingin dan yuran Persidangan Antarabangsa.', sz=8.5)),
-             para(run('Ground Only merangkumi: ', sz=8.5, bold=True, color='B40000') + run('penginapan hotel 3 bintang/setaraf, makan & minum, bas berhawa dingin dan yuran Persidangan Antarabangsa. Tidak termasuk tiket penerbangan, bagasi dan insurans perjalanan.', sz=8.5), before=50),
+             para(run('Full Board merangkumi: ', sz=8.5, bold=True, color=NAVY) + run('tiket MAS KL–Bangkok–KL kelas ekonomi, bagasi 30 kg, penginapan hotel 3 bintang/setaraf, makan & minum, bas berhawa dingin dan yuran Persidangan Antarabangsa.', sz=8.5)),
+             para(run('Ground Only merangkumi: ', sz=8.5, bold=True, color='B40000') + run('penginapan hotel 3 bintang/setaraf, makan & minum, bas berhawa dingin dan yuran Persidangan Antarabangsa. Tidak termasuk tiket penerbangan dan bagasi.', sz=8.5), before=50),
              para(run('Hantar Kertas Sahaja: ', sz=8.5, bold=True, color='8A5A00') + run('kertas penuh dinilai secara double-blind dan, jika diterima, diterbitkan tanpa perlu hadir ke persidangan.', sz=8.5), before=50),
          ], fill=LBL, span=5, mar=(90, 90, 120, 120))])]
 add(table(pg, rows_))
@@ -170,7 +170,7 @@ gap(10)
 notes = ['Sila kembalikan borang yang telah lengkap diisi selewat-lewatnya pada 5 Januari 2027 bagi tujuan penyelarasan tiket penerbangan dan penginapan.',
          'Sila lampirkan bersama salinan muka depan pasport antarabangsa yang masih sah tempoh.',
          'Tempat adalah terhad dan penyertaan adalah tertakluk kepada kekosongan.',
-         'Peserta pakej Ground Only perlu menguruskan tiket penerbangan dan insurans perjalanan sendiri, dan tiba di Bangkok pada 2 Februari 2027 sebelum taklimat jam 4.00 petang.',
+         'Peserta pakej Ground Only perlu menguruskan tiket penerbangan sendiri, dan tiba di Bangkok pada 2 Februari 2027 sebelum taklimat jam 4.00 petang.',
          'Pilihan Hantar Kertas Sahaja (RM500 / kertas) adalah harga khas untuk ahli MAKUMA, MAPENA & MAPUM. Kertas penuh perlu dihantar melalui laman web persidangan selewat-lewatnya pada 15 Januari 2027.']
 add(table([FULL], [row([cell(FULL, [para(run('NOTA PENTING', sz=9, bold=True, color='B40000'))] +
     [para(run(f'{i}.  ', sz=8.8, bold=True, color='1E1E1E') + run(n, sz=8.8, color='282828'), before=50) for i, n in enumerate(notes, 1)],
