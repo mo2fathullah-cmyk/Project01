@@ -14,7 +14,7 @@ All in the GitHub repo `mo2fathullah-cmyk/project01`, branch `claude/bold-ptolem
   similarity below 15%; 7 paper categories kept as he listed them.
 - Paper template: his Springer .docx (`ICPC2027-Paper-Template.docx`). It is A4 / author-year / 4–6 keywords, which
   conflicts with the guidelines; he chose to use it anyway (the Springer conference he will apply to).
-- Speakers: Keynote 1 Prof. Dr. Huzili bin Hussin (UMK); Keynote 2 Dr. Ninik Setiyowati (State University of Malang),
+- Speakers: Keynote Dr. Ninik Setiyowati (State University of Malang),
   talk "Leading Minds in a Digital Campus: A Systematic Review of Digital Leadership and Lecturers' Psychological Wellbeing".
 - Committee: Advisory Board 3 (with flags), Chairman Assoc. Prof. Ir. Dr. Mohd Fathullah bin Ghazali, Technical Committee 13 (no flags).
 - Form (submission + registration): https://forms.gle/paxA6Nt3BAkY11eG9 · Proof of payment: https://forms.gle/Fej5bibE4Xwqy8Eb9

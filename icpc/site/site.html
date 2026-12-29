@@ -330,19 +330,16 @@ h3{font:400 clamp(24px,2.6vw,32px)/1.1 var(--anton);color:var(--blue);text-trans
 .spk summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s}
 .spk details[open] summary::after{transform:rotate(-135deg) translateY(-2px)}
 .spk details p{font-size:15px;line-height:1.7;color:#2b3a63}
-.sub-head{margin-top:44px}
-.spk.wide{grid-column:1/-1;flex-direction:row}
-.spk.wide .ph{flex:0 0 40%}
-.spk.wide .ph img{height:100%;object-position:50% 15%}
-.spk.wide .spk-b{flex:1;border-top:0;border-left:5px solid var(--yellow)}
-@media (max-width:900px){.spk.wide{flex-direction:column}.spk.wide .ph{flex:none}.spk.wide .spk-b{border-left:0;border-top:5px solid var(--yellow)}}
+.spk.inv .spk-l{background:var(--navy);color:#fff}
+.spk.inv .spk-b{border-top-color:var(--navy)}
+.mini em.inv{color:var(--navy)}
 /* overview strip: slim arch frames */
 .mini-wrap{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px 40px;align-items:center;margin-bottom:56px;padding:28px 32px;border-radius:18px;background:#fff;box-shadow:0 10px 28px rgba(4,18,68,.08);border-bottom:4px solid var(--yellow)}
 .mini-h .lbl{display:block;color:var(--blue);margin-bottom:10px}
 .mini-h h3{margin-bottom:12px}
 .more{font:700 14px/1 var(--osw);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);text-decoration:none}
 .more:hover{text-decoration:underline}
-.minis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.minis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .mini{display:flex;flex-direction:column;align-items:center;text-align:center;text-decoration:none;color:inherit}
 .arch{position:relative;display:block;width:min(128px,100%);aspect-ratio:3/4.2;border-radius:999px 999px 16px 16px;padding:4px;background:linear-gradient(180deg,var(--yellow),#ffe98a);box-shadow:0 10px 22px rgba(4,18,68,.18);transition:transform .2s}
 .arch img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:999px 999px 12px 12px;background:#dfe6f2}
@@ -489,16 +486,12 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <div class="mini-h"><span class="lbl">Keynote &amp; invited talks</span><h3>Our speakers</h3><a class="more" href="#speakers" onclick="go('speakers');return false">View speakers →</a></div>
       <div class="minis">
         <a class="mini" href="#speakers" onclick="go('speakers');return false">
-          <span class="arch"><img data-from="ks2" alt="" width="400" height="500"><svg class="mflag" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-my"/></svg></span>
-          <b>Prof. Dr. Huzili bin Hussin</b><em>Keynote speaker</em><span class="mc">Malaysia</span>
-        </a>
-        <a class="mini" href="#speakers" onclick="go('speakers');return false">
           <span class="arch"><img data-from="ks1" alt="" width="400" height="500"><svg class="mflag" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-id"/></svg></span>
           <b>Dr. Ninik Setiyowati, S.Psi., M.Psi., Psikolog</b><em>Keynote speaker</em><span class="mc">Indonesia</span>
         </a>
         <a class="mini" href="#speakers" onclick="go('speakers');return false">
           <span class="arch"><img data-from="is1" alt="" width="400" height="500"><svg class="mflag" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-th"/></svg></span>
-          <b>Assoc. Prof. Dr. Nattasuda Taephant</b><em>Invited speaker</em><span class="mc">Thailand</span>
+          <b>Assoc. Prof. Dr. Nattasuda Taephant</b><em class="inv">Invited speaker</em><span class="mc">Thailand</span>
         </a>
       </div>
     </div>
@@ -582,36 +575,21 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 <section class="view" id="v-speakers">
   <div class="wrap">
     <div class="head">
-      <div><span class="lbl">Keynote &amp; invited talks</span><h2>Keynote <em>speakers</em></h2></div>
-      <p>Keynote speakers from Malaysia and Indonesia, followed by an invited speaker from Thailand. Select “Read abstract” on a card for the full abstract of the talk.</p>
+      <div><span class="lbl">Keynote &amp; invited talks</span><h2>Our <em>speakers</em></h2></div>
+      <p>A keynote speaker from Indonesia and an invited speaker from Thailand. Select “Read abstract” on a card for the full abstract of the talk.</p>
     </div>
     <div class="spks">
       <article class="spk card">
-        <div class="ph"><img id="sp-ks2" src="{{inline:img/speakers/ks2.webp}}" width="400" height="500" alt="Prof. Dr. Huzili bin Hussin" loading="lazy"><span class="flag-pill"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-my"/></svg>MALAYSIA</span></div>
-        <div class="spk-b">
-          <span class="spk-l">Keynote speaker 1</span>
-          <h4>Prof. Dr. Huzili bin Hussin</h4>
-          <p class="aff">Universiti Malaysia Kelantan (UMK)<span class="ctry">Malaysia</span></p>
-          <p class="talk"><span>Title</span>Psychological Resilience and Holistic Well-being in the Digital Era: Integrating Counseling Interventions for Sustainable Human Development</p>
-          <details><summary>Read abstract</summary><p>Rapid technological advancement and shifting socio-economic demands have significantly reshaped human behavior, mental health, and workplace dynamics. While digital connectivity enhances productivity, it simultaneously introduces new psychological stressors, including burnout, cognitive overload, and emotional disconnection. This presentation explores the critical role of psychological resilience and evidence-based counseling interventions in fostering holistic well-being across organizational and community settings. Drawing upon contemporary perspectives in counseling psychology and human development, this talk examines how individuals and institutions can cultivate adaptive coping mechanisms to navigate modern uncertainties. Key areas of discussion include the integration of preventive mental health frameworks, emotional intelligence, and culturally responsive counseling practices to empower sustainable personal and professional growth. Furthermore, the session highlights practical strategies for bridging the gap between psychological theory and real-world behavioral support systems within educational and workplace environments. Attendees will gain actionable insights into designing supportive ecosystems that prioritize mental wellness, strengthen interpersonal resilience, and promote long-term human flourishing in an increasingly complex world.</p></details>
-        </div>
-      </article>
-      <article class="spk card">
         <div class="ph"><img id="sp-ks1" src="{{inline:img/speakers/ks1.webp}}" width="400" height="500" alt="Dr. Ninik Setiyowati, S.Psi., M.Psi., Psikolog" loading="lazy"><span class="flag-pill"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-id"/></svg>INDONESIA</span></div>
         <div class="spk-b">
-          <span class="spk-l">Keynote speaker 2</span>
+          <span class="spk-l">Keynote speaker</span>
           <h4>Dr. Ninik Setiyowati, S.Psi., M.Psi., Psikolog</h4>
           <p class="aff">Department of Psychology, Faculty of Psychology<br>State University of Malang (Universitas Negeri Malang)<span class="ctry">Indonesia</span></p>
           <p class="talk"><span>Title</span>Leading Minds in a Digital Campus: A Systematic Review of Digital Leadership and Lecturers’ Psychological Wellbeing</p>
           <details><summary>Read abstract</summary><p>Digital transformation has reshaped academic work, yet the psychological cost for lecturers has received far less attention than its benefits for teaching and productivity. This systematic review examines how digital leadership relates to lecturers’ psychological wellbeing in higher education. Following PRISMA 2020 guidelines, empirical studies published between 2020 and 2026 were retrieved from Scopus, Web of Science, and ERIC, using search terms covering digital leadership, e-leadership, and virtual leadership combined with wellbeing, burnout, technostress, and work engagement.</p></details>
         </div>
       </article>
-    </div>
-    <div class="head sub-head">
-      <div><span class="lbl">Invited talk</span><h2>Invited <em>speaker</em></h2></div>
-    </div>
-    <div class="spks">
-      <article class="spk card wide">
+      <article class="spk card inv">
         <div class="ph"><img id="sp-is1" src="{{inline:img/speakers/is1.webp}}" width="400" height="500" alt="Assoc. Prof. Dr. Nattasuda Taephant" loading="lazy"><span class="flag-pill"><svg viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-th"/></svg>THAILAND</span></div>
         <div class="spk-b">
           <span class="spk-l">Invited speaker</span>
@@ -642,10 +620,9 @@ footer{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
       <div class="orgc card"><span class="lbl">Organised by</span><div class="ol"><img data-logo="unimap" class="u" alt="Universiti Malaysia Perlis (UniMAP)" width="150" height="70"></div><p>Counselling Centre<small>Universiti Malaysia Perlis (UniMAP), Malaysia</small></p></div>
       <div class="orgc card"><span class="lbl">Co-organised by</span><div class="co"><div><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP" width="140" height="62"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></div><div><img data-logo="nrct" alt="National Research Council of Thailand (NRCT)" width="120" height="62"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></div><div><img data-logo="atip" alt="Association of Thai Innovation and Invention Promotion (ATIP)" width="120" height="62"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></div><div><img data-logo="wiipa" alt="WIIPA" width="120" height="62"><span>World Invention Intellectual Property Associations (WIIPA)</span></div></div></div>
     </div>
-    <div class="st"><h3>Advisory <em>Board</em></h3><span>3 members</span></div>
+    <div class="st"><h3>Advisory <em>Board</em></h3><span>2 members</span></div>
     <ul class="cms iab">
       <li class="cm card"><svg class="cf" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-my"/></svg><div><b>Prof. Dr. Mohd Mustafa Al-Bakri Abdullah</b><span>Universiti Malaysia Perlis (UniMAP), Malaysia</span></div></li>
-      <li class="cm card"><svg class="cf" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-my"/></svg><div><b>Prof. Dr. Huzili bin Hussin</b><span>Universiti Malaysia Kelantan (UMK), Malaysia</span></div></li>
       <li class="cm card"><svg class="cf" viewBox="0 0 30 20" aria-hidden="true"><use href="#flag-id"/></svg><div><b>Dr. Ninik Setiyowati, S.Psi., M.Psi., Psikolog</b><span>Faculty of Psychology, State University of Malang (Universitas Negeri Malang), Indonesia</span></div></li>
     </ul>
     <div class="st"><h3>Organising <em>Committee</em></h3></div>
