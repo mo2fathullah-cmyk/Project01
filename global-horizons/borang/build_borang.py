@@ -146,7 +146,7 @@ kv([('Bagi Hantar Kertas Sahaja', '(isi jika berkenaan)',
      [para(run('Persidangan:  ', bold=True, color='1E1E1E') + box() + run('  ICPC 2027', color='1E1E1E') + run('\u00a0' * 8) + box() + run('  IConGLOW 2027', color='1E1E1E'), before=20, after=50),
       para(run('Bilangan kertas:  ', bold=True, color='1E1E1E') + text_cc('cth: 1', tag='Bilangan kertas'), after=20)], 600),
     ('Nama Rakan Sebilik', '(bagi pakej Twin sharing, jika ada)', T('Klik untuk isi (jika ada)', tag='Rakan sebilik'), 440),
-    ('Kaedah Pembayaran', '(tandakan satu)', [opt('Pesanan Tempatan (LO)'), opt('Pindahan Bank / EFT'), opt('Tuntutan / Pembiayaan Universiti'), opt('Persendirian')], 900)])
+    ('Kaedah Pembayaran', '(tandakan satu)', [opt('Pesanan Tempatan (LO)'), opt('Pindahan Bank / EFT'), opt('Tuntutan / Pembiayaan Universiti')], 900)])
 gap(10)
 # ---------- C ----------
 section('BAHAGIAN C : PERAKUAN PESERTA & PENGESAHAN KETUA JABATAN')

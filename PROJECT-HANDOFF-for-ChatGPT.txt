@@ -180,7 +180,7 @@ UPDATE 29 Dec 2026 (FINAL, approved): Global Horizons 2027 – Thailand, special
 - p3 packages: 1 Full Board (with MAS return flight KL–BKK–KL economy, 30 kg baggage) twin RM3,500 / single RM3,900; 2 Ground Only (no flight) twin RM2,250 / single RM2,650; 3 Paper Only (non-presenting author) RM700 struck → RM500 per paper.
   Included table: hotel, meals and AC bus throughout the programme and conference fee worth RM1,000 for packages 1–2; publication in proceedings & book chapter for all three. No travel insurance mentioned anywhere.
 - Word form: global-horizons/borang/Borang_Pengesahan_Penyertaan_Global_Horizons_Bangkok_2027-v3.docx (fill-friendly content controls, clickable tick boxes, date pickers). Closing date 5 Jan 2027.
-- Council names appear only on page 3 (header: "EXCLUSIVE OFFER FOR MAPENA · MAPUM · MAKUMA MEMBERS", and the intro) and in the form; pages 1 and 2 carry none. Order: MAPENA · MAPUM · MAKUMA.
+- Council names appear only on page 3 (header: "EXCLUSIVE OFFER FOR MAPENA · MAPUM · MAKUMA MEMBERS", and the intro, short names only, no full name) and in the form; pages 1 and 2 carry none. Order: MAPENA · MAPUM · MAKUMA.
 
 UPDATE 29 Dec 2026 – NEW FEES (boss's decision) for ICPC 2027 and IConGLOW 2027:
 - Malaysian participants pay in RM: Presenter RM1,000; Non-Presenting RM700.
@@ -190,3 +190,4 @@ UPDATE 29 Dec 2026 – NEW FEES (boss's decision) for ICPC 2027 and IConGLOW 202
 - Old fees (USD250 / RM1,100; USD200 / RM900) are no longer valid. The committee-invitation email (4-paper bundle, USD250 x 3) was NOT changed: its reply date has passed.
 - ICPC site: Invited speaker added after the two keynotes: Assoc. Prof. Dr. Nattasuda Taephant, Dean, Faculty of Psychology, Chulalongkorn University (Thailand). Title, abstract and bio from her acceptance email of 29 Dec 2026; photo img/speakers/is1.webp. Overview strip now "Our speakers" with 3 people.
 - Prof. Dr. Huzili bin Hussin withdrew: removed from ICPC speakers and Advisory Board (now 2 members). Speakers page is one grid "Our speakers": Dr. Ninik (keynote, yellow label) and Assoc. Prof. Dr. Nattasuda (invited, navy label).
+- Payment methods (poster and form): LO, Bank transfer / EFT, University claim / funding. "Personal / Persendirian" removed.
