@@ -136,9 +136,9 @@ rows_ = [row([th('PILIH', 760, 'center'), th('PAKEJ', 2620), th('JENIS BILIK', 2
          prow('2.  GROUND ONLY', 'Single room (1 orang sebilik)', 'RM2,650.00', 'Tidak termasuk tiket penerbangan', 'FBF3F5'),
          prow('3.  HANTAR KERTAS SAHAJA', 'Tanpa hadir (penerbitan sahaja)', 'RM500.00', 'Setiap kertas. Harga khas ahli MAKUMA, MAPENA & MAPUM', 'FFF8E6'),
          row([cell(FULL, [
-             para(run('Full Board merangkumi: ', sz=8.5, bold=True, color=NAVY) + run('tiket MAS KL–Bangkok–KL kelas ekonomi, bagasi 30 kg, penginapan hotel 3 bintang/setaraf, makan & minum, bas berhawa dingin dan yuran Persidangan Antarabangsa.', sz=8.5)),
-             para(run('Ground Only merangkumi: ', sz=8.5, bold=True, color='B40000') + run('penginapan hotel 3 bintang/setaraf, makan & minum, bas berhawa dingin dan yuran Persidangan Antarabangsa. Tidak termasuk tiket penerbangan dan bagasi.', sz=8.5), before=50),
-             para(run('Hantar Kertas Sahaja: ', sz=8.5, bold=True, color='8A5A00') + run('kertas penuh dinilai secara double-blind dan, jika diterima, diterbitkan tanpa perlu hadir ke persidangan.', sz=8.5), before=50),
+             para(run('Full Board merangkumi: ', sz=8.5, bold=True, color=NAVY) + run('tiket penerbangan Malaysia Airlines (MAS) bagi laluan Kuala Lumpur–Bangkok–Kuala Lumpur, kelas ekonomi (termasuk bagasi 30 kg), penginapan hotel 3 bintang/setaraf, makan minum sepanjang program, pengangkutan darat menggunakan bas berhawa dingin sepanjang program dan yuran Persidangan Antarabangsa (bernilai RM1,100).', sz=8.5)),
+             para(run('Ground Only merangkumi: ', sz=8.5, bold=True, color='B40000') + run('penginapan hotel 3 bintang/setaraf, makan minum sepanjang program, pengangkutan darat menggunakan bas berhawa dingin sepanjang program dan yuran Persidangan Antarabangsa (bernilai RM1,100). Tidak termasuk tiket penerbangan.', sz=8.5), before=50),
+             para(run('Hantar Kertas Sahaja: ', sz=8.5, bold=True, color='8A5A00') + run('kertas penuh dinilai secara double-blind dan, jika diterima, diterbitkan dalam prosiding dan bab buku tanpa perlu hadir ke persidangan.', sz=8.5), before=50),
          ], fill=LBL, span=5, mar=(90, 90, 120, 120))])]
 add(table(pg, rows_))
 gap(6)
