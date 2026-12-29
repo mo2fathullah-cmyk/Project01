@@ -188,3 +188,4 @@ UPDATE 29 Dec 2026 – NEW FEES (boss's decision) for ICPC 2027 and IConGLOW 202
 - Fee note on posters and sites: "*RM for Malaysian participants · USD for international participants".
 - Global Horizons p3: Paper Only struck price now RM700 (→ RM500); conference fee "worth RM1,000"; form says "bernilai RM1,000".
 - Old fees (USD250 / RM1,100; USD200 / RM900) are no longer valid. The committee-invitation email (4-paper bundle, USD250 x 3) was NOT changed: its reply date has passed.
+- ICPC site: Invited speaker added after the two keynotes: Assoc. Prof. Dr. Nattasuda Taephant, Dean, Faculty of Psychology, Chulalongkorn University (Thailand). Title, abstract and bio from her acceptance email of 29 Dec 2026; photo img/speakers/is1.webp. Overview strip now "Our speakers" with 3 people.
