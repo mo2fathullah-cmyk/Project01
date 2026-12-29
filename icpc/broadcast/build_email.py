@@ -43,7 +43,7 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name
 <p style="margin:0 0 16px">Warm greetings from UniMAP, Malaysia. You are warmly invited to submit your full paper to the <b>1st International Conference on Psychology &amp; Counselling (ICPC 2027)</b> in Bangkok.</p>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px"><tr>
-{fact('CONFERENCE','4–5 Feb 2027','#eef3ff')}{fact('VENUE','BITEC, Bangkok','#fff6df')}{fact('FULL PAPER DEADLINE','15 Jan 2027','#ffecee')}{fact('REGISTRATION FEE','USD200 – USD250','#eaf8f0')}
+{fact('CONFERENCE','4–5 Feb 2027','#eef3ff')}{fact('VENUE','BITEC, Bangkok','#fff6df')}{fact('FULL PAPER DEADLINE','15 Jan 2027','#ffecee')}{fact('REGISTRATION FEE','RM700 – RM1,000','#eaf8f0')}
 </tr></table>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="cta" style="margin:0 0 20px;background:{NAVY};border-radius:12px;border-bottom:5px solid {YEL}"><tr><td style="padding:16px 18px;text-align:center">
@@ -55,7 +55,7 @@ html = f'''<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px">{scope_rows()}</table>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 18px;background:#f5f8ff;border-radius:10px"><tr><td class="gl" style="padding:12px 16px;font-size:14px;line-height:1.7;color:#1b2a55">
-<b style="color:{BLUE}">Paper:</b> full paper, 5–7 pages &nbsp;·&nbsp; <b style="color:{BLUE}">Review:</b> double-blind &nbsp;·&nbsp; <b style="color:{BLUE}">Notification:</b> within 2 weeks &nbsp;·&nbsp; <b style="color:{BLUE}">Publication:</b> Conference Proceedings or Book Chapter with ISBN &nbsp;·&nbsp; <b style="color:{BLUE}">Fee:</b> Presenter USD250 / RM1,100, Non-Presenting USD200 / RM900
+<b style="color:{BLUE}">Paper:</b> full paper, 5–7 pages &nbsp;·&nbsp; <b style="color:{BLUE}">Review:</b> double-blind &nbsp;·&nbsp; <b style="color:{BLUE}">Notification:</b> within 2 weeks &nbsp;·&nbsp; <b style="color:{BLUE}">Publication:</b> Conference Proceedings or Book Chapter with ISBN &nbsp;·&nbsp; <b style="color:{BLUE}">Fee:</b> Presenter RM1,000 / USD240, Non-Presenting RM700 / USD170
 </td></tr></table>
 
 <p style="margin:0 0 6px">The poster is attached. Kindly share this invitation with your colleagues and students.</p>

@@ -59,9 +59,9 @@ ICPC 2027 - 1st International Conference on Psychology & Counselling
 - Theme: "Psychology & Counselling in a Changing World".
 - Publication: peer-reviewed conference proceedings (no indexing stated, removed on request) or book chapter with ISBN. Paper length 5–7 pages. Scope: 8 broad areas.
 - Full paper deadline 15 Jan 2027; notification within 2 weeks.
-- Fees (updated 22 Dec 2026, same amounts as IConGLOW): Presenter USD250 / RM1,100 (attends and
-  presents); Non-Presenting USD200 / RM900 (paper reviewed and published, does not attend).
-  Note "*RM rate for payment in ringgit". The old fee RM550 / USD135 is no longer used.
+- Fees (updated 22 Dec 2026, same amounts as IConGLOW): Presenter USD240 / RM1,000 (attends and
+  presents); Non-Presenting USD170 / RM700 (paper reviewed and published, does not attend).
+  Note "*RM for Malaysian participants · USD for international participants". The old fee RM550 / USD135 is no longer used.
   Committee invitation email bundle updated: 4 papers, pay for 3 (USD 250 x 3 = USD 750).
 - Website: https://icpcconference.netlify.app   Email: icareconf@unimap.edu.my
 - Paper submission (since 28 Dec 2026): ScholarFlow portal https://scholarflow-submission.web.app (replaced the Google Form). Poster QR now points to https://icpcconference.netlify.app.
@@ -177,7 +177,14 @@ UPDATE 28 Dec 2026: ICPC and IConGLOW websites now send authors to the ScholarFl
 UPDATE 29 Dec 2026 (FINAL, approved): Global Horizons 2027 – Thailand, special edition for MAKUMA (Majlis Kaunseling Universiti Awam Malaysia), MAPENA and MAPUM members. Folder global-horizons/ (see its README.md).
 - Poster PDF (3 pages A4): Global-Horizons-2027-MAKUMA-MAPENA-MAPUM.pdf, plus page1-3 JPGs. No organiser line.
 - p1: 4 Feb official visit is to Kasem Bundit University (was Mahidol). p1 label "SPECIAL INVITATION FOR MEMBERS OF / MAPENA · MAPUM · MAKUMA"; p2 conference-fee line replaced by "Conference fee: included in every delegation package • Paper only: RM500 per paper".
-- p3 packages: 1 Full Board (with MAS return flight KL–BKK–KL economy, 30 kg baggage) twin RM3,500 / single RM3,900; 2 Ground Only (no flight) twin RM2,250 / single RM2,650; 3 Paper Only (non-presenting author) RM900 struck → RM500 per paper.
-  Included table: hotel, meals and AC bus throughout the programme and conference fee worth RM1,100 for packages 1–2; publication in proceedings & book chapter for all three. No travel insurance mentioned anywhere.
+- p3 packages: 1 Full Board (with MAS return flight KL–BKK–KL economy, 30 kg baggage) twin RM3,500 / single RM3,900; 2 Ground Only (no flight) twin RM2,250 / single RM2,650; 3 Paper Only (non-presenting author) RM700 struck → RM500 per paper.
+  Included table: hotel, meals and AC bus throughout the programme and conference fee worth RM1,000 for packages 1–2; publication in proceedings & book chapter for all three. No travel insurance mentioned anywhere.
 - Word form: global-horizons/borang/Borang_Pengesahan_Penyertaan_Global_Horizons_Bangkok_2027-v3.docx (fill-friendly content controls, clickable tick boxes, date pickers). Closing date 5 Jan 2027.
 - Council names appear only on page 3 (header: "EXCLUSIVE OFFER FOR MAPENA · MAPUM · MAKUMA MEMBERS", and the intro) and in the form; pages 1 and 2 carry none. Order: MAPENA · MAPUM · MAKUMA.
+
+UPDATE 29 Dec 2026 – NEW FEES (boss's decision) for ICPC 2027 and IConGLOW 2027:
+- Malaysian participants pay in RM: Presenter RM1,000; Non-Presenting RM700.
+- International participants pay in USD: Presenter USD240; Non-Presenting USD170.
+- Fee note on posters and sites: "*RM for Malaysian participants · USD for international participants".
+- Global Horizons p3: Paper Only struck price now RM700 (→ RM500); conference fee "worth RM1,000"; form says "bernilai RM1,000".
+- Old fees (USD250 / RM1,100; USD200 / RM900) are no longer valid. The committee-invitation email (4-paper bundle, USD250 x 3) was NOT changed: its reply date has passed.

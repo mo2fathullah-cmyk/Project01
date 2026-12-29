@@ -43,7 +43,7 @@ All in the GitHub repo `mo2fathullah-cmyk/project01`, branch `claude/bold-ptolem
 - Rename rules: acronym IConGLOW ("on" smaller in Bebas), no "1st", full name and theme unchanged, site iconglow.netlify.app (QR codes regenerated). Folder stays `icslw/`.
 - 4–5 Feb 2027, BITEC Bang Na, Bangkok, physical only. Organised by UniMAP, WIIPA, NRCT (no co-organiser, no department).
 - Theme "Beyond Accommodation: Creating Safe, Inclusive and Thriving Student Communities"; tagline "Better Living. Healthier Students. Stronger Communities."
-- Fees shown USD first: Presenter USD250 / RM1,100; Participant USD200 / RM900 (RM rounded UP, never down). Same Koperasi UniMAP account, website only.
+- Fees shown USD first: Presenter USD240 / RM1,000; Participant/Non-Presenting USD170 / RM700 (RM rounded UP, never down). Same Koperasi UniMAP account, website only.
 - Full paper only, deadline 15 Jan 2027, result within 2 weeks; 5–8 pages on the site only (poster shows no page count); abstract 250–300 words; e-Proceedings.
 - The boss's proposal is the source for scope (26 topics in 3 tracks, unchanged) and 7 submission categories (website only, not on the poster).
 - Look: "Berry & Sunshine" (#C2185B, #7A0F3A, #1F2A55, #F9A825/#FFD54F, a little #E53935), Bebas Neue + Barlow Condensed + Plus Jakarta Sans.

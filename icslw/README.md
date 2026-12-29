@@ -8,7 +8,7 @@ Renamed from IConGLOW (Dec 2026, organiser's decision): acronym IConGLOW (the "o
 - 4–5 February 2027, BITEC, Bang Na, Bangkok, Thailand. Physical conference only.
 - Organised by: Universiti Malaysia Perlis (UniMAP logo, no department), WIIPA, NRCT. No co-organisers.
 - Enquiries email: icareconf@unimap.edu.my (same as ICPC), on the site (step 4 and footer) and the poster footer.
-- Fees (USD shown first, RM below): Presenter USD250 / RM1,100; Non-Presenting USD200 / RM900 (*RM rate for payment in ringgit). Website only for bank details.
+- Fees (USD shown first, RM below): Presenter USD240 / RM1,000; Non-Presenting USD170 / RM700 (*RM for Malaysian participants · USD for international participants). Website only for bank details.
 - Full paper only; deadline 15 Jan 2027; notification within 2 weeks. Poster shows no page count; website: 5–8 pages.
 - Publication: e-Proceedings. Ethics policy as ICPC.
 - Paper submission (since 28 Dec 2026): ScholarFlow portal https://scholarflow-submission.web.app (replaced the Google Form) · Site: https://iconglow.netlify.app
