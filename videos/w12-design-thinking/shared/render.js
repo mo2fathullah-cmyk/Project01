@@ -1,5 +1,6 @@
 // Render a GSAP video page (exposes window.ready -> duration, window.seek(t)) to a sharp MP4.
-// Anti-blur settings: capture at 2x (2160x3840), Lanczos downscale to 1080x1920, x264 CRF 16, tune animation, 30 fps.
+// Anti-blur settings: capture at 2x, Lanczos downscale to the page size, x264 CRF 16, tune animation, 30 fps.
+// Page size: window.FRAME_W / window.FRAME_H if the page sets them (e.g. 1280x720 landscape), else 1080x1920.
 //
 //   node render.js <page.html> stills <outdir> <t1,t2,...>     -> PNG stills at 1x for review
 //   node render.js <page.html> video  <out.mp4> [workers=4] [audio.wav]
@@ -16,16 +17,18 @@ async function openPage(browser, scale) {
   const p = await browser.newPage({viewport: {width: 1080, height: 1920}, deviceScaleFactor: scale});
   p.on('pageerror', e => console.error('PAGE ERROR:', e.message));
   await p.goto(url);
+  const size = await p.evaluate(() => ({w: window.FRAME_W || 1080, h: window.FRAME_H || 1920}));
+  if (size.w !== 1080 || size.h !== 1920) await p.setViewportSize({width: size.w, height: size.h});
   const dur = await p.evaluate(() => window.ready);
   await p.waitForTimeout(300);
-  return {p, dur};
+  return {p, dur, size};
 }
 
 async function segment(idx, f0, f1, file) {
   const browser = await chromium.launch({args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader', '--ignore-gpu-blocklist']});
-  const {p} = await openPage(browser, 2);
+  const {p, size} = await openPage(browser, 2);
   const ff = spawn('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-    '-vf', 'scale=1080:1920:flags=lanczos', '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-tune', 'animation',
+    '-vf', `scale=${size.w}:${size.h}:flags=lanczos`, '-c:v', 'libx264', '-preset', 'slow', '-crf', '16', '-tune', 'animation',
     '-profile:v', 'high', '-level', '4.2', '-pix_fmt', 'yuv420p', '-r', String(FPS), file], {stdio: ['pipe', 'inherit', 'inherit']});
   const done = new Promise((res, rej) => ff.on('close', c => (c === 0 ? res() : rej(new Error('ffmpeg ' + c)))));
   await p.evaluate(() => seek(0));
