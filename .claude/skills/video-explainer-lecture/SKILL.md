@@ -14,6 +14,12 @@ sentences); he does not read code, so describe results in plain words and send t
 
 - **Language of the video: 100% simple English** (CEFR ~B1) for Malay students. No Malay lines
   unless he asks. Short sentences, everyday words, explain a term the first time it appears.
+- **Never mention exams** in any video: no "exam", "exam-worthy", "final examination" or "marks" in the
+  voice, captions or on-screen cards (he asked, 31 Dec 2026). Use "write this down", "remember this" instead.
+- **Format per series**: the Design Thinking series (Weeks 13-14) is **landscape 1280x720 (720p)**; set
+  `window.FRAME_W=1280; window.FRAME_H=720` in the page (render.js follows it). The Week 6 series stayed 9:16.
+- **Teaching style (Design Thinking series)**: like a lecturer, not a summary - stay on one slide longer, give a
+  second and third example (lab, hostel, cafeteria, home), point out common mistakes, ask the class mid-video.
 - **No self-introduction** ("I'm Dr Fathullah") - go straight to teaching. Outro shows
   "<course code> · <course name> · UniMAP".
 - **Voice: his own cloned voice, always** (see Voice). Earlier experiments with Kokoro voices are history.
