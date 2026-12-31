@@ -34,7 +34,7 @@ body{font-family:"Inter",sans-serif;color:var(--cream)}
 .ft{position:absolute;left:20px;right:20px;bottom:16px;text-align:center;font-weight:800;font-size:19px;padding:9px 10px;border-radius:999px;opacity:0}
 /* example cards */
 .ex{position:absolute;width:570px;border-radius:22px;background:rgba(9,27,52,.85);border:4px solid var(--sky);opacity:0}
-.ex .k{position:absolute;left:20px;top:-16px;background:var(--sky);color:#fff;font-weight:800;font-size:17px;padding:5px 14px;border-radius:999px}
+.ex .k{position:absolute;left:20px;top:-16px;background:#3FA9E0;color:#fff;font-weight:800;font-size:17px;padding:5px 14px;border-radius:999px}
 .ln{position:absolute;font-weight:800;font-size:21px;line-height:1.25;opacity:0}
 .ln.no{color:var(--grey)}.ln.yes{color:#7FE0C6}
 .strike{position:absolute;height:4px;background:var(--red);border-radius:3px;transform-origin:left center;transform:scaleX(0)}
@@ -47,10 +47,36 @@ body{font-family:"Inter",sans-serif;color:var(--cream)}
 #exam{left:470px;width:340px;top:470px;height:50px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:50px;opacity:0}
 #cap{left:90px;width:1100px;top:574px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:30px;line-height:1.22;color:#EEF3F8;text-shadow:0 3px 10px rgba(0,0,0,.45)}
 #cap .hl{color:var(--hl)}
+
+/* ---- bright, cheerful theme (he asked: no dark backgrounds), colour changes per scene ---- */
+:root{--hl:#E0661A;--cream:#0B1F35}
+body{color:#0B1F35}
+#frame{background:#FFE9C7}
+.bg{position:absolute;inset:0;opacity:0}
+#bg1{opacity:1;background:radial-gradient(ellipse 110% 90% at 30% 20%,#FFF6E5 0%,#FFE3B8 55%,#FFCF94 100%)}
+#bg2{background:radial-gradient(ellipse 110% 90% at 70% 20%,#F1FFF9 0%,#D3F5E8 55%,#AEE8D3 100%)}
+#bg3{background:radial-gradient(ellipse 110% 90% at 30% 25%,#F2F9FF 0%,#D6ECFF 55%,#AFD7FF 100%)}
+#bg4{background:radial-gradient(ellipse 110% 90% at 60% 25%,#FFFDF0 0%,#FFF3BF 55%,#FFE57F 100%)}
+.blob{position:absolute;border-radius:50%;opacity:.35;filter:blur(2px)}
+#grain{opacity:.05}
+.hd{color:#0B1F35}
+#wm{color:rgba(11,31,53,.45);text-shadow:none}
+#cap{color:#0B1F35;text-shadow:0 2px 0 rgba(255,255,255,.7)}
+#cap .hl{color:#E0661A}
+.col{background:#FFFFFF;box-shadow:0 10px 24px rgba(11,31,53,.14)}
+.col h3{color:#0B1F35 !important}
+.st{background:#F2F5F9;color:#0B1F35}
+.ex{background:#FFFFFF;box-shadow:0 10px 24px rgba(11,31,53,.14)}
+.ln{color:#0B1F35}.ln.no{color:#8A97A8}.ln.yes{color:#1B8A6B}
+#key{box-shadow:0 10px 24px rgba(11,31,53,.16)}
+#pattern{color:#fff;background:#E0661A}
 </style>
 </head>
 <body>
 <div id="frame">
+  <div class="bg" id="bg1"></div><div class="bg" id="bg2"></div><div class="bg" id="bg3"></div><div class="bg" id="bg4"></div>
+  <div class="blob" style="left:-80px;top:420px;width:300px;height:300px;background:#FFFFFF"></div>
+  <div class="blob" style="left:1060px;top:-90px;width:320px;height:320px;background:#FFFFFF"></div>
   <div id="logo" class="abs"><img src="../shared/logo-unimap.png" alt="UniMAP"></div>
   <div id="pill" class="abs"><span>Prove It With Numbers</span></div>
   <div id="tag" class="abs"><span>MMJ46102 · Week 13 · Chapter 7 · EP 1</span></div>
@@ -71,7 +97,7 @@ body{font-family:"Inter",sans-serif;color:var(--cream)}
         <circle id="d2" cx="470" cy="225" r="40" stroke-dasharray="252" stroke-dashoffset="252"/>
         <path id="d3" d="M600 300 L720 300 L720 180" stroke-dasharray="240" stroke-dashoffset="240"/>
       </g>
-      <text x="540" y="385" text-anchor="middle" class="tx" font-size="30" fill="#9DB0C8">CAD drawing</text>
+      <text x="540" y="385" text-anchor="middle" class="tx" font-size="30" fill="#BFD3E6">CAD drawing</text>
       <rect x="500" y="440" width="80" height="50" fill="#13314F"/><rect x="420" y="490" width="240" height="22" rx="11" fill="#13314F"/>
     </g>
     <g id="xmark" opacity="0" stroke="#D9534F" stroke-width="26" stroke-linecap="round">
@@ -176,6 +202,7 @@ function show(id,a){tl.fromTo(id,{opacity:0,x:-24},{opacity:1,x:0,immediateRende
 function strike(id,a){tl.to(id,{scaleX:1,duration:.4,ease:'power2.inOut'},a);}
 function build(){
   tl.fromTo('#logo,#pill,#tag',{opacity:0,y:-20},{opacity:1,y:0,stagger:.12,immediateRender:false},0);
+  [['#bg2',14.0],['#bg3',48.0],['#bg4',80.4]].forEach(([id,t])=>tl.to(id,{opacity:1,duration:.9,ease:'power1.inOut'},t));
   // S1
   hd('#h1',0.3,13.8);tl.fromTo('#p1',{opacity:0},{opacity:1,immediateRender:false},0.2);
   tl.to('#d1',{attr:{'stroke-dashoffset':0},duration:1.2,ease:'none'},5.2);tl.to('#d2',{attr:{'stroke-dashoffset':0},duration:.8,ease:'none'},6.2);
