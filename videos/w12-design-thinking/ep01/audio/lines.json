@@ -2,145 +2,445 @@
  {
   "id": "01",
   "t": 0.4,
-  "end": 2.6,
-  "text": "Okay class. Let me ask you something."
+  "end": 4,
+  "text": "Welcome to Week thirteen. This chapter is a little different."
  },
  {
   "id": "02",
-  "t": 2.6,
-  "end": 5.0,
-  "text": "Where does a good design start?"
+  "t": 4,
+  "end": 9.4,
+  "text": "Until now, we studied materials, energy and the circular economy, one at a time."
  },
  {
   "id": "03",
-  "t": 5.0,
-  "end": 8.4,
-  "text": "Most of you will say: with a drawing. With CAD."
+  "t": 9.4,
+  "end": 13.8,
+  "text": "In this chapter, we put them together, and we actually decide something."
  },
  {
   "id": "04",
-  "t": 8.4,
-  "end": 13.6,
-  "text": "Not quite. A good design starts with watching somebody struggle."
+  "t": 13.8,
+  "end": 19.6,
+  "text": "By Week fourteen, each of you will propose one design change, with a number for the gain, and an honest statement of the cost."
  },
  {
   "id": "05",
-  "t": 14.0,
-  "end": 16.6,
-  "text": "Let me show you two ways to start."
+  "t": 20,
+  "end": 23.2,
+  "text": "So, what must you be able to do? Four things."
  },
  {
   "id": "06",
-  "t": 16.6,
-  "end": 20.2,
-  "text": "The old habit: start with what the workshop can make."
+  "t": 23.2,
+  "end": 27,
+  "text": "One: explain how design thinking works."
  },
  {
   "id": "07",
-  "t": 20.2,
-  "end": 25.0,
-  "text": "For example, a workshop buys a three D printer. Then it looks for things to print."
+  "t": 27,
+  "end": 31,
+  "text": "Two: pick the right strategy for a product, and justify it."
  },
  {
   "id": "08",
-  "t": 25.0,
-  "end": 28.2,
-  "text": "Design the part. Then hope somebody wants it."
+  "t": 31,
+  "end": 35.6,
+  "text": "Three: put a number on the gain, and show every step."
  },
  {
   "id": "09",
-  "t": 28.2,
-  "end": 31.4,
-  "text": "Here, the problem is defined by the factory."
+  "t": 35.6,
+  "end": 39.6,
+  "text": "Four: judge the trade-off. What does the change cost, and who pays?"
  },
  {
   "id": "10",
-  "t": 31.8,
-  "end": 35.0,
-  "text": "Now, design thinking: start by watching the user."
+  "t": 39.6,
+  "end": 44.4,
+  "text": "Most students can describe a strategy. Far fewer can say what it costs."
  },
  {
   "id": "11",
-  "t": 35.0,
-  "end": 40.6,
-  "text": "A maintenance crew loses two hours every week, because one bracket is awkward to reach."
+  "t": 44.4,
+  "end": 49.6,
+  "text": "Remember: a proposal with only benefits is an advertisement, not engineering."
  },
  {
   "id": "12",
-  "t": 40.6,
-  "end": 44.2,
-  "text": "You watch them. Then you print the bracket that fixes it."
+  "t": 49.6,
+  "end": 52.4,
+  "text": "And a right number with no steps is worth very little."
  },
  {
   "id": "13",
-  "t": 44.2,
-  "end": 47.6,
-  "text": "Here, the problem is defined by the user."
+  "t": 52.8,
+  "end": 55,
+  "text": "Okay class. Let me ask you something."
  },
  {
   "id": "14",
-  "t": 48.0,
-  "end": 51.4,
-  "text": "Let me give you a second example, closer to home."
+  "t": 55,
+  "end": 57.4,
+  "text": "Where does a good design start?"
  },
  {
   "id": "15",
-  "t": 51.4,
-  "end": 55.4,
-  "text": "Your hostel water dispenser. The floor is always wet."
+  "t": 57.4,
+  "end": 60.8,
+  "text": "Most of you will say: with a drawing. With CAD."
  },
  {
   "id": "16",
-  "t": 55.4,
-  "end": 58.4,
-  "text": "The old habit says: buy a new dispenser."
+  "t": 60.8,
+  "end": 66,
+  "text": "Not quite. A good design starts with watching somebody struggle."
  },
  {
   "id": "17",
-  "t": 58.4,
-  "end": 64.6,
-  "text": "But stand there and watch. Maybe the cup holder is too low, so the water splashes."
+  "t": 66.4,
+  "end": 70,
+  "text": "Before you draw anything, ask four questions."
  },
  {
   "id": "18",
-  "t": 64.6,
-  "end": 67.4,
-  "text": "That fix costs almost nothing!"
+  "t": 70,
+  "end": 73,
+  "text": "One: who actually uses this product, and where?"
  },
  {
   "id": "19",
-  "t": 67.8,
-  "end": 71.4,
-  "text": "Third example: the lab printer jams every week."
+  "t": 73,
+  "end": 78.4,
+  "text": "A drill used every day in a workshop is not the same as a drill used twice a year at home."
  },
  {
   "id": "20",
-  "t": 71.4,
-  "end": 76.4,
-  "text": "Before you blame the printer, watch who uses it. Maybe students load the wrong paper."
+  "t": 78.4,
+  "end": 81.6,
+  "text": "Two: what do they do that the designer never expected?"
  },
  {
   "id": "21",
-  "t": 76.4,
-  "end": 80.0,
-  "text": "See the pattern? Watch first. Then design."
+  "t": 81.6,
+  "end": 86,
+  "text": "For example, people stand on a chair to reach a high shelf. Nobody designed the chair for that."
  },
  {
   "id": "22",
-  "t": 80.4,
-  "end": 83.6,
-  "text": "Both routes can build the same part."
+  "t": 86,
+  "end": 89,
+  "text": "Three: what goes wrong, and how often?"
  },
  {
   "id": "23",
-  "t": 83.6,
-  "end": 87.6,
-  "text": "Only one of them knows whether the part was worth building."
+  "t": 89,
+  "end": 92.6,
+  "text": "Do not guess. Count it."
  },
  {
   "id": "24",
-  "t": 87.6,
-  "end": 91.4,
+  "t": 92.6,
+  "end": 96,
+  "text": "Four: what would they fix first, if they could?"
+ },
+ {
+  "id": "25",
+  "t": 96,
+  "end": 100.6,
+  "text": "Ask the user. Their answer is often not what the designer expected."
+ },
+ {
+  "id": "26",
+  "t": 100.6,
+  "end": 104.2,
+  "text": "Answer these four before you open the CAD file in your project."
+ },
+ {
+  "id": "27",
+  "t": 104.6,
+  "end": 107.2,
+  "text": "Let me show you two ways to start."
+ },
+ {
+  "id": "28",
+  "t": 107.2,
+  "end": 110.8,
+  "text": "The old habit: start with what the workshop can make."
+ },
+ {
+  "id": "29",
+  "t": 110.8,
+  "end": 115.6,
+  "text": "For example, a workshop buys a three D printer. Then it looks for things to print."
+ },
+ {
+  "id": "30",
+  "t": 115.6,
+  "end": 118.8,
+  "text": "Design the part. Then hope somebody wants it."
+ },
+ {
+  "id": "31",
+  "t": 118.8,
+  "end": 122,
+  "text": "Here, the problem is defined by the factory."
+ },
+ {
+  "id": "32",
+  "t": 122.4,
+  "end": 125.6,
+  "text": "Now, design thinking: start by watching the user."
+ },
+ {
+  "id": "33",
+  "t": 125.6,
+  "end": 131.2,
+  "text": "A maintenance crew loses two hours every week, because one bracket is awkward to reach."
+ },
+ {
+  "id": "34",
+  "t": 131.2,
+  "end": 134.8,
+  "text": "You watch them. Then you print the bracket that fixes it."
+ },
+ {
+  "id": "35",
+  "t": 134.8,
+  "end": 138.2,
+  "text": "Here, the problem is defined by the user."
+ },
+ {
+  "id": "36",
+  "t": 138.6,
+  "end": 142,
+  "text": "Let me give you a second example, closer to home."
+ },
+ {
+  "id": "37",
+  "t": 142,
+  "end": 146,
+  "text": "Your hostel water dispenser. The floor is always wet."
+ },
+ {
+  "id": "38",
+  "t": 146,
+  "end": 149,
+  "text": "The old habit says: buy a new dispenser."
+ },
+ {
+  "id": "39",
+  "t": 149,
+  "end": 155.2,
+  "text": "But stand there and watch. Maybe the cup holder is too low, so the water splashes."
+ },
+ {
+  "id": "40",
+  "t": 155.2,
+  "end": 158,
+  "text": "That fix costs almost nothing!"
+ },
+ {
+  "id": "41",
+  "t": 158.4,
+  "end": 162,
+  "text": "Third example: the lab printer jams every week."
+ },
+ {
+  "id": "42",
+  "t": 162,
+  "end": 167,
+  "text": "Before you blame the printer, watch who uses it. Maybe students load the wrong paper."
+ },
+ {
+  "id": "43",
+  "t": 167,
+  "end": 170.6,
+  "text": "See the pattern? Watch first. Then design."
+ },
+ {
+  "id": "44",
+  "t": 171,
+  "end": 174.2,
+  "text": "Both routes can build the same part."
+ },
+ {
+  "id": "45",
+  "t": 174.2,
+  "end": 178.2,
+  "text": "Only one of them knows whether the part was worth building."
+ },
+ {
+  "id": "46",
+  "t": 178.2,
+  "end": 182,
   "text": "Remember this sentence. Write it in your notes!"
+ },
+ {
+  "id": "47",
+  "t": 182.6,
+  "end": 186.2,
+  "text": "Now, how do we do design thinking? With five modes."
+ },
+ {
+  "id": "48",
+  "t": 186.2,
+  "end": 190.4,
+  "text": "Empathise. Define. Ideate. Prototype. Test."
+ },
+ {
+  "id": "49",
+  "t": 190.4,
+  "end": 194.6,
+  "text": "Let me walk through them with one example: the lab printer that jams."
+ },
+ {
+  "id": "50",
+  "t": 194.6,
+  "end": 198.4,
+  "text": "Mode one, empathise: watch and ask."
+ },
+ {
+  "id": "51",
+  "t": 198.4,
+  "end": 204.2,
+  "text": "Collect what people actually do, not what they say they do."
+ },
+ {
+  "id": "52",
+  "t": 204.2,
+  "end": 209.6,
+  "text": "A student says: I loaded it correctly. But you watch, and you see thin paper going in."
+ },
+ {
+  "id": "53",
+  "t": 209.6,
+  "end": 213.2,
+  "text": "Mode two, define: write the problem in one sentence."
+ },
+ {
+  "id": "54",
+  "t": 213.2,
+  "end": 219.8,
+  "text": "It must name the user and the pain. Students lose time, because thin paper jams the printer."
+ },
+ {
+  "id": "55",
+  "t": 219.8,
+  "end": 223.4,
+  "text": "Mode three, ideate: generate many options, before judging any of them."
+ },
+ {
+  "id": "56",
+  "t": 223.4,
+  "end": 229.4,
+  "text": "A label on the tray. A paper guide. A different tray. A short how-to video. Write them all down."
+ },
+ {
+  "id": "57",
+  "t": 229.4,
+  "end": 233,
+  "text": "Mode four, prototype: build something rough and cheap, fast."
+ },
+ {
+  "id": "58",
+  "t": 233,
+  "end": 237.4,
+  "text": "A printed sticker on the tray is enough. No need for a new machine."
+ },
+ {
+  "id": "59",
+  "t": 237.4,
+  "end": 241,
+  "text": "Mode five, test: give it to the user, and watch it fail."
+ },
+ {
+  "id": "60",
+  "t": 241,
+  "end": 245.8,
+  "text": "Maybe students still ignore the sticker. That is useful. Now you know more."
+ },
+ {
+  "id": "61",
+  "t": 246.2,
+  "end": 250.6,
+  "text": "And here is the important part: the arrows go both ways."
+ },
+ {
+  "id": "62",
+  "t": 250.6,
+  "end": 255.2,
+  "text": "A failed test sends you back to Empathise, not forward to production."
+ },
+ {
+  "id": "63",
+  "t": 255.2,
+  "end": 260.4,
+  "text": "That is normal. It is not a sign of failure. It is how good designs are made."
+ },
+ {
+  "id": "64",
+  "t": 260.4,
+  "end": 266,
+  "text": "Most student projects fail, because they run the five modes once, in a straight line."
+ },
+ {
+  "id": "65",
+  "t": 266,
+  "end": 271,
+  "text": "So ask yourself: in your project, how many times will you loop?"
+ },
+ {
+  "id": "66",
+  "t": 271,
+  "end": 275.6,
+  "text": "If your answer is once, your project is probably not finished."
+ },
+ {
+  "id": "67",
+  "t": 276,
+  "end": 280.4,
+  "text": "Your turn. A team tests their prototype. It fails."
+ },
+ {
+  "id": "68",
+  "t": 280.4,
+  "end": 284,
+  "text": "What should they do next? Start production, or go back? Pause now."
+ },
+ {
+  "id": "69",
+  "t": 289.2,
+  "end": 294.4,
+  "text": "Go back, to Empathise. Watch again, learn why it failed, and try again."
+ },
+ {
+  "id": "70",
+  "t": 294.8,
+  "end": 298.4,
+  "text": "So today, remember three things."
+ },
+ {
+  "id": "71",
+  "t": 298.4,
+  "end": 301.6,
+  "text": "Start with the user, not the machine."
+ },
+ {
+  "id": "72",
+  "t": 301.6,
+  "end": 304.8,
+  "text": "Watch first, then design."
+ },
+ {
+  "id": "73",
+  "t": 304.8,
+  "end": 308.8,
+  "text": "And loop through the five modes, more than once."
+ },
+ {
+  "id": "74",
+  "t": 309,
+  "end": 312.6,
+  "text": "Next, we turn what you watched into a design brief. See you there!"
  }
 ]

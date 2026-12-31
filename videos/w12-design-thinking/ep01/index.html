@@ -7,87 +7,125 @@
 <script src="timing.js"></script>
 <script>window.FRAME_W=1280;window.FRAME_H=720;</script>
 <style>
-:root{--cream:#F3E9D2;--paper:#FFF7E6;--ink:#0B1F35;--hl:#F7A04B;--muted:#9DB0C8;--teal:#2E9D84;--sky:#3FA9E0;--orange:#E07B39;--grey:#8A97A8;--red:#D9534F}
+:root{--ink:#0B1F35;--hl:#E0661A;--paper:#FFF7E6;--teal:#1B8A6B;--sky:#3FA9E0;--orange:#E07B39;--grey:#8A97A8;--red:#D9534F;--violet:#7B5CD6}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1280px;height:720px;overflow:hidden;background:#061631}
-body{font-family:"Inter",sans-serif;color:var(--cream)}
-#frame{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 120% 80% at 50% 38%,#17457A 0%,#0C2B55 42%,#061631 100%)}
-#grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;z-index:50}
-.abs{position:absolute}
-#logo{left:24px;top:18px;height:58px;padding:8px 10px;background:#fff;border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.35);z-index:40}
-#logo img{height:42px;display:block}
-#pill{left:0;width:1280px;top:20px;text-align:center;z-index:40}
-#pill span{display:inline-block;background:var(--sky);color:#fff;font-weight:800;font-size:22px;padding:7px 22px;border-radius:999px}
-#tag{left:0;width:1280px;top:66px;text-align:center;z-index:40}
-#tag span{display:inline-block;background:#F6EBD3;color:#5A3B1C;border:3px solid #C9A06B;font-weight:700;font-size:15px;padding:3px 14px;border-radius:999px}
-#wm{right:28px;top:672px;font-family:"Inter Display","Inter";font-weight:800;font-style:italic;font-size:22px;color:rgba(243,233,210,.55);z-index:45;text-shadow:0 2px 6px rgba(0,0,0,.35)}
-.hd{left:40px;width:1200px;top:100px;text-align:center;font-family:"Inter Display","Inter";font-weight:800;font-size:46px;letter-spacing:-.02em;line-height:1.05;opacity:0}
-.pn{left:363px;top:162px;width:554px;height:390px;opacity:0}
-.pn svg{position:absolute;inset:0}
-.tx{font-family:Inter;font-weight:800}
-/* two-ways columns */
-.col{position:absolute;top:162px;width:560px;height:400px;border-radius:22px;background:rgba(9,27,52,.85);padding:16px 20px;opacity:0}
-.col h3{font-family:"Inter Display";font-weight:800;font-size:28px;text-align:center}
-.col .ic{position:absolute;right:22px;top:12px;width:60px;height:48px}
-.st{margin-top:14px;font-weight:700;font-size:24px;line-height:1.25;padding:12px 16px;border-radius:12px;background:rgba(243,233,210,.08);opacity:0}
-.st b{color:var(--hl)}
-.ft{position:absolute;left:20px;right:20px;bottom:16px;text-align:center;font-weight:800;font-size:19px;padding:9px 10px;border-radius:999px;opacity:0}
-/* example cards */
-.ex{position:absolute;width:570px;border-radius:22px;background:rgba(9,27,52,.85);border:4px solid var(--sky);opacity:0}
-.ex .k{position:absolute;left:20px;top:-16px;background:#3FA9E0;color:#fff;font-weight:800;font-size:17px;padding:5px 14px;border-radius:999px}
-.ln{position:absolute;font-weight:800;font-size:21px;line-height:1.25;opacity:0}
-.ln.no{color:var(--grey)}.ln.yes{color:#7FE0C6}
-.strike{position:absolute;height:4px;background:var(--red);border-radius:3px;transform-origin:left center;transform:scaleX(0)}
-#pattern{left:390px;width:500px;top:508px;height:50px;border-radius:999px;background:var(--hl);color:var(--ink);font-family:"Inter Display";font-weight:800;font-size:26px;text-align:center;line-height:50px;opacity:0;z-index:5}
-#key{left:190px;width:900px;top:280px;border-radius:22px;background:var(--paper);border:4px solid var(--sky);padding:26px 34px;font-weight:800;font-size:32px;line-height:1.25;color:var(--ink);text-align:center;opacity:0}
-#key em{font-style:normal;color:#D2692A}
-#eq{left:40px;width:1200px;top:180px;display:flex;justify-content:center;align-items:center;gap:26px;opacity:0}
-#eq span{font-weight:800;font-size:26px;padding:10px 22px;border-radius:999px;color:#fff}
-#eq b{font-family:"Inter Display";font-size:50px;color:var(--hl)}
-#exam{left:470px;width:340px;top:470px;height:50px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:50px;opacity:0}
-#cap{left:90px;width:1100px;top:574px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:30px;line-height:1.22;color:#EEF3F8;text-shadow:0 3px 10px rgba(0,0,0,.45)}
-#cap .hl{color:var(--hl)}
-
-/* ---- bright, cheerful theme (he asked: no dark backgrounds), colour changes per scene ---- */
-:root{--hl:#E0661A;--cream:#0B1F35}
-body{color:#0B1F35}
-#frame{background:#FFE9C7}
+html,body{width:1280px;height:720px;overflow:hidden;background:#FFE9C7}
+body{font-family:"Inter",sans-serif;color:var(--ink)}
+#frame{position:absolute;inset:0;overflow:hidden}
 .bg{position:absolute;inset:0;opacity:0}
 #bg1{opacity:1;background:radial-gradient(ellipse 110% 90% at 30% 20%,#FFF6E5 0%,#FFE3B8 55%,#FFCF94 100%)}
 #bg2{background:radial-gradient(ellipse 110% 90% at 70% 20%,#F1FFF9 0%,#D3F5E8 55%,#AEE8D3 100%)}
 #bg3{background:radial-gradient(ellipse 110% 90% at 30% 25%,#F2F9FF 0%,#D6ECFF 55%,#AFD7FF 100%)}
 #bg4{background:radial-gradient(ellipse 110% 90% at 60% 25%,#FFFDF0 0%,#FFF3BF 55%,#FFE57F 100%)}
-.blob{position:absolute;border-radius:50%;opacity:.35;filter:blur(2px)}
-#grain{opacity:.05}
-.hd{color:#0B1F35}
-#wm{color:rgba(11,31,53,.45);text-shadow:none}
-#cap{color:#0B1F35;text-shadow:0 2px 0 rgba(255,255,255,.7)}
-#cap .hl{color:#E0661A}
-.col{background:#FFFFFF;box-shadow:0 10px 24px rgba(11,31,53,.14)}
-.col h3{color:#0B1F35 !important}
-.st{background:#F2F5F9;color:#0B1F35}
-.ex{background:#FFFFFF;box-shadow:0 10px 24px rgba(11,31,53,.14)}
-.ln{color:#0B1F35}.ln.no{color:#8A97A8}.ln.yes{color:#1B8A6B}
-#key{box-shadow:0 10px 24px rgba(11,31,53,.16)}
-#pattern{color:#fff;background:#E0661A}
+#bg5{background:radial-gradient(ellipse 110% 90% at 40% 20%,#FBF8FF 0%,#E9E0FF 55%,#D2C2FF 100%)}
+.blob{position:absolute;border-radius:50%;opacity:.35;background:#fff}
+#grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;z-index:50}
+.abs{position:absolute}
+#logo{left:24px;top:18px;height:58px;padding:8px 10px;background:#fff;border-radius:16px;box-shadow:0 6px 16px rgba(11,31,53,.16);z-index:40}
+#logo img{height:42px;display:block}
+#pill{left:0;width:1280px;top:20px;text-align:center;z-index:40}
+#pill span{display:inline-block;background:var(--sky);color:#fff;font-weight:800;font-size:22px;padding:7px 22px;border-radius:999px}
+#tag{left:0;width:1280px;top:66px;text-align:center;z-index:40}
+#tag span{display:inline-block;background:#F6EBD3;color:#5A3B1C;border:3px solid #C9A06B;font-weight:700;font-size:15px;padding:3px 14px;border-radius:999px}
+#wm{right:28px;top:672px;font-family:"Inter Display","Inter";font-weight:800;font-style:italic;font-size:22px;color:rgba(11,31,53,.45);z-index:45}
+.hd{left:40px;width:1200px;top:100px;text-align:center;font-family:"Inter Display","Inter";font-weight:800;font-size:46px;letter-spacing:-.02em;line-height:1.05;opacity:0}
+.card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 10px 24px rgba(11,31,53,.14);opacity:0}
+.chip{position:absolute;font-weight:800;font-size:24px;padding:10px 22px;border-radius:999px;color:#fff;white-space:nowrap;opacity:0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:800;font-size:24px;flex:none}
+.tx{font-family:Inter;font-weight:800}
+#ttl{left:140px;width:1000px;top:180px;padding:34px 40px;text-align:center}
+#ttl .a{font-weight:800;font-size:22px;color:var(--hl);letter-spacing:.08em}
+#ttl .b{margin-top:10px;font-family:"Inter Display";font-weight:800;font-size:48px;line-height:1.1}
+#ttl .c{margin-top:14px;font-weight:700;font-size:22px;color:#5D6B7A}
+.oc{top:180px;width:282px;height:290px;padding:22px 20px}
+.oc .t{margin-top:16px;font-family:"Inter Display";font-weight:800;font-size:28px;line-height:1.1}
+.oc .d{margin-top:10px;font-weight:600;font-size:19px;line-height:1.3;color:#3B4A5C}
+#adv{left:190px;width:900px;top:490px;height:62px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:24px;text-align:center;line-height:62px;opacity:0}
+#adv b{color:#FFB37A}
+.pn{left:363px;top:162px;width:554px;height:390px;opacity:0}
+.pn svg{position:absolute;inset:0}
+.q{left:110px;width:1060px;height:78px;display:flex;align-items:center;gap:18px;padding:0 22px}
+.q .qq{font-weight:800;font-size:25px;width:480px}
+.q .ee{font-weight:600;font-size:19px;line-height:1.25;color:#3B4A5C;opacity:0;width:500px}
+.col{position:absolute;top:162px;width:560px;height:400px;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(11,31,53,.14);padding:16px 20px;opacity:0}
+.col h3{font-family:"Inter Display";font-weight:800;font-size:28px;text-align:center}
+.col .ic{position:absolute;right:22px;top:12px;width:60px;height:48px}
+.st{margin-top:14px;font-weight:700;font-size:24px;line-height:1.25;padding:12px 16px;border-radius:12px;background:#F2F5F9;opacity:0}
+.st b{color:var(--hl)}
+.ft{position:absolute;left:20px;right:20px;bottom:16px;text-align:center;font-weight:800;font-size:19px;padding:9px 10px;border-radius:999px;opacity:0}
+.ex{position:absolute;width:570px;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(11,31,53,.14);border:4px solid var(--sky);opacity:0}
+.ex .k{position:absolute;left:20px;top:-16px;background:var(--sky);color:#fff;font-weight:800;font-size:17px;padding:5px 14px;border-radius:999px}
+.ln{position:absolute;font-weight:800;font-size:21px;line-height:1.25;opacity:0}
+.ln.no{color:var(--grey)}.ln.yes{color:var(--teal)}
+.strike{position:absolute;height:4px;background:var(--red);border-radius:3px;transform-origin:left center;transform:scaleX(0)}
+#pattern{left:390px;width:500px;top:508px;height:50px;border-radius:999px;background:var(--hl);color:#fff;font-family:"Inter Display";font-weight:800;font-size:26px;text-align:center;line-height:50px;opacity:0;z-index:5}
+#key{left:190px;width:900px;top:280px;border-radius:22px;background:var(--paper);border:4px solid var(--sky);padding:26px 34px;font-weight:800;font-size:32px;line-height:1.25;text-align:center;opacity:0;box-shadow:0 10px 24px rgba(11,31,53,.16)}
+#key em{font-style:normal;color:#D2692A}
+#eq{left:40px;width:1200px;top:180px;display:flex;justify-content:center;align-items:center;gap:26px;opacity:0}
+#eq span{font-weight:800;font-size:26px;padding:10px 22px;border-radius:999px;color:#fff}
+#eq b{font-family:"Inter Display";font-size:50px;color:var(--hl)}
+#note{left:470px;width:340px;top:470px;height:50px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:50px;opacity:0}
+#modes{left:40px;width:1200px;top:168px;height:170px;opacity:0}
+.md{position:absolute;top:0;width:196px;height:166px;background:#fff;border-radius:22px;box-shadow:0 8px 20px rgba(11,31,53,.13);text-align:center;padding-top:14px;border:4px solid transparent}
+.md .n{font-weight:800;font-size:16px;color:#8A97A8}
+.md .t{margin-top:4px;font-family:"Inter Display";font-weight:800;font-size:25px}
+.md svg{display:block;margin:6px auto 0}
+#loop{left:40px;top:330px;width:1200px;height:80px;opacity:0}
+#mx{left:110px;width:1060px;top:410px;height:150px;padding:20px 28px}
+#mx .lab{font-weight:800;font-size:18px;color:var(--violet);letter-spacing:.06em}
+#mx .body{font-weight:700;font-size:25px;line-height:1.3}
+.mxt{position:absolute;left:28px;right:28px;top:52px;opacity:0}
+#warn{left:190px;width:900px;top:430px;padding:22px 30px;font-weight:800;font-size:27px;line-height:1.3;text-align:center;border:4px solid var(--red)}
+#warn em{font-style:normal;color:var(--red)}
+#qz{left:170px;width:940px;top:165px;padding:24px 34px;text-align:center}
+#qz .q1{font-weight:800;font-size:20px;color:var(--hl);letter-spacing:.06em}
+#qz .q2{margin-top:10px;font-weight:800;font-size:30px;line-height:1.25}
+.opt{position:absolute;top:340px;width:420px;height:110px;border-radius:22px;background:#fff;box-shadow:0 8px 20px rgba(11,31,53,.13);font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;border:4px solid #fff;opacity:0}
+#ring{left:590px;top:470px;width:100px;height:100px;opacity:0}
+#ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Inter Display";font-weight:800;font-size:44px}
+.tk{left:240px;width:800px;height:70px;display:flex;align-items:center;gap:18px;padding:0 24px;font-weight:800;font-size:27px}
+#nx{left:290px;width:700px;top:470px;height:58px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:58px;opacity:0}
+#nx b{color:#FFB37A}
+#cap{left:90px;width:1100px;top:574px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:30px;line-height:1.22;color:var(--ink);text-shadow:0 2px 0 rgba(255,255,255,.7)}
+#cap .hl{color:var(--hl)}
 </style>
 </head>
 <body>
 <div id="frame">
-  <div class="bg" id="bg1"></div><div class="bg" id="bg2"></div><div class="bg" id="bg3"></div><div class="bg" id="bg4"></div>
-  <div class="blob" style="left:-80px;top:420px;width:300px;height:300px;background:#FFFFFF"></div>
-  <div class="blob" style="left:1060px;top:-90px;width:320px;height:320px;background:#FFFFFF"></div>
+  <div class="bg" id="bg1"></div><div class="bg" id="bg2"></div><div class="bg" id="bg3"></div><div class="bg" id="bg4"></div><div class="bg" id="bg5"></div>
+  <div class="blob" style="left:-80px;top:420px;width:300px;height:300px"></div>
+  <div class="blob" style="left:1060px;top:-90px;width:320px;height:320px"></div>
   <div id="logo" class="abs"><img src="../shared/logo-unimap.png" alt="UniMAP"></div>
   <div id="pill" class="abs"><span>Prove It With Numbers</span></div>
   <div id="tag" class="abs"><span>MMJ46102 · Week 13 · Chapter 7 · EP 1</span></div>
   <div id="wm" class="abs">DrFath</div>
 
-  <div class="hd abs" id="h1">Where does design start?</div>
-  <div class="hd abs" id="h2">Two ways to start</div>
-  <div class="hd abs" id="h3">More examples</div>
-  <div class="hd abs" id="h4">Remember this.</div>
+  <div class="hd abs" id="h1">This chapter is different</div>
+  <div class="hd abs" id="h2">What you must be able to do</div>
+  <div class="hd abs" id="h3">Where does design start?</div>
+  <div class="hd abs" id="h4">Ask four questions first</div>
+  <div class="hd abs" id="h5">Two ways to start</div>
+  <div class="hd abs" id="h6">More examples</div>
+  <div class="hd abs" id="h7">Remember this.</div>
+  <div class="hd abs" id="h8">Five modes of design thinking</div>
+  <div class="hd abs" id="h9">Your turn.</div>
+  <div class="hd abs" id="h10">Three things to take away</div>
 
-  <!-- S1: CAD screen crossed out, then a person struggling at a machine -->
+  <div class="card abs" id="ttl"><div class="a">EPISODE 1 · DESIGN THINKING</div><div class="b">Start With the User,<br>Not the Machine</div><div class="c">Design for Sustainability · Week 13</div></div>
+  <div class="chip abs" id="c1" style="left:200px;top:478px;background:#5D6B7A">Materials</div>
+  <div class="chip abs" id="c2" style="left:540px;top:478px;background:#5D6B7A">Energy</div>
+  <div class="chip abs" id="c3" style="left:830px;top:478px;background:#5D6B7A">Circular economy</div>
+  <div class="chip abs" id="c4" style="left:540px;top:478px;background:var(--hl)">→ DECIDE</div>
+  <div class="chip abs" id="g1" style="left:120px;top:478px;background:var(--sky)">1 design change</div>
+  <div class="chip abs" id="g2" style="left:470px;top:478px;background:var(--teal)">1 number for the gain</div>
+  <div class="chip abs" id="g3" style="left:870px;top:478px;background:var(--orange)">1 honest cost</div>
+
+  <div class="card oc" id="o1" style="left:50px"><span class="num" style="background:var(--sky)">1</span><div class="t">Explain</div><div class="d">how design thinking works, and use its five modes on a real product</div></div>
+  <div class="card oc" id="o2" style="left:352px"><span class="num" style="background:var(--teal)">2</span><div class="t">Apply</div><div class="d">pick the right strategy for a product, and justify it</div></div>
+  <div class="card oc" id="o3" style="left:654px"><span class="num" style="background:var(--orange)">3</span><div class="t">Put a number</div><div class="d">on the gain: mass, energy or cost, with every step shown</div></div>
+  <div class="card oc" id="o4" style="left:956px"><span class="num" style="background:var(--violet)">4</span><div class="t">Judge the trade-off</div><div class="d">what the change costs, and who pays for it</div></div>
+  <div id="adv" class="abs">Benefits only = an <b>advertisement</b>, not engineering</div>
+
   <div class="pn abs" id="p1"><svg viewBox="0 0 1080 760" width="554" height="390">
     <g id="cad">
       <rect x="250" y="60" width="580" height="380" rx="22" fill="#13314F" stroke="#3FA9E0" stroke-width="6"/>
@@ -112,36 +150,38 @@ body{color:#0B1F35}
       <path d="M260 330 Q330 300 400 330 L420 560 L240 560 Z" fill="#3FA9E0"/>
       <path id="arm" d="M395 360 Q520 380 830 450" stroke="#F6D58E" stroke-width="30" stroke-linecap="round" fill="none"/>
       <rect x="250" y="560" width="60" height="150" rx="12" fill="#13314F"/><rect x="350" y="560" width="60" height="150" rx="12" fill="#13314F"/>
-      <path d="M300 236 q8 14 0 24" stroke="#0B1F35" stroke-width="6" fill="none"/>
-      <g id="sweat" fill="#7FD3F5"><path d="M392 210 q10 18 0 26 q-10 -8 0 -26Z"/><path d="M270 196 q8 14 0 20 q-8 -6 0 -20Z"/></g>
+      <g id="sweat" fill="#3FA9E0"><path d="M392 210 q10 18 0 26 q-10 -8 0 -26Z"/><path d="M270 196 q8 14 0 20 q-8 -6 0 -20Z"/></g>
       <circle cx="210" cy="140" r="52" fill="#E07B39"/><text x="210" y="165" text-anchor="middle" class="tx" font-size="70" fill="#fff">!</text>
     </g>
   </svg></div>
 
-  <!-- S2: two columns -->
+  <div class="card q" id="q1" style="top:162px"><span class="num" style="background:var(--sky)">1</span><div class="qq">Who uses it, and where?</div><div class="ee" id="q1e">Workshop drill every day ≠ home drill twice a year</div></div>
+  <div class="card q" id="q2" style="top:256px"><span class="num" style="background:var(--teal)">2</span><div class="qq">What do they do that the designer never expected?</div><div class="ee" id="q2e">Standing on a chair to reach a high shelf</div></div>
+  <div class="card q" id="q3" style="top:350px"><span class="num" style="background:var(--orange)">3</span><div class="qq">What goes wrong, and how often?</div><div class="ee" id="q3e">Do not guess. <b>Count it.</b></div></div>
+  <div class="card q" id="q4" style="top:444px"><span class="num" style="background:var(--violet)">4</span><div class="qq">What would they fix first?</div><div class="ee" id="q4e">Ask the user, not the designer</div></div>
+
   <div class="col abs" id="cl" style="left:50px;border:4px solid #8A97A8">
-    <h3 style="color:#C9D3DD">OLD HABIT</h3>
-    <svg class="ic" width="150" height="120" viewBox="0 0 150 120"><rect x="15" y="30" width="120" height="70" rx="10" fill="#7D90A5"/><rect x="35" y="10" width="80" height="26" rx="4" fill="#5D6B7A"/><rect x="40" y="100" width="70" height="12" fill="#5D6B7A"/><rect x="45" y="55" width="60" height="22" rx="4" fill="#0B1F35"/></svg>
+    <h3>OLD HABIT</h3>
+    <svg class="ic" viewBox="0 0 150 120"><rect x="15" y="30" width="120" height="70" rx="10" fill="#7D90A5"/><rect x="35" y="10" width="80" height="26" rx="4" fill="#5D6B7A"/><rect x="40" y="100" width="70" height="12" fill="#5D6B7A"/><rect x="45" y="55" width="60" height="22" rx="4" fill="#0B1F35"/></svg>
     <div class="st" id="l1"><b>1</b> Start with what the workshop can make</div>
     <div class="st" id="l2"><b>2</b> Buy a 3D printer, then look for things to print</div>
     <div class="st" id="l3"><b>3</b> Design the part, hope somebody wants it</div>
     <div class="ft" id="lf" style="background:#5D6B7A;color:#fff">Problem defined by the FACTORY</div>
   </div>
   <div class="col abs" id="cr" style="left:670px;border:4px solid #2E9D84">
-    <h3 style="color:#7FE0C6">DESIGN THINKING</h3>
-    <svg class="ic" width="150" height="120" viewBox="0 0 150 120"><path d="M10 60 Q75 0 140 60 Q75 120 10 60Z" fill="#E9E0CC"/><circle cx="75" cy="60" r="28" fill="#2E9D84"/><circle cx="75" cy="60" r="12" fill="#0B1F35"/></svg>
+    <h3>DESIGN THINKING</h3>
+    <svg class="ic" viewBox="0 0 150 120"><path d="M10 60 Q75 0 140 60 Q75 120 10 60Z" fill="#E9E0CC"/><circle cx="75" cy="60" r="28" fill="#2E9D84"/><circle cx="75" cy="60" r="12" fill="#0B1F35"/></svg>
     <div class="st" id="r1"><b>1</b> Watch the user doing the job</div>
     <div class="st" id="r2"><b>2</b> Crew loses <b>2 hours every week</b> on one awkward bracket</div>
     <div class="st" id="r3"><b>3</b> Print the bracket that fixes it</div>
     <div class="ft" id="rf" style="background:#2E9D84;color:#fff">Problem defined by the USER</div>
   </div>
 
-  <!-- S3: example 2 and 3 -->
   <div class="ex abs" id="e2" style="left:50px;top:180px;height:310px"><div class="k">EXAMPLE 2 · Hostel water dispenser</div>
     <svg style="position:absolute;left:22px;top:40px" width="150" height="211" viewBox="0 0 220 310">
       <rect x="40" y="10" width="140" height="70" rx="14" fill="#7FD3F5"/><rect x="30" y="80" width="160" height="200" rx="16" fill="#E9E0CC"/>
       <rect x="95" y="120" width="30" height="40" fill="#5D6B7A"/><rect id="cupholder" x="60" y="240" width="100" height="16" rx="6" fill="#E07B39"/>
-      <g id="drops" fill="#7FD3F5"><circle cx="70" cy="295" r="9"/><circle cx="150" cy="300" r="8"/><circle cx="110" cy="302" r="7"/></g></svg>
+      <g id="drops" fill="#3FA9E0"><circle cx="70" cy="295" r="9"/><circle cx="150" cy="300" r="8"/><circle cx="110" cy="302" r="7"/></g></svg>
     <div class="ln" id="e2a" style="left:195px;top:44px">The floor is always wet.</div>
     <div class="ln no" id="e2b" style="left:195px;top:104px">Old habit: buy a new dispenser</div>
     <div class="strike" id="s2" style="left:195px;top:119px;width:340px"></div>
@@ -158,82 +198,190 @@ body{color:#0B1F35}
   </div>
   <div id="pattern" class="abs">WATCH FIRST → THEN DESIGN</div>
 
-  <!-- S4: key point -->
   <div id="eq" class="abs"><span style="background:#5D6B7A">Same part</span><b>≠</b><span style="background:#2E9D84">Worth building</span></div>
   <div id="key" class="abs"><em>KEY POINT</em> · Both routes can build the same part. Only one knows whether it was <em>worth building</em>.</div>
-  <div id="exam" class="abs">★ Write this down</div>
+  <div id="note" class="abs">★ Write this down</div>
+
+  <div id="modes" class="abs">
+    <div class="md" id="m1" style="left:0"><div class="n">1</div><div class="t">Empathise</div>
+      <svg width="74" height="60" viewBox="0 0 150 120"><path d="M10 60 Q75 0 140 60 Q75 120 10 60Z" fill="#E9E0CC"/><circle cx="75" cy="60" r="28" fill="#3FA9E0"/><circle cx="75" cy="60" r="12" fill="#0B1F35"/></svg></div>
+    <div class="md" id="m2" style="left:251px"><div class="n">2</div><div class="t">Define</div>
+      <svg width="64" height="64" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#1B8A6B"/><circle cx="50" cy="50" r="28" fill="#fff"/><circle cx="50" cy="50" r="12" fill="#1B8A6B"/></svg></div>
+    <div class="md" id="m3" style="left:502px"><div class="n">3</div><div class="t">Ideate</div>
+      <svg width="64" height="64" viewBox="0 0 100 100"><circle cx="50" cy="42" r="30" fill="#F2C14E"/><rect x="38" y="70" width="24" height="18" rx="4" fill="#8A97A8"/></svg></div>
+    <div class="md" id="m4" style="left:753px"><div class="n">4</div><div class="t">Prototype</div>
+      <svg width="64" height="64" viewBox="0 0 100 100"><path d="M50 10 L88 30 L88 72 L50 92 L12 72 L12 30Z" fill="#E07B39"/><path d="M50 10 L50 92 M12 30 L50 50 L88 30" stroke="#fff" stroke-width="5" fill="none"/></svg></div>
+    <div class="md" id="m5" style="left:1004px"><div class="n">5</div><div class="t">Test</div>
+      <svg width="64" height="64" viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="#7B5CD6"/><path d="M28 52 L44 68 L74 34" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/></svg></div>
+  </div>
+  <svg id="loop" class="abs" viewBox="0 0 1200 80">
+    <defs><marker id="ah" markerUnits="userSpaceOnUse" markerWidth="24" markerHeight="24" refX="12" refY="12" orient="auto"><path d="M0 0 L24 12 L0 24Z" fill="#D9534F"/></marker></defs>
+    <path id="lp" d="M1100 6 C1100 52 100 52 100 10" stroke="#D9534F" stroke-width="7" fill="none" stroke-dasharray="1300" stroke-dashoffset="1300" marker-end="url(#ah)"/>
+    <text x="600" y="76" text-anchor="middle" class="tx" font-size="19" fill="#D9534F">a failed test sends you BACK</text>
+  </svg>
+  <div class="card abs" id="mx"><div class="lab">ONE EXAMPLE THROUGH ALL FIVE · THE LAB PRINTER</div>
+    <div class="mxt body" id="x1">Watch what students <b>actually do</b>: thin paper goes in, even when they say "I loaded it correctly".</div>
+    <div class="mxt body" id="x2">One sentence, user + pain: <b>"Students lose time because thin paper jams the printer."</b></div>
+    <div class="mxt body" id="x3">Many options first: a tray label · a paper guide · a different tray · a how-to video.</div>
+    <div class="mxt body" id="x4">Rough and cheap, fast: <b>a printed sticker on the tray</b>. No new machine.</div>
+    <div class="mxt body" id="x5">Give it to students and watch. Still ignoring the sticker? <b>Good, now you know more.</b></div>
+  </div>
+  <div class="card abs" id="warn">Most student projects fail because they run the five modes <em>once, in a straight line</em>.</div>
+
+  <div class="card abs" id="qz"><div class="q1">PAUSE &amp; TRY</div><div class="q2">A team tests their prototype. <span style="color:var(--hl)">It fails.</span><br>What should they do next?</div></div>
+  <div class="opt abs" id="oa" style="left:170px">A · Start production</div>
+  <div class="opt abs" id="ob" style="left:690px">B · Go back to Empathise</div>
+  <div id="ring" class="abs"><svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(11,31,53,.15)" stroke-width="9"/>
+    <circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#E0661A" stroke-width="9" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="263.9"/></svg><div class="n" id="cd">5</div></div>
+
+  <div class="card tk abs" id="t1" style="top:170px"><span class="num" style="background:var(--sky)">1</span>Start with the user, not the machine</div>
+  <div class="card tk abs" id="t2" style="top:260px"><span class="num" style="background:var(--teal)">2</span>Watch first, then design</div>
+  <div class="card tk abs" id="t3" style="top:350px"><span class="num" style="background:var(--violet)">3</span>Loop through the five modes, more than once</div>
+  <div id="nx" class="abs"><b>NEXT · EP 2</b> · From Observation to a Design Brief</div>
 
   <div id="cap" class="abs"></div>
   <svg id="grain" width="1280" height="720"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
 </div>
 <script>
 const $=s=>document.querySelector(s);
-const DUR=92;const H=t=>'<span class=hl>'+t+'</span>';
+const H=t=>'<span class=hl>'+t+'</span>';
 const CAPS=[
- [0.4,2.6,"Okay class. Let me ask you something."],
- [2.6,5.0,"Where does a good design start?"],
- [5.0,8.4,"Most of you will say: with a drawing. With CAD."],
- [8.4,13.6,"Not quite. A good design starts with "+H("watching somebody struggle")+"."],
- [14.0,16.6,"Let me show you two ways to start."],
- [16.6,20.2,"The "+H("old habit")+": start with what the workshop can make."],
- [20.2,25.0,"For example, a workshop buys a 3D printer. Then it looks for things to print."],
- [25.0,28.2,"Design the part. Then hope somebody wants it."],
- [28.2,31.4,"Here, the problem is defined by the "+H("factory")+"."],
- [31.8,35.0,"Now, "+H("design thinking")+": start by watching the user."],
- [35.0,40.6,"A maintenance crew loses "+H("two hours every week")+", because one bracket is awkward to reach."],
- [40.6,44.2,"You watch them. Then you print the bracket that fixes it."],
- [44.2,47.6,"Here, the problem is defined by the "+H("user")+"."],
- [48.0,51.4,"Let me give you a second example, closer to home."],
- [51.4,55.4,"Your hostel water dispenser. The floor is always wet."],
- [55.4,58.4,"The old habit says: buy a new dispenser."],
- [58.4,64.6,"But stand there and watch. Maybe the cup holder is too low, so the water splashes."],
- [64.6,67.4,"That fix costs "+H("almost nothing")+"."],
- [67.8,71.4,"Third example: the lab printer jams every week."],
- [71.4,76.4,"Before you blame the printer, watch who uses it. Maybe students load the wrong paper."],
- [76.4,80.0,"See the pattern? "+H("Watch first. Then design.")],
- [80.4,83.6,"Both routes can build the same part."],
- [83.6,87.6,"Only one of them knows whether the part was "+H("worth building")+"."],
- [87.6,91.4,"Remember this sentence. Write it in your notes!"],
+ [0.4,4.0,"Welcome to Week 13. This chapter is a little different."],
+ [4.0,9.4,"Until now, we studied materials, energy and the circular economy, one at a time."],
+ [9.4,13.8,"In this chapter, we put them together, and we actually "+H("decide")+" something."],
+ [13.8,19.6,"By Week 14, each of you will propose "+H("one design change")+", with a number for the gain, and an honest statement of the cost."],
+ [20.0,23.2,"So, what must you be able to do? Four things."],
+ [23.2,27.0,"One: "+H("explain")+" how design thinking works."],
+ [27.0,31.0,"Two: pick the right strategy for a product, and "+H("justify")+" it."],
+ [31.0,35.6,"Three: "+H("put a number")+" on the gain, and show every step."],
+ [35.6,39.6,"Four: judge the "+H("trade-off")+". What does the change cost, and who pays?"],
+ [39.6,44.4,"Most students can describe a strategy. Far fewer can say what it costs."],
+ [44.4,49.6,"Remember: a proposal with only benefits is an "+H("advertisement")+", not engineering."],
+ [49.6,52.4,"And a right number with no steps is worth very little."],
+ [52.8,55.0,"Okay class. Let me ask you something."],
+ [55.0,57.4,"Where does a good design start?"],
+ [57.4,60.8,"Most of you will say: with a drawing. With CAD."],
+ [60.8,66.0,"Not quite. A good design starts with "+H("watching somebody struggle")+"."],
+ [66.4,70.0,"Before you draw anything, ask four questions."],
+ [70.0,73.0,"One: who actually uses this product, and where?"],
+ [73.0,78.4,"A drill used every day in a workshop is not the same as a drill used twice a year at home."],
+ [78.4,81.6,"Two: what do they do that the designer never expected?"],
+ [81.6,86.0,"For example, people stand on a chair to reach a high shelf. Nobody designed the chair for that."],
+ [86.0,89.0,"Three: what goes wrong, and how often?"],
+ [89.0,92.6,"Do not guess. "+H("Count it")+"."],
+ [92.6,96.0,"Four: what would they fix first, if they could?"],
+ [96.0,100.6,"Ask the user. Their answer is often not what the designer expected."],
+ [100.6,104.2,"Answer these four before you open the CAD file in your project."],
+ [104.6,107.2,"Let me show you two ways to start."],
+ [107.2,110.8,"The "+H("old habit")+": start with what the workshop can make."],
+ [110.8,115.6,"For example, a workshop buys a 3D printer. Then it looks for things to print."],
+ [115.6,118.8,"Design the part. Then hope somebody wants it."],
+ [118.8,122.0,"Here, the problem is defined by the "+H("factory")+"."],
+ [122.4,125.6,"Now, "+H("design thinking")+": start by watching the user."],
+ [125.6,131.2,"A maintenance crew loses "+H("two hours every week")+", because one bracket is awkward to reach."],
+ [131.2,134.8,"You watch them. Then you print the bracket that fixes it."],
+ [134.8,138.2,"Here, the problem is defined by the "+H("user")+"."],
+ [138.6,142.0,"Let me give you a second example, closer to home."],
+ [142.0,146.0,"Your hostel water dispenser. The floor is always wet."],
+ [146.0,149.0,"The old habit says: buy a new dispenser."],
+ [149.0,155.2,"But stand there and watch. Maybe the cup holder is too low, so the water splashes."],
+ [155.2,158.0,"That fix costs "+H("almost nothing")+"!"],
+ [158.4,162.0,"Third example: the lab printer jams every week."],
+ [162.0,167.0,"Before you blame the printer, watch who uses it. Maybe students load the wrong paper."],
+ [167.0,170.6,"See the pattern? "+H("Watch first. Then design.")],
+ [171.0,174.2,"Both routes can build the same part."],
+ [174.2,178.2,"Only one of them knows whether the part was "+H("worth building")+"."],
+ [178.2,182.0,"Remember this sentence. Write it in your notes!"],
+ [182.6,186.2,"Now, how do we do design thinking? With "+H("five modes")+"."],
+ [186.2,190.4,"Empathise. Define. Ideate. Prototype. Test."],
+ [190.4,194.6,"Let me walk through them with one example: the lab printer that jams."],
+ [194.6,198.4,"Mode one, "+H("empathise")+": watch and ask."],
+ [198.4,204.2,"Collect what people actually do, not what they say they do."],
+ [204.2,209.6,"A student says: I loaded it correctly. But you watch, and you see thin paper going in."],
+ [209.6,213.2,"Mode two, "+H("define")+": write the problem in one sentence."],
+ [213.2,219.8,"It must name the user and the pain. Students lose time, because thin paper jams the printer."],
+ [219.8,223.4,"Mode three, "+H("ideate")+": generate many options, before judging any of them."],
+ [223.4,229.4,"A label on the tray. A paper guide. A different tray. A short how-to video. Write them all down."],
+ [229.4,233.0,"Mode four, "+H("prototype")+": build something rough and cheap, fast."],
+ [233.0,237.4,"A printed sticker on the tray is enough. No need for a new machine."],
+ [237.4,241.0,"Mode five, "+H("test")+": give it to the user, and watch it fail."],
+ [241.0,245.8,"Maybe students still ignore the sticker. That is useful. Now you know more."],
+ [246.2,250.6,"And here is the important part: the arrows go "+H("both ways")+"."],
+ [250.6,255.2,"A failed test sends you back to Empathise, not forward to production."],
+ [255.2,260.4,"That is normal. It is not a sign of failure. It is how good designs are made."],
+ [260.4,266.0,"Most student projects fail, because they run the five modes once, in a straight line."],
+ [266.0,271.0,"So ask yourself: in your project, how many times will you loop?"],
+ [271.0,275.6,"If your answer is once, your project is probably "+H("not finished")+"."],
+ [276.0,280.4,"Your turn. A team tests their prototype. It fails."],
+ [280.4,284.0,"What should they do next? Start production, or go back? Pause now."],
+ [289.2,294.4,"Go back, to "+H("Empathise")+". Watch again, learn why it failed, and try again."],
+ [294.8,298.4,"So today, remember three things."],
+ [298.4,301.6,"Start with the user, not the machine."],
+ [301.6,304.8,"Watch first, then design."],
+ [304.8,308.8,"And loop through the five modes, more than once."],
+ [309.0,312.6,"Next, we turn what you watched into a design brief. See you there!"],
 ];
+const DUR=314;
 const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out',duration:.6}});
-function hd(id,a,b){tl.fromTo(id,{opacity:0,y:30},{opacity:1,y:0,immediateRender:false},a);if(b!==undefined)tl.to(id,{opacity:0,y:-24,duration:.4,ease:'power2.in'},b);}
-function pop(id,a){tl.fromTo(id,{opacity:0,y:40,scale:.94},{opacity:1,y:0,scale:1,ease:'back.out(1.6)',immediateRender:false},a);}
-function show(id,a){tl.fromTo(id,{opacity:0,x:-24},{opacity:1,x:0,immediateRender:false},a);}
+function hd(id,a,b){tl.fromTo(id,{opacity:0,y:24},{opacity:1,y:0,immediateRender:false},a);if(b!==undefined)tl.to(id,{opacity:0,y:-20,duration:.4,ease:'power2.in'},b);}
+function pop(id,a){tl.fromTo(id,{opacity:0,y:30,scale:.95},{opacity:1,y:0,scale:1,ease:'back.out(1.6)',immediateRender:false},a);}
+function show(id,a){tl.fromTo(id,{opacity:0,x:-20},{opacity:1,x:0,immediateRender:false},a);}
+function out(ids,t){tl.to(ids,{opacity:0,duration:.4},t);}
 function strike(id,a){tl.to(id,{scaleX:1,duration:.4,ease:'power2.inOut'},a);}
+function bg(id,t){['#bg1','#bg2','#bg3','#bg4','#bg5'].forEach(b=>tl.to(b,{opacity:b===id?1:0,duration:.9,ease:'power1.inOut'},t));}
 function build(){
-  tl.fromTo('#logo,#pill,#tag',{opacity:0,y:-20},{opacity:1,y:0,stagger:.12,immediateRender:false},0);
-  [['#bg2',14.0],['#bg3',48.0],['#bg4',80.4]].forEach(([id,t])=>tl.to(id,{opacity:1,duration:.9,ease:'power1.inOut'},t));
-  // S1
-  hd('#h1',0.3,13.8);tl.fromTo('#p1',{opacity:0},{opacity:1,immediateRender:false},0.2);
-  tl.to('#d1',{attr:{'stroke-dashoffset':0},duration:1.2,ease:'none'},5.2);tl.to('#d2',{attr:{'stroke-dashoffset':0},duration:.8,ease:'none'},6.2);
-  tl.to('#d3',{attr:{'stroke-dashoffset':0},duration:.8,ease:'none'},6.9);
-  tl.fromTo('#xmark',{opacity:0,scale:.6,svgOrigin:'540 260'},{opacity:1,scale:1,ease:'back.out(2)',duration:.4,immediateRender:false},8.4);
-  tl.to('#cad,#xmark',{opacity:0,duration:.4},10.0);tl.to('#person',{opacity:1,duration:.5},10.2);
-  tl.to('#p1',{opacity:0,duration:.4},13.8);
-  // S2
-  hd('#h2',14.0,47.8);pop('#cl',14.2);
-  [['#l1',16.6],['#l2',20.2],['#l3',25.0]].forEach(([s,t])=>show(s,t));pop('#lf',28.2);
-  pop('#cr',31.8);[['#r1',31.9],['#r2',35.0],['#r3',40.6]].forEach(([s,t])=>show(s,t));pop('#rf',44.2);
-  tl.to('#cl',{opacity:.45,duration:.4},31.8);tl.to('#cl',{opacity:1,duration:.4},44.2);
-  tl.to('#cl,#cr',{opacity:0,duration:.4},47.8);
-  // S3
-  hd('#h3',48.0,80.2);pop('#e2',51.2);show('#e2a',51.4);show('#e2b',55.4);strike('#s2',57.6);show('#e2c',58.6);
-  tl.to('#cupholder',{attr:{y:150},duration:.6},64.6);tl.to('#drops',{opacity:0,duration:.4},65.0);
-  pop('#e3',67.8);show('#e3a',68.0);show('#e3b',71.4);strike('#s3',72.6);show('#e3c',73.4);
-  pop('#pattern',76.4);tl.to('#e2,#e3,#pattern',{opacity:0,duration:.4},80.2);
-  // S4
-  hd('#h4',80.4,91.6);tl.fromTo('#eq',{opacity:0,y:30},{opacity:1,y:0,immediateRender:false},80.5);pop('#key',83.6);pop('#exam',87.6);
-  tl.to('#eq,#key,#exam',{opacity:0,duration:.4},91.6);
+  tl.fromTo('#logo,#pill,#tag',{opacity:0,y:-16},{opacity:1,y:0,stagger:.12,immediateRender:false},0);
+  hd('#h1',0.3,19.6);pop('#ttl',0.5);
+  [['#c1',4.4],['#c2',5.4],['#c3',6.6]].forEach(([c,t])=>pop(c,t));
+  tl.to('#c1,#c2,#c3',{left:540,opacity:0,duration:.6,ease:'power2.in'},10.4);pop('#c4',11.0);out('#c4',13.6);
+  [['#g1',14.6],['#g2',16.0],['#g3',17.6]].forEach(([c,t])=>pop(c,t));out('#ttl,#g1,#g2,#g3',19.6);
+  bg('#bg2',20.0);hd('#h2',20.0,52.4);[['#o1',23.2],['#o2',27.0],['#o3',31.0],['#o4',35.6]].forEach(([c,t])=>pop(c,t));
+  tl.to('#o4',{boxShadow:'0 0 0 6px #7B5CD6, 0 10px 24px rgba(11,31,53,.14)',duration:.4},39.6);
+  pop('#adv',44.4);out('#o1,#o2,#o3,#o4,#adv',52.4);
+  bg('#bg1',52.6);hd('#h3',52.6,66.2);tl.fromTo('#p1',{opacity:0},{opacity:1,immediateRender:false},52.6);
+  tl.to('#d1',{attr:{'stroke-dashoffset':0},duration:1.2,ease:'none'},57.6);tl.to('#d2',{attr:{'stroke-dashoffset':0},duration:.8,ease:'none'},58.6);
+  tl.to('#d3',{attr:{'stroke-dashoffset':0},duration:.8,ease:'none'},59.3);
+  tl.fromTo('#xmark',{opacity:0,scale:.6,svgOrigin:'540 260'},{opacity:1,scale:1,ease:'back.out(2)',duration:.4,immediateRender:false},60.8);
+  tl.to('#cad,#xmark',{opacity:0,duration:.4},62.4);tl.to('#person',{opacity:1,duration:.5},62.6);out('#p1',66.2);
+  bg('#bg3',66.4);hd('#h4',66.4,104.4);
+  [['#q1',70.0,'#q1e',73.0],['#q2',78.4,'#q2e',81.6],['#q3',86.0,'#q3e',89.0],['#q4',92.6,'#q4e',96.0]].forEach(([q,t,e,te])=>{show(q,t);tl.to(e,{opacity:1,duration:.4},te);});
+  tl.to('.q',{boxShadow:'0 0 0 4px #E0661A, 0 10px 24px rgba(11,31,53,.14)',duration:.4,stagger:.1},100.6);out('.q',104.4);
+  bg('#bg2',104.6);hd('#h5',104.6,138.4);pop('#cl',104.8);
+  [['#l1',107.2],['#l2',110.8],['#l3',115.6]].forEach(([s,t])=>show(s,t));pop('#lf',118.8);
+  pop('#cr',122.4);[['#r1',122.5],['#r2',125.6],['#r3',131.2]].forEach(([s,t])=>show(s,t));pop('#rf',134.8);
+  tl.to('#cl',{opacity:.45,duration:.4},122.4);tl.to('#cl',{opacity:1,duration:.4},134.8);out('#cl,#cr',138.4);
+  bg('#bg3',138.6);hd('#h6',138.6,170.8);pop('#e2',141.8);show('#e2a',142.0);show('#e2b',146.0);strike('#s2',148.2);show('#e2c',149.2);
+  tl.to('#cupholder',{attr:{y:150},duration:.6},155.2);tl.to('#drops',{opacity:0,duration:.4},155.6);
+  pop('#e3',158.4);show('#e3a',158.6);show('#e3b',162.0);strike('#s3',163.2);show('#e3c',164.0);
+  pop('#pattern',167.0);out('#e2,#e3,#pattern',170.8);
+  bg('#bg4',171.0);hd('#h7',171.0,182.2);tl.fromTo('#eq',{opacity:0,y:24},{opacity:1,y:0,immediateRender:false},171.1);pop('#key',174.2);pop('#note',178.2);
+  out('#eq,#key,#note',182.2);
+  bg('#bg5',182.6);hd('#h8',182.6,275.8);tl.set('#modes',{opacity:1},182.6);
+  tl.fromTo('.md',{opacity:0,y:30},{opacity:1,y:0,stagger:.75,ease:'back.out(1.6)',immediateRender:false},186.2);
+  pop('#mx',190.4);
+  const M=[['#m1','#x1',194.6,'#3FA9E0'],['#m2','#x2',209.6,'#1B8A6B'],['#m3','#x3',219.8,'#F2C14E'],['#m4','#x4',229.4,'#E07B39'],['#m5','#x5',237.4,'#7B5CD6']];
+  M.forEach(([m,x,t,c],i)=>{tl.to('.md',{borderColor:'transparent',scale:1,duration:.3},t);tl.to(m,{borderColor:c,scale:1.06,duration:.3},t+.05);
+    tl.fromTo(x,{opacity:0,y:12},{opacity:1,y:0,immediateRender:false},t+.3);if(i<4)tl.to(x,{opacity:0,duration:.3},M[i+1][2]);});
+  tl.to('.md',{borderColor:'transparent',scale:1,duration:.3},246.2);out('#mx',246.2);
+  tl.set('#loop',{opacity:1},246.2);tl.to('#lp',{attr:{'stroke-dashoffset':0},duration:2.2,ease:'power2.inOut'},250.6);
+  pop('#warn',260.4);tl.to('#m1',{borderColor:'#D9534F',scale:1.06,duration:.3},250.6);
+  out('#modes,#loop,#warn',275.8);
+  hd('#h9',276.0,294.6);pop('#qz',276.1);pop('#oa',280.6);pop('#ob',281.0);
+  tl.fromTo('#ring',{opacity:0,scale:.6},{opacity:1,scale:1,ease:'back.out(2)',immediateRender:false},283.6);out('#ring',288.9);
+  tl.to('#ob',{borderColor:'#1B8A6B',scale:1.05,duration:.4},289.2);tl.to('#oa',{opacity:.35,duration:.4},289.2);
+  out('#qz,#oa,#ob',294.6);
+  bg('#bg4',294.8);hd('#h10',294.8,313.6);[['#t1',298.4],['#t2',301.6],['#t3',304.8]].forEach(([c,t])=>show(c,t));pop('#nx',309.0);
   tl.set({},{},DUR);
 }
 const clamp=v=>Math.max(0,Math.min(1,v));
 function drawCaps(t){const c=CAPS.find(c=>t>=c[0]&&t<c[1]);const el=$('#cap');if(!c){el.innerHTML='';return;}
   if(el.dataset.k!==String(c[0])){el.innerHTML='<div>'+c[2]+'</div>';el.dataset.k=c[0];}
-  el.style.opacity=clamp((t-c[0])/.15)*clamp((c[1]-t)/.15);el.style.transform=`translateY(${(1-clamp((t-c[0])/.2))*14}px)`;}
+  el.style.opacity=clamp((t-c[0])/.15)*clamp((c[1]-t)/.15);el.style.transform=`translateY(${(1-clamp((t-c[0])/.2))*10}px)`;}
 function drawLive(t){
   $('#sweat').setAttribute('transform',`translate(0 ${((t*30)%24).toFixed(1)})`);
   $('#arm').setAttribute('d',`M395 360 Q520 ${380+Math.sin(t*5)*18} ${830+Math.sin(t*5)*10} 450`);
   $('#drops').setAttribute('transform',`translate(0 ${Math.abs(Math.sin(t*3))*8})`);
+  const k=clamp((t-284)/5);$('#arc').setAttribute('stroke-dashoffset',String(263.9*k));$('#cd').textContent=t<284?'5':String(Math.max(1,5-Math.floor(t-284)));
 }
 const Wp=window.WARP||[[0,0],[DUR,DUR]],OUT=window.NEW_DUR||DUR;
 function unwarp(tn){for(let i=1;i<Wp.length;i++){const[o0,n0]=Wp[i-1],[o1,n1]=Wp[i];if(tn<=n1)return n1===n0?o0:o0+(tn-n0)*(o1-o0)/(n1-n0);}return Wp[Wp.length-1][0];}
