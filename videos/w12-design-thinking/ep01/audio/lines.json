@@ -1,25 +1,146 @@
 [
- {"id":"01","t":0.4,"end":2.8,"text":"It's ten p.m. The lab is empty."},
- {"id":"02","t":2.8,"end":5.0,"text":"But the CNC machine... is still on."},
- {"id":"03","t":5.2,"end":7.2,"text":"It's not cutting anything."},
- {"id":"04","t":7.2,"end":10.2,"text":"But the spindle, the pump and the fans are still running."},
- {"id":"05","t":10.2,"end":12.0,"text":"We call this, idle."},
- {"id":"06","t":12.2,"end":14.2,"text":"Let's count."},
- {"id":"07","t":14.2,"end":16.4,"text":"Idle power: one point two kilowatts."},
- {"id":"08","t":16.4,"end":18.2,"text":"Three hours a day."},
- {"id":"09","t":18.2,"end":20.0,"text":"Two hundred and fifty working days a year."},
- {"id":"10","t":20.2,"end":23.0,"text":"Energy equals power, times time."},
- {"id":"11","t":23.0,"end":26.4,"text":"One point two, times three, times two hundred and fifty."},
- {"id":"12","t":26.4,"end":30.0,"text":"Nine hundred kilowatt hours a year."},
- {"id":"13","t":30.2,"end":34.0,"text":"At fifty sen per kilowatt hour, that's four hundred and fifty ringgit a year."},
- {"id":"14","t":34.0,"end":38.0,"text":"Money goes out. No work comes in."},
- {"id":"15","t":38.2,"end":45.0,"text":"And three hundred and sixty kilograms of C O two goes into the air."},
- {"id":"16","t":45.2,"end":47.6,"text":"That's just ONE machine."},
- {"id":"17","t":47.6,"end":50.2,"text":"A factory with twenty machines? Nine thousand ringgit a year."},
- {"id":"18","t":50.2,"end":52.2,"text":"For machines doing nothing at all."},
- {"id":"19","t":52.4,"end":55.0,"text":"Remember: idle means on, but not working."},
- {"id":"20","t":55.0,"end":56.6,"text":"That is pure waste."},
- {"id":"21","t":56.8,"end":59.6,"text":"Your turn. Pause the video, and try."},
- {"id":"22","t":64.0,"end":66.4,"text":"The answer: two, times four, times two hundred and fifty. Two thousand kilowatt hours."},
- {"id":"23","t":66.6,"end":69.7,"text":"Remember: every kilowatt hour counts."}
+ {
+  "id": "01",
+  "t": 0.4,
+  "end": 2.6,
+  "text": "Okay class. Let me ask you something."
+ },
+ {
+  "id": "02",
+  "t": 2.6,
+  "end": 5.0,
+  "text": "Where does a good design start?"
+ },
+ {
+  "id": "03",
+  "t": 5.0,
+  "end": 8.4,
+  "text": "Most of you will say: with a drawing. With CAD."
+ },
+ {
+  "id": "04",
+  "t": 8.4,
+  "end": 13.6,
+  "text": "Not quite. A good design starts with watching somebody struggle."
+ },
+ {
+  "id": "05",
+  "t": 14.0,
+  "end": 16.6,
+  "text": "Let me show you two ways to start."
+ },
+ {
+  "id": "06",
+  "t": 16.6,
+  "end": 20.2,
+  "text": "The old habit: start with what the workshop can make."
+ },
+ {
+  "id": "07",
+  "t": 20.2,
+  "end": 25.0,
+  "text": "For example, a workshop buys a three D printer. Then it looks for things to print."
+ },
+ {
+  "id": "08",
+  "t": 25.0,
+  "end": 28.2,
+  "text": "Design the part. Then hope somebody wants it."
+ },
+ {
+  "id": "09",
+  "t": 28.2,
+  "end": 31.4,
+  "text": "Here, the problem is defined by the factory."
+ },
+ {
+  "id": "10",
+  "t": 31.8,
+  "end": 35.0,
+  "text": "Now, design thinking: start by watching the user."
+ },
+ {
+  "id": "11",
+  "t": 35.0,
+  "end": 40.6,
+  "text": "A maintenance crew loses two hours every week, because one bracket is awkward to reach."
+ },
+ {
+  "id": "12",
+  "t": 40.6,
+  "end": 44.2,
+  "text": "You watch them. Then you print the bracket that fixes it."
+ },
+ {
+  "id": "13",
+  "t": 44.2,
+  "end": 47.6,
+  "text": "Here, the problem is defined by the user."
+ },
+ {
+  "id": "14",
+  "t": 48.0,
+  "end": 51.4,
+  "text": "Let me give you a second example, closer to home."
+ },
+ {
+  "id": "15",
+  "t": 51.4,
+  "end": 55.4,
+  "text": "Your hostel water dispenser. The floor is always wet."
+ },
+ {
+  "id": "16",
+  "t": 55.4,
+  "end": 58.4,
+  "text": "The old habit says: buy a new dispenser."
+ },
+ {
+  "id": "17",
+  "t": 58.4,
+  "end": 64.6,
+  "text": "But stand there and watch. Maybe the cup holder is too low, so the water splashes."
+ },
+ {
+  "id": "18",
+  "t": 64.6,
+  "end": 67.4,
+  "text": "That fix costs almost nothing!"
+ },
+ {
+  "id": "19",
+  "t": 67.8,
+  "end": 71.4,
+  "text": "Third example: the lab printer jams every week."
+ },
+ {
+  "id": "20",
+  "t": 71.4,
+  "end": 76.4,
+  "text": "Before you blame the printer, watch who uses it. Maybe students load the wrong paper."
+ },
+ {
+  "id": "21",
+  "t": 76.4,
+  "end": 80.0,
+  "text": "See the pattern? Watch first. Then design."
+ },
+ {
+  "id": "22",
+  "t": 80.4,
+  "end": 83.6,
+  "text": "Both routes can build the same part."
+ },
+ {
+  "id": "23",
+  "t": 83.6,
+  "end": 87.6,
+  "text": "Only one of them knows whether the part was worth building."
+ },
+ {
+  "id": "24",
+  "t": 87.6,
+  "end": 91.4,
+  "text": "Remember this sentence. It is exam worthy!"
+ }
 ]
