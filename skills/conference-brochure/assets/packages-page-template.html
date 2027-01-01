@@ -1,0 +1,140 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>[PROGRAMME] – Delegation packages</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Noto+Sans:wght@700&display=block" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#555}
+body{font-family:Arial,'Liberation Sans',Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{position:relative;width:595.28pt;height:841.89pt;overflow:hidden;background:#FFFDF6 center/100% 100% no-repeat;break-after:page;margin:0 auto}
+.p1{background-image:url(src/page1-bg.png)}.p2{background-image:url(src/page2-bg.png)}
+.abs{position:absolute;white-space:nowrap}
+.lbl{left:28.4pt;top:31pt;font-weight:700;font-size:10.3pt;letter-spacing:.235em;color:#FFE19A;line-height:1.15}
+.lbl b{display:inline-block;margin-top:4pt;color:#FFCF37;font-size:11.4pt;letter-spacing:.22em}
+.pn{right:28pt;font-family:Impact,Anton,sans-serif;font-size:17.6pt;color:#FFCF37;line-height:1.2;letter-spacing:.01em}
+.h2l{right:25.4pt;top:26.6pt;font-weight:700;font-size:12.9pt;color:#fff;line-height:1.15}
+/* page 3 */
+:root{--navy:#071B3C;--navy2:#0B2A5B;--yel:#FFCF37;--crim:#B0123F;--ink:#13213F;--mut:#55617A;--line:#D9DEE8;--cream:#FFFDF6}
+.p3{background:var(--cream);display:flex;flex-direction:column}
+.p3 .top,.p3 .strip,.p3 .foot{flex-shrink:0}
+.p3 .top{background:var(--navy);height:72pt;padding:0 25.4pt 0 28.4pt;display:flex;align-items:center;justify-content:space-between}
+.p3 .top h1{font-family:Impact,Anton,sans-serif;font-weight:400;font-size:33pt;color:#fff;letter-spacing:.01em;line-height:1}
+.p3 .top h1 em{font-style:normal;color:var(--yel)}
+.p3 .top .ex{display:block;margin-top:3pt;font-size:8.2pt;letter-spacing:.12em;line-height:1.35;color:#FFE19A;font-weight:700}
+.p3 .top .ex b{color:var(--yel)}
+.p3 .top .r{text-align:right;color:#fff;font-weight:700;font-size:12.9pt;line-height:1.3}
+.p3 .strip{background:var(--yel);height:43pt;padding:0 28pt;display:flex;align-items:center;justify-content:space-between;font-family:Impact,Anton,sans-serif;font-size:17.6pt;color:var(--navy);letter-spacing:.01em}
+.p3 .body{flex:1;padding:13pt 28.4pt 10pt;display:flex;flex-direction:column}
+.sec{font-weight:700;font-size:10.3pt;letter-spacing:.18em;color:var(--crim);margin:0 0 6pt}
+.intro{font-size:10pt;line-height:1.4;color:var(--ink);margin:0 0 9pt}
+.intro b{color:var(--navy2)}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:12pt;margin-bottom:9pt}
+.card{border-radius:8pt;overflow:hidden;border:1.2pt solid var(--line);background:#fff}
+.card .hd{padding:7pt 13pt 6pt;color:#fff}
+.card.fb .hd{background:linear-gradient(135deg,#0B2A5B,#123D86)}
+.card.go .hd{background:linear-gradient(135deg,#8E0F35,#B0123F)}
+.card .hd b{display:block;font-family:Impact,Anton,sans-serif;font-weight:400;font-size:21pt;letter-spacing:.02em;line-height:1}
+.card .hd span{display:inline-block;margin-top:5pt;background:var(--yel);color:var(--navy);font-weight:700;font-size:8.2pt;letter-spacing:.12em;padding:2.5pt 7pt;border-radius:3pt}
+.card .rw{display:flex;align-items:center;justify-content:space-between;padding:4pt 13pt;border-top:1pt solid var(--line)}
+.card .rw:first-of-type{border-top:0}
+.card .rw i{font-style:normal;font-weight:700;font-size:10.4pt;color:var(--ink)}
+.card .rw i small{display:block;font-weight:400;font-size:8.4pt;color:var(--mut);margin-top:1pt}
+.card .rw em{font-style:normal;font-family:Impact,Anton,sans-serif;font-size:23pt;color:var(--navy2);letter-spacing:.01em}
+.card.go .rw em{color:var(--crim)}
+.card .rw em sup{font-family:Arial,sans-serif;font-weight:700;font-size:9pt;vertical-align:8pt;margin-right:2pt}
+.po{display:flex;align-items:stretch;border-radius:8pt;overflow:hidden;border:1.6pt solid #E0B530;background:#FFF8E1;margin-bottom:10pt;position:relative}
+.po .l{flex:1;padding:7pt 13pt}
+.po .l b{display:inline-block;font-family:Impact,Anton,sans-serif;font-weight:400;font-size:19pt;color:var(--navy);letter-spacing:.02em;line-height:1;margin-right:7pt}
+.po .l span.chip{display:inline-block;vertical-align:4pt;background:var(--navy);color:var(--yel);font-weight:700;font-size:7.8pt;letter-spacing:.12em;padding:2.5pt 7pt;border-radius:3pt}
+.po .l p{font-size:8.6pt;line-height:1.38;color:var(--ink);margin-top:4pt}
+.po .l p strong{color:var(--crim)}
+.po .r{width:150pt;background:linear-gradient(135deg,#FFD84D,#FFC21A);display:flex;align-items:center;justify-content:center;gap:10pt;padding:12pt 10pt 6pt;position:relative}
+.po .was{position:relative;font-family:Impact,Anton,sans-serif;font-size:19pt;color:#3D3418;line-height:1;padding:0 2pt}
+.po .was sup{font-family:Arial,sans-serif;font-weight:700;font-size:7.5pt;vertical-align:6pt;margin-right:1pt}
+.po .was:after{content:"";position:absolute;left:-3pt;right:-3pt;top:52%;height:2pt;background:#E3262E;transform:rotate(-12deg);border-radius:2pt}
+.po .now{font-family:Impact,Anton,sans-serif;font-size:34pt;color:var(--crim);line-height:.95;text-align:center}
+.po .now sup{font-family:Arial,sans-serif;font-weight:700;font-size:10pt;vertical-align:15pt;margin-right:2pt}
+.po .now small{display:block;font-family:Arial,sans-serif;font-weight:700;font-size:7.6pt;letter-spacing:.14em;color:var(--navy);margin-top:2pt}
+.po .tag{position:absolute;top:-1pt;right:8pt;background:var(--crim);color:#fff;font-weight:700;font-size:7pt;letter-spacing:.14em;padding:2pt 6pt 2.5pt;border-radius:0 0 4pt 4pt}
+.per{font-size:8.4pt;color:var(--mut);margin:-8pt 0 12pt;text-align:right}
+table.cmp{width:100%;border-collapse:collapse;border:1.2pt solid var(--line);background:#fff;font-size:9.6pt;color:var(--ink);margin-bottom:8pt}
+table.cmp th{background:var(--navy);color:#fff;font-weight:700;font-size:7.6pt;letter-spacing:.06em;white-space:nowrap;line-height:1.25;padding:4pt 6pt;text-align:center}
+table.cmp th:first-child{text-align:left;padding-left:10pt;vertical-align:bottom}
+table.cmp td{padding:4.4pt 10pt;border-top:1pt solid var(--line)}
+table.cmp tr:nth-child(even) td{background:#F3F6FB}
+table.cmp td.c{text-align:center;font-weight:700;font-size:12pt}
+.no{display:inline-block;width:21pt;height:21pt;line-height:21pt;border-radius:50%;background:var(--yel);color:var(--navy);font-style:normal;font-family:Impact,Anton,sans-serif;font-size:14pt;text-align:center;vertical-align:2pt;margin-right:7pt;box-shadow:0 0 0 1.5pt rgba(255,255,255,.35)}
+.po .no{background:var(--navy);color:var(--yel);box-shadow:none}
+.tn{display:inline-block;width:12pt;height:12pt;line-height:12pt;border-radius:50%;background:var(--yel);color:var(--navy);font-style:normal;font-size:7.6pt;text-align:center;margin-right:4pt;vertical-align:.5pt}
+table.cmp tr.pub td{background:#FFF6D6!important;font-weight:700}
+.hn{display:block;margin:0 auto 2pt;width:13pt;height:13pt;line-height:13pt;border-radius:50%;background:var(--yel);color:var(--navy);font-style:normal;font-size:8pt;text-align:center;letter-spacing:0}
+table.cmp tr:last-child td{background:#FFF8E1}
+.bag{white-space:nowrap;color:var(--mut)}
+.worth{color:var(--crim);font-weight:700;white-space:nowrap}
+.y{color:#13853F}.n{color:#C3203F}
+.note{font-size:9pt;line-height:1.4;color:var(--mut);margin-bottom:9pt}
+.note b{color:var(--crim)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:9pt;margin-bottom:8pt}
+.st{background:#fff;border:1.2pt solid var(--line);border-left:4pt solid var(--yel);border-radius:6pt;padding:6pt 9pt;display:flex;gap:7pt;align-items:center}
+.st b{display:block;flex-shrink:0;font-family:Impact,Anton,sans-serif;font-weight:400;font-size:19pt;color:var(--navy2);line-height:1}
+.st p{font-size:8.8pt;line-height:1.32;color:var(--ink)}
+.st p strong{color:var(--crim)}
+.pay{display:flex;align-items:center;gap:8pt;flex-wrap:wrap;font-size:9pt;color:var(--ink);padding:8pt 11pt;border-radius:6pt;background:#FFF3C9;border:1pt dashed #E0B530}
+.pay b{font-size:8.4pt;letter-spacing:.14em;color:var(--crim);margin-right:2pt}
+.pay span{background:#fff;border:1pt solid #E8D08A;border-radius:10pt;padding:2pt 8pt;font-weight:700}
+.p3 .foot{background:var(--navy);height:63pt;padding:0 28pt 0 28.4pt;display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:10.4pt;line-height:1.5}
+.p3 .foot .num{font-family:Impact,Anton,sans-serif;font-size:17.6pt;color:var(--yel)}
+.p2fee{left:28.4pt;top:646.6pt;font-size:10.4pt;color:#1E2A44;line-height:1.4}
+.p2fee b{color:#A8123E;margin-right:7pt}.p2fee i{font-style:normal;font-weight:700;color:#A8123E}
+.visit{left:207.6pt;top:557pt;font-family:"Noto Sans",sans-serif;font-weight:700;font-size:12.65pt;color:#0A2449;line-height:1.3;letter-spacing:-.005em}
+a.hot{position:absolute;display:block}
+.ph{color:#E3262E;font-weight:700}
+</style></head><body>
+<!--
+  DELEGATION PACKAGES page template (one A4 page). Every [BRACKET] is a placeholder:
+  fill it only with facts the user gave you; if a fact is missing, ask, or leave the bracket
+  (style it with class="ph" so it shows red). Numbered packages (1, 2, 3) match the table
+  header badges. Keep the last table row for the item only some packages include.
+  Render with scripts/render_brochure.js and keep every overflow number at 0.
+-->
+
+<section class="page p3">
+  <div class="top"><h1>DELEGATION <em>PACKAGES</em></h1><div class="r">[PROGRAMME NAME YEAR]<span class="ex">EXCLUSIVE OFFER FOR<br><b>[GROUP A · GROUP B]</b> MEMBERS</span></div></div>
+  <div class="strip"><span>[DATES]</span><span>[CITY, COUNTRY]</span></div>
+  <div class="body">
+    <div class="sec">CHOOSE YOUR PACKAGE &nbsp;/&nbsp; PER PERSON</div>
+    <p class="intro">Members of <b>[GROUP A]</b> and <b>[GROUP B]</b> are invited to join the delegation. Choose the package that suits you: with return flight, ground only, or paper only.</p>
+    <div class="pk">
+      <div class="card fb"><div class="hd"><b><i class="no">1</i>FULL BOARD</b><span>WITH RETURN FLIGHT</span></div>
+        <div class="rw"><i>Twin sharing<small>2 persons per room</small></i><em><sup>RM</sup>[0,000]</em></div>
+        <div class="rw"><i>Single room<small>1 person per room</small></i><em><sup>RM</sup>[0,000]</em></div></div>
+      <div class="card go"><div class="hd"><b><i class="no">2</i>GROUND ONLY</b><span>WITHOUT FLIGHT</span></div>
+        <div class="rw"><i>Twin sharing<small>2 persons per room</small></i><em><sup>RM</sup>[0,000]</em></div>
+        <div class="rw"><i>Single room<small>1 person per room</small></i><em><sup>RM</sup>[0,000]</em></div></div>
+    </div>
+    <div class="po">
+      <div class="l"><b><i class="no">3</i>PAPER ONLY</b><span class="chip">NON-PRESENTING AUTHOR</span>
+        <p>Submit your full paper to <strong>[CONFERENCE]</strong> by <strong>[DEADLINE]</strong>. <span style="white-space:nowrap">Double-blind</span> peer reviewed; accepted papers are published in the proceedings &amp; book chapter.</p></div>
+      <div class="r"><span class="tag">SPECIAL RATE</span><span class="was"><sup>RM</sup>[000]</span><span class="now"><sup>RM</sup>[000]<small>PER PAPER</small></span></div>
+    </div>
+    <div class="sec">WHAT IS INCLUDED</div>
+    <table class="cmp"><colgroup><col style="width:61%"><col style="width:13%"><col style="width:13%"><col style="width:13%"></colgroup>
+      <tr><th>ITEM</th><th><i class="hn">1</i>FULL BOARD</th><th><i class="hn">2</i>GROUND ONLY</th><th><i class="hn">3</i>PAPER ONLY</th></tr>
+      <tr><td>[Airline] return flight, <span style="white-space:nowrap">[Origin–Destination–Origin]</span>, economy class <span class="bag">([baggage allowance])</span></td><td class="c y">✓</td><td class="c n">✗</td><td class="c n">✗</td></tr>
+      <tr><td>[Hotel grade] or equivalent</td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">✗</td></tr>
+      <tr><td>Meals and refreshments throughout the programme</td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">✗</td></tr>
+      <tr><td>Air-conditioned bus transport throughout the programme</td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">✗</td></tr>
+      <tr><td>[Conference] fee, <b class="worth">worth RM[0,000]</b></td><td class="c y">✓</td><td class="c y">✓</td><td class="c n">✗</td></tr>
+      <tr><td>Publication in proceedings &amp; book chapter</td><td class="c y">✓</td><td class="c y">✓</td><td class="c y">✓</td></tr>
+    </table>
+    <p class="note"><b>Ground Only:</b> arrange your own return flight and arrive in [CITY] on [DATE] before the [TIME] briefing.</p>
+    <div class="sec">HOW TO CONFIRM</div>
+    <div class="how">
+      <div class="st"><b>01</b><p>Complete the <strong>Participation Confirmation Form</strong> and choose your package.</p></div>
+      <div class="st"><b>02</b><p>Attach a copy of the front page of a <strong>valid international passport</strong>.</p></div>
+      <div class="st"><b>03</b><p>Return the form by <strong>[CLOSING DATE]</strong>. Places are limited.</p></div>
+    </div>
+    <div class="pay"><b>PAYMENT</b><span>Local Order (LO)</span><span>Bank transfer / EFT</span><span>University claim / funding</span></div>
+  </div>
+  <div class="foot"><div>Places are limited and subject to availability.<br>Packages and programme subject to final confirmation.</div><div class="num">03 / 03</div></div>
+</section>
+</body></html>

@@ -27,3 +27,8 @@ MAKUMA (Majlis Kaunseling Universiti Awam Malaysia), MAPENA and MAPUM. Made 29 D
 - Package table: 4 packages + Hantar Kertas Sahaja RM500 per paper; paper-only conference (ICPC / IConGLOW) and number of papers;
   room-mate name for twin sharing; payment method.
 - Added field: international passport number (passport copy is required).
+
+## Saved as a skill
+The design and workflow are saved as the `conference-brochure` skill: `skills/conference-brochure/`
+(packaged as `skills/conference-brochure.skill`). `Global-Horizons-2027-project.zip` is a full
+archive of this folder (sources, backgrounds, PDF, JPGs, Word form).
