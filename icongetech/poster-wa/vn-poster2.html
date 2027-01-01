@@ -31,7 +31,7 @@ body{position:relative;font-family:'Roboto Condensed',sans-serif;color:#0b2a4a}
 .sc .s2{font:900 86px/1 Montserrat;letter-spacing:.01em;margin:6px 0 4px;background:linear-gradient(180deg,#fff8d6,#f6d77a 55%,#e0a733);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(0,0,0,.25))}
 .sc .s3{font:800 33px/1.1 Montserrat;letter-spacing:.06em}
 /* columns */
-.cols{position:absolute;left:56px;right:56px;top:240px;align-items:stretch;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.cols{position:absolute;left:56px;right:56px;top:240px;bottom:106px;align-items:stretch;display:grid;grid-template-columns:1fr 1fr;gap:30px}
 .card{background:rgba(255,255,255,.92);border-radius:24px;padding:22px 30px 20px;box-shadow:0 10px 26px rgba(11,42,74,.12);border-top:8px solid #2fa84f}
 .card.b{border-top-color:#1d63c9}.card.y{border-top-color:#f1b72f}
 h2{font:900 30px/1 Montserrat;letter-spacing:.02em;color:#0b3d91;margin-bottom:12px;display:flex;align-items:center;gap:14px}
@@ -65,6 +65,27 @@ ul.tp li:before{content:"";position:absolute;left:0;top:3px;width:24px;height:24
 .foot .lg{display:flex;align-items:center;gap:26px}
 .foot .lg img{height:50px;width:auto}.foot .lg .hc,.foot .lg .tu{height:58px}.foot .lg .wi{height:44px}
 .foot .web{font:500 29px/1 'Roboto Condensed';color:#0b2a4a}.foot .web b{font-weight:700;color:#1d63c9}
+
+/* intro */
+.intro{position:absolute;left:56px;right:56px;top:26px;height:196px;border-radius:24px;padding:20px 34px 18px 40px;background:linear-gradient(100deg,rgba(255,255,255,.96),rgba(236,250,241,.96));box-shadow:0 10px 26px rgba(11,42,74,.12);border-left:10px solid #2fa84f;overflow:hidden}
+.intro:after{content:"";position:absolute;right:-40px;bottom:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(139,224,122,.35),transparent 70%)}
+.intro .k{font:900 24px/1 Montserrat;letter-spacing:.14em;color:#1d63c9}
+.intro .k em{font-style:normal;color:#2fa84f}
+.intro p{position:relative;z-index:1;margin-top:10px;font:500 24.5px/1.32 'Roboto Condensed';color:#17324f}
+.intro p b{color:#0b3d91;font-weight:700}
+/* small Scopus badge under the fees */
+.scs{display:flex;align-items:center;gap:20px;padding:16px 24px;border-radius:20px;color:#fff;background:linear-gradient(100deg,#0b3d91,#1d63c9 50%,#1e9b52);box-shadow:0 8px 20px rgba(11,61,145,.25),inset 0 0 0 3px rgba(246,215,122,.9)}
+.scs .seal{width:86px;height:86px}.scs .seal b{font-size:16px}.scs .seal i{top:15px;font-size:11px;letter-spacing:3px}.scs .seal u{bottom:17px;font-size:8px}
+.scs .a{font:800 15.5px/1.1 Montserrat;letter-spacing:.06em;color:#d9f5ff}
+.scs .b{font:900 38px/1 Montserrat;margin:4px 0 3px;background:linear-gradient(180deg,#fff8d6,#f6d77a 55%,#e0a733);-webkit-background-clip:text;background-clip:text;color:transparent}
+.scs .c{font:800 18px/1.1 Montserrat;letter-spacing:.05em}
+/* call to action card in the left column */
+.go{display:flex;align-items:center;gap:22px;padding:20px 22px 20px 28px;border-radius:22px;background:#0b2a4a;color:#fff;box-shadow:0 10px 24px rgba(11,42,74,.25)}
+.go h3{font:900 30px/1.08 Montserrat}.go h3 em{font-style:normal;color:#8be07a}
+.go p{font:500 21px/1.3 'Roboto Condensed';color:#cfe0f5;margin:8px 0 14px}.go p b{color:#fff;font-weight:700}
+.go .btn{display:inline-block;padding:12px 26px;border-radius:999px;background:linear-gradient(180deg,#f0453f,#b81c21);font:900 21px/1 Montserrat;letter-spacing:.04em;box-shadow:0 6px 16px rgba(215,38,43,.45)}
+.go .code{flex:none;margin-left:auto;width:176px;height:176px;background:#fff;border-radius:16px;padding:10px;border:4px solid #8be07a}.go .code img{width:100%;height:100%;display:block}
+.left{display:flex;flex-direction:column;gap:20px}.left>.card{flex:1;display:flex;flex-direction:column}
 </style></head><body>
 <iframe class="top" src="vn-overlay.html" scrolling="no"></iframe>
 <div class="body">
@@ -72,16 +93,13 @@ ul.tp li:before{content:"";position:absolute;left:0;top:3px;width:24px;height:24
   <svg class="leaf" style="left:-40px;top:560px" width="300" height="300" viewBox="0 0 100 100"><path d="M10 90C10 40 40 12 92 8 88 60 60 90 10 90Z" fill="#2fa84f"/><path d="M10 90C35 62 55 42 80 22" stroke="#fff" stroke-width="3" fill="none"/></svg>
   <svg class="leaf" style="right:-50px;top:300px;transform:scaleX(-1)" width="260" height="260" viewBox="0 0 100 100"><path d="M10 90C10 40 40 12 92 8 88 60 60 90 10 90Z" fill="#1d63c9"/><path d="M10 90C35 62 55 42 80 22" stroke="#fff" stroke-width="3" fill="none"/></svg>
 
-  <div class="sc">
-    <div class="seal"><i>★★★</i><b>SCOPUS</b><u>INDEXED</u></div>
-    <div class="tx">
-      <div class="s1">ALL ACCEPTED PAPERS WILL BE PUBLISHED IN</div>
-      <div class="s2">SCOPUS INDEXED</div>
-      <div class="s3">PROCEEDINGS / JOURNALS</div>
-    </div>
+  <div class="intro">
+    <div class="k">ABOUT <em>ICONGETECH 2027</em></div>
+    <p>The International Conference on Green Engineering &amp; Technology (IConGETech 2027) is organised by <b>Universiti Malaysia Perlis (UniMAP)</b> through <b>CEGeoGTech</b>, together with <b>Ho Chi Minh City University of Technology (HCMUT)</b> and <b>WIIPA</b>. It brings together researchers, academics and industry practitioners working on green engineering, sustainable energy and materials, environmental engineering and the circular economy.</p>
   </div>
 
   <div class="cols">
+    <div class="left">
     <div class="card">
       <h2><span>✦</span>CONFERENCE TOPICS</h2>
       <ul class="tp">
@@ -98,6 +116,11 @@ ul.tp li:before{content:"";position:absolute;left:0;top:3px;width:24px;height:24
         <li>Environmental Impact &amp; Sustainability</li>
       </ul>
     </div>
+    <div class="go">
+      <div><h3>SCAN TO VISIT<br><em>OUR WEBSITE</em></h3><p>Guidelines, submission &amp; registration.<br>Full paper by <b>07 July 2027</b></p><span class="btn">SUBMIT NOW</span></div>
+      <div class="code"><img src="../poster-vn/assets/qr-website.svg" alt=""></div>
+    </div>
+    </div>
     <div class="right">
       <div class="card b">
         <h2><span>◷</span>IMPORTANT DATES</h2>
@@ -113,22 +136,17 @@ ul.tp li:before{content:"";position:absolute;left:0;top:3px;width:24px;height:24
         <div class="fr"><span>Local Participant<small>Online / Physical</small></span><b>RM 1,000</b></div>
         <div class="fr"><span>International Participant<small>Online / Physical</small></span><b>USD 300</b></div>
       </div>
+      <div class="scs"><div class="seal"><i>★★★</i><b>SCOPUS</b><u>INDEXED</u></div><div><div class="a">ALL ACCEPTED PAPERS WILL BE PUBLISHED IN</div><div class="b">SCOPUS INDEXED</div><div class="c">PROCEEDINGS / JOURNALS</div></div></div>
     </div>
   </div>
 
-  <div class="cta">
-    <div><h3>SCAN TO <em>SUBMIT</em> &amp; <em>REGISTER</em></h3><p>Submit your full paper by <b>07 July 2027</b></p></div>
-    <span class="btn">SUBMIT NOW</span>
-  </div>
-  <div class="qr"><img src="../poster-vn/assets/qr.svg" alt=""></div>
-
   <div class="foot">
     <div class="lg"><img src="../poster-vn/assets/cegeogtech.png" alt=""><img src="../poster-vn/assets/logo-unimap.png" alt=""><img class="hc" src="../poster-vn/assets/hcmut.png" alt=""><img class="wi" src="../poster-vn/assets/wiipa.png" alt=""><img class="tu" src="../poster-vn/assets/tuiasi.png" alt=""></div>
-    <div class="web">Website: <b>icongetech.unimap.edu.my</b></div>
+    <div class="web">Website: <b>icongetech.netlify.app</b></div>
   </div>
 </div>
 <script>
 // report overflow for the layout check
-window.report=()=>{const b=document.querySelector('.body').getBoundingClientRect();return [...document.querySelectorAll('.sc,.cols,.cols .card,.cta,.qr,.foot')].map(e=>{const r=e.getBoundingClientRect();return e.className+' '+Math.round(r.top-b.top)+'-'+Math.round(r.bottom-b.top)})};
+window.report=()=>{const b=document.querySelector('.body').getBoundingClientRect();return [...document.querySelectorAll('.intro,.cols,.cols .card,.go,.scs,.foot')].map(e=>{const r=e.getBoundingClientRect();return e.className+' '+Math.round(r.top-b.top)+'-'+Math.round(r.bottom-b.top)})};
 </script>
 </body></html>

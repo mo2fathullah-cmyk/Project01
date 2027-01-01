@@ -32,7 +32,7 @@ Links and dates you may need to change are in the `EDIT HERE` block at the top o
 - **The poster is the source of truth.** If the website and the poster disagree, follow the poster and remove the conflicting text.
 - English only.
 - CEGeoGTech, UniMAP is the **main organiser**, together with WIIPA and NRCT.
-- Do not show an email or phone placeholder ("to be announced"); show contact details only when they are real (now: icongetech@unimap.edu.my, icongetech.unimap.edu.my, from the poster).
+- Do not show an email or phone placeholder ("to be announced"); show contact details only when they are real (website: https://icongetech.netlify.app; the email was removed from the site and poster in Jan 2027 at the organiser's request).
 - No "Modes: physical or online" tile; keep "Online / Physical" only where the poster states it (local and international fees).
 - No committee section and no fee perks (kit, meals, certificate) unless the organiser supplies them.
 - No slogan above the About section.
