@@ -1,0 +1,398 @@
+[
+ {
+  "id": "01",
+  "t": 0.4,
+  "end": 3.8,
+  "text": "Welcome back. In Episode 1, we learned one habit: watch first, then design."
+ },
+ {
+  "id": "02",
+  "t": 3.8,
+  "end": 8,
+  "text": "But watching is not enough. Your notes must become something you can design for."
+ },
+ {
+  "id": "03",
+  "t": 8,
+  "end": 12.4,
+  "text": "That something is called a design brief."
+ },
+ {
+  "id": "04",
+  "t": 12.4,
+  "end": 18,
+  "text": "Today, I will show you how to turn what you saw into a brief, in five steps."
+ },
+ {
+  "id": "05",
+  "t": 18.4,
+  "end": 22.6,
+  "text": "Step one: watch the task being done. Write down times, not opinions."
+ },
+ {
+  "id": "06",
+  "t": 22.6,
+  "end": 27,
+  "text": "It is slow is useless. Nobody can design against that."
+ },
+ {
+  "id": "07",
+  "t": 27,
+  "end": 32.2,
+  "text": "It takes 20 minutes, and it should take 12. Now, that is a brief."
+ },
+ {
+  "id": "08",
+  "t": 32.2,
+  "end": 37.2,
+  "text": "Step two: find the step that wastes the most time, material or energy."
+ },
+ {
+  "id": "09",
+  "t": 37.2,
+  "end": 41.6,
+  "text": "Not every step. The worst one. That is where your design will pay back."
+ },
+ {
+  "id": "10",
+  "t": 41.6,
+  "end": 46.6,
+  "text": "Step three: write the problem in one sentence: user, task, pain, and a number."
+ },
+ {
+  "id": "11",
+  "t": 46.6,
+  "end": 52.2,
+  "text": "Step four: list the constraints you cannot change. Cost, space, and standards."
+ },
+ {
+  "id": "12",
+  "t": 52.2,
+  "end": 57.4,
+  "text": "For example, a safety standard is not something you can design around."
+ },
+ {
+  "id": "13",
+  "t": 57.4,
+  "end": 62.4,
+  "text": "Step five: state the target. What number must improve, and by how much?"
+ },
+ {
+  "id": "14",
+  "t": 62.4,
+  "end": 67,
+  "text": "These five steps are your checklist for the course project. Keep them."
+ },
+ {
+  "id": "15",
+  "t": 67.4,
+  "end": 71,
+  "text": "So what does a finished brief look like? It has four parts."
+ },
+ {
+  "id": "16",
+  "t": 71,
+  "end": 75,
+  "text": "A user: somebody who does the task every day."
+ },
+ {
+  "id": "17",
+  "t": 75,
+  "end": 80,
+  "text": "A measured pain: in minutes, kilograms, ringgit or kilowatt hours."
+ },
+ {
+  "id": "18",
+  "t": 80,
+  "end": 84.4,
+  "text": "A target: the number you promise to move."
+ },
+ {
+  "id": "19",
+  "t": 84.4,
+  "end": 89,
+  "text": "And a limit: what must not get worse."
+ },
+ {
+  "id": "20",
+  "t": 89,
+  "end": 93,
+  "text": "Your project brief will be judged against exactly these four."
+ },
+ {
+  "id": "21",
+  "t": 93,
+  "end": 97.4,
+  "text": "And remember: without a number in it, a brief is a wish!"
+ },
+ {
+  "id": "22",
+  "t": 97.8,
+  "end": 101.6,
+  "text": "Let me show you a real example, from a shop floor."
+ },
+ {
+  "id": "23",
+  "t": 101.6,
+  "end": 107.2,
+  "text": "A technician removes a guard to change a cutting tool on a CNC machine."
+ },
+ {
+  "id": "24",
+  "t": 107.2,
+  "end": 111.6,
+  "text": "He does it eight times a shift."
+ },
+ {
+  "id": "25",
+  "t": 111.6,
+  "end": 117.6,
+  "text": "Each removal takes 20 minutes, because four bolts are hidden behind the coolant pipe."
+ },
+ {
+  "id": "26",
+  "t": 117.6,
+  "end": 121.4,
+  "text": "So, the pain as a number: eight times 20."
+ },
+ {
+  "id": "27",
+  "t": 121.4,
+  "end": 126,
+  "text": "160 minutes a shift, just to open the guard!"
+ },
+ {
+  "id": "28",
+  "t": 126,
+  "end": 131,
+  "text": "That is more than two and a half hours of one shift. Say that number to a manager, and they will listen."
+ },
+ {
+  "id": "29",
+  "t": 131,
+  "end": 135,
+  "text": "Now, the brief, in one sentence."
+ },
+ {
+  "id": "30",
+  "t": 135,
+  "end": 143.6,
+  "text": "A machine technician needs to reach four guard bolts without removing the coolant pipe, so a tool change takes under 12 minutes."
+ },
+ {
+  "id": "31",
+  "t": 143.6,
+  "end": 148.6,
+  "text": "Look at it. It names the user, the task, the obstacle, and the target."
+ },
+ {
+  "id": "32",
+  "t": 148.6,
+  "end": 152.4,
+  "text": "Next, the limit. Students often forget this one."
+ },
+ {
+  "id": "33",
+  "t": 152.4,
+  "end": 157.4,
+  "text": "The guard must still meet the machine safety interlock. And the change must cost under five hundred ringgit."
+ },
+ {
+  "id": "34",
+  "t": 157.4,
+  "end": 162.8,
+  "text": "A faster guard that defeats the interlock is not a solution. It is an accident."
+ },
+ {
+  "id": "35",
+  "t": 162.8,
+  "end": 166.4,
+  "text": "Finally, the target. From 20 minutes, down to 12."
+ },
+ {
+  "id": "36",
+  "t": 166.4,
+  "end": 172,
+  "text": "20 minus 12 is 8 minutes. 8 divided by 20 is 0.4."
+ },
+ {
+  "id": "37",
+  "t": 172,
+  "end": 176,
+  "text": "That is a 40 percent reduction."
+ },
+ {
+  "id": "38",
+  "t": 176,
+  "end": 180.6,
+  "text": "Notice: we divide by the original time, 20. Not by 12."
+ },
+ {
+  "id": "39",
+  "t": 181,
+  "end": 184.6,
+  "text": "Let us try a second example, closer to you."
+ },
+ {
+  "id": "40",
+  "t": 184.6,
+  "end": 188.6,
+  "text": "The queue at the F K T M cafeteria, at lunch time."
+ },
+ {
+  "id": "41",
+  "t": 188.6,
+  "end": 192,
+  "text": "A weak brief says: the queue is too long."
+ },
+ {
+  "id": "42",
+  "t": 192,
+  "end": 195.8,
+  "text": "Long compared to what? You cannot design against that."
+ },
+ {
+  "id": "43",
+  "t": 195.8,
+  "end": 203.2,
+  "text": "A strong brief says: students wait 15 minutes to pay at lunch. The target is under 8 minutes, without raising food prices."
+ },
+ {
+  "id": "44",
+  "t": 203.2,
+  "end": 207.6,
+  "text": "Now it has a user, a measured pain, a target, and a limit."
+ },
+ {
+  "id": "45",
+  "t": 207.6,
+  "end": 212.4,
+  "text": "Those numbers are only an illustration. In your project, you must measure your own."
+ },
+ {
+  "id": "46",
+  "t": 212.4,
+  "end": 217,
+  "text": "Stand there with a stopwatch, for a few days. Then write your brief."
+ },
+ {
+  "id": "47",
+  "t": 217.4,
+  "end": 221,
+  "text": "Now, your turn. Here is question one."
+ },
+ {
+  "id": "48",
+  "t": 221,
+  "end": 226.2,
+  "text": "A hostel laundry room has six washing machines. Students say two of them are always broken."
+ },
+ {
+  "id": "49",
+  "t": 226.2,
+  "end": 229.8,
+  "text": "The warden asks you to design a better machine."
+ },
+ {
+  "id": "50",
+  "t": 229.8,
+  "end": 235.6,
+  "text": "Before you design anything, what three things would you observe? And what number would you write for each?"
+ },
+ {
+  "id": "51",
+  "t": 235.6,
+  "end": 238.4,
+  "text": "Pause the video, and think."
+ },
+ {
+  "id": "52",
+  "t": 246.8,
+  "end": 250.4,
+  "text": "Here is a good answer. Three observations."
+ },
+ {
+  "id": "53",
+  "t": 250.4,
+  "end": 256.2,
+  "text": "One: count the machines in use, every hour, for one week. Are six machines even enough at peak time?"
+ },
+ {
+  "id": "54",
+  "t": 256.2,
+  "end": 262.2,
+  "text": "Two: log every breakdown for a month. Which machine, what failed, and who reported it."
+ },
+ {
+  "id": "55",
+  "t": 262.2,
+  "end": 268.4,
+  "text": "Three: watch students load the machines. Record the kilograms per load, against the rated capacity."
+ },
+ {
+  "id": "56",
+  "t": 268.4,
+  "end": 272,
+  "text": "Because overloading breaks bearings!"
+ },
+ {
+  "id": "57",
+  "t": 272,
+  "end": 276.4,
+  "text": "Now, here is the real lesson. Did you notice the trap?"
+ },
+ {
+  "id": "58",
+  "t": 276.4,
+  "end": 281,
+  "text": "The warden already defined the problem for you: a better machine."
+ },
+ {
+  "id": "59",
+  "t": 281,
+  "end": 288,
+  "text": "But your data may show the machines are fine. The real problem could be overloading, a blocked drain, or no way to report a fault."
+ },
+ {
+  "id": "60",
+  "t": 288,
+  "end": 294.6,
+  "text": "Then the right proposal is not a new machine at all. It may be a load scale and a fault QR code, costing only a few hundred ringgit."
+ },
+ {
+  "id": "61",
+  "t": 294.6,
+  "end": 299,
+  "text": "That is design thinking, paying for itself."
+ },
+ {
+  "id": "62",
+  "t": 299.4,
+  "end": 302.6,
+  "text": "So today, remember three things."
+ },
+ {
+  "id": "63",
+  "t": 302.6,
+  "end": 305.6,
+  "text": "Write down times, not opinions."
+ },
+ {
+  "id": "64",
+  "t": 305.6,
+  "end": 310,
+  "text": "A brief needs a user, a measured pain, a target, and a limit."
+ },
+ {
+  "id": "65",
+  "t": 310,
+  "end": 313.6,
+  "text": "And never accept somebody else's definition of the problem, until you have watched it yourself."
+ },
+ {
+  "id": "66",
+  "t": 313.8,
+  "end": 318,
+  "text": "Next, we look at every design through three eyes: people, planet and profit. See you there!"
+ }
+]

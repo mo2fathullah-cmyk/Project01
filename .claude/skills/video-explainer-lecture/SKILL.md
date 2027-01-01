@@ -20,6 +20,9 @@ sentences); he does not read code, so describe results in plain words and send t
   `window.FRAME_W=1280; window.FRAME_H=720` in the page (render.js follows it). The Week 6 series stayed 9:16.
 - **Teaching style (Design Thinking series)**: like a lecturer, not a summary - stay on one slide longer, give a
   second and third example (lab, hostel, cafeteria, home), point out common mistakes, ask the class mid-video.
+- **Illustrative numbers (approved 1 Jan 2027)**: extra examples beyond the slides may use simple made-up
+  numbers, always with an "ILLUSTRATIVE EXAMPLE" label on screen and a spoken reminder that students
+  must measure their own. Numbers from the slides stay exact.
 - **No self-introduction** ("I'm Dr Fathullah") - go straight to teaching. Outro shows
   "<course code> · <course name> · UniMAP".
 - **Voice: his own cloned voice, always** (see Voice). Earlier experiments with Kokoro voices are history.

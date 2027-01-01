@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prove It With Numbers EP2 (landscape 720p)</title>
+<script src="../shared/gsap.min.js"></script>
+<script src="timing.js"></script>
+<script>window.FRAME_W=1280;window.FRAME_H=720;</script>
+<style>
+:root{--ink:#0B1F35;--hl:#E0661A;--paper:#FFF7E6;--teal:#1B8A6B;--sky:#3FA9E0;--orange:#E07B39;--grey:#8A97A8;--red:#D9534F;--violet:#7B5CD6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#FFE9C7}
+body{font-family:"Inter",sans-serif;color:var(--ink)}
+#frame{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;inset:0;opacity:0}
+#bg1{opacity:1;background:radial-gradient(ellipse 110% 90% at 30% 20%,#FFF6E5 0%,#FFE3B8 55%,#FFCF94 100%)}
+#bg2{background:radial-gradient(ellipse 110% 90% at 70% 20%,#F1FFF9 0%,#D3F5E8 55%,#AEE8D3 100%)}
+#bg3{background:radial-gradient(ellipse 110% 90% at 30% 25%,#F2F9FF 0%,#D6ECFF 55%,#AFD7FF 100%)}
+#bg4{background:radial-gradient(ellipse 110% 90% at 60% 25%,#FFFDF0 0%,#FFF3BF 55%,#FFE57F 100%)}
+#bg5{background:radial-gradient(ellipse 110% 90% at 40% 20%,#FBF8FF 0%,#E9E0FF 55%,#D2C2FF 100%)}
+.blob{position:absolute;border-radius:50%;opacity:.35;background:#fff}
+#grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;z-index:50}
+.abs{position:absolute}
+#logo{left:24px;top:18px;height:58px;padding:8px 10px;background:#fff;border-radius:16px;box-shadow:0 6px 16px rgba(11,31,53,.16);z-index:40}
+#logo img{height:42px;display:block}
+#pill{left:0;width:1280px;top:20px;text-align:center;z-index:40}
+#pill span{display:inline-block;background:var(--sky);color:#fff;font-weight:800;font-size:22px;padding:7px 22px;border-radius:999px}
+#tag{left:0;width:1280px;top:66px;text-align:center;z-index:40}
+#tag span{display:inline-block;background:#F6EBD3;color:#5A3B1C;border:3px solid #C9A06B;font-weight:700;font-size:15px;padding:3px 14px;border-radius:999px}
+#wm{right:28px;top:672px;font-family:"Inter Display","Inter";font-weight:800;font-style:italic;font-size:22px;color:rgba(11,31,53,.45);z-index:45}
+.hd{left:40px;width:1200px;top:100px;text-align:center;font-family:"Inter Display","Inter";font-weight:800;font-size:46px;letter-spacing:-.02em;line-height:1.05;opacity:0}
+.card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 10px 24px rgba(11,31,53,.14);opacity:0}
+.chip{position:absolute;font-weight:800;font-size:24px;padding:10px 22px;border-radius:999px;color:#fff;white-space:nowrap;opacity:0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:800;font-size:24px;flex:none}
+.tx{font-family:Inter;font-weight:800}
+#ttl{left:140px;width:1000px;top:180px;padding:34px 40px;text-align:center}
+#ttl .a{font-weight:800;font-size:22px;color:var(--hl);letter-spacing:.08em}
+#ttl .b{margin-top:10px;font-family:"Inter Display";font-weight:800;font-size:48px;line-height:1.1}
+#ttl .c{margin-top:14px;font-weight:700;font-size:22px;color:#5D6B7A}
+.oc{top:180px;width:282px;height:290px;padding:22px 20px}
+.oc .t{margin-top:16px;font-family:"Inter Display";font-weight:800;font-size:28px;line-height:1.1}
+.oc .d{margin-top:10px;font-weight:600;font-size:19px;line-height:1.3;color:#3B4A5C}
+#adv{left:190px;width:900px;top:490px;height:62px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:24px;text-align:center;line-height:62px;opacity:0}
+#adv b{color:#FFB37A}
+.pn{left:363px;top:162px;width:554px;height:390px;opacity:0}
+.pn svg{position:absolute;inset:0}
+.q{left:110px;width:1060px;height:78px;display:flex;align-items:center;gap:18px;padding:0 22px}
+.q .qq{font-weight:800;font-size:25px;width:480px}
+.q .ee{font-weight:600;font-size:19px;line-height:1.25;color:#3B4A5C;opacity:0;width:500px}
+.col{position:absolute;top:162px;width:560px;height:400px;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(11,31,53,.14);padding:16px 20px;opacity:0}
+.col h3{font-family:"Inter Display";font-weight:800;font-size:28px;text-align:center}
+.col .ic{position:absolute;right:22px;top:12px;width:60px;height:48px}
+.st{margin-top:14px;font-weight:700;font-size:24px;line-height:1.25;padding:12px 16px;border-radius:12px;background:#F2F5F9;opacity:0}
+.st b{color:var(--hl)}
+.ft{position:absolute;left:20px;right:20px;bottom:16px;text-align:center;font-weight:800;font-size:19px;padding:9px 10px;border-radius:999px;opacity:0}
+.ex{position:absolute;width:570px;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(11,31,53,.14);border:4px solid var(--sky);opacity:0}
+.ex .k{position:absolute;left:20px;top:-16px;background:var(--sky);color:#fff;font-weight:800;font-size:17px;padding:5px 14px;border-radius:999px}
+.ln{position:absolute;font-weight:800;font-size:21px;line-height:1.25;opacity:0}
+.ln.no{color:var(--grey)}.ln.yes{color:var(--teal)}
+.strike{position:absolute;height:4px;background:var(--red);border-radius:3px;transform-origin:left center;transform:scaleX(0)}
+#pattern{left:390px;width:500px;top:508px;height:50px;border-radius:999px;background:var(--hl);color:#fff;font-family:"Inter Display";font-weight:800;font-size:26px;text-align:center;line-height:50px;opacity:0;z-index:5}
+#key{left:190px;width:900px;top:280px;border-radius:22px;background:var(--paper);border:4px solid var(--sky);padding:26px 34px;font-weight:800;font-size:32px;line-height:1.25;text-align:center;opacity:0;box-shadow:0 10px 24px rgba(11,31,53,.16)}
+#key em{font-style:normal;color:#D2692A}
+#eq{left:40px;width:1200px;top:180px;display:flex;justify-content:center;align-items:center;gap:26px;opacity:0}
+#eq span{font-weight:800;font-size:26px;padding:10px 22px;border-radius:999px;color:#fff}
+#eq b{font-family:"Inter Display";font-size:50px;color:var(--hl)}
+#note{left:470px;width:340px;top:470px;height:50px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:50px;opacity:0}
+#modes{left:40px;width:1200px;top:168px;height:170px;opacity:0}
+.md{position:absolute;top:0;width:196px;height:166px;background:#fff;border-radius:22px;box-shadow:0 8px 20px rgba(11,31,53,.13);text-align:center;padding-top:14px;border:4px solid transparent}
+.md .n{font-weight:800;font-size:16px;color:#8A97A8}
+.md .t{margin-top:4px;font-family:"Inter Display";font-weight:800;font-size:25px}
+.md svg{display:block;margin:6px auto 0}
+#loop{left:40px;top:330px;width:1200px;height:80px;opacity:0}
+#mx{left:110px;width:1060px;top:410px;height:150px;padding:20px 28px}
+#mx .lab{font-weight:800;font-size:18px;color:var(--violet);letter-spacing:.06em}
+#mx .body{font-weight:700;font-size:25px;line-height:1.3}
+.mxt{position:absolute;left:28px;right:28px;top:52px;opacity:0}
+#warn{left:190px;width:900px;top:430px;padding:22px 30px;font-weight:800;font-size:27px;line-height:1.3;text-align:center;border:4px solid var(--red)}
+#warn em{font-style:normal;color:var(--red)}
+#qz{left:170px;width:940px;top:165px;padding:24px 34px;text-align:center}
+#qz .q1{font-weight:800;font-size:20px;color:var(--hl);letter-spacing:.06em}
+#qz .q2{margin-top:10px;font-weight:800;font-size:30px;line-height:1.25}
+.opt{position:absolute;top:340px;width:420px;height:110px;border-radius:22px;background:#fff;box-shadow:0 8px 20px rgba(11,31,53,.13);font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;border:4px solid #fff;opacity:0}
+#ring{left:590px;top:470px;width:100px;height:100px;opacity:0}
+#ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Inter Display";font-weight:800;font-size:44px}
+.tk{left:240px;width:800px;height:70px;display:flex;align-items:center;gap:18px;padding:0 24px;font-weight:800;font-size:27px}
+#nx{left:290px;width:700px;top:470px;height:58px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:58px;opacity:0}
+#nx b{color:#FFB37A}
+#cap{left:90px;width:1100px;top:574px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:30px;line-height:1.22;color:var(--ink);text-shadow:0 2px 0 rgba(255,255,255,.7)}
+#cap .hl{color:var(--hl)}
+
+.stp{left:60px;width:700px;height:64px;display:flex;align-items:center;gap:16px;padding:0 18px;font-weight:800;font-size:22px}
+.side{left:790px;width:430px;padding:20px 22px}
+.side .h{font-weight:800;font-size:17px;color:#8A97A8;letter-spacing:.06em}
+.bad{margin-top:10px;font-weight:800;font-size:23px;color:#8A97A8;position:relative;opacity:0}
+.good{margin-top:12px;font-weight:800;font-size:23px;color:var(--teal);opacity:0}
+#doc{left:290px;width:700px;top:158px;height:392px;padding:22px 30px;border:3px solid #C9A06B;background:#FFFDF6}
+#doc .ti{font-family:"Inter Display";font-weight:800;font-size:30px;text-align:center}
+.fld{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 16px;border-radius:14px;background:#F4F1E8;opacity:0}
+.fld b{width:190px;font-weight:800;font-size:22px}.fld span{font-weight:600;font-size:20px;color:#3B4A5C}
+#stamp{left:760px;top:430px;padding:10px 20px;border:5px solid var(--red);color:var(--red);border-radius:12px;font-family:"Inter Display";font-weight:800;font-size:28px;transform:rotate(-10deg);opacity:0;background:rgba(255,255,255,.85)}
+#cnc{left:40px;top:160px;width:470px;height:390px;opacity:0}
+.pnl{left:530px;width:710px;top:170px;height:370px;padding:22px 28px}
+.pnl .h{font-weight:800;font-size:19px;letter-spacing:.06em}
+.pnl .big{margin-top:16px;font-family:"Inter Display";font-weight:800;font-size:44px;line-height:1.2}
+.pnl .row{margin-top:16px;font-weight:700;font-size:26px;line-height:1.3;opacity:0}
+.pnl .row b{color:var(--hl)}
+.lim{display:inline-block;margin:10px 8px 0 0;font-weight:800;font-size:22px;padding:10px 18px;border-radius:999px;color:#fff}
+.cf{top:168px;width:560px;height:330px;padding:22px 26px}
+.cf .h{font-family:"Inter Display";font-weight:800;font-size:26px}
+.cf .tx2{margin-top:16px;font-weight:700;font-size:26px;line-height:1.35}
+.illu{position:absolute;right:18px;top:-15px;background:#7B5CD6;color:#fff;font-weight:800;font-size:15px;padding:5px 12px;border-radius:999px;letter-spacing:.05em}
+#lq{left:130px;width:1020px;top:160px;padding:22px 30px;text-align:center}
+#lq .q1{font-weight:800;font-size:19px;color:var(--hl);letter-spacing:.06em}
+#lq .q2{margin-top:8px;font-weight:800;font-size:27px;line-height:1.3}
+.ob{top:180px;width:372px;height:290px;padding:20px 20px}
+.ob .h{font-family:"Inter Display";font-weight:800;font-size:24px;margin-top:10px}
+.ob .tx2{margin-top:10px;font-weight:600;font-size:21px;line-height:1.35;color:#3B4A5C}
+.ob .rec{margin-top:12px;font-weight:800;font-size:19px;color:var(--teal)}
+#wd{left:140px;top:175px;width:1000px;height:74px;display:flex;align-items:center;justify-content:center;gap:20px;font-weight:800;font-size:26px}
+.rp{top:270px;width:330px;height:84px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:22px;padding:0 16px}
+#sol{left:190px;width:900px;top:380px;padding:20px 28px;text-align:center;border:4px solid var(--teal);font-weight:800;font-size:27px;line-height:1.3}
+#sol em{font-style:normal;color:var(--teal)}
+</style>
+</head>
+<body>
+<div id="frame">
+  <div class="bg" id="bg1"></div><div class="bg" id="bg2"></div><div class="bg" id="bg3"></div><div class="bg" id="bg4"></div><div class="bg" id="bg5"></div>
+  <div class="blob" style="left:-80px;top:420px;width:300px;height:300px"></div>
+  <div class="blob" style="left:1060px;top:-90px;width:320px;height:320px"></div>
+  <div id="logo" class="abs"><img src="../shared/logo-unimap.png" alt="UniMAP"></div>
+  <div id="pill" class="abs"><span>Prove It With Numbers</span></div>
+  <div id="tag" class="abs"><span>MMJ46102 · Week 13 · Chapter 7 · EP 2</span></div>
+  <div id="wm" class="abs">DrFath</div>
+
+  <div class="hd abs" id="h1">From watching to a brief</div>
+  <div class="hd abs" id="h2">Five steps to a design brief</div>
+  <div class="hd abs" id="h3">A finished brief has four parts</div>
+  <div class="hd abs" id="h4">Worked example: the CNC guard</div>
+  <div class="hd abs" id="h5">Second example: the cafeteria queue</div>
+  <div class="hd abs" id="h6">Question 1: the laundry room</div>
+  <div class="hd abs" id="h7">Three things to take away</div>
+
+  <!-- SC0 -->
+  <div class="chip abs" id="rc" style="left:430px;top:190px;background:var(--sky)">EP 1 · Watch first → then design</div>
+  <svg class="abs" id="arw" style="left:615px;top:250px;opacity:0" width="50" height="60" viewBox="0 0 50 60"><path d="M25 0 V45 M8 30 L25 52 L42 30" stroke="#E0661A" stroke-width="8" fill="none" stroke-linecap="round"/></svg>
+  <div class="card abs" id="bdoc" style="left:470px;top:320px;width:340px;height:220px;padding:22px;text-align:center;border:3px solid #C9A06B;background:#FFFDF6">
+    <svg width="80" height="90" viewBox="0 0 80 90"><rect x="6" y="4" width="68" height="82" rx="8" fill="#F6EBD3" stroke="#C9A06B" stroke-width="4"/><g stroke="#C9A06B" stroke-width="5"><line x1="18" y1="26" x2="62" y2="26"/><line x1="18" y1="42" x2="62" y2="42"/><line x1="18" y1="58" x2="48" y2="58"/></g></svg>
+    <div style="margin-top:10px;font-family:'Inter Display';font-weight:800;font-size:30px">DESIGN BRIEF</div></div>
+
+  <!-- SC1 five steps -->
+  <div class="card stp abs" id="s1" style="top:160px"><span class="num" style="background:var(--sky)">1</span>Watch the task. Write down times, not opinions.</div>
+  <div class="card stp abs" id="s2" style="top:238px"><span class="num" style="background:var(--teal)">2</span>Find the step that wastes the most</div>
+  <div class="card stp abs" id="s3" style="top:316px"><span class="num" style="background:var(--orange)">3</span>One sentence: user, task, pain, number</div>
+  <div class="card stp abs" id="s4" style="top:394px"><span class="num" style="background:var(--violet)">4</span>List the constraints: cost, space, standards</div>
+  <div class="card stp abs" id="s5" style="top:472px"><span class="num" style="background:#C0392B">5</span>State the target: which number, by how much</div>
+  <div class="card side abs" id="sd1" style="top:160px;height:200px"><div class="h">OPINION OR BRIEF?</div>
+    <div class="bad" id="bd1">✗ "It is slow."<span class="strike" id="sk1" style="left:0;top:14px;width:190px"></span></div>
+    <div class="good" id="gd1">✓ "It takes 20 min, and it should take 12."</div></div>
+  <div class="card side abs" id="sd2" style="top:380px;height:170px"><div class="h">YOU CANNOT DESIGN AROUND</div>
+    <span class="lim" style="background:#5D6B7A">cost</span><span class="lim" style="background:#5D6B7A">space</span><span class="lim" style="background:#C0392B">safety standards</span></div>
+
+  <!-- SC2 brief document -->
+  <div class="card abs" id="doc"><div class="ti">DESIGN BRIEF</div>
+    <div class="fld" id="f1"><b style="color:var(--sky)">A user</b><span>who does the task every day</span></div>
+    <div class="fld" id="f2"><b style="color:var(--teal)">A measured pain</b><span>minutes, kg, ringgit or kWh</span></div>
+    <div class="fld" id="f3"><b style="color:var(--orange)">A target</b><span>the number you promise to move</span></div>
+    <div class="fld" id="f4"><b style="color:var(--violet)">A limit</b><span>what must not get worse</span></div></div>
+  <div class="abs" id="stamp">NO NUMBER = A WISH</div>
+
+  <!-- SC3 CNC guard -->
+  <svg class="abs" id="cnc" viewBox="0 0 470 390">
+    <rect x="30" y="40" width="330" height="300" rx="18" fill="#E9E0CC"/><rect x="30" y="40" width="330" height="48" rx="18" fill="#2E7D6B"/><rect x="30" y="70" width="330" height="18" fill="#2E7D6B"/>
+    <text x="52" y="72" class="tx" font-size="24" fill="#fff">CNC</text>
+    <rect id="guard" x="60" y="110" width="230" height="200" rx="10" fill="#9FD3F0" stroke="#3FA9E0" stroke-width="6" opacity=".9"/>
+    <g fill="#5D6B7A"><circle cx="80" cy="130" r="10"/><circle cx="270" cy="130" r="10"/><circle cx="80" cy="290" r="10"/><circle cx="270" cy="290" r="10"/></g>
+    <path d="M20 150 H110 Q130 150 130 170 V330" stroke="#3FA9E0" stroke-width="22" fill="none"/>
+    <path d="M300 150 H380 Q400 150 400 170 V300" stroke="#3FA9E0" stroke-width="22" fill="none"/>
+    <text x="395" y="330" text-anchor="middle" class="tx" font-size="18" fill="#1F6FA8">coolant pipe</text>
+    <g id="clock"><circle cx="420" cy="80" r="40" fill="#fff" stroke="#E0661A" stroke-width="6"/><line id="hand" x1="420" y1="80" x2="420" y2="52" stroke="#0B1F35" stroke-width="6" stroke-linecap="round"/></g>
+    <rect x="20" y="340" width="380" height="30" rx="8" fill="#C65F23"/>
+  </svg>
+  <div class="card pnl abs" id="pa"><div class="h" style="color:var(--sky)">WHAT WAS OBSERVED</div>
+    <div class="row" id="pa1">Tool change: remove the guard <b>8 times a shift</b></div>
+    <div class="row" id="pa2">Each removal: <b>20 minutes</b>, 4 bolts behind the coolant pipe</div>
+    <div class="big" id="pa3" style="opacity:0">8 × 20 min = <span style="color:var(--hl)">160 min</span> a shift</div>
+    <div class="row" id="pa4">≈ 2 h 40 min of one shift, just to open the guard</div></div>
+  <div class="card pnl abs" id="pb"><div class="h" style="color:var(--teal)">THE BRIEF · ONE SENTENCE</div>
+    <div class="big" style="font-size:29px">"A machine technician needs to reach four guard bolts without removing the coolant pipe, so a tool change takes under 12 minutes."</div>
+    <div class="row" id="pb1" style="margin-top:18px">User ✓ · Task ✓ · Obstacle ✓ · Target ✓</div></div>
+  <div class="card pnl abs" id="pc"><div class="h" style="color:#C0392B">THE LIMIT · WHAT MUST NOT GET WORSE</div>
+    <div><span class="lim" style="background:#C0392B">Safety interlock still works</span><span class="lim" style="background:#5D6B7A">Cost under RM500</span></div>
+    <div class="row" id="pc1" style="margin-top:22px;font-size:25px">A faster guard that defeats the interlock is not a solution. It is an <b>accident</b>.</div></div>
+  <div class="card pnl abs" id="pd"><div class="h" style="color:var(--orange)">THE TARGET · 20 min → 12 min</div>
+    <div class="row" id="pd1" style="font-size:28px">20 − 12 = <b>8 min</b> saved per removal</div>
+    <div class="row" id="pd2" style="font-size:28px">8 ÷ 20 = <b>0.40</b></div>
+    <div class="big" id="pd3" style="opacity:0;color:var(--teal)">= 40% reduction</div>
+    <div class="row" id="pd4">Divide by the <b>original</b> time (20), not by 12.</div></div>
+
+  <!-- SC4 cafeteria -->
+  <div class="card cf abs" id="cw" style="left:60px;border:4px solid #8A97A8"><div class="h" style="color:#5D6B7A">WEAK BRIEF</div>
+    <div class="tx2">"The queue at the cafeteria is too long."</div>
+    <div class="tx2" style="color:#C0392B">Long compared to what? No user, no number, no target.</div></div>
+  <div class="card cf abs" id="cs" style="left:660px;border:4px solid #1B8A6B"><div class="illu">ILLUSTRATIVE EXAMPLE</div><div class="h" style="color:var(--teal)">STRONG BRIEF</div>
+    <div class="tx2">"Students wait <b style="color:var(--hl)">15 minutes</b> to pay at lunch. Target: under <b style="color:var(--hl)">8 minutes</b>, without raising food prices."</div>
+    <div class="tx2" style="font-size:20px;color:#3B4A5C">user ✓ · measured pain ✓ · target ✓ · limit ✓</div></div>
+  <div class="chip abs" id="sw" style="left:370px;top:512px;background:var(--violet)">⏱ In your project: measure your own numbers</div>
+
+  <!-- SC5 laundry -->
+  <div class="card abs" id="lq"><div class="q1">QUESTION 1 · PAUSE &amp; THINK</div>
+    <div class="q2">A hostel laundry room has 6 washing machines. Students say 2 are "always broken". The warden asks you to design a better machine.<br><span style="color:var(--hl)">What 3 things would you observe, and what number would you write for each?</span></div></div>
+  <div id="ring" class="abs" style="top:470px"><svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(11,31,53,.15)" stroke-width="9"/>
+    <circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#E0661A" stroke-width="9" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="263.9"/></svg><div class="n" id="cd">8</div></div>
+  <div class="card ob abs" id="ob1" style="left:40px"><span class="num" style="background:var(--sky)">1</span><div class="h">Who uses it, when</div><div class="tx2">Count machines in use every hour, for one week.</div><div class="rec">Record: machines in use per hour</div></div>
+  <div class="card ob abs" id="ob2" style="left:454px"><span class="num" style="background:var(--teal)">2</span><div class="h">How it fails</div><div class="tx2">Log every breakdown for a month: which machine, what failed, who reported it.</div><div class="rec">Record: breakdowns per month</div></div>
+  <div class="card ob abs" id="ob3" style="left:868px"><span class="num" style="background:var(--orange)">3</span><div class="h">What users do</div><div class="tx2">Watch loading. Overloading breaks bearings.</div><div class="rec">Record: kg per load vs rated capacity</div></div>
+  <div class="card abs" id="wd">The warden's problem: <span style="color:#8A97A8;text-decoration:line-through;text-decoration-color:#D9534F;text-decoration-thickness:4px">"a better machine"</span></div>
+  <div class="card rp abs" id="rp1" style="left:140px">Overloading</div>
+  <div class="card rp abs" id="rp2" style="left:475px">A blocked drain</div>
+  <div class="card rp abs" id="rp3" style="left:810px">No way to report a fault</div>
+  <div class="card abs" id="sol">The right proposal may be a <em>load scale + a fault QR code</em>, costing only a few hundred ringgit. Not a new machine.</div>
+
+  <!-- SC6 -->
+  <div class="card tk abs" id="t1" style="top:170px"><span class="num" style="background:var(--sky)">1</span>Write down times, not opinions</div>
+  <div class="card tk abs" id="t2" style="top:260px"><span class="num" style="background:var(--teal)">2</span>Brief = user + measured pain + target + limit</div>
+  <div class="card tk abs" id="t3" style="top:350px"><span class="num" style="background:var(--violet)">3</span>Watch it yourself before you accept a problem</div>
+  <div id="nx" class="abs"><b>NEXT · EP 3</b> · People, Planet, Profit</div>
+
+  <div id="cap" class="abs"></div>
+  <svg id="grain" width="1280" height="720"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const H=t=>'<span class=hl>'+t+'</span>';
+const CAPS=[
+ [0.4,3.8,"Welcome back. In Episode 1, we learned one habit: watch first, then design."],
+ [3.8,8.0,"But watching is not enough. Your notes must become something you can design for."],
+ [8.0,12.4,"That something is called a "+H("design brief")+"."],
+ [12.4,18.0,"Today, I will show you how to turn what you saw into a brief, in five steps."],
+ [18.4,22.6,"Step one: watch the task being done. Write down "+H("times, not opinions")+"."],
+ [22.6,27.0,"\"It is slow\" is useless. Nobody can design against that."],
+ [27.0,32.2,"\"It takes 20 minutes, and it should take 12.\" Now, that is a brief."],
+ [32.2,37.2,"Step two: find the step that wastes the most time, material or energy."],
+ [37.2,41.6,"Not every step. The worst one. That is where your design will pay back."],
+ [41.6,46.6,"Step three: write the problem in "+H("one sentence")+": user, task, pain, and a number."],
+ [46.6,52.2,"Step four: list the constraints you cannot change. Cost, space, and standards."],
+ [52.2,57.4,"For example, a safety standard is not something you can design around."],
+ [57.4,62.4,"Step five: state the "+H("target")+". What number must improve, and by how much?"],
+ [62.4,67.0,"These five steps are your checklist for the course project. Keep them."],
+ [67.4,71.0,"So what does a finished brief look like? It has four parts."],
+ [71.0,75.0,"A "+H("user")+": somebody who does the task every day."],
+ [75.0,80.0,"A "+H("measured pain")+": in minutes, kilograms, ringgit or kilowatt hours."],
+ [80.0,84.4,"A "+H("target")+": the number you promise to move."],
+ [84.4,89.0,"And a "+H("limit")+": what must not get worse."],
+ [89.0,93.0,"Your project brief will be judged against exactly these four."],
+ [93.0,97.4,"And remember: without a number in it, a brief is "+H("a wish")+"!"],
+ [97.8,101.6,"Let me show you a real example, from a shop floor."],
+ [101.6,107.2,"A technician removes a guard to change a cutting tool on a CNC machine."],
+ [107.2,111.6,"He does it "+H("eight times a shift")+"."],
+ [111.6,117.6,"Each removal takes "+H("20 minutes")+", because four bolts are hidden behind the coolant pipe."],
+ [117.6,121.4,"So, the pain as a number: eight times 20."],
+ [121.4,126.0,H("160 minutes")+" a shift, just to open the guard!"],
+ [126.0,131.0,"That is more than two and a half hours of one shift. Say that number to a manager, and they will listen."],
+ [131.0,135.0,"Now, the brief, in one sentence."],
+ [135.0,143.6,"A machine technician needs to reach four guard bolts without removing the coolant pipe, so a tool change takes under 12 minutes."],
+ [143.6,148.6,"Look at it. It names the user, the task, the obstacle, and the target."],
+ [148.6,152.4,"Next, the "+H("limit")+". Students often forget this one."],
+ [152.4,157.4,"The guard must still meet the machine safety interlock. And the change must cost under RM500."],
+ [157.4,162.8,"A faster guard that defeats the interlock is not a solution. It is an "+H("accident")+"."],
+ [162.8,166.4,"Finally, the target. From 20 minutes, down to 12."],
+ [166.4,172.0,"20 minus 12 is 8 minutes. 8 divided by 20 is 0.4."],
+ [172.0,176.0,"That is a "+H("40 percent")+" reduction."],
+ [176.0,180.6,"Notice: we divide by the original time, 20. Not by 12."],
+ [181.0,184.6,"Let us try a second example, closer to you."],
+ [184.6,188.6,"The queue at the FKTM cafeteria, at lunch time."],
+ [188.6,192.0,"A weak brief says: the queue is too long."],
+ [192.0,195.8,"Long compared to what? You cannot design against that."],
+ [195.8,203.2,"A strong brief says: students wait 15 minutes to pay at lunch. The target is under 8 minutes, without raising food prices."],
+ [203.2,207.6,"Now it has a user, a measured pain, a target, and a limit."],
+ [207.6,212.4,"Those numbers are only an "+H("illustration")+". In your project, you must measure your own."],
+ [212.4,217.0,"Stand there with a stopwatch, for a few days. Then write your brief."],
+ [217.4,221.0,"Now, your turn. Here is question one."],
+ [221.0,226.2,"A hostel laundry room has six washing machines. Students say two of them are always broken."],
+ [226.2,229.8,"The warden asks you to design a better machine."],
+ [229.8,235.6,"Before you design anything, what three things would you observe? And what number would you write for each?"],
+ [235.6,238.4,"Pause the video, and think."],
+ [246.8,250.4,"Here is a good answer. Three observations."],
+ [250.4,256.2,"One: count the machines in use, every hour, for one week. Are six machines even enough at peak time?"],
+ [256.2,262.2,"Two: log every breakdown for a month. Which machine, what failed, and who reported it."],
+ [262.2,268.4,"Three: watch students load the machines. Record the kilograms per load, against the rated capacity."],
+ [268.4,272.0,"Because overloading breaks bearings!"],
+ [272.0,276.4,"Now, here is the real lesson. Did you notice the trap?"],
+ [276.4,281.0,"The warden already defined the problem for you: a better machine."],
+ [281.0,288.0,"But your data may show the machines are fine. The real problem could be overloading, a blocked drain, or no way to report a fault."],
+ [288.0,294.6,"Then the right proposal is not a new machine at all. It may be a load scale and a fault QR code, costing only a few hundred ringgit."],
+ [294.6,299.0,"That is "+H("design thinking, paying for itself")+"."],
+ [299.4,302.6,"So today, remember three things."],
+ [302.6,305.6,"Write down times, not opinions."],
+ [305.6,310.0,"A brief needs a user, a measured pain, a target, and a limit."],
+ [310.0,313.6,"And never accept somebody else's definition of the problem, until you have watched it yourself."],
+ [313.8,318.0,"Next, we look at every design through three eyes: people, planet and profit. See you there!"],
+];
+const DUR=320;
+const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out',duration:.6}});
+function hd(id,a,b){tl.fromTo(id,{opacity:0,y:24},{opacity:1,y:0,immediateRender:false},a);if(b!==undefined)tl.to(id,{opacity:0,y:-20,duration:.4,ease:'power2.in'},b);}
+function pop(id,a){tl.fromTo(id,{opacity:0,y:30,scale:.95},{opacity:1,y:0,scale:1,ease:'back.out(1.6)',immediateRender:false},a);}
+function show(id,a){tl.fromTo(id,{opacity:0,x:-20},{opacity:1,x:0,immediateRender:false},a);}
+function out(ids,t){tl.to(ids,{opacity:0,duration:.4},t);}
+function strike(id,a){tl.to(id,{scaleX:1,duration:.4,ease:'power2.inOut'},a);}
+function bg(id,t){['#bg1','#bg2','#bg3','#bg4','#bg5'].forEach(b=>tl.to(b,{opacity:b===id?1:0,duration:.9,ease:'power1.inOut'},t));}
+function build(){
+  tl.fromTo('#logo,#pill,#tag',{opacity:0,y:-16},{opacity:1,y:0,stagger:.12,immediateRender:false},0);
+  hd('#h1',0.3,18.2);pop('#rc',0.6);tl.to('#arw',{opacity:1,duration:.4},3.8);pop('#bdoc',8.0);out('#rc,#arw,#bdoc',18.2);
+  bg('#bg2',18.4);hd('#h2',18.4,67.2);
+  [['#s1',18.4],['#s2',32.2],['#s3',41.6],['#s4',46.6],['#s5',57.4]].forEach(([s,t])=>show(s,t));
+  pop('#sd1',22.6);tl.to('#bd1',{opacity:1,duration:.4},22.8);strike('#sk1',25.4);tl.to('#gd1',{opacity:1,duration:.4},27.0);
+  pop('#sd2',46.8);tl.to('.stp',{boxShadow:'0 0 0 4px #E0661A, 0 10px 24px rgba(11,31,53,.14)',duration:.4,stagger:.1},62.4);
+  out('.stp,#sd1,#sd2',67.2);
+  bg('#bg3',67.4);hd('#h3',67.4,97.6);pop('#doc',67.6);[['#f1',71.0],['#f2',75.0],['#f3',80.0],['#f4',84.4]].forEach(([f,t])=>show(f,t));
+  tl.fromTo('#stamp',{opacity:0,scale:1.6},{opacity:1,scale:1,ease:'back.out(2)',duration:.5,immediateRender:false},93.0);out('#doc,#stamp',97.6);
+  bg('#bg4',97.8);hd('#h4',97.8,180.8);tl.fromTo('#cnc',{opacity:0},{opacity:1,immediateRender:false},98.0);
+  pop('#pa',101.6);show('#pa1',107.2);show('#pa2',111.6);tl.fromTo('#pa3',{opacity:0,scale:.8},{opacity:1,scale:1,ease:'back.out(2)',immediateRender:false},121.4);show('#pa4',126.0);
+  out('#pa',131.0);pop('#pb',131.2);show('#pb1',143.6);out('#pb',148.6);
+  pop('#pc',148.8);show('#pc1',157.4);out('#pc',162.8);
+  pop('#pd',163.0);show('#pd1',166.4);show('#pd2',169.2);tl.fromTo('#pd3',{opacity:0,scale:.8},{opacity:1,scale:1,ease:'back.out(2)',immediateRender:false},172.0);show('#pd4',176.0);
+  tl.to('#guard',{attr:{y:330,height:0},opacity:0,duration:.8},165.0);out('#pd,#cnc',180.8);
+  bg('#bg1',181.0);hd('#h5',181.0,217.2);pop('#cw',188.6);pop('#cs',195.8);tl.to('#cw',{opacity:.45,duration:.4},195.8);pop('#sw',207.6);out('#cw,#cs,#sw',217.2);
+  bg('#bg3',217.4);hd('#h6',217.4,299.2);pop('#lq',221.0);
+  tl.fromTo('#ring',{opacity:0,scale:.6},{opacity:1,scale:1,ease:'back.out(2)',immediateRender:false},238.2);out('#ring',246.5);out('#lq',246.6);
+  [['#ob1',250.4],['#ob2',256.2],['#ob3',262.2]].forEach(([o,t])=>pop(o,t));out('.ob',272.0);
+  pop('#wd',276.4);[['#rp1',282.4],['#rp2',284.6],['#rp3',286.4]].forEach(([r,t])=>pop(r,t));pop('#sol',288.0);
+  out('#wd,#rp1,#rp2,#rp3,#sol',299.2);
+  bg('#bg4',299.4);hd('#h7',299.4,319.4);[['#t1',302.6],['#t2',305.6],['#t3',310.0]].forEach(([c,t])=>show(c,t));pop('#nx',313.8);
+  tl.set({},{},DUR);
+}
+const clamp=v=>Math.max(0,Math.min(1,v));
+function drawCaps(t){const c=CAPS.find(c=>t>=c[0]&&t<c[1]);const el=$('#cap');if(!c){el.innerHTML='';return;}
+  if(el.dataset.k!==String(c[0])){el.innerHTML='<div>'+c[2]+'</div>';el.dataset.k=c[0];}
+  el.style.opacity=clamp((t-c[0])/.15)*clamp((c[1]-t)/.15);el.style.transform=`translateY(${(1-clamp((t-c[0])/.2))*10}px)`;}
+function drawLive(t){
+  $('#hand').setAttribute('transform',`rotate(${(t*60)%360} 420 80)`);
+  const k=clamp((t-238.6)/8);$('#arc').setAttribute('stroke-dashoffset',String(263.9*k));$('#cd').textContent=t<238.6?'8':String(Math.max(1,8-Math.floor(t-238.6)));
+}
+const Wp=window.WARP||[[0,0],[DUR,DUR]],OUT=window.NEW_DUR||DUR;
+function unwarp(tn){for(let i=1;i<Wp.length;i++){const[o0,n0]=Wp[i-1],[o1,n1]=Wp[i];if(tn<=n1)return n1===n0?o0:o0+(tn-n0)*(o1-o0)/(n1-n0);}return Wp[Wp.length-1][0];}
+window.seek=tn=>{const t=unwarp(tn);tl.seek(t,false);drawLive(t);drawCaps(t);};
+window.ready=document.fonts.ready.then(()=>{build();seek(0);return OUT;});
+</script>
+</body>
+</html>
