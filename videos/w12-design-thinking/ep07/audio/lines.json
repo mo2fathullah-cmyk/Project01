@@ -1,0 +1,332 @@
+[
+ {
+  "id": "01",
+  "t": 0.4,
+  "end": 6.1,
+  "text": "Two designs. Both look good. The boss says: choose one, and explain why."
+ },
+ {
+  "id": "02",
+  "t": 6.1,
+  "end": 9.8,
+  "text": "This is where engineering starts, and slogans stop."
+ },
+ {
+  "id": "03",
+  "t": 9.8,
+  "end": 16.3,
+  "text": "Today I give you four rules, a four step method, and one full worked example."
+ },
+ {
+  "id": "04",
+  "t": 16.8,
+  "end": 22.1,
+  "text": "Rule one: compare like with like. Same function, same duty, same life."
+ },
+ {
+  "id": "05",
+  "t": 22.1,
+  "end": 31,
+  "text": "For example, comparing a bracket rated for 500 newtons with one rated for 300 newtons is not a comparison at all."
+ },
+ {
+  "id": "06",
+  "t": 31,
+  "end": 35.9,
+  "text": "One is simply doing less work. Of course it is lighter!"
+ },
+ {
+  "id": "07",
+  "t": 35.9,
+  "end": 44.4,
+  "text": "Another example. Chair A costs 60 ringgit and lasts 2 years. Chair B costs 150 ringgit and lasts 10 years."
+ },
+ {
+  "id": "08",
+  "t": 44.4,
+  "end": 53.3,
+  "text": "Which is cheaper? Compare per year of use. A is 30 ringgit a year. B is only 15 ringgit a year."
+ },
+ {
+  "id": "09",
+  "t": 53.3,
+  "end": 61.4,
+  "text": "Those chair prices are only an illustration. But the rule is real: put both on the same life, first."
+ },
+ {
+  "id": "10",
+  "t": 61.4,
+  "end": 66.7,
+  "text": "Rule two: put every criterion in a unit. Kilograms, megajoules, ringgit, minutes."
+ },
+ {
+  "id": "11",
+  "t": 66.7,
+  "end": 72.8,
+  "text": "Not better. Not greener. Those words have no unit, so nobody can check them."
+ },
+ {
+  "id": "12",
+  "t": 72.8,
+  "end": 80.1,
+  "text": "Rule three: weight what matters. Say out loud which criterion matters most, and why, before you score."
+ },
+ {
+  "id": "13",
+  "t": 80.1,
+  "end": 87.8,
+  "text": "Rule four: show the loser. A choice you cannot argue against is a choice you have not tested."
+ },
+ {
+  "id": "14",
+  "t": 87.8,
+  "end": 95.1,
+  "text": "If you cannot state the strongest argument for the option you rejected, your analysis is not finished."
+ },
+ {
+  "id": "15",
+  "t": 95.6,
+  "end": 98.5,
+  "text": "Now, the method, in four steps."
+ },
+ {
+  "id": "16",
+  "t": 98.5,
+  "end": 103.4,
+  "text": "One: list the criteria that actually matter, each with a unit."
+ },
+ {
+  "id": "17",
+  "t": 103.4,
+  "end": 109.1,
+  "text": "Two: collect the real numbers for every option. No guesses in the table."
+ },
+ {
+  "id": "18",
+  "t": 109.1,
+  "end": 114.8,
+  "text": "Three: give each criterion a weight. The weights must add up to 1 point 0 0."
+ },
+ {
+  "id": "19",
+  "t": 114.8,
+  "end": 121.3,
+  "text": "Four: score each option from 1 to 5 on each criterion. Then multiply, and add."
+ },
+ {
+  "id": "20",
+  "t": 121.3,
+  "end": 125,
+  "text": "And here is where students usually go wrong."
+ },
+ {
+  "id": "21",
+  "t": 125,
+  "end": 131.5,
+  "text": "The serious one: choosing the weights after seeing the scores, so that your favourite wins."
+ },
+ {
+  "id": "22",
+  "t": 131.5,
+  "end": 137.2,
+  "text": "Let me be honest with you. That is not careless. That is dishonest."
+ },
+ {
+  "id": "23",
+  "t": 137.2,
+  "end": 144.9,
+  "text": "Other mistakes: a criterion with no unit, such as quality. A score of 5 with nothing behind it."
+ },
+ {
+  "id": "24",
+  "t": 144.9,
+  "end": 149.8,
+  "text": "And saying nothing about what the losing option was better at."
+ },
+ {
+  "id": "25",
+  "t": 149.8,
+  "end": 155.9,
+  "text": "So the rule is: decide the weights first. Write them down, with a reason."
+ },
+ {
+  "id": "26",
+  "t": 156.4,
+  "end": 160.9,
+  "text": "Now, a full worked example. Bracket A, or bracket B?"
+ },
+ {
+  "id": "27",
+  "t": 160.9,
+  "end": 169,
+  "text": "Both have the same load rating, the same fitting, and the same expected life. So rule one is satisfied."
+ },
+ {
+  "id": "28",
+  "t": 169,
+  "end": 173.1,
+  "text": "Mass: A is 2 point 5 kilograms, B is 2 point 0 kilograms."
+ },
+ {
+  "id": "29",
+  "t": 173.1,
+  "end": 177.6,
+  "text": "Energy to make: A takes 40 megajoules, B takes 35."
+ },
+ {
+  "id": "30",
+  "t": 177.6,
+  "end": 182.5,
+  "text": "Cost to make: A is 80 ringgit. B is 92 ringgit."
+ },
+ {
+  "id": "31",
+  "t": 182.5,
+  "end": 189.8,
+  "text": "Handling saving in service: A saves nothing. B saves 4 ringgit every time the machine is serviced."
+ },
+ {
+  "id": "32",
+  "t": 189.8,
+  "end": 196.7,
+  "text": "So B is lighter, and uses less energy. But it costs 12 ringgit more to make."
+ },
+ {
+  "id": "33",
+  "t": 196.7,
+  "end": 207.2,
+  "text": "Your task: work out each difference as a percentage. Then find how many services it takes to pay back the extra 12 ringgit. Pause now."
+ },
+ {
+  "id": "34",
+  "t": 216.2,
+  "end": 222.7,
+  "text": "Let us do it together. Remember: always divide by the original, which is bracket A."
+ },
+ {
+  "id": "35",
+  "t": 222.7,
+  "end": 228.8,
+  "text": "Mass: 2 point 5 minus 2 point 0, divided by 2 point 5, is 0 point 2 0. B is 20 percent lighter."
+ },
+ {
+  "id": "36",
+  "t": 228.8,
+  "end": 235.3,
+  "text": "Energy: 40 minus 35, divided by 40, is 0 point 1 2 5. B uses 12 point 5 percent less energy."
+ },
+ {
+  "id": "37",
+  "t": 235.3,
+  "end": 241.4,
+  "text": "Cost: 92 minus 80, divided by 80, is 0 point 1 5. B costs 15 percent more."
+ },
+ {
+  "id": "38",
+  "t": 241.4,
+  "end": 245.9,
+  "text": "Extra cost of B: 92 minus 80, equals 12 ringgit."
+ },
+ {
+  "id": "39",
+  "t": 245.9,
+  "end": 251.2,
+  "text": "Payback: 12 ringgit, divided by 4 ringgit per service, equals 3 services."
+ },
+ {
+  "id": "40",
+  "t": 251.2,
+  "end": 257.7,
+  "text": "Look at the units. Ringgit divided by ringgit per service, gives services. The ringgit cancels."
+ },
+ {
+  "id": "41",
+  "t": 258.2,
+  "end": 263.1,
+  "text": "Now, how do we read this? This is the real lesson."
+ },
+ {
+  "id": "42",
+  "t": 263.1,
+  "end": 270.4,
+  "text": "If the bracket is serviced more than three times, B is cheaper overall, as well as lighter."
+ },
+ {
+  "id": "43",
+  "t": 270.4,
+  "end": 278.5,
+  "text": "If it is serviced only once or twice, A is the right choice. The lighter bracket just wastes money."
+ },
+ {
+  "id": "44",
+  "t": 278.5,
+  "end": 286.6,
+  "text": "So the answer is not simply B. The answer is: B, provided it is serviced at least three times."
+ },
+ {
+  "id": "45",
+  "t": 286.6,
+  "end": 291.1,
+  "text": "Writing the condition is worth more than writing the letter."
+ },
+ {
+  "id": "46",
+  "t": 291.1,
+  "end": 300,
+  "text": "For example, serviced 10 times in its life, B saves 40 ringgit, minus the extra 12. That is 28 ringgit better."
+ },
+ {
+  "id": "47",
+  "t": 300,
+  "end": 308.5,
+  "text": "Serviced only once, B saves 4, minus 12. That is 8 ringgit worse. The service counts are only an illustration."
+ },
+ {
+  "id": "48",
+  "t": 309,
+  "end": 316.3,
+  "text": "Your turn. Bracket C costs 20 ringgit more than bracket A, but saves 5 ringgit per service."
+ },
+ {
+  "id": "49",
+  "t": 316.3,
+  "end": 320,
+  "text": "How many services to pay back? Pause now."
+ },
+ {
+  "id": "50",
+  "t": 327,
+  "end": 335.9,
+  "text": "20 divided by 5 is 4 services. And your answer should say: C, provided it is serviced at least four times."
+ },
+ {
+  "id": "51",
+  "t": 336.4,
+  "end": 338.9,
+  "text": "So today, remember three things."
+ },
+ {
+  "id": "52",
+  "t": 338.9,
+  "end": 343.8,
+  "text": "Compare like with like, and put every criterion in a unit."
+ },
+ {
+  "id": "53",
+  "t": 343.8,
+  "end": 347.5,
+  "text": "Decide your weights before you see the scores."
+ },
+ {
+  "id": "54",
+  "t": 347.5,
+  "end": 354,
+  "text": "And give a conditional answer. Say when your choice wins, and when it does not."
+ },
+ {
+  "id": "55",
+  "t": 354,
+  "end": 360.5,
+  "text": "Next, when the criteria disagree: weighted scoring, and choosing a good indicator. See you there!"
+ }
+]
