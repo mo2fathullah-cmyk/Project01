@@ -35,6 +35,13 @@ All in the GitHub repo `mo2fathullah-cmyk/project01`, branch `claude/bold-ptolem
 - He supplied finished posters (landscape banner + portrait CFP); the banner is the landing headline.
 - Repo folder `icongetech/`; icongetech-netlify.zip contains `icongetech-site/index.html` + the template docx.
 
+- **Jan 2027 update:** IConGETech moved to HCMUT, Ho Chi Minh City, Vietnam, 27–29 Jul 2027, run on its own.
+  Organisers CEGeoGTech/UniMAP, HCMUT, WIIPA; supporting partner TUIASI (NRCT, ATIP removed). Deadlines: paper 15 Jul 2027,
+  registration & final payment 22 Jul 2027, no camera-ready. Email removed from site and poster; site https://icongetech.netlify.app.
+  The user rejected a fully new vector poster ("kekalkan design lama"): the old hero was kept and only the body redrawn
+  (he chose the dark emerald/gold-ribbon design over a light one he called ugly). Use an original drawn flag, never
+  watermarked stock images. ICPC-style site header. Details in `icongetech/README.md`.
+
 ## Combined poster (ICPC + IConGETech)
 - Folder `combined/`: IConGETech on top, ICPC below, middle band "RUNNING IN PARALLEL · 4–5 FEBRUARY 2027 · BITEC, BANG NA".
 - No speakers, no payment details; website QR for each conference. Outputs: 2828×4000 PNG and 1414×2000 WhatsApp JPG.

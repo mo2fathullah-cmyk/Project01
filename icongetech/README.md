@@ -1,7 +1,9 @@
 # IConGETech 2027 — Conference Website
 
 International Conference on Green Engineering & Technology
-04 – 05 February 2027 · Bangkok International Trade & Exhibition Centre (BITEC), Bang Na, Bangkok, Thailand
+27 – 29 July 2027 · Ho Chi Minh City University of Technology (HCMUT), Ho Chi Minh City, Vietnam
+
+(Moved from Bangkok in January 2027: IConGETech now runs on its own in Vietnam. See "Vietnam edition" below.)
 
 Status: **live on Netlify** (deployed manually with Netlify Drop, December 2026).
 
@@ -31,7 +33,7 @@ Links and dates you may need to change are in the `EDIT HERE` block at the top o
 
 - **The poster is the source of truth.** If the website and the poster disagree, follow the poster and remove the conflicting text.
 - English only.
-- CEGeoGTech, UniMAP is the **main organiser**, together with WIIPA and NRCT.
+- Organised by UniMAP through CEGeoGTech, together with HCMUT and WIIPA. Supporting partner: TUIASI (Romania). No Thai organisers or partners.
 - Do not show an email or phone placeholder ("to be announced"); show contact details only when they are real (website: https://icongetech.netlify.app; the email was removed from the site and poster in Jan 2027 at the organiser's request).
 - No "Modes: physical or online" tile; keep "Online / Physical" only where the poster states it (local and international fees).
 - No committee section and no fee perks (kit, meals, certificate) unless the organiser supplies them.
@@ -40,7 +42,7 @@ Links and dates you may need to change are in the `EDIT HERE` block at the top o
 ## Current content (from the poster)
 
 - **Form (submit now / registration):** https://docs.google.com/forms/d/e/1FAIpQLScf-J-4Mi7XmTpAdOP4rVTeYyuB5XF13XrFImofBxS_fPZQqQ/viewform (decoded from the poster QR code)
-- **Dates:** paper submission (extended) 15 January 2027 · notification within two weeks of submission · camera-ready paper & registration 30 January 2027 · final payment 30 January 2027 · conference 04 – 05 February 2027
+- **Dates:** paper submission 15 July 2027 · notification within two weeks of submission · registration & final payment 22 July 2027 · conference 27 – 29 July 2027 (no camera-ready deadline)
 - **Fees:** UniMAP staff / student RM 1,000 / USD 300 · local participant (online / physical) RM 1,000 · international participant (online / physical) USD 300
 - **Payment:** Koperasi UniMAP Perlis (kounimap) Berhad · Bank Islam Malaysia Berhad · 09010010062696 · SWIFT BIMBMYKL
 - **Publication:** all accepted papers will be published in Scopus indexed proceedings / journals
@@ -50,7 +52,7 @@ Links and dates you may need to change are in the `EDIT HERE` block at the top o
 
 - Paper template link (`TEMPLATE_URL`), currently shown as "to be announced".
 - Keynote and invited speakers, currently "will be announced soon".
-- Optional: point `icongetech.unimap.edu.my` to Netlify (CNAME, via UniMAP IT).
+- The site address is https://icongetech.netlify.app (not icongetech.unimap.edu.my).
 
 
 ## Update: speakers and floating button (Dec 2026)
@@ -91,3 +93,14 @@ Links and dates you may need to change are in the `EDIT HERE` block at the top o
 - **Step 4:** fees and bank details. No proof-of-payment upload link yet; add it when the form exists.
 - Removed the `TEMPLATE_URL` / "to be announced" logic. Added a "Paper template (.docx)" link to the footer.
 - The Netlify zip must include `IConGETech2027-Paper-Template.docx` next to `index.html`.
+
+## Vietnam edition (Jan 2027)
+- Logo order everywhere: CEGeoGTech, UniMAP, HCMUT, WIIPA, TUIASI. NRCT and ATIP removed.
+- Poster: the original hero is kept (`poster-wa/vietnam.py` builds `vn-bg.png` and `vn-flag.png`; `vn-overlay.html` adds the text),
+  with a brush-stroke Vietnam flag drawn in code in place of the Thai temple. The body below the hero is redrawn:
+  design B (emerald with gold ribbons, Bebas Neue + Roboto Condensed), from `poster-wa/make_bodies.py` -> `vn-body-B.html`.
+  Render: `node poster-wa/render_body.js IConGETech2027-poster-B.png vn-body-B.html` (run in `poster-wa/`), then copy it to
+  `IConGETech2027-poster.png` and make `img/poster.webp` (800 x 1156).
+- Poster has no email and no payment details. Its QR opens https://icongetech.netlify.app (decoded and checked).
+- Website: ICPC-style header (blue / white / green) with the brush flag, logo plate and a green info band; email removed.
+- `icongetech-netlify.zip` = `icongetech-site/index.html` + `IConGETech2027-Paper-Template.docx`.
