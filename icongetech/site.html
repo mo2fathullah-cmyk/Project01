@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IConGETech 2027 — Conference Website</title>
-<meta name="claude:search" content="Conference website for IConGETech 2027, the International Conference on Green Engineering &amp; Technology at BITEC, Bangkok on 4 to 5 February 2027. The banner poster is the landing headline and the call-for-papers poster sits beside the important dates and fees, followed by conference topics, a submit, register and pay guide, and speakers. Deep navy and electric blue design with green and gold accents and red call-to-action buttons.">
+<meta name="claude:search" content="Conference website for IConGETech 2027, the International Conference on Green Engineering &amp; Technology at Ho Chi Minh City University of Technology (HCMUT), Ho Chi Minh City, Vietnam on 27 to 29 July 2027: call for papers, topics, important dates, fees, speakers and committee.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: confident, international, formal; the official posters set the tone and the page carries it on.
    IDEA: the call-for-papers poster opened up into a website.
@@ -16,7 +16,7 @@
    LAYOUT: banner, info bar, sticky tab bar, light content sections, navy footer. */
 :root{
   --navy:#061a3f;--navy2:#0a2c66;--blue:#1d63c9;--cyan:#38c9f2;
-  --green:#2fa84f;--gold:#d3a63b;--red:#d7262b;--red2:#b81c21;
+  --green:#2fa84f;--lime:#8be07a;--gold:#d3a63b;--red:#d7262b;--red2:#b81c21;
   --bg:#f3f6fb;--card:#fff;--ink:#0b1f44;--muted:#55627a;--line:#dbe2ee;
   --disp:'Montserrat',system-ui,sans-serif;--body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
   color-scheme:light;
@@ -40,16 +40,43 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:800;line-height:1.1;color:var(--
 .tba{color:var(--muted);font-style:italic}
 
 /* ---------- banner headline ---------- */
-.hero{background:var(--navy);color:#fff}
-.banner{position:relative;max-width:2000px;margin:0 auto}
-.banner img{display:block;width:100%;height:auto;aspect-ratio:2000/680}
+/* ---------- header: ICPC-style hero in IConGETech blue, white and green ---------- */
+.hero{position:relative;color:#fff;overflow:hidden;background:radial-gradient(110% 90% at 92% 6%,#2a7be0 0,var(--blue) 30%,var(--navy2) 66%,var(--navy) 100%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1.2px,transparent 1.4px);background-size:22px 22px;-webkit-mask-image:linear-gradient(120deg,transparent 35%,#000 80%);mask-image:linear-gradient(120deg,transparent 35%,#000 80%);pointer-events:none}
+.hero::after{content:"";position:absolute;top:0;left:0;right:0;height:8px;background:linear-gradient(90deg,var(--green),var(--lime))}
+.ghost{position:absolute;right:-2vw;top:4%;font:900 clamp(200px,30vw,470px)/.8 var(--disp);color:transparent;-webkit-text-stroke:2px rgba(139,224,122,.10);pointer-events:none;user-select:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:32px 48px;align-items:center;padding-top:clamp(36px,5vw,56px);padding-bottom:clamp(40px,5vw,60px)}
+.plate{display:inline-flex;flex-wrap:wrap;align-items:center;gap:12px 22px;background:#fff;border-radius:14px;padding:10px 20px;box-shadow:6px 6px 0 rgba(47,168,79,.55);margin-bottom:clamp(24px,3vw,34px)}
+.plate img{height:40px;width:auto;display:block}.plate img.sq{height:46px}
+.cfp{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:18px}
+.chip{display:inline-block;background:var(--lime);color:var(--navy);font:800 clamp(16px,1.8vw,21px)/1 var(--disp);letter-spacing:.04em;padding:10px 18px 9px;transform:skewX(-10deg);box-shadow:5px 5px 0 var(--green)}
+.chip span{display:inline-block;transform:skewX(10deg)}
+.hlbl{font:700 13px/1.2 var(--disp);letter-spacing:.2em;text-transform:uppercase;color:#cfe0ff}.hlbl em{font-style:normal;color:var(--lime)}
+.intl{font:700 clamp(13px,1.6vw,19px)/1.2 var(--disp);letter-spacing:.24em;text-transform:uppercase;color:#e6efff}
+.hero h1{display:flex;align-items:center;flex-wrap:wrap;gap:6px clamp(14px,2vw,24px);margin:8px 0 6px;color:#fff}
+.hero h1 .nm{font:900 clamp(44px,5.4vw,76px)/.95 var(--disp);letter-spacing:-.02em;color:#fff;filter:drop-shadow(6px 6px 0 rgba(4,18,60,.55))}
+.hero h1 .nm em{font-style:normal;color:var(--lime)}
+.hero h1 .yr{background:#fff;color:var(--navy);font:900 clamp(28px,3.3vw,44px)/1 var(--disp);padding:6px 18px 5px;transform:skewX(-8deg);box-shadow:7px 7px 0 var(--lime)}
+.hero h1 .yr span{display:inline-block;transform:skewX(8deg)}
+.field{font:800 clamp(20px,2.45vw,31px)/1.15 var(--disp);letter-spacing:.01em}
+.field em{font-style:normal;color:var(--lime)}
+.where{margin-top:18px;border-left:5px solid var(--lime);padding:2px 0 4px 18px}
+.where .hlbl{display:flex;align-items:center;gap:12px;color:var(--lime);font-size:12px}
+.where .hlbl img{height:28px;width:auto}
+.where p{font-weight:600;font-size:clamp(16px,1.8vw,21px);line-height:1.35;margin-top:6px}
+.hacts{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.pthumb{position:relative;justify-self:end;width:100%;max-width:370px;border:0;background:none;padding:0;cursor:zoom-in;transform:rotate(2.5deg);transition:transform .25s}
+.pthumb:hover{transform:rotate(0) scale(1.02)}
+.pthumb img{display:block;width:100%;height:auto;aspect-ratio:800/1156;border-radius:10px;box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 0 4px rgba(255,255,255,.9)}
+.pthumb span{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);background:var(--lime);color:var(--navy);font:800 12px/1 var(--disp);letter-spacing:.2em;padding:10px 16px;border-radius:6px;white-space:nowrap;box-shadow:4px 4px 0 var(--green)}
+.band{position:relative;background:linear-gradient(90deg,#1c8540,var(--green) 55%,#3bbd5f);color:#fff;border-top:3px solid var(--lime)}
+.band .wrap{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:14px 28px;padding-top:18px;padding-bottom:18px}
+.band .k{display:block;font:700 11.5px/1 var(--disp);letter-spacing:.22em;margin-bottom:7px;color:rgba(255,255,255,.82)}
+.band b{display:block;font:800 clamp(16px,1.8vw,22px)/1.1 var(--disp);text-transform:uppercase}
 .hot{position:absolute;display:block;border-radius:12px}
 .hot:hover{box-shadow:0 0 0 3px rgba(255,255,255,.65)}
-.bar{border-top:1px solid rgba(255,255,255,.12);background:linear-gradient(90deg,#071d47,#0a2c66)}
-.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;padding-top:16px;padding-bottom:16px}
-.bar .fact{font-size:13px;color:#a9c0e6}
-.bar .fact b{display:block;font:700 16px/1.3 var(--disp);color:#fff}
-.bar .acts{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}
+@media (max-width:980px){.hgrid{grid-template-columns:minmax(0,1fr)}.pthumb{justify-self:center;max-width:300px;margin-bottom:22px}.band .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.plate{gap:10px 14px;padding:8px 12px}.plate img{height:26px}.plate img.sq{height:31px}.hacts .btn{flex:1 1 100%;justify-content:center}.hlbl{font-size:11.5px;letter-spacing:.14em}}
 
 /* ---------- tabs ---------- */
 .tabs{position:sticky;top:0;z-index:40;background:var(--navy);box-shadow:0 2px 14px rgba(0,0,0,.25)}
@@ -92,7 +119,7 @@ h1,h2,h3,h4{font-family:var(--disp);font-weight:800;line-height:1.1;color:var(--
 .split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
 .pcol{position:sticky;top:76px}
 .pbox{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 18px 40px rgba(6,26,63,.25);cursor:zoom-in;background:var(--navy)}
-.pbox img{display:block;width:100%;height:auto;aspect-ratio:720/1040}
+.pbox img{display:block;width:100%;height:auto;aspect-ratio:800/1156}
 .pcap{display:flex;justify-content:space-between;gap:12px;margin-top:12px;font-size:13.5px;color:var(--muted)}
 .pcap{align-items:center}
 .pcap button{background:none;border:0;color:var(--blue);font:600 14px var(--body);cursor:pointer;text-decoration:underline;min-height:44px;padding:0 4px}
@@ -247,9 +274,9 @@ footer{background:radial-gradient(90% 140% at 0 100%,#0b3f86 0,transparent 60%),
 .og li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;font:600 14.5px/1.4 var(--body);color:var(--navy)}
 .og li img{max-width:96px;max-height:52px;width:auto;height:auto;justify-self:center}
 .og small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:2px}
-.og.sp ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.og.sp ul{grid-template-columns:minmax(0,1fr);gap:20px;align-items:start;max-width:420px;margin:0 auto}
 .og.sp li{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:12px}
-.og.sp li img{max-width:none;max-height:none;height:84px;width:auto}
+.og.sp li img{max-width:none;max-height:none;height:110px;width:auto}
 .og.sp h4,.ologos-c{text-align:center}
 .ologos.sm{justify-content:center}
 .chairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
@@ -307,16 +334,16 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 @media (max-width:640px){.fab{left:max(14px,env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));min-height:50px;padding:12px 22px;font-size:14px}}
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}.btn,.fab{transition:none}.fab::before{animation:none}}
 
-/* logo row: NRCT fixed in the centre */
-.lrow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:var(--g,18px)}
+/* logo row, in the agreed order: CEGeoGTech, UniMAP, HCMUT, WIIPA, TUIASI */
+.lrow{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--g,18px) calc(var(--g,18px) * 1.4)}
 .lrow .l{display:flex;justify-content:flex-end;align-items:center;gap:var(--g,18px)}
 .lrow .r{display:flex;justify-content:flex-start;align-items:center;gap:var(--g,18px)}
 .lrow img{height:var(--h,40px);width:auto;max-width:none;display:block}
-.lrow img.sq{height:calc(var(--h,40px) + 4px)}.lrow img.nr{height:calc(var(--h,40px) + 10px)}
+.lrow img.sq{height:calc(var(--h,40px) + 8px)}
 @media (max-width:520px){.lrow{--h:24px;--g:9px}}
 @media (max-width:360px){.lrow{--h:20px;--g:7px}}
-.orgstrip .lrow{--h:40px;margin-bottom:14px}
-.f-logos.lrow{background:#fff;border-radius:14px;padding:12px 18px;--h:46px;max-width:720px}
+.orgstrip .lrow{--h:32px;--g:13px;margin-bottom:14px;flex-wrap:nowrap}
+.f-logos.lrow{background:#fff;border-radius:14px;padding:12px 18px;--h:46px;max-width:760px}
 .f-logos.lrow img{background:none;border-radius:0;padding:0}
 </style>
 </head>
@@ -332,19 +359,34 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 
 <!-- ============ BANNER HEADLINE ============ -->
 <header class="hero">
-  <div class="banner">
-    <img src="__BANNER__" width="2000" height="680" alt="IConGETech 2027, International Conference on Green Engineering &amp; Technology. 04 to 05 February 2027, Bangkok International Trade &amp; Exhibition Centre (BITEC), Bang Na, Bangkok, Thailand. Organized by Universiti Malaysia Perlis (UniMAP), CEGeoGTech, WIIPA and NRCT.">
-    <a class="hot form-link" href="#" target="_blank" rel="noopener" style="left:79.6%;top:43%;width:16%;height:55%"><span class="sr">Submit now: open the submission and registration form</span></a>
-  </div>
-  <div class="bar">
-    <div class="wrap">
-      <div class="fact">Dates<b>04 – 05 February 2027</b></div>
-      <div class="fact">Venue<b>BITEC, Bang Na, Bangkok</b></div>
-      <div class="fact">Countdown<b id="count">—</b></div>
-      <div class="acts">
+  <div class="ghost" aria-hidden="true">2027</div>
+  <div class="wrap hgrid">
+    <div>
+      <div class="plate" role="img" aria-label="Organisers: CEGeoGTech, UniMAP, HCMUT, WIIPA and TUIASI">
+        <img data-logo="cegeogtech" alt=""><img data-logo="unimap" alt=""><img class="sq" data-logo="hcmut" alt=""><img data-logo="wiipa" alt=""><img class="sq" data-logo="tuiasi" alt="">
+      </div>
+      <div class="cfp"><span class="chip"><span>CALL FOR PAPERS</span></span><span class="hlbl">Paper submission deadline · <em>07 Jul 2027</em></span></div>
+      <div class="intl">International Conference on</div>
+      <h1><span class="nm">ICon<em>GE</em>Tech</span><span class="yr"><span>2027</span></span><span class="sr">IConGETech 2027, International Conference on Green Engineering and Technology</span></h1>
+      <div class="field" aria-hidden="true">GREEN ENGINEERING <em>&amp;</em> TECHNOLOGY</div>
+      <div class="where"><span class="hlbl"><img src="__VNFLAG__" width="58" height="28" alt="">Hosted in Vietnam</span><p>Ho Chi Minh City University of Technology (HCMUT), <span style="white-space:nowrap">Ho Chi Minh City</span></p></div>
+      <div class="hacts">
         <a class="btn red form-link" href="#" target="_blank" rel="noopener">Submit now / Registration
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
+        <a class="btn onnavy" href="#submission" onclick="go('submission');return false">Submission &amp; payment</a>
       </div>
+    </div>
+    <button class="pthumb" type="button" id="pthumb" aria-label="Enlarge the IConGETech 2027 call for papers poster">
+      <img src="__POSTER__" width="800" height="1156" alt="IConGETech 2027 call for papers poster.">
+      <span>VIEW POSTER</span>
+    </button>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div><span class="k">DATES</span><b>27 – 29 July 2027</b></div>
+      <div><span class="k">VENUE</span><b>HCMUT, Ho Chi Minh City</b></div>
+      <div><span class="k">PAPER DEADLINE</span><b>07 July 2027</b></div>
+      <div><span class="k">COUNTDOWN</span><b id="count">—</b></div>
     </div>
   </div>
 </header>
@@ -402,13 +444,13 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
       <div>
         <span class="kick">IConGETech 2027</span>
         <h2>About the conference</h2>
-        <p>The International Conference on Green Engineering &amp; Technology (IConGETech 2027) is organised by Universiti Malaysia Perlis (UniMAP) through the Center of Excellence Geopolymer and Green Technology (CEGeoGTech), together with the World Invention Intellectual Property Associations (WIIPA) and the National Research Council of Thailand (NRCT). Supporting partners are Gheorghe Asachi Technical University of Iași (TUIASI), Romania (through the Faculty of Materials Science and Engineering), and the Association of Thai Innovation and Invention Promotion (ATIP).</p>
-        <p>The conference takes place on 04 – 05 February 2027 at the Bangkok International Trade &amp; Exhibition Centre (BITEC), Bang Na, Bangkok, Thailand. It brings together researchers, academics and industry practitioners working on green engineering, sustainable energy and materials, environmental engineering and the circular economy.</p>
+        <p>The International Conference on Green Engineering &amp; Technology (IConGETech 2027) is organised by Universiti Malaysia Perlis (UniMAP) through the Center of Excellence Geopolymer and Green Technology (CEGeoGTech), together with Ho Chi Minh City University of Technology (HCMUT) and the World Invention Intellectual Property Associations (WIIPA). The supporting partner is Gheorghe Asachi Technical University of Iași (TUIASI), Romania (through the Faculty of Materials Science and Engineering).</p>
+        <p>The conference takes place on 27 – 29 July 2027 at Ho Chi Minh City University of Technology (HCMUT), Ho Chi Minh City, Vietnam. It brings together researchers, academics and industry practitioners working on green engineering, sustainable energy and materials, environmental engineering and the circular economy.</p>
       </div>
       <div>
-        <div class="orgstrip card"><div class="ologos lrow"><div class="l"><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP"><img data-logo="unimap" alt="Universiti Malaysia Perlis (UniMAP)"></div><img class="nr" data-logo="nrct" alt="National Research Council of Thailand (NRCT)"><div class="r"><img class="sq" data-logo="atip" alt="Association of Thai Innovation and Invention Promotion (ATIP)"><img data-logo="wiipa" alt="WIIPA"><img class="sq" data-logo="tuiasi" alt="Gheorghe Asachi Technical University of Iași (TUIASI)"></div></div><a class="more" href="#committee" onclick="go('committee');return false">Organisers &amp; committee →</a></div>
+        <div class="orgstrip card"><div class="ologos lrow"><img data-logo="cegeogtech" alt="CEGeoGTech, UniMAP"><img data-logo="unimap" alt="Universiti Malaysia Perlis (UniMAP)"><img class="sq" data-logo="hcmut" alt="Ho Chi Minh City University of Technology (HCMUT)"><img data-logo="wiipa" alt="WIIPA"><img class="sq" data-logo="tuiasi" alt="Gheorghe Asachi Technical University of Iași (TUIASI)"></div><a class="more" href="#committee" onclick="go('committee');return false">Organisers &amp; committee →</a></div>
         <div class="facts">
-          <div><b>2</b><span>Conference days</span></div>
+          <div><b>3</b><span>Conference days</span></div>
           <div><b>11</b><span>Conference topics</span></div>
         </div>
         <p class="scopus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/><path d="M9.5 9l2 2 3-3.5"/></svg>All accepted papers will be published in Scopus indexed proceedings / journals.</p>
@@ -418,19 +460,19 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
     <div class="split">
       <div class="pcol">
         <div class="pbox" id="pbox" role="button" tabindex="0" aria-label="Enlarge the call for papers poster">
-          <img src="__POSTER__" width="720" height="1040" alt="IConGETech 2027 call for papers poster with conference topics, important dates, registration fees and payment details." loading="lazy">
-          <a class="hot form-link" href="#" target="_blank" rel="noopener" style="left:63%;top:78%;width:34%;height:17%"><span class="sr">Submit now: open the submission and registration form</span></a>
+          <img src="__POSTER__" width="800" height="1156" alt="IConGETech 2027 call for papers poster: 27 to 29 July 2027, HCMUT, Ho Chi Minh City, Vietnam, with conference topics, important dates and registration fees." loading="lazy">
+          <a class="hot form-link" href="#" target="_blank" rel="noopener" style="left:77%;top:78%;width:20%;height:17%"><span class="sr">Submit now: open the submission and registration form</span></a>
         </div>
         <div class="pcap"><span>Call for papers poster</span><button type="button" id="enlarge">View full size</button></div>
       </div>
       <div>
         <div class="st"><h3>Important dates</h3></div>
         <div class="dates card">
-          <div class="drow"><span class="t">Paper submission deadline<small>Extended</small></span><span class="d">15 January 2027</span></div>
+          <div class="drow"><span class="t">Paper submission deadline</span><span class="d">07 July 2027</span></div>
           <div class="drow"><span class="t">Notification of acceptance</span><span class="d">Within two weeks of submission</span></div>
-          <div class="drow"><span class="t">Camera-ready paper submission &amp; registration deadline</span><span class="d">30 January 2027</span></div>
-          <div class="drow"><span class="t">Final payment deadline</span><span class="d">30 January 2027</span></div>
-          <div class="drow key"><span class="t">Conference dates<small>BITEC, Bang Na, Bangkok, Thailand</small></span><span class="d">04 – 05 February 2027</span></div>
+          <div class="drow"><span class="t">Camera-ready paper submission &amp; registration deadline</span><span class="d">22 July 2027</span></div>
+          <div class="drow"><span class="t">Final payment deadline</span><span class="d">22 July 2027</span></div>
+          <div class="drow key"><span class="t">Conference dates<small>HCMUT, Ho Chi Minh City, Vietnam</small></span><span class="d">27 – 29 July 2027</span></div>
         </div>
 
         <div class="st"><h3>Registration fees</h3></div>
@@ -454,7 +496,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
     </div>
     <div class="topics" id="topicList"></div>
     <div class="cta">
-      <p>Paper submission deadline (extended): 15 January 2027.</p>
+      <p>Paper submission deadline: 07 July 2027.</p>
       <a class="btn red form-link" href="#" target="_blank" rel="noopener">Submit now</a>
     </div>
   </div>
@@ -470,9 +512,9 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 
     <ol class="road">
       <li><a href="#s1" onclick="return toStep('s1')"><b>01</b><span>Prepare</span><small>Use the template</small></a></li>
-      <li><a href="#s2" onclick="return toStep('s2')"><b>02</b><span>Submit</span><small>By 15 Jan 2027 (extended)</small></a></li>
+      <li><a href="#s2" onclick="return toStep('s2')"><b>02</b><span>Submit</span><small>By 07 Jul 2027</small></a></li>
       <li><a href="#s3" onclick="return toStep('s3')"><b>03</b><span>Review</span><small>Result within 2 weeks</small></a></li>
-      <li><a href="#s4" onclick="return toStep('s4')"><b>04</b><span>Register &amp; pay</span><small>By 30 Jan 2027</small></a></li>
+      <li><a href="#s4" onclick="return toStep('s4')"><b>04</b><span>Register &amp; pay</span><small>By 22 Jul 2027</small></a></li>
     </ol>
 
     <div class="step card" id="s1">
@@ -505,7 +547,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
     <div class="step card" id="s2">
       <div><div class="num">2</div><h3>Submit &amp; register</h3></div>
       <div>
-        <p>Submit your full paper by <strong>15 January 2027</strong> (extended). The same official form is used for submission and registration.</p>
+        <p>Submit your full paper by <strong>07 July 2027</strong>. The same official form is used for submission and registration.</p>
         <div class="qrrow">
           <a class="btn red form-link" href="https://docs.google.com/forms/d/e/1FAIpQLScf-J-4Mi7XmTpAdOP4rVTeYyuB5XF13XrFImofBxS_fPZQqQ/viewform" target="_blank" rel="noopener">Submit now / Registration <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h8v8M13 3L3 13"/></svg></a>
           <div class="qrbox"><img src="__QR_SUBMIT__" width="112" height="112" alt="QR code for the submission and registration form"><p><b>Or scan</b>Submission &amp; registration form</p></div>
@@ -527,7 +569,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
     <div class="step card" id="s4">
       <div><div class="num">4</div><h3>Camera-ready, register &amp; pay</h3></div>
       <div>
-        <p>After acceptance, submit your camera-ready paper, complete your registration and pay the fee by <strong>30 January 2027</strong>.</p>
+        <p>After acceptance, submit your camera-ready paper, complete your registration and pay the fee by <strong>22 July 2027</strong>.</p>
         <ul class="fees">
           <li><span>Local participant</span><b>RM 1,000</b></li>
           <li><span>International participant</span><b>USD 300</b></li>
@@ -540,13 +582,12 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
           <div><dt>Account number</dt><dd class="acct">09010010062696</dd></div>
           <div><dt>SWIFT code</dt><dd class="acct">BIMBMYKL</dd></div>
         </dl>
-        <p class="note">Questions: <a href="mailto:icongetech@unimap.edu.my">icongetech@unimap.edu.my</a></p>
       </div>
     </div>
   </div>
 </section>
 
-<div hidden id="logoStore"><img id="lg-unimap" src="__ORG_UNIMAP__" alt=""><img id="lg-cegeogtech" src="__ORG_CEGEOGTECH__" alt=""><img id="lg-wiipa" src="__ORG_WIIPA__" alt=""><img id="lg-nrct" src="__ORG_NRCT__" alt=""><img id="lg-tuiasi" src="__ORG_TUIASI__" alt=""><img id="lg-atip" src="__ORG_ATIP__" alt=""></div>
+<div hidden id="logoStore"><img id="lg-unimap" src="__ORG_UNIMAP__" alt=""><img id="lg-cegeogtech" src="__ORG_CEGEOGTECH__" alt=""><img id="lg-hcmut" src="__ORG_HCMUT__" alt=""><img id="lg-wiipa" src="__ORG_WIIPA__" alt=""><img id="lg-tuiasi" src="__ORG_TUIASI__" alt=""></div>
 <!-- ============ SPEAKERS ============ -->
 
 <section class="view" id="v-speakers">
@@ -629,11 +670,11 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
   <div class="wrap">
     <div class="head">
       <div><span class="kick">Organisers &amp; committee</span><h2>Committee Members</h2></div>
-      <p>IConGETech 2027 is organised by UniMAP, CEGeoGTech, WIIPA and NRCT, with an international advisory board and technical committee from Romania, Algeria, Indonesia, Vietnam and Malaysia.</p>
+      <p>IConGETech 2027 is organised by UniMAP, CEGeoGTech, HCMUT and WIIPA, with an international advisory board and technical committee from Romania, Algeria, Indonesia, Vietnam and Malaysia.</p>
     </div>
     <div class="ogs">
-<div class="og card"><h4>Organized By</h4><ul><li><img data-logo="cegeogtech" alt="" width="120" height="56"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></li><li><img data-logo="unimap" alt="" width="120" height="56"><span>Universiti Malaysia Perlis (UniMAP)</span></li><li><img data-logo="nrct" alt="" width="120" height="56"><span>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</span></li><li><img data-logo="wiipa" alt="" width="120" height="56"><span>World Invention Intellectual Property Associations (WIIPA)</span></li></ul></div>
-<div class="og card sp"><h4>Supporting Partners</h4><ul><li><img data-logo="atip" alt="" width="120" height="56"><span>Association of Thai Innovation and Invention Promotion (ATIP)</span></li><li><img data-logo="tuiasi" alt="" width="120" height="56"><span>Gheorghe Asachi Technical University of Iași (TUIASI), Romania<small>(through the Faculty of Materials Science and Engineering)</small></span></li></ul></div>
+<div class="og card"><h4>Organized By</h4><ul><li><img data-logo="cegeogtech" alt="" width="120" height="56"><span>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</span></li><li><img data-logo="unimap" alt="" width="120" height="56"><span>Universiti Malaysia Perlis (UniMAP)</span></li><li><img class="sq" data-logo="hcmut" alt="" width="120" height="56"><span>Ho Chi Minh City University of Technology (HCMUT), Vietnam</span></li><li><img data-logo="wiipa" alt="" width="120" height="56"><span>World Invention Intellectual Property Associations (WIIPA)</span></li></ul></div>
+<div class="og card sp"><h4>Supporting Partners</h4><ul><li><img data-logo="tuiasi" alt="" width="120" height="56"><span>Gheorghe Asachi Technical University of Iași (TUIASI), Romania<small>(through the Faculty of Materials Science and Engineering)</small></span></li></ul></div>
     </div>
     <div class="st" style="margin-top:48px"><h3>Organising Committee</h3></div>
     <div class="chairs">
@@ -680,10 +721,9 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 <footer>
   <div class="wrap">
     <div class="f-top">
-      <h5>IConGETech 2027<span>International Conference on Green Engineering &amp; Technology<br>04 – 05 February 2027 · BITEC, Bang Na, Bangkok, Thailand</span></h5>
+      <h5>IConGETech 2027<span>International Conference on Green Engineering &amp; Technology<br>27 – 29 July 2027 · HCMUT, Ho Chi Minh City, Vietnam</span></h5>
       <div class="f-col">
         <div class="l">Contact</div>
-        <a href="mailto:icongetech@unimap.edu.my">icongetech@unimap.edu.my</a>
         <a href="https://icongetech.unimap.edu.my" target="_blank" rel="noopener">icongetech.unimap.edu.my</a>
       </div>
       <div class="f-col">
@@ -696,11 +736,11 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
       </div>
     </div>
     <div class="f-orgs">
-      <div class="f-logos lrow"><div class="l"><img data-logo="cegeogtech" alt="CEGeoGTech"><img data-logo="unimap" alt="UniMAP"></div><img class="nr" data-logo="nrct" alt="NRCT"><div class="r"><img class="sq" data-logo="atip" alt="ATIP"><img data-logo="wiipa" alt="WIIPA"><img class="sq" data-logo="tuiasi" alt="TUIASI"></div></div>
-      <div class="f-groups"><div class="fg"><div class="l">Organized By</div><p>Universiti Malaysia Perlis (UniMAP)</p><p>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</p><p>World Invention Intellectual Property Associations (WIIPA)</p><p>National Research Council of Thailand (NRCT) (<span lang="th">วช.</span>)</p></div><div class="fg"><div class="l">Supporting Partners</div><p>Gheorghe Asachi Technical University of Iași (TUIASI), Romania (through the Faculty of Materials Science and Engineering)</p><p>Association of Thai Innovation and Invention Promotion (ATIP)</p></div></div>
+      <div class="f-logos lrow"><img data-logo="cegeogtech" alt="CEGeoGTech"><img data-logo="unimap" alt="UniMAP"><img class="sq" data-logo="hcmut" alt="HCMUT"><img data-logo="wiipa" alt="WIIPA"><img class="sq" data-logo="tuiasi" alt="TUIASI"></div>
+      <div class="f-groups"><div class="fg"><div class="l">Organized By</div><p>Universiti Malaysia Perlis (UniMAP)</p><p>Center of Excellence Geopolymer and Green Technology (CEGeoGTech), UniMAP</p><p>Ho Chi Minh City University of Technology (HCMUT)</p><p>World Invention Intellectual Property Associations (WIIPA)</p></div><div class="fg"><div class="l">Supporting Partners</div><p>Gheorghe Asachi Technical University of Iași (TUIASI), Romania (through the Faculty of Materials Science and Engineering)</p></div></div>
     </div>
     <div class="f-bot">
-      <p>International Conference on Green Engineering &amp; Technology · Bangkok, Thailand</p>
+      <p>International Conference on Green Engineering &amp; Technology · Ho Chi Minh City, Vietnam</p>
       <p>© 2027 IConGETech</p>
     </div>
   </div>
@@ -719,7 +759,7 @@ footer{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
 /* ================= EDIT HERE =================
    Leave "" while a link is not ready: the page shows it as to be announced. */
 const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScf-J-4Mi7XmTpAdOP4rVTeYyuB5XF13XrFImofBxS_fPZQqQ/viewform";   /* Submit now / Registration (QR code on the posters) */
-const CONFERENCE_START = "2027-02-04T09:00:00+07:00";
+const CONFERENCE_START = "2027-07-27T09:00:00+07:00";   /* Ho Chi Minh City time (UTC+7) */
 /* ============================================= */
 
 const TOPICS = ["Green Engineering & Technology","Sustainable Energy & Materials","Geopolymer & Green Construction Materials","Environmental Engineering & Management","Renewable Energy Systems & Solar Technology","Waste Management & Circular Economy","Clean Energy & Eco-Manufacturing","Water & Wastewater Treatment","Biomaterials & Green Chemistry","Smart Grid & Energy Efficiency","Environmental Impact & Sustainability"];
@@ -738,6 +778,7 @@ const closeLb=()=>{lb.hidden=true;pbox.focus()};
 pbox.addEventListener('click',e=>{if(!e.target.closest('a'))openLb()});
 pbox.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb()}});
 document.getElementById('enlarge').addEventListener('click',openLb);
+document.getElementById('pthumb').addEventListener('click',openLb);
 document.getElementById('lbClose').addEventListener('click',closeLb);
 lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeLb()});

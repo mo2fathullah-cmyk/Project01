@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<title>IConGETech 2027 – Call for Papers (Ho Chi Minh City, Vietnam)</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@500;600;700&display=block" rel="stylesheet">
+<style>
+/* IConGETech 2027 call-for-papers poster, Vietnam edition. Canvas 1414 x 2000.
+   Theme colours: night blue, CEGeoGTech green, white; gold from the original poster;
+   Vietnamese red/yellow only in the flag and the Hoi An lanterns. */
+:root{--navy:#041833;--navy2:#08305a;--teal:#0b4d5c;--green:#2fb36b;--lime:#8be07a;--gold:#e8bf55;--gold2:#b8862b;--red:#da251d;--ink:#eaf3ff;--mut:#a8c1dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1414px;height:2000px;overflow:hidden;background:var(--navy)}
+body{font-family:Inter,sans-serif;color:var(--ink);position:relative}
+.bg{position:absolute;inset:0;background:
+  radial-gradient(900px 520px at 50% 330px,rgba(47,179,107,.20),transparent 70%),
+  radial-gradient(700px 600px at 100% 0,rgba(56,160,242,.22),transparent 70%),
+  linear-gradient(180deg,#05204a 0%,#072c57 30%,#0a3d5e 46%,#05203f 52%,#041833 100%)}
+svg.abs,.abs{position:absolute}
+/* diagonal green accents, as on the original poster */
+.diag{position:absolute;left:-120px;top:-60px;width:330px;height:60px;background:linear-gradient(90deg,#1e9b52,#8be07a);transform:rotate(-52deg);transform-origin:left top;opacity:.9}
+.diag.d2{top:40px;left:-150px;width:300px;height:22px;opacity:.55}
+.diag.r{left:auto;right:-140px;top:auto;bottom:430px;transform:rotate(-52deg);transform-origin:right bottom;width:280px;height:34px;opacity:.75}
+/* logo plate */
+.plate{position:absolute;left:50%;top:44px;transform:translateX(-50%);background:#fff;border-radius:26px;padding:20px 44px;display:flex;align-items:center;gap:38px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.plate img{height:86px;width:auto;display:block}
+.plate img.cg{height:80px}.plate img.um{height:84px}.plate img.hc{height:92px}.plate img.wi{height:74px}.plate img.tu{height:92px}
+/* title */
+.t{position:absolute;left:0;right:0;text-align:center}
+.name{top:204px;font:900 116px/1 Montserrat;letter-spacing:-.01em;color:#fff;text-shadow:0 6px 30px rgba(0,0,0,.45)}
+.name b{font-weight:900;background:linear-gradient(180deg,#fff6cf,#ffd45e 50%,#e0a733);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:22px}
+.sub{top:346px;font:800 44px/1.2 Montserrat;letter-spacing:.015em;color:#fff}
+.sub em{font-style:normal;color:var(--lime)}
+.cfp{position:absolute;left:50%;top:470px;transform:translateX(-50%);width:690px;height:104px;display:flex;align-items:center;justify-content:center;font:900 60px/1 Montserrat;letter-spacing:.02em;color:#0b2233;
+  background:linear-gradient(180deg,#fff1b8,#e8bf55 48%,#c4922e);clip-path:polygon(5% 0,95% 0,100% 50%,95% 100%,5% 100%,0 50%);filter:drop-shadow(0 8px 18px rgba(0,0,0,.4))}
+.date{top:606px;font:900 66px/1 Montserrat;letter-spacing:.02em;color:#fff}
+.venue{top:692px;font:800 31px/1.32 Montserrat;color:#fff;letter-spacing:.01em}
+.venue span{display:inline-flex;align-items:center;gap:14px;color:var(--lime)}
+.venue svg{width:46px;height:31px;border-radius:4px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+/* gold rule */
+.rule{position:absolute;left:0;right:0;top:968px;height:6px;background:linear-gradient(90deg,transparent,#e8bf55 20%,#fff1b8 50%,#e8bf55 80%,transparent)}
+/* content */
+.grid{position:absolute;left:62px;right:62px;top:1010px;bottom:206px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.col{display:flex;flex-direction:column;gap:22px}.col:first-child>.card:first-child{flex:1;display:flex;flex-direction:column}.col:first-child ul.tp{flex:1;align-content:space-evenly}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1.5px solid rgba(255,255,255,.14);border-radius:22px;padding:26px 30px}
+h2{font:800 34px/1.1 Montserrat;color:var(--gold);letter-spacing:.02em;margin-bottom:16px;display:flex;align-items:center;gap:14px}
+h2 i{flex:1;height:2px;background:linear-gradient(90deg,rgba(232,191,85,.7),transparent)}
+ul.tp{list-style:none;display:grid;gap:14px}
+ul.tp li{font:600 24.5px/1.22 Inter;color:#f2f7ff;padding-left:36px;position:relative}
+ul.tp li:before{content:"";position:absolute;left:2px;top:6px;width:21px;height:21px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#b8f59f,#2fb36b 60%,#16793f)}
+.scopus{display:flex;align-items:center;gap:22px;padding:20px 26px;border-radius:20px;background:linear-gradient(100deg,#fff1b8,#e8bf55 55%,#c4922e);color:#10263a;box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.scopus .m{flex:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff7d6,#d8a640 60%,#9c7020);box-shadow:inset 0 0 0 5px rgba(255,255,255,.55),0 4px 10px rgba(0,0,0,.25);display:grid;place-items:center;font:900 16px/1 Montserrat;color:#5a3d06;letter-spacing:.02em;text-align:center}
+.scopus p{font:800 25px/1.25 Montserrat;letter-spacing:.01em}
+.dl{display:grid;gap:12px}
+.dr{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:10px 0;border-bottom:1.5px dashed rgba(255,255,255,.16)}
+.dr:last-child{border-bottom:0}
+.dr span{font:600 22.5px/1.25 Inter;color:var(--mut)}
+.dr b{font:800 25px/1.2 Montserrat;color:#fff;text-align:right;white-space:nowrap}
+.dr b.s{white-space:normal;font-size:21px;max-width:250px}
+.dr.key{margin-top:4px;padding:14px 18px;border:0;border-radius:14px;background:linear-gradient(90deg,rgba(47,179,107,.35),rgba(47,179,107,.12))}
+.dr.key span{color:#fff;font-weight:700}.dr.key b{color:var(--lime)}
+.fee{display:grid;gap:10px}
+.fr{display:grid;grid-template-columns:1fr auto;gap:16px;align-items:center;padding:10px 0;border-bottom:1.5px dashed rgba(255,255,255,.16)}
+.fr:last-child{border-bottom:0}
+.fr span{font:600 22.5px/1.25 Inter;color:#f2f7ff}.fr span small{display:block;font-size:18px;color:var(--mut)}
+.fr b{font:800 26px/1.1 Montserrat;color:var(--gold);white-space:nowrap;text-align:right}
+.qr{display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;padding:22px 26px}
+.qr .code{background:#fff;border-radius:16px;padding:12px;width:190px;height:190px}
+.qr .code img{width:100%;height:100%;display:block}
+.qr h3{font:900 32px/1.12 Montserrat;color:#fff;letter-spacing:.01em}
+.qr h3 em{font-style:normal;color:var(--lime)}
+.qr .btn{display:inline-block;margin-top:16px;padding:13px 30px;border-radius:999px;background:linear-gradient(180deg,#f0453f,#b81c21);font:900 24px/1 Montserrat;letter-spacing:.04em;color:#fff;box-shadow:0 6px 16px rgba(215,38,43,.45)}
+/* footer */
+.foot{position:absolute;left:0;right:0;bottom:0;height:186px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 56px;clip-path:polygon(0 18%,100% 0,100% 100%,0 100%)}
+.foot .lg{display:flex;align-items:center;gap:26px;padding-top:16px}
+.foot .lg img{height:58px;width:auto}.foot .lg img.hc{height:66px}.foot .lg img.tu{height:66px}.foot .lg img.wi{height:50px}
+.foot .ct{text-align:right;font:700 23px/1.45 Montserrat;color:#0b2a52;padding-top:16px}
+.foot .ct b{color:#16793f}
+.foot{padding:0 56px 0 62px;gap:30px;clip-path:polygon(0 16%,100% 0,100% 100%,0 100%)}
+.foot .ct{flex:1;text-align:left;padding-top:26px;font:700 25px/1.5 Montserrat;color:#0b2a52}
+.foot .ct .k{display:block;font:800 17px/1 Montserrat;letter-spacing:.22em;color:#1d63c9;margin-bottom:8px}
+.foot .ct b{color:#16793f}
+.foot .go{text-align:right;padding-top:22px}
+.foot .go h3{font:900 30px/1.1 Montserrat;color:#0b2a52}.foot .go h3 em{font-style:normal;color:#16793f}
+.foot .go .btn{display:inline-block;margin-top:12px;padding:12px 28px;border-radius:999px;background:linear-gradient(180deg,#f0453f,#b81c21);font:900 22px/1 Montserrat;letter-spacing:.04em;color:#fff;box-shadow:0 6px 16px rgba(215,38,43,.4)}
+.foot .code{width:142px;height:142px;margin-top:20px;padding:6px;border:3px solid #0b2a52;border-radius:12px;background:#fff}.foot .code img{width:100%;height:100%;display:block}
+</style></head><body>
+<div class="bg"></div>
+
+<!-- Dong Son bronze-drum sun motif behind the title (Vietnamese heritage) -->
+<svg class="abs" id="drum" style="left:207px;top:-80px;opacity:.11" width="1000" height="1000" viewBox="-500 -500 1000 1000"></svg>
+
+<!-- circuit traces (green tech) -->
+<svg class="abs" style="left:0;top:420px" width="1414" height="300" viewBox="0 0 1414 300" fill="none" stroke="rgba(139,224,122,.28)" stroke-width="2.4">
+  <path d="M0 90h120l40 40h90"/><circle cx="254" cy="130" r="6" fill="rgba(139,224,122,.45)"/>
+  <path d="M0 150h80l30 30h60"/><circle cx="174" cy="180" r="5" fill="rgba(139,224,122,.45)"/>
+  <path d="M1414 90h-120l-40 40h-90"/><circle cx="1160" cy="130" r="6" fill="rgba(139,224,122,.45)"/>
+  <path d="M1414 150h-80l-30 30h-60"/><circle cx="1240" cy="180" r="5" fill="rgba(139,224,122,.45)"/>
+</svg>
+
+<div class="diag"></div><div class="diag d2"></div>
+
+<!-- Hoi An silk lanterns: left and right -->
+<svg class="abs" id="lanL" style="left:0;top:0" width="230" height="520" viewBox="0 0 230 520"></svg>
+<svg class="abs" id="lanR" style="right:0;top:0" width="230" height="520" viewBox="0 0 230 520"></svg>
+
+<!-- Vietnam flag, right -->
+<svg class="abs" style="left:1148px;top:486px" width="236" height="190" viewBox="0 0 236 190">
+  <defs><linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#e8342b"/><stop offset=".35" stop-color="#c81d16"/><stop offset=".65" stop-color="#ea3a2f"/><stop offset="1" stop-color="#c01a14"/></linearGradient></defs>
+  <rect x="6" y="0" width="7" height="190" rx="3" fill="#e8bf55"/><circle cx="9.5" cy="2" r="7" fill="#fff1b8"/>
+  <path d="M13 14 C70 -2 120 30 226 12 L226 136 C120 154 70 122 13 138 Z" fill="url(#fl)"/>
+  <polygon id="star" fill="#ffde00"/>
+</svg>
+
+<!-- Lotus (national flower), left -->
+<svg class="abs" id="lotus" style="left:36px;top:450px" width="250" height="200" viewBox="-125 -170 250 200"></svg>
+
+<!-- Ho Chi Minh City skyline: Landmark 81, Bitexco Financial Tower, Ben Thanh Market clock tower, Saigon River -->
+<svg class="abs" id="sky" style="left:0;top:656px" width="1414" height="312" viewBox="0 0 1414 312"></svg>
+
+<div class="plate">
+  <img class="cg" src="assets/cegeogtech.png" alt="CEGeoGTech">
+  <img class="um" src="assets/logo-unimap.png" alt="Universiti Malaysia Perlis">
+  <img class="hc" src="assets/hcmut.png" alt="Ho Chi Minh City University of Technology">
+  <img class="wi" src="assets/wiipa.png" alt="WIIPA">
+  <img class="tu" src="assets/tuiasi.png" alt="Gheorghe Asachi Technical University of Iasi">
+</div>
+
+<div class="t name">IConGETech<b>2027</b></div>
+<div class="t sub">INTERNATIONAL CONFERENCE ON<br><em>GREEN ENGINEERING</em> &amp; TECHNOLOGY</div>
+<div class="cfp">CALL FOR PAPERS</div>
+<div class="t date">27 – 29 JULY 2027</div>
+<div class="t venue">HO CHI MINH CITY UNIVERSITY OF TECHNOLOGY (HCMUT)<br>
+  <span><svg viewBox="0 0 30 20"><rect width="30" height="20" fill="#da251d"/><polygon fill="#ffde00" points="15,4 16.18,7.63 20,7.63 16.91,9.87 18.09,13.5 15,11.26 11.91,13.5 13.09,9.87 10,7.63 13.82,7.63"/></svg>HO CHI MINH CITY, VIETNAM</span></div>
+
+<div class="rule"></div>
+
+<div class="grid">
+  <div class="col">
+    <div class="card">
+      <h2>CONFERENCE TOPICS<i></i></h2>
+      <ul class="tp">
+        <li>Green Engineering &amp; Technology</li>
+        <li>Sustainable Energy &amp; Materials</li>
+        <li>Geopolymer &amp; Green Construction Materials</li>
+        <li>Environmental Engineering &amp; Management</li>
+        <li>Renewable Energy Systems &amp; Solar Technology</li>
+        <li>Waste Management &amp; Circular Economy</li>
+        <li>Clean Energy &amp; Eco-Manufacturing</li>
+        <li>Water &amp; Wastewater Treatment</li>
+        <li>Biomaterials &amp; Green Chemistry</li>
+        <li>Smart Grid &amp; Energy Efficiency</li>
+        <li>Environmental Impact &amp; Sustainability</li>
+      </ul>
+    </div>
+    <div class="scopus"><div class="m">SCOPUS</div><p>ALL ACCEPTED PAPERS WILL BE PUBLISHED IN SCOPUS INDEXED PROCEEDINGS / JOURNALS</p></div>
+  </div>
+  <div class="col">
+    <div class="card">
+      <h2>IMPORTANT DATES<i></i></h2>
+      <div class="dl">
+        <div class="dr"><span>Paper Submission Deadline</span><b>07 July 2027</b></div>
+        <div class="dr"><span>Notification of Acceptance</span><b class="s">Within two weeks of submission</b></div>
+        <div class="dr"><span>Camera-Ready Paper &amp; Registration Deadline</span><b>22 July 2027</b></div>
+        <div class="dr"><span>Final Payment Deadline</span><b>22 July 2027</b></div>
+        <div class="dr key"><span>Conference Dates</span><b>27 – 29 July 2027</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>REGISTRATION FEES<i></i></h2>
+      <div class="fee">
+        <div class="fr"><span>UniMAP Staff / Student</span><b>RM 1,000 / USD 300</b></div>
+        <div class="fr"><span>Local Participant<small>Online / Physical</small></span><b>RM 1,000</b></div>
+        <div class="fr"><span>International Participant<small>Online / Physical</small></span><b>USD 300</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="foot">
+  <div class="ct"><span class="k">ENQUIRIES</span>Email: <b>icongetech@unimap.edu.my</b><br>Website: <b>icongetech.unimap.edu.my</b></div>
+  <div class="go"><h3>SCAN TO SUBMIT<br><em>&amp; REGISTER</em></h3><span class="btn">SUBMIT NOW</span></div>
+  <div class="code"><img src="assets/qr.svg" alt="QR code: submission and registration form"></div>
+</div>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const el=(p,tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const starPts=(cx,cy,R,r)=>{let s=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;s.push((cx+q*Math.cos(a)).toFixed(2)+','+(cy+q*Math.sin(a)).toFixed(2))}return s.join(' ')};
+document.getElementById('star').setAttribute('points',starPts(120,75,40,16));
+
+/* Dong Son drum: 14-ray sun, rings of ticks, herons and dots */
+(()=>{const d=document.getElementById('drum'),st={fill:'none',stroke:'#cfe9ff','stroke-width':3};
+  let p=[];for(let i=0;i<28;i++){const a=i*Math.PI/14,q=i%2?26:86;p.push((q*Math.cos(a)).toFixed(1)+','+(q*Math.sin(a)).toFixed(1))}
+  el(d,'polygon',{points:p.join(' '),fill:'#cfe9ff'});
+  [110,150,210,250,330,370,470].forEach(r=>el(d,'circle',Object.assign({r},st)));
+  for(let i=0;i<72;i++){const a=i*Math.PI/36;el(d,'line',{x1:(150*Math.cos(a)).toFixed(1),y1:(150*Math.sin(a)).toFixed(1),x2:(210*Math.cos(a)).toFixed(1),y2:(210*Math.sin(a)).toFixed(1),stroke:'#cfe9ff','stroke-width':3})}
+  for(let i=0;i<48;i++){const a=i*Math.PI/24;el(d,'circle',{cx:(230*Math.cos(a)).toFixed(1),cy:(230*Math.sin(a)).toFixed(1),r:6,fill:'#cfe9ff'})}
+  for(let i=0;i<14;i++){const a=i*Math.PI/7,g=el(d,'g',{transform:`rotate(${(a*180/Math.PI+90).toFixed(1)}) translate(0,-420)`});
+    el(g,'path',{d:'M-34 10 C-20 -8 0 -14 20 -12 L40 -26 L30 -6 C20 6 0 14 -34 10Z',fill:'#cfe9ff'});}
+  for(let i=0;i<96;i++){const a=i*Math.PI/48;el(d,'circle',{cx:(350*Math.cos(a)).toFixed(1),cy:(350*Math.sin(a)).toFixed(1),r:4,fill:'#cfe9ff'})}
+})();
+
+/* Hoi An lanterns */
+function lantern(svg,x,y,s,red,str){
+  const id='g'+Math.random().toString(36).slice(2,7),df=el(svg,'defs',{}),gr=el(df,'radialGradient',{id,cx:'40%',cy:'40%',r:'70%'});
+  const c=red?['#ffb27a','#ef3b2a','#a80f12']:['#fff3a8','#f7c431','#c77d0a'];
+  el(gr,'stop',{offset:'0','stop-color':c[0]});el(gr,'stop',{offset:'.55','stop-color':c[1]});el(gr,'stop',{offset:'1','stop-color':c[2]});
+  el(svg,'line',{x1:x,y1:0,x2:x,y2:y-58*s,stroke:'#e8bf55','stroke-width':2});
+  const g=el(svg,'g',{transform:`translate(${x},${y}) scale(${s})`});
+  el(g,'ellipse',{cx:0,cy:0,rx:58,ry:66,fill:red?'rgba(255,80,40,.22)':'rgba(255,210,60,.22)'});
+  el(g,'path',{d:'M0 -50 C48 -46 48 46 0 50 C-48 46 -48 -46 0 -50Z',fill:`url(#${id})`});
+  [-26,-12,12,26].forEach(k=>el(g,'path',{d:`M0 -50 Q${k*1.5} 0 0 50`,fill:'none',stroke:'rgba(120,20,0,.35)','stroke-width':1.6}));
+  el(g,'rect',{x:-17,y:-60,width:34,height:11,rx:3,fill:'#e8bf55'});el(g,'rect',{x:-17,y:49,width:34,height:11,rx:3,fill:'#e8bf55'});
+  for(let k=-8;k<=8;k+=4)el(g,'line',{x1:k,y1:60,x2:k*1.4,y2:100,stroke:red?'#ff5a3c':'#ffd34d','stroke-width':2.2});
+}
+const L=document.getElementById('lanL'),R=document.getElementById('lanR');
+lantern(L,60,250,1,true);lantern(L,150,370,.82,false);lantern(L,88,455,.62,true);
+lantern(R,170,250,1,true);lantern(R,80,370,.82,false);lantern(R,142,455,.62,true);
+
+/* Lotus */
+(()=>{const s=document.getElementById('lotus'),df=el(s,'defs',{}),g1=el(df,'linearGradient',{id:'lp',x1:0,y1:1,x2:0,y2:0});
+  el(g1,'stop',{offset:0,'stop-color':'#f8d7e6'});el(g1,'stop',{offset:.6,'stop-color':'#f08bb4'});el(g1,'stop',{offset:1,'stop-color':'#d94c8a'});
+  el(s,'ellipse',{cx:-55,cy:10,rx:70,ry:16,fill:'#1f8f4e'});el(s,'ellipse',{cx:60,cy:16,rx:60,ry:13,fill:'#2fb36b'});
+  el(s,'path',{d:'M0 0 Q-6 -40 0 -60',stroke:'#1f8f4e','stroke-width':5,fill:'none'});
+  const pet='M0 0 C-22 -34 -14 -78 0 -100 C14 -78 22 -34 0 0Z';
+  [-64,64,-40,40,-18,18,0].forEach(a=>el(s,'path',{d:pet,fill:'url(#lp)',stroke:'rgba(160,30,80,.35)','stroke-width':1.2,transform:`translate(0,-50) rotate(${a}) scale(${Math.abs(a)>50?.78:Math.abs(a)>30?.9:1})`}));
+  el(s,'ellipse',{cx:0,cy:-52,rx:16,ry:6,fill:'#f6c945'});
+})();
+
+/* Skyline */
+(()=>{const s=document.getElementById('sky'),B=250,dark='#03142c',mid='#061f3f',win='rgba(255,214,120,.55)';
+  const df=el(s,'defs',{}),wg=el(df,'linearGradient',{id:'rv',x1:0,y1:0,x2:0,y2:1});
+  el(wg,'stop',{offset:0,'stop-color':'#0b3a63'});el(wg,'stop',{offset:1,'stop-color':'#041833'});
+  let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  const box=(x,w,h,c)=>{el(s,'rect',{x,y:B-h,width:w,height:h,fill:c||mid});
+    for(let yy=B-h+8;yy<B-6;yy+=12)for(let xx=x+5;xx<x+w-5;xx+=9)if(rnd()<.32)el(s,'rect',{x:xx,y:yy,width:3.5,height:5,fill:win})};
+  // far layer, low in the middle so the venue text stays clear
+  for(let x=0;x<1414;x+=28+rnd()*20){const mdist=Math.abs(x-707)/707,h=18+rnd()*40+mdist*mdist*120;box(x,22+rnd()*26,h,'#071f3d')}
+  // wind turbines and solar panels (green technology)
+  [[1010,86],[1070,70],[1130,92]].forEach(([x,h])=>{el(s,'line',{x1:x,y1:B,x2:x,y2:B-h,stroke:'#cfe3f5','stroke-width':4});
+    const g=el(s,'g',{transform:`translate(${x},${B-h})`});[0,120,240].forEach(a=>el(g,'path',{d:'M0 0 L3 -36 L0 -40 L-2.5 -34Z',fill:'#e6f1fb',transform:`rotate(${a+20})`}));el(g,'circle',{r:5,fill:'#fff'})});
+  for(let i=0;i<5;i++)el(s,'polygon',{points:`${860+i*20},${B-4} ${876+i*20},${B-4} ${884+i*20},${B-22} ${868+i*20},${B-22}`,fill:'#1d63c9',stroke:'#8fc5ff','stroke-width':1});
+  // Landmark 81 (left): bundled stepped tower with spire
+  const lx=92;[[0,38,186],[10,22,214],[-14,18,160],[40,20,150],[-30,18,122]].forEach(([dx,w,h])=>box(lx+dx,w,h,dark));
+  el(s,'path',{d:`M${lx+10} ${B-214} L${lx+21} ${B-246} L${lx+32} ${B-214}Z`,fill:dark});el(s,'line',{x1:lx+21,y1:B-246,x2:lx+21,y2:B-262,stroke:'#9ad0ff','stroke-width':2});
+  box(lx+70,34,96,dark);box(lx+110,28,70,dark);box(lx-60,40,84,dark);
+  // Bitexco Financial Tower (right): tapered lotus-bud tower with helipad
+  const bx=1278;el(s,'path',{d:`M${bx-24} ${B} L${bx-20} ${B-150} Q${bx-8} ${B-196} ${bx+2} ${B-212} Q${bx+14} ${B-190} ${bx+22} ${B-150} L${bx+26} ${B}Z`,fill:dark});
+  el(s,'path',{d:`M${bx+6} ${B-140} L${bx+62} ${B-146} L${bx+64} ${B-136} L${bx+10} ${B-128}Z`,fill:dark});el(s,'ellipse',{cx:bx+44,cy:B-142,rx:22,ry:4,fill:'#0a2a50',stroke:'#9ad0ff','stroke-width':1.2});
+  for(let yy=B-140;yy<B-8;yy+=12)el(s,'line',{x1:bx-18,y1:yy,x2:bx+20,y2:yy,stroke:win,'stroke-width':1.4});
+  box(bx-80,40,110,dark);box(bx+46,40,86,dark);box(bx-120,30,72,dark);
+  // Ben Thanh Market clock tower (centre-left, low)
+  const tx=470;box(tx-70,140,36,dark);el(s,'rect',{x:tx-14,y:B-92,width:28,height:56,fill:dark});
+  el(s,'path',{d:`M${tx-18} ${B-92} L${tx} ${B-114} L${tx+18} ${B-92}Z`,fill:dark});el(s,'circle',{cx:tx,cy:B-74,r:8,fill:'#f7e3a1'});
+  // river
+  el(s,'rect',{x:0,y:B,width:1414,height:62,fill:'url(#rv)'});
+  for(let i=0;i<60;i++){const x=rnd()*1414,y=B+6+rnd()*50;el(s,'rect',{x,y,width:10+rnd()*30,height:2,fill:'rgba(255,214,120,.25)'})}
+  // sampan boat with a rower in a conical hat (non la)
+  const sx=640,sy=B+30;el(s,'path',{d:`M${sx-60} ${sy} Q${sx} ${sy+20} ${sx+60} ${sy} L${sx+48} ${sy-6} L${sx-48} ${sy-6}Z`,fill:'#02101f'});
+  el(s,'rect',{x:sx+14,y:sy-30,width:8,height:24,fill:'#02101f'});el(s,'path',{d:`M${sx+2} ${sy-28} L${sx+18} ${sy-44} L${sx+34} ${sy-28}Z`,fill:'#e8bf55'});
+  el(s,'line',{x1:sx+30,y1:sy-24,x2:sx+54,y2:sy+14,stroke:'#02101f','stroke-width':3});
+})();
+</script>
+</body></html>
