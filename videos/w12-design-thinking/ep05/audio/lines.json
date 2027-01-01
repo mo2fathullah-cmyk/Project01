@@ -1,0 +1,374 @@
+[
+ {
+  "id": "01",
+  "t": 0.4,
+  "end": 4.9,
+  "text": "In Episode 4, I said every case needs a number."
+ },
+ {
+  "id": "02",
+  "t": 4.9,
+  "end": 10.6,
+  "text": "Today, a harder lesson. A number can be true, and still mislead you."
+ },
+ {
+  "id": "03",
+  "t": 10.6,
+  "end": 17.5,
+  "text": "We will check two numbers together, step by step. A lighter bracket, and energy per part."
+ },
+ {
+  "id": "04",
+  "t": 18,
+  "end": 21.7,
+  "text": "First example. A machined steel bracket is redesigned."
+ },
+ {
+  "id": "05",
+  "t": 21.7,
+  "end": 27,
+  "text": "The old bracket weighs 2 point 5 kilograms. The new one weighs 2 point 0 kilograms."
+ },
+ {
+  "id": "06",
+  "t": 27,
+  "end": 33.9,
+  "text": "Both are machined from the same 3 point 0 kilogram blank. Keep that in mind, it matters later."
+ },
+ {
+  "id": "07",
+  "t": 33.9,
+  "end": 39.6,
+  "text": "Step one: mass removed from the part. 2 point 5 minus 2 point 0, equals 0 point 5 kilograms."
+ },
+ {
+  "id": "08",
+  "t": 39.6,
+  "end": 45.3,
+  "text": "Step two: divide by the original mass. 0 point 5 divided by 2 point 5, equals 0 point 2 0."
+ },
+ {
+  "id": "09",
+  "t": 45.3,
+  "end": 50.6,
+  "text": "Step three: times 100. So the new bracket is 20 percent lighter."
+ },
+ {
+  "id": "10",
+  "t": 50.6,
+  "end": 57.1,
+  "text": "Now, one common mistake. Some students divide by the new mass: 0 point 5 divided by 2 point 0."
+ },
+ {
+  "id": "11",
+  "t": 57.1,
+  "end": 60.4,
+  "text": "That gives 25 percent. Which is wrong!"
+ },
+ {
+  "id": "12",
+  "t": 60.4,
+  "end": 69.3,
+  "text": "Always divide by the original, the starting point. Say it in words: how much changed, out of what we had before."
+ },
+ {
+  "id": "13",
+  "t": 69.3,
+  "end": 75.8,
+  "text": "One more example, to be sure. A part goes from 10 kilograms to 8 kilograms."
+ },
+ {
+  "id": "14",
+  "t": 75.8,
+  "end": 82.3,
+  "text": "2 out of 10 is 20 percent lighter. Not 2 out of 8. Same rule."
+ },
+ {
+  "id": "15",
+  "t": 82.3,
+  "end": 88.4,
+  "text": "These numbers are only an illustration. In your project, use the masses you measure."
+ },
+ {
+  "id": "16",
+  "t": 88.9,
+  "end": 92.6,
+  "text": "Now, the harder question. The part got lighter."
+ },
+ {
+  "id": "17",
+  "t": 92.6,
+  "end": 98.7,
+  "text": "But did the factory actually buy less steel? Think about the blank. Pause now."
+ },
+ {
+  "id": "18",
+  "t": 104.7,
+  "end": 108,
+  "text": "Let us put it in a table."
+ },
+ {
+  "id": "19",
+  "t": 108,
+  "end": 114.5,
+  "text": "Blank bought: 3 point 0 kilograms for the old bracket. And 3 point 0 kilograms for the new one."
+ },
+ {
+  "id": "20",
+  "t": 114.5,
+  "end": 117.8,
+  "text": "Finished part: 2 point 5 kilograms, and 2 point 0 kilograms."
+ },
+ {
+  "id": "21",
+  "t": 117.8,
+  "end": 123.9,
+  "text": "Metal cut away: 0 point 5 kilograms before. And now, 1 point 0 kilogram. The scrap has doubled!"
+ },
+ {
+  "id": "22",
+  "t": 123.9,
+  "end": 130,
+  "text": "And the last row. Material bought per part: 3 point 0 kilograms, and still 3 point 0 kilograms."
+ },
+ {
+  "id": "23",
+  "t": 130,
+  "end": 134.1,
+  "text": "Purchased steel per bracket did not change at all."
+ },
+ {
+  "id": "24",
+  "t": 134.1,
+  "end": 137,
+  "text": "So, which statement is true? Both!"
+ },
+ {
+  "id": "25",
+  "t": 137,
+  "end": 144.7,
+  "text": "In use, the part is 20 percent lighter. That saving is real, for example on a moving machine."
+ },
+ {
+  "id": "26",
+  "t": 144.7,
+  "end": 151.2,
+  "text": "But at the factory gate, nothing improved. The same 3 point 0 kilograms is bought, every time."
+ },
+ {
+  "id": "27",
+  "t": 151.2,
+  "end": 156.9,
+  "text": "This is called the boundary. Always say which boundary your saving applies to."
+ },
+ {
+  "id": "28",
+  "t": 156.9,
+  "end": 163.4,
+  "text": "An honest engineer says: 20 percent lighter in use, zero saving at the factory gate."
+ },
+ {
+  "id": "29",
+  "t": 163.4,
+  "end": 171.5,
+  "text": "So how do you really save material? You must shrink the blank, or move to near net shape forming."
+ },
+ {
+  "id": "30",
+  "t": 171.5,
+  "end": 179.6,
+  "text": "For example, if the blank shrinks from 3 point 0 to 2 point 4 kilograms, steel bought per part drops by 20 percent."
+ },
+ {
+  "id": "31",
+  "t": 179.6,
+  "end": 187.7,
+  "text": "Again, that blank size is only an illustration. But now the saving is real at the factory gate too."
+ },
+ {
+  "id": "32",
+  "t": 188.2,
+  "end": 190.7,
+  "text": "Second example: energy per part."
+ },
+ {
+  "id": "33",
+  "t": 190.7,
+  "end": 200,
+  "text": "A machining cell used 18 kilowatt hours, to make 30 parts in a shift. After a change, it uses 15 kilowatt hours."
+ },
+ {
+  "id": "34",
+  "t": 200,
+  "end": 204.9,
+  "text": "Before: 18 divided by 30 equals 0 point 6 0 kilowatt hours per part."
+ },
+ {
+  "id": "35",
+  "t": 204.9,
+  "end": 211,
+  "text": "After, still 30 parts: 15 divided by 30 equals 0 point 5 0 kilowatt hours per part."
+ },
+ {
+  "id": "36",
+  "t": 211,
+  "end": 216.7,
+  "text": "The change: 0 point 6 0 minus 0 point 5 0, divided by 0 point 6 0, the original. That is 0 point 1 6 7."
+ },
+ {
+  "id": "37",
+  "t": 216.7,
+  "end": 220.8,
+  "text": "So, 16 point 7 percent less energy per part. Looks good."
+ },
+ {
+  "id": "38",
+  "t": 220.8,
+  "end": 226.5,
+  "text": "But here is the trap. Suppose the change also slowed the cell down."
+ },
+ {
+  "id": "39",
+  "t": 226.5,
+  "end": 230.6,
+  "text": "Now it makes only 24 parts in the shift."
+ },
+ {
+  "id": "40",
+  "t": 230.6,
+  "end": 235.1,
+  "text": "15 divided by 24 equals 0 point 6 2 5 kilowatt hours per part."
+ },
+ {
+  "id": "41",
+  "t": 235.1,
+  "end": 239.2,
+  "text": "Total energy fell. But energy per part got worse!"
+ },
+ {
+  "id": "42",
+  "t": 239.2,
+  "end": 245.7,
+  "text": "So the rule is: always divide by output. Never use total energy on its own."
+ },
+ {
+  "id": "43",
+  "t": 245.7,
+  "end": 253,
+  "text": "The same rule works for water, for waste, and for cost. Per part, per part, per part."
+ },
+ {
+  "id": "44",
+  "t": 253,
+  "end": 259.9,
+  "text": "Here is one you can feel. Imagine the faculty electricity bill drops 30 percent in December."
+ },
+ {
+  "id": "45",
+  "t": 259.9,
+  "end": 265.2,
+  "text": "Great energy saving? No. It is semester break. Most students went home!"
+ },
+ {
+  "id": "46",
+  "t": 265.2,
+  "end": 273.3,
+  "text": "That number is an illustration, but the lesson is real: fewer people, less output, less energy. Nothing was improved."
+ },
+ {
+  "id": "47",
+  "t": 273.8,
+  "end": 279.1,
+  "text": "Your turn. A press used 40 kilowatt hours to make 100 parts."
+ },
+ {
+  "id": "48",
+  "t": 279.1,
+  "end": 284.8,
+  "text": "After a change, it uses 36 kilowatt hours, but makes only 80 parts."
+ },
+ {
+  "id": "49",
+  "t": 284.8,
+  "end": 288.1,
+  "text": "Better or worse per part? Pause now."
+ },
+ {
+  "id": "50",
+  "t": 295.1,
+  "end": 301.2,
+  "text": "Before: 40 divided by 100 is 0 point 4 0. After: 36 divided by 80 is 0 point 4 5."
+ },
+ {
+  "id": "51",
+  "t": 301.2,
+  "end": 308.5,
+  "text": "So it is worse, even though total energy went down. Well done if you divided by output!"
+ },
+ {
+  "id": "52",
+  "t": 309,
+  "end": 315.5,
+  "text": "That completes Week 13. Let me check what you should be able to do now."
+ },
+ {
+  "id": "53",
+  "t": 315.5,
+  "end": 321.6,
+  "text": "One: write a design brief that names a user, a pain and a number."
+ },
+ {
+  "id": "54",
+  "t": 321.6,
+  "end": 326.5,
+  "text": "Two: name a strategy, and say why it fits that product."
+ },
+ {
+  "id": "55",
+  "t": 326.5,
+  "end": 331.8,
+  "text": "Three: calculate a percentage saving, and state the boundary it applies to."
+ },
+ {
+  "id": "56",
+  "t": 331.8,
+  "end": 335.1,
+  "text": "Four: state the trade-off, without being asked."
+ },
+ {
+  "id": "57",
+  "t": 335.1,
+  "end": 342,
+  "text": "Which one do you feel least sure about? Go back to that episode before next week."
+ },
+ {
+  "id": "58",
+  "t": 342.5,
+  "end": 345,
+  "text": "So today, remember three things."
+ },
+ {
+  "id": "59",
+  "t": 345,
+  "end": 348.7,
+  "text": "Divide by the original, not the new value."
+ },
+ {
+  "id": "60",
+  "t": 348.7,
+  "end": 352,
+  "text": "Say which boundary your saving applies to."
+ },
+ {
+  "id": "61",
+  "t": 352,
+  "end": 354.5,
+  "text": "And always divide by output."
+ },
+ {
+  "id": "62",
+  "t": 354.5,
+  "end": 361.4,
+  "text": "Next week, five more companies, and how to choose between two good designs. See you there!"
+ }
+]

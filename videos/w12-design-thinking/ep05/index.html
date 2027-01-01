@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prove It With Numbers EP5 (landscape 720p)</title>
+<script src="../shared/gsap.min.js"></script>
+<script src="timing.js"></script>
+<script>window.FRAME_W=1280;window.FRAME_H=720;</script>
+<style>
+:root{--ink:#0B1F35;--hl:#E0661A;--paper:#FFF7E6;--teal:#1B8A6B;--sky:#3FA9E0;--orange:#E07B39;--grey:#8A97A8;--red:#D9534F;--violet:#7B5CD6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#FFE9C7}
+body{font-family:"Inter",sans-serif;color:var(--ink)}
+#frame{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;inset:0;opacity:0}
+#bg1{opacity:1;background:radial-gradient(ellipse 110% 90% at 30% 20%,#FFF6E5 0%,#FFE3B8 55%,#FFCF94 100%)}
+#bg2{background:radial-gradient(ellipse 110% 90% at 70% 20%,#F1FFF9 0%,#D3F5E8 55%,#AEE8D3 100%)}
+#bg3{background:radial-gradient(ellipse 110% 90% at 30% 25%,#F2F9FF 0%,#D6ECFF 55%,#AFD7FF 100%)}
+#bg4{background:radial-gradient(ellipse 110% 90% at 60% 25%,#FFFDF0 0%,#FFF3BF 55%,#FFE57F 100%)}
+#bg5{background:radial-gradient(ellipse 110% 90% at 40% 20%,#FBF8FF 0%,#E9E0FF 55%,#D2C2FF 100%)}
+.blob{position:absolute;border-radius:50%;opacity:.35;background:#fff}
+#grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;z-index:50}
+.abs{position:absolute}
+#logo{left:24px;top:18px;height:58px;padding:8px 10px;background:#fff;border-radius:16px;box-shadow:0 6px 16px rgba(11,31,53,.16);z-index:40}
+#logo img{height:42px;display:block}
+#pill{left:0;width:1280px;top:20px;text-align:center;z-index:40}
+#pill span{display:inline-block;background:var(--sky);color:#fff;font-weight:800;font-size:22px;padding:7px 22px;border-radius:999px}
+#tag{left:0;width:1280px;top:66px;text-align:center;z-index:40}
+#tag span{display:inline-block;background:#F6EBD3;color:#5A3B1C;border:3px solid #C9A06B;font-weight:700;font-size:15px;padding:3px 14px;border-radius:999px}
+#wm{right:28px;top:672px;font-family:"Inter Display","Inter";font-weight:800;font-style:italic;font-size:22px;color:rgba(11,31,53,.45);z-index:45}
+.hd{left:40px;width:1200px;top:100px;text-align:center;font-family:"Inter Display","Inter";font-weight:800;font-size:46px;letter-spacing:-.02em;line-height:1.05;opacity:0}
+.card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 10px 24px rgba(11,31,53,.14);opacity:0}
+.chip{position:absolute;font-weight:800;font-size:24px;padding:10px 22px;border-radius:999px;color:#fff;white-space:nowrap;opacity:0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:800;font-size:24px;flex:none}
+.tx{font-family:Inter;font-weight:800}
+#ttl{left:140px;width:1000px;top:180px;padding:34px 40px;text-align:center}
+#ttl .a{font-weight:800;font-size:22px;color:var(--hl);letter-spacing:.08em}
+#ttl .b{margin-top:10px;font-family:"Inter Display";font-weight:800;font-size:48px;line-height:1.1}
+#ttl .c{margin-top:14px;font-weight:700;font-size:22px;color:#5D6B7A}
+.oc{top:180px;width:282px;height:290px;padding:22px 20px}
+.oc .t{margin-top:16px;font-family:"Inter Display";font-weight:800;font-size:28px;line-height:1.1}
+.oc .d{margin-top:10px;font-weight:600;font-size:19px;line-height:1.3;color:#3B4A5C}
+#adv{left:190px;width:900px;top:490px;height:62px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:24px;text-align:center;line-height:62px;opacity:0}
+#adv b{color:#FFB37A}
+.pn{left:363px;top:162px;width:554px;height:390px;opacity:0}
+.pn svg{position:absolute;inset:0}
+.q{left:110px;width:1060px;height:78px;display:flex;align-items:center;gap:18px;padding:0 22px}
+.q .qq{font-weight:800;font-size:25px;width:480px}
+.q .ee{font-weight:600;font-size:19px;line-height:1.25;color:#3B4A5C;opacity:0;width:500px}
+.col{position:absolute;top:162px;width:560px;height:400px;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(11,31,53,.14);padding:16px 20px;opacity:0}
+.col h3{font-family:"Inter Display";font-weight:800;font-size:28px;text-align:center}
+.col .ic{position:absolute;right:22px;top:12px;width:60px;height:48px}
+.st{margin-top:14px;font-weight:700;font-size:24px;line-height:1.25;padding:12px 16px;border-radius:12px;background:#F2F5F9;opacity:0}
+.st b{color:var(--hl)}
+.ft{position:absolute;left:20px;right:20px;bottom:16px;text-align:center;font-weight:800;font-size:19px;padding:9px 10px;border-radius:999px;opacity:0}
+.ex{position:absolute;width:570px;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(11,31,53,.14);border:4px solid var(--sky);opacity:0}
+.ex .k{position:absolute;left:20px;top:-16px;background:var(--sky);color:#fff;font-weight:800;font-size:17px;padding:5px 14px;border-radius:999px}
+.ln{position:absolute;font-weight:800;font-size:21px;line-height:1.25;opacity:0}
+.ln.no{color:var(--grey)}.ln.yes{color:var(--teal)}
+.strike{position:absolute;height:4px;background:var(--red);border-radius:3px;transform-origin:left center;transform:scaleX(0)}
+#pattern{left:390px;width:500px;top:508px;height:50px;border-radius:999px;background:var(--hl);color:#fff;font-family:"Inter Display";font-weight:800;font-size:26px;text-align:center;line-height:50px;opacity:0;z-index:5}
+#key{left:190px;width:900px;top:280px;border-radius:22px;background:var(--paper);border:4px solid var(--sky);padding:26px 34px;font-weight:800;font-size:32px;line-height:1.25;text-align:center;opacity:0;box-shadow:0 10px 24px rgba(11,31,53,.16)}
+#key em{font-style:normal;color:#D2692A}
+#eq{left:40px;width:1200px;top:180px;display:flex;justify-content:center;align-items:center;gap:26px;opacity:0}
+#eq span{font-weight:800;font-size:26px;padding:10px 22px;border-radius:999px;color:#fff}
+#eq b{font-family:"Inter Display";font-size:50px;color:var(--hl)}
+#note{left:470px;width:340px;top:470px;height:50px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:50px;opacity:0}
+#modes{left:40px;width:1200px;top:168px;height:170px;opacity:0}
+.md{position:absolute;top:0;width:196px;height:166px;background:#fff;border-radius:22px;box-shadow:0 8px 20px rgba(11,31,53,.13);text-align:center;padding-top:14px;border:4px solid transparent}
+.md .n{font-weight:800;font-size:16px;color:#8A97A8}
+.md .t{margin-top:4px;font-family:"Inter Display";font-weight:800;font-size:25px}
+.md svg{display:block;margin:6px auto 0}
+#loop{left:40px;top:330px;width:1200px;height:80px;opacity:0}
+#mx{left:110px;width:1060px;top:410px;height:150px;padding:20px 28px}
+#mx .lab{font-weight:800;font-size:18px;color:var(--violet);letter-spacing:.06em}
+#mx .body{font-weight:700;font-size:25px;line-height:1.3}
+.mxt{position:absolute;left:28px;right:28px;top:52px;opacity:0}
+#warn{left:190px;width:900px;top:430px;padding:22px 30px;font-weight:800;font-size:27px;line-height:1.3;text-align:center;border:4px solid var(--red)}
+#warn em{font-style:normal;color:var(--red)}
+#qz{left:170px;width:940px;top:165px;padding:24px 34px;text-align:center}
+#qz .q1{font-weight:800;font-size:20px;color:var(--hl);letter-spacing:.06em}
+#qz .q2{margin-top:10px;font-weight:800;font-size:30px;line-height:1.25}
+.opt{position:absolute;top:340px;width:420px;height:110px;border-radius:22px;background:#fff;box-shadow:0 8px 20px rgba(11,31,53,.13);font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;border:4px solid #fff;opacity:0}
+#ring{left:590px;top:470px;width:100px;height:100px;opacity:0}
+#ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Inter Display";font-weight:800;font-size:44px}
+.tk{left:240px;width:800px;height:70px;display:flex;align-items:center;gap:18px;padding:0 24px;font-weight:800;font-size:27px}
+#nx{left:290px;width:700px;top:470px;height:58px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:58px;opacity:0}
+#nx b{color:#FFB37A}
+#cap{left:90px;width:1100px;top:574px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:30px;line-height:1.22;color:var(--ink);text-shadow:0 2px 0 rgba(255,255,255,.7)}
+#cap .hl{color:var(--hl)}
+
+.stp{left:60px;width:700px;height:64px;display:flex;align-items:center;gap:16px;padding:0 18px;font-weight:800;font-size:22px}
+.side{left:790px;width:430px;padding:20px 22px}
+.side .h{font-weight:800;font-size:17px;color:#8A97A8;letter-spacing:.06em}
+.bad{margin-top:10px;font-weight:800;font-size:23px;color:#8A97A8;position:relative;opacity:0}
+.good{margin-top:12px;font-weight:800;font-size:23px;color:var(--teal);opacity:0}
+#doc{left:290px;width:700px;top:158px;height:392px;padding:22px 30px;border:3px solid #C9A06B;background:#FFFDF6}
+#doc .ti{font-family:"Inter Display";font-weight:800;font-size:30px;text-align:center}
+.fld{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 16px;border-radius:14px;background:#F4F1E8;opacity:0}
+.fld b{width:190px;font-weight:800;font-size:22px}.fld span{font-weight:600;font-size:20px;color:#3B4A5C}
+#stamp{left:760px;top:430px;padding:10px 20px;border:5px solid var(--red);color:var(--red);border-radius:12px;font-family:"Inter Display";font-weight:800;font-size:28px;transform:rotate(-10deg);opacity:0;background:rgba(255,255,255,.85)}
+#cnc{left:40px;top:160px;width:470px;height:390px;opacity:0}
+.pnl{left:530px;width:710px;top:170px;height:370px;padding:22px 28px}
+.pnl .h{font-weight:800;font-size:19px;letter-spacing:.06em}
+.pnl .big{margin-top:16px;font-family:"Inter Display";font-weight:800;font-size:44px;line-height:1.2}
+.pnl .row{margin-top:16px;font-weight:700;font-size:26px;line-height:1.3;opacity:0}
+.pnl .row b{color:var(--hl)}
+.lim{display:inline-block;margin:10px 8px 0 0;font-weight:800;font-size:22px;padding:10px 18px;border-radius:999px;color:#fff}
+.cf{top:168px;width:560px;height:330px;padding:22px 26px}
+.cf .h{font-family:"Inter Display";font-weight:800;font-size:26px}
+.cf .tx2{margin-top:16px;font-weight:700;font-size:26px;line-height:1.35}
+.illu{position:absolute;right:18px;top:-15px;background:#7B5CD6;color:#fff;font-weight:800;font-size:15px;padding:5px 12px;border-radius:999px;letter-spacing:.05em}
+#lq{left:130px;width:1020px;top:160px;padding:22px 30px;text-align:center}
+#lq .q1{font-weight:800;font-size:19px;color:var(--hl);letter-spacing:.06em}
+#lq .q2{margin-top:8px;font-weight:800;font-size:27px;line-height:1.3}
+.ob{top:180px;width:372px;height:290px;padding:20px 20px}
+.ob .h{font-family:"Inter Display";font-weight:800;font-size:24px;margin-top:10px}
+.ob .tx2{margin-top:10px;font-weight:600;font-size:21px;line-height:1.35;color:#3B4A5C}
+.ob .rec{margin-top:12px;font-weight:800;font-size:19px;color:var(--teal)}
+#wd{left:140px;top:175px;width:1000px;height:74px;display:flex;align-items:center;justify-content:center;gap:20px;font-weight:800;font-size:26px}
+.rp{top:270px;width:330px;height:84px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:22px;padding:0 16px}
+#sol{left:190px;width:900px;top:380px;padding:20px 28px;text-align:center;border:4px solid var(--teal);font-weight:800;font-size:27px;line-height:1.3}
+#sol em{font-style:normal;color:var(--teal)}
+
+/* karaoke captions: the spoken word grows and changes colour */
+#cap .w{display:inline-block;transform-origin:50% 80%;padding:0 .1em}
+#cap>div{word-spacing:-.06em}
+.pp{top:160px;width:372px;height:330px;padding:22px 22px}
+.pp .h{font-family:"Inter Display";font-weight:800;font-size:34px;margin-top:10px}
+.pp .tx2{margin-top:10px;font-weight:600;font-size:21px;line-height:1.35;color:#3B4A5C}
+#fail{left:190px;width:900px;top:505px;height:56px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:56px;opacity:0}
+#fail b{color:#FFB37A}
+#orbit{left:30px;top:150px;width:560px;height:410px;opacity:0}
+.ms{left:610px;width:640px;height:118px;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.ms .k{width:120px;font-family:"Inter Display";font-weight:800;font-size:26px}
+.ms .q{flex:1;font-weight:700;font-size:20px;line-height:1.3}
+.ms .q small{display:block;margin-top:4px;font-weight:700;font-size:17px;color:var(--teal)}
+#claim{left:610px;width:640px;top:545px;height:0;opacity:0}
+.inc{width:560px;height:150px;padding:20px 24px}
+.inc .h{font-family:"Inter Display";font-weight:800;font-size:28px}
+.inc .a{margin-top:8px;font-weight:700;font-size:22px;color:#5D6B7A}
+.inc .b{margin-top:8px;font-weight:800;font-size:22px;color:var(--teal)}
+#ramp{left:240px;width:800px;top:500px;height:60px;border-radius:999px;background:var(--violet);color:#fff;font-weight:800;font-size:21px;text-align:center;line-height:60px;opacity:0}
+.cq{top:180px;width:372px;height:260px;padding:24px 22px;text-align:center}
+.cq .h{font-family:"Inter Display";font-weight:800;font-size:30px;margin-top:14px}
+.cq .tx2{margin-top:10px;font-weight:600;font-size:21px;line-height:1.35;color:#3B4A5C}
+#half{left:190px;width:900px;top:470px;height:60px;border-radius:999px;background:#C0392B;color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:60px;opacity:0}
+.ls{top:160px;width:290px;height:390px;padding:16px 14px;border-radius:22px;opacity:0}
+.ls .h{font-family:"Inter Display";font-weight:800;font-size:25px;text-align:center;padding-bottom:10px}
+.sg{margin-top:14px;background:#fff;border-radius:12px;padding:16px 14px;font-weight:800;font-size:22px;box-shadow:0 4px 10px rgba(11,31,53,.08);opacity:0}
+#pick{left:240px;width:800px;top:560px;height:0;opacity:0}
+
+.cs{position:absolute;opacity:0}
+.cn{left:40px;top:158px;display:flex;gap:12px;align-items:center}
+.cn .co{font-family:"Inter Display";font-weight:800;font-size:30px;background:#fff;padding:6px 18px;border-radius:14px;box-shadow:0 6px 14px rgba(11,31,53,.12)}
+.cn .st2{font-weight:800;font-size:20px;color:#fff;padding:8px 16px;border-radius:999px}
+.vis{left:40px;top:214px;width:480px;height:346px;background:#fff;border-radius:22px;box-shadow:0 10px 24px rgba(11,31,53,.14)}
+.big2{position:absolute;left:40px;bottom:14px;width:400px;text-align:center;font-family:"Inter Display";font-weight:800;font-size:34px;color:var(--teal)}
+.q3{position:absolute;left:540px;width:700px;height:108px;padding:12px 18px;background:#fff;border-radius:18px;box-shadow:0 8px 18px rgba(11,31,53,.12);opacity:0}
+.q3 .h{font-weight:800;font-size:16px;letter-spacing:.06em}
+.q3 .t{margin-top:4px;font-weight:700;font-size:20px;line-height:1.3}
+.rough{position:absolute;left:540px;top:562px;font-weight:700;font-size:13px;color:#5D6B7A;opacity:0}
+#qz2{left:110px;width:1060px;top:160px;padding:20px 28px;text-align:center}
+#qz2 .q1{font-weight:800;font-size:19px;color:var(--hl);letter-spacing:.06em}
+#qz2 .q2{margin-top:8px;font-weight:800;font-size:26px;line-height:1.3}
+.an{top:165px;width:390px;height:300px;padding:18px 18px}
+.an .h{font-family:"Inter Display";font-weight:800;font-size:24px;margin-top:8px}
+.an .tx2{margin-top:8px;font-weight:600;font-size:19px;line-height:1.35;color:#3B4A5C}
+.an .rec{margin-top:10px;font-weight:800;font-size:19px;color:var(--teal)}
+#clerk{left:140px;width:1000px;top:480px;height:64px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:64px;opacity:0}
+#clerk b{color:#FFB37A}
+
+.given{left:60px;top:150px;width:1160px;padding:14px 22px;font-weight:700;font-size:21px;line-height:1.35;opacity:0}
+.given b{color:var(--hl)}
+.stp{left:60px;width:700px;height:58px;padding:0 18px 0 70px;display:flex;align-items:center;font-family:"Inter Display";font-weight:800;font-size:25px;opacity:0}
+.stp .num{position:absolute;left:16px;top:11px}
+.stp small{font-family:Inter;font-weight:700;font-size:17px;color:#5D6B7A;margin-right:10px}
+.rc{left:790px;width:430px;padding:18px 22px;opacity:0}
+.rc .h{font-weight:800;font-size:16px;letter-spacing:.06em}
+.rc .big{font-family:"Inter Display";font-weight:800;font-size:44px;margin-top:4px}
+.rc .t{font-weight:700;font-size:19px;line-height:1.35;margin-top:6px;color:#3B4A5C}
+.rc .t b{color:var(--ink)}
+.ill{display:inline-block;background:var(--violet);color:#fff;font-weight:800;font-size:13px;letter-spacing:.06em;padding:4px 10px;border-radius:999px;margin-bottom:6px}
+.x{color:#C0392B;text-decoration:line-through;text-decoration-thickness:3px}
+#qc{left:190px;width:900px;top:190px;padding:26px 30px;text-align:center;opacity:0}
+#qc .q1{font-weight:800;font-size:19px;color:var(--hl);letter-spacing:.06em}
+#qc .q2{margin-top:10px;font-family:"Inter Display";font-weight:800;font-size:32px;line-height:1.25}
+#tb{left:60px;top:150px;width:700px;padding:14px 18px;opacity:0}
+#tb table{width:100%;border-collapse:collapse;font-weight:700;font-size:21px}
+#tb th{font-size:17px;color:#5D6B7A;text-align:right;padding:8px 10px}
+#tb td{padding:11px 10px;border-top:2px solid #E9EEF4;text-align:right}
+#tb td:first-child{text-align:left}
+#tb tr{opacity:0}
+#tb tr.hd2{opacity:1}
+#tb tr.last td{font-weight:800;background:#FFF4D6}
+.bd{left:790px;width:430px;height:118px;padding:16px 20px;opacity:0}
+.bd .h{font-weight:800;font-size:16px;letter-spacing:.06em}
+.bd .t{font-family:"Inter Display";font-weight:800;font-size:28px;margin-top:6px}
+#rule{left:240px;width:800px;top:505px;height:56px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:56px;opacity:0}
+#rule b{color:#FFB37A}
+.ck{left:190px;width:900px;height:70px;padding:0 24px 0 84px;display:flex;align-items:center;font-weight:800;font-size:24px;opacity:0}
+.ck .tick{position:absolute;left:22px;top:14px;width:42px;height:42px;border-radius:50%;background:var(--teal);color:#fff;font-size:24px;text-align:center;line-height:42px}
+</style>
+</head>
+<body>
+<div id="frame">
+  <div class="bg" id="bg1"></div><div class="bg" id="bg2"></div><div class="bg" id="bg3"></div><div class="bg" id="bg4"></div><div class="bg" id="bg5"></div>
+  <div class="blob" style="left:-80px;top:420px;width:300px;height:300px"></div>
+  <div class="blob" style="left:1060px;top:-90px;width:320px;height:320px"></div>
+  <div id="logo" class="abs"><img src="../shared/logo-unimap.png" alt="UniMAP"></div>
+  <div id="pill" class="abs"><span>Prove It With Numbers</span></div>
+  <div id="tag" class="abs"><span>MMJ46102 · Week 13 · Chapter 7 · EP 5</span></div>
+  <div id="wm" class="abs">DrFath</div>
+  <div class="hd abs" id="h0">A number can mislead you</div>
+  <div class="hd abs" id="h1">How much lighter, really?</div>
+  <div class="hd abs" id="h2">Did the factory buy less steel?</div>
+  <div class="hd abs" id="h3">The answer most students miss</div>
+  <div class="hd abs" id="h4">Energy per part, and the trap</div>
+  <div class="hd abs" id="h5">Your turn.</div>
+  <div class="hd abs" id="h6">End of Week 13: can you do this?</div>
+  <div class="hd abs" id="h7">Three things to take away</div>
+
+  <div class="card abs" id="q0" style="left:290px;top:220px;width:700px;padding:26px 30px;text-align:center;font-family:'Inter Display';font-weight:800;font-size:34px;line-height:1.25;opacity:0">True number…<br><span style="color:var(--hl)">wrong conclusion?</span></div>
+  <div class="chip abs" id="c01" style="left:330px;top:400px;background:var(--sky);opacity:0">① A lighter bracket</div>
+  <div class="chip abs" id="c02" style="left:690px;top:400px;background:var(--teal);opacity:0">② Energy per part</div>
+
+  <!-- bracket -->
+  <div class="card given abs" id="g1"><b>Given</b> · Old bracket <b>2.5 kg</b> · New bracket <b>2.0 kg</b> · Both machined from the same <b>3.0 kg blank</b></div>
+  <div class="card stp abs" id="s1" style="top:250px"><span class="num" style="background:var(--sky)">1</span><small>Mass removed</small>2.5 − 2.0 = 0.5 kg</div>
+  <div class="card stp abs" id="s2" style="top:322px"><span class="num" style="background:var(--teal)">2</span><small>÷ original</small>0.5 ÷ 2.5 = 0.20</div>
+  <div class="card stp abs" id="s3" style="top:394px"><span class="num" style="background:var(--violet)">3</span><small>× 100</small>0.20 × 100 = 20%</div>
+  <div class="card rc abs" id="rA" style="top:250px"><div class="h" style="color:var(--teal)">RESULT</div><div class="big" style="color:var(--teal)">20% lighter</div></div>
+  <div class="card rc abs" id="rM" style="top:250px;border:3px solid #C0392B"><div class="h" style="color:#C0392B">ONE COMMON MISTAKE</div><div class="big"><span class="x">0.5 ÷ 2.0 = 25%</span></div><div class="t">Divide by the <b>original</b>: how much changed, out of what we had before.</div></div>
+  <div class="card rc abs" id="rE" style="top:250px"><span class="ill">ILLUSTRATIVE EXAMPLE</span><div class="t"><b>10 kg → 8 kg</b></div><div class="big" style="font-size:34px">2 ÷ 10 = 20% ✓</div><div class="t"><span class="x">2 ÷ 8 = 25%</span></div></div>
+
+  <!-- question -->
+  <div class="card abs" id="qc"><div class="q1">THINK FIRST</div><div class="q2">The part got lighter.<br>Did the factory buy <span style="color:var(--hl)">less steel</span>?</div></div>
+  <div id="ring" class="abs" style="top:430px"><svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(11,31,53,.15)" stroke-width="9"/>
+    <circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#E0661A" stroke-width="9" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="263.9"/></svg><div class="n" id="cd">5</div></div>
+
+  <!-- table + boundary -->
+  <div class="card abs" id="tb"><table>
+    <tr class="hd2"><th></th><th>Old bracket</th><th>New bracket</th></tr>
+    <tr id="r1"><td>Blank bought</td><td>3.0 kg</td><td>3.0 kg</td></tr>
+    <tr id="r2"><td>Finished part</td><td>2.5 kg</td><td>2.0 kg</td></tr>
+    <tr id="r3"><td>Metal cut away</td><td>0.5 kg</td><td style="color:#C0392B;font-weight:800">1.0 kg ×2</td></tr>
+    <tr id="r4" class="last"><td>Steel bought per part</td><td>3.0 kg</td><td>3.0 kg</td></tr>
+  </table></div>
+  <div class="card bd abs" id="bd1" style="top:150px;border:3px solid #1B8A6B"><div class="h" style="color:var(--teal)">BOUNDARY: IN USE</div><div class="t" style="color:var(--teal)">20% lighter ✓</div></div>
+  <div class="card bd abs" id="bd2" style="top:285px;border:3px solid #C0392B"><div class="h" style="color:#C0392B">BOUNDARY: FACTORY GATE</div><div class="t" style="color:#C0392B">0% saved ✗</div></div>
+  <div class="card rc abs" id="rH" style="top:150px"><div class="h" style="color:var(--sky)">TO REALLY SAVE MATERIAL</div><div class="t"><b>Shrink the blank</b>, or move to <b>near-net-shape</b> forming</div><div style="margin-top:12px"><span class="ill">ILLUSTRATIVE EXAMPLE</span></div><div class="t">Blank 3.0 → 2.4 kg = <b>20% less steel bought</b></div></div>
+  <div id="rule1" class="abs" style="left:240px;width:800px;top:505px;height:56px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:56px;opacity:0">Always say <b style="color:#FFB37A">which boundary</b> your saving applies to</div>
+
+  <!-- energy -->
+  <div class="card given abs" id="g2"><b>Given</b> · A machining cell used <b>18 kWh</b> for <b>30 parts</b> in a shift · After a change: <b>15 kWh</b></div>
+  <div class="card stp abs" id="p1" style="top:236px"><span class="num" style="background:var(--sky)">1</span><small>Before</small>18 ÷ 30 = 0.60 kWh/part</div>
+  <div class="card stp abs" id="p2" style="top:302px"><span class="num" style="background:var(--teal)">2</span><small>After</small>15 ÷ 30 = 0.50 kWh/part</div>
+  <div class="card stp abs" id="p3" style="top:368px"><span class="num" style="background:var(--violet)">3</span><small>Change</small>(0.60 − 0.50) ÷ 0.60 = 0.167</div>
+  <div class="card stp abs" id="p4" style="top:434px"><span class="num" style="background:var(--orange)">4</span><small>%</small>16.7% less per part</div>
+  <div class="card rc abs" id="rT" style="top:236px;border:3px solid #C0392B;background:#FFF1EE"><div class="h" style="color:#C0392B">THE TRAP</div><div class="t">The change also slowed the cell: only <b>24 parts</b></div><div class="big" style="font-size:36px">15 ÷ 24 = 0.625</div><div class="t">Total energy fell, but energy per part got <b style="color:#C0392B">worse</b></div></div>
+  <div class="card rc abs" id="rF" style="top:236px"><span class="ill">ILLUSTRATIVE EXAMPLE</span><div class="t"><b>Faculty electricity −30% in December</b></div><div class="big" style="font-size:30px">Semester break!</div><div class="t">Fewer people, less output. Nothing was improved.</div></div>
+  <div id="rule" class="abs">Always <b>divide by output</b>: energy, water, waste, cost</div>
+
+  <!-- quiz -->
+  <div class="card abs" id="qz"><div class="q1">PAUSE &amp; TRY · ILLUSTRATIVE EXAMPLE</div><div class="q2">A press used <b>40 kWh</b> for <b>100 parts</b>. After a change: <b>36 kWh</b> for <b>80 parts</b>.<br><span style="color:var(--hl)">Better or worse per part?</span></div></div>
+  <div class="opt abs" id="oa" style="left:170px;top:380px;height:90px">Before · 40 ÷ 100 = 0.40</div>
+  <div class="opt abs" id="ob" style="left:690px;top:380px;height:90px">After · 36 ÷ 80 = 0.45 → worse</div>
+
+  <!-- checklist -->
+  <div class="card ck abs" id="k1" style="top:160px"><span class="tick">✓</span>Write a design brief: a user, a pain and a number</div>
+  <div class="card ck abs" id="k2" style="top:245px"><span class="tick">✓</span>Name a strategy, and say why it fits that product</div>
+  <div class="card ck abs" id="k3" style="top:330px"><span class="tick">✓</span>Calculate a % saving, and state its boundary</div>
+  <div class="card ck abs" id="k4" style="top:415px"><span class="tick">✓</span>State the trade-off, without being asked</div>
+
+  <div class="card tk abs" id="t1" style="top:170px"><span class="num" style="background:var(--sky)">1</span>Divide by the original, not the new value</div>
+  <div class="card tk abs" id="t2" style="top:260px"><span class="num" style="background:var(--teal)">2</span>Say which boundary your saving applies to</div>
+  <div class="card tk abs" id="t3" style="top:350px"><span class="num" style="background:var(--violet)">3</span>Always divide by output</div>
+  <div id="nx" class="abs"><b>NEXT · WEEK 14 · EP 6</b> · Strategy Cases, Part 2</div>
+
+  <div id="cap" class="abs"></div>
+  <svg id="grain" width="1280" height="720"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const H=t=>'<span class=hl>'+t+'</span>';
+const T={"i1": 0.4, "i2": 4.9, "i3": 10.6, "b1": 18.0, "b2": 21.7, "b3": 27.0, "s1": 33.9, "s2": 39.6, "s3": 45.3, "m1": 50.6, "m2": 57.1, "m3": 60.4, "e1": 69.3, "e2": 75.8, "e3": 82.3, "q1": 88.9, "q2": 92.6, "q2_cd": 98.7, "t1": 104.7, "t2": 108.0, "t3": 114.5, "t4": 117.8, "t5": 123.9, "t6": 130.0, "k1": 134.1, "k2": 137.0, "k3": 144.7, "k4": 151.2, "k5": 156.9, "h1": 163.4, "h2": 171.5, "h3": 179.6, "p1": 188.2, "p2": 190.7, "p3": 200.0, "p4": 204.9, "p5": 211.0, "p6": 216.7, "r1": 220.8, "r2": 226.5, "r3": 230.6, "r4": 235.1, "r5": 239.2, "r6": 245.7, "f1": 253.0, "f2": 259.9, "f3": 265.2, "z1": 273.8, "z2": 279.1, "z3": 284.8, "z3_cd": 288.1, "a1": 295.1, "a2": 301.2, "c1": 309.0, "c2": 315.5, "c3": 321.6, "c4": 326.5, "c5": 331.8, "c6": 335.1, "o1": 342.5, "o2": 345.0, "o3": 348.7, "o4": 352.0, "o5": 354.5};
+const CAPS=[
+ [0.4,4.9,"In Episode 4, I said every case needs a number."],
+ [4.9,10.6,"Today, a harder lesson. A number can be true, and still "+H("mislead you")+"."],
+ [10.6,17.5,"We will check two numbers together, step by step. A lighter bracket, and energy per part."],
+ [18.0,21.7,"First example. A machined steel bracket is redesigned."],
+ [21.7,27.0,"The old bracket weighs 2.5 kilograms. The new one weighs 2.0 kilograms."],
+ [27.0,33.9,"Both are machined from the same 3.0 kilogram blank. Keep that in mind, it matters later."],
+ [33.9,39.6,"Step one: mass removed from the part. 2.5 minus 2.0, equals 0.5 kilograms."],
+ [39.6,45.3,"Step two: divide by the "+H("original")+" mass. 0.5 divided by 2.5, equals 0.20."],
+ [45.3,50.6,"Step three: times 100. So the new bracket is "+H("20 percent lighter")+"."],
+ [50.6,57.1,"Now, one common mistake. Some students divide by the new mass: 0.5 divided by 2.0."],
+ [57.1,60.4,"That gives 25 percent. Which is "+H("wrong")+"!"],
+ [60.4,69.3,"Always divide by the original, the starting point. Say it in words: how much changed, out of what we had before."],
+ [69.3,75.8,"One more example, to be sure. A part goes from 10 kilograms to 8 kilograms."],
+ [75.8,82.3,"2 out of 10 is 20 percent lighter. Not 2 out of 8. Same rule."],
+ [82.3,88.4,"These numbers are only an illustration. In your project, use the masses you measure."],
+ [88.9,92.6,"Now, the harder question. The part got lighter."],
+ [92.6,98.7,"But did the factory actually buy "+H("less steel")+"? Think about the blank. Pause now."],
+ [104.7,108.0,"Let us put it in a table."],
+ [108.0,114.5,"Blank bought: 3.0 kilograms for the old bracket. And 3.0 kilograms for the new one."],
+ [114.5,117.8,"Finished part: 2.5 kilograms, and 2.0 kilograms."],
+ [117.8,123.9,"Metal cut away: 0.5 kilograms before. And now, 1.0 kilogram. The scrap has "+H("doubled")+"!"],
+ [123.9,130.0,"And the last row. Material bought per part: 3.0 kilograms, and still 3.0 kilograms."],
+ [130.0,134.1,"Purchased steel per bracket did not change at all."],
+ [134.1,137.0,"So, which statement is true? Both!"],
+ [137.0,144.7,"In use, the part is 20 percent lighter. That saving is real, for example on a moving machine."],
+ [144.7,151.2,"But at the factory gate, nothing improved. The same 3.0 kilograms is bought, every time."],
+ [151.2,156.9,"This is called the "+H("boundary")+". Always say which boundary your saving applies to."],
+ [156.9,163.4,"An honest engineer says: 20 percent lighter in use, zero saving at the factory gate."],
+ [163.4,171.5,"So how do you really save material? You must shrink the blank, or move to near net shape forming."],
+ [171.5,179.6,"For example, if the blank shrinks from 3.0 to 2.4 kilograms, steel bought per part drops by 20 percent."],
+ [179.6,187.7,"Again, that blank size is only an illustration. But now the saving is real at the factory gate too."],
+ [188.2,190.7,"Second example: "+H("energy per part")+"."],
+ [190.7,200.0,"A machining cell used 18 kilowatt hours, to make 30 parts in a shift. After a change, it uses 15 kilowatt hours."],
+ [200.0,204.9,"Before: 18 divided by 30 equals 0.60 kilowatt hours per part."],
+ [204.9,211.0,"After, still 30 parts: 15 divided by 30 equals 0.50 kilowatt hours per part."],
+ [211.0,216.7,"The change: 0.60 minus 0.50, divided by 0.60, the original. That is 0.167."],
+ [216.7,220.8,"So, "+H("16.7 percent")+" less energy per part. Looks good."],
+ [220.8,226.5,"But here is the trap. Suppose the change also slowed the cell down."],
+ [226.5,230.6,"Now it makes only 24 parts in the shift."],
+ [230.6,235.1,"15 divided by 24 equals 0.625 kilowatt hours per part."],
+ [235.1,239.2,"Total energy fell. But energy per part got "+H("worse")+"!"],
+ [239.2,245.7,"So the rule is: always "+H("divide by output")+". Never use total energy on its own."],
+ [245.7,253.0,"The same rule works for water, for waste, and for cost. Per part, per part, per part."],
+ [253.0,259.9,"Here is one you can feel. Imagine the faculty electricity bill drops 30 percent in December."],
+ [259.9,265.2,"Great energy saving? No. It is semester break. Most students went home!"],
+ [265.2,273.3,"That number is an illustration, but the lesson is real: fewer people, less output, less energy. Nothing was improved."],
+ [273.8,279.1,"Your turn. A press used 40 kilowatt hours to make 100 parts."],
+ [279.1,284.8,"After a change, it uses 36 kilowatt hours, but makes only 80 parts."],
+ [284.8,288.1,"Better or worse per part? Pause now."],
+ [295.1,301.2,"Before: 40 divided by 100 is 0.40. After: 36 divided by 80 is 0.45."],
+ [301.2,308.5,"So it is "+H("worse")+", even though total energy went down. Well done if you divided by output!"],
+ [309.0,315.5,"That completes Week 13. Let me check what you should be able to do now."],
+ [315.5,321.6,"One: write a design brief that names a user, a pain and a number."],
+ [321.6,326.5,"Two: name a strategy, and say why it fits that product."],
+ [326.5,331.8,"Three: calculate a percentage saving, and state the boundary it applies to."],
+ [331.8,335.1,"Four: state the trade-off, without being asked."],
+ [335.1,342.0,"Which one do you feel least sure about? Go back to that episode before next week."],
+ [342.5,345.0,"So today, remember three things."],
+ [345.0,348.7,"Divide by the original, not the new value."],
+ [348.7,352.0,"Say which boundary your saving applies to."],
+ [352.0,354.5,"And always divide by output."],
+ [354.5,361.4,"Next week, five more companies, and how to choose between two good designs. See you there!"]
+];
+const DUR=362.9;
+const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out',duration:.6}});
+function hd(id,a,b){tl.fromTo(id,{opacity:0,y:24},{opacity:1,y:0,immediateRender:false},a);if(b!==undefined)tl.to(id,{opacity:0,y:-20,duration:.4,ease:'power2.in'},b);}
+function pop(id,a){tl.fromTo(id,{opacity:0,y:30,scale:.95},{opacity:1,y:0,scale:1,ease:'back.out(1.6)',immediateRender:false},a);}
+function show(id,a){tl.fromTo(id,{opacity:0,x:-20},{opacity:1,x:0,immediateRender:false},a);}
+function out(ids,t){tl.to(ids,{opacity:0,duration:.4},t);}
+function bg(id,t){['#bg1','#bg2','#bg3','#bg4','#bg5'].forEach(b=>tl.to(b,{opacity:b===id?1:0,duration:.9,ease:'power1.inOut'},t));}
+const E=k=>T[k]-0.3;
+function build(){
+  tl.fromTo('#logo,#pill,#tag',{opacity:0,y:-16},{opacity:1,y:0,stagger:.12,immediateRender:false},0);
+  hd('#h0',0.3,E('b1'));pop('#q0',T.i2);pop('#c01',T.i3+1.5);pop('#c02',T.i3+3);out('#q0,#c01,#c02',E('b1'));
+  bg('#bg3',E('b1'));hd('#h1',E('b1'),E('q1'));pop('#g1',T.b2);show('#s1',T.s1);show('#s2',T.s2);show('#s3',T.s3);pop('#rA',T.s3+2.5);
+  out('#rA',T.m1);pop('#rM',T.m1+.3);out('#rM',T.e1);pop('#rE',T.e1+.3);out('#g1,#s1,#s2,#s3,#rE',E('q1'));
+  bg('#bg1',E('q1'));hd('#h2',E('q1'),E('t1'));pop('#qc',T.q1+.3);
+  tl.fromTo('#ring',{opacity:0,scale:.6},{opacity:1,scale:1,ease:'back.out(2)',immediateRender:false},T.q2_cd-.2);out('#ring,#qc',E('t1'));
+  bg('#bg2',E('t1'));hd('#h3',E('t1'),E('p1'));pop('#tb',T.t1+.3);
+  [['#r1',T.t2],['#r2',T.t3],['#r3',T.t4],['#r4',T.t5]].forEach(([r,t])=>tl.fromTo(r,{opacity:0},{opacity:1,immediateRender:false},t));
+  tl.to('#r4',{scale:1.02,duration:.3},T.t6);
+  pop('#bd1',T.k2);pop('#bd2',T.k3);pop('#rule1',T.k4);out('#bd1,#bd2',T.h1);pop('#rH',T.h1+.3);out('#tb,#rH,#rule1',E('p1'));
+  bg('#bg4',E('p1'));hd('#h4',E('p1'),E('z1'));pop('#g2',T.p2);show('#p1',T.p3);show('#p2',T.p4);show('#p3',T.p5);show('#p4',T.p6);
+  pop('#rT',T.r1+.5);tl.to('#p4',{opacity:.35,duration:.4},T.r4);pop('#rule',T.r5);out('#rT',T.f1);pop('#rF',T.f1+.3);
+  out('#g2,#p1,#p2,#p3,#p4,#rF,#rule',E('z1'));
+  bg('#bg5',E('z1'));hd('#h5',E('z1'),E('c1'));pop('#qz',T.z1+.2);
+  tl.fromTo('#ring',{opacity:0,scale:.6},{opacity:1,scale:1,ease:'back.out(2)',immediateRender:false},T.z3_cd-.2);out('#ring',E('a1'));
+  pop('#oa',T.a1);pop('#ob',T.a1+3);tl.to('#ob',{borderColor:'#C0392B',scale:1.05,duration:.4},T.a2);out('#qz,#oa,#ob',E('c1'));
+  bg('#bg2',E('c1'));hd('#h6',E('c1'),E('o1'));[['#k1',T.c2],['#k2',T.c3],['#k3',T.c4],['#k4',T.c5]].forEach(([c,t])=>show(c,t));out('#k1,#k2,#k3,#k4',E('o1'));
+  bg('#bg4',E('o1'));hd('#h7',E('o1'),DUR-.6);[['#t1',T.o2],['#t2',T.o3],['#t3',T.o4]].forEach(([c,t])=>show(c,t));pop('#nx',T.o5);
+  tl.set({},{},DUR);
+}
+/* karaoke captions */
+const clamp=v=>Math.max(0,Math.min(1,v));
+let capKey=null,words=[],cum=[],tot=1,base=[];
+function splitWords(el,html){el.innerHTML='<div>'+html+'</div>';const ws=[];
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach((p,pi)=>{if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(document.createTextNode(p));return;}
+        if(pi===0&&/^[.,!?;:…]+$/.test(p)&&ws.length){ws[ws.length-1].textContent+=p;return;}
+        const sp=document.createElement('span');sp.className='w';sp.textContent=p;fr.appendChild(sp);ws.push(sp);});c.replaceWith(fr);}else walk(c);});};
+  walk(el.firstChild);return ws;}
+function weight(w){let x=w.replace(/[^A-Za-z0-9]/g,'').length+1;if(/[,;:]$/.test(w))x+=3;if(/[.!?…]$/.test(w))x+=5;return x;}
+const INK=[11,31,53],HL=[224,102,26],ACT=[30,99,214];
+function drawCaps(t,tn){const i=CAPS.findIndex(c=>t>=c[0]&&t<c[1]);const el=$('#cap');
+  if(i<0){el.innerHTML='';capKey=null;return;}const c=CAPS[i];
+  if(capKey!==i){words=splitWords(el,c[2]);capKey=i;cum=[];let s=0;words.forEach(w=>{s+=weight(w.textContent);cum.push(s);});tot=s||1;
+    base=words.map(w=>w.closest('.hl')?HL:INK);}
+  el.style.opacity=clamp((t-c[0])/.15)*clamp((c[1]-t)/.15);
+  let p;const V=window.VO&&window.VO[i];p=V?clamp((tn-V[0])/Math.max(.3,V[1])):clamp((t-c[0])/(c[1]-c[0]));
+  const pos=p*tot;let prev=0;
+  // only the word being spoken grows (a short pulse across its own duration) and turns blue
+  words.forEach((w,k)=>{const a0=prev,a1=cum[k];prev=a1;const inside=p<1&&pos>=a0&&pos<a1;
+    const f=inside?(pos-a0)/Math.max(1e-6,a1-a0):0;const g=inside?Math.sin(Math.PI*Math.min(1,f*1.15)):0;
+    const col=inside?ACT:base[k];
+    w.style.transform=`scale(${(1+0.10*Math.max(g,inside?0.55:0)).toFixed(3)})`;w.style.color=`rgb(${col.join(',')})`;});
+}
+
+
+function ring(t,t0,n){const k=clamp((t-t0)/n);$('#arc').setAttribute('stroke-dashoffset',String(263.9*k));$('#cd').textContent=t<t0?String(n):String(Math.max(1,n-Math.floor(t-t0)));}
+function drawLive(t){if(t<T.t1)ring(t,T.q2_cd,5);else ring(t,T.z3_cd,6);}
+const Wp=window.WARP||[[0,0],[DUR,DUR]],OUT=window.NEW_DUR||DUR;
+function unwarp(tn){for(let i=1;i<Wp.length;i++){const[o0,n0]=Wp[i-1],[o1,n1]=Wp[i];if(tn<=n1)return n1===n0?o0:o0+(tn-n0)*(o1-o0)/(n1-n0);}return Wp[Wp.length-1][0];}
+window.seek=tn=>{const t=unwarp(tn);tl.seek(t,false);drawLive(t);drawCaps(t,tn);};
+window.ready=document.fonts.ready.then(()=>{build();seek(0);return OUT;});
+</script>
+</body>
+</html>
