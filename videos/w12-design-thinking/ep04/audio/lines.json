@@ -1,0 +1,392 @@
+[
+ {
+  "id": "01",
+  "t": 0.4,
+  "end": 4,
+  "text": "Today, we study five real companies."
+ },
+ {
+  "id": "02",
+  "t": 4,
+  "end": 9.6,
+  "text": "For every case, we ask the same three questions: what they changed, why it works, and the trade-off."
+ },
+ {
+  "id": "03",
+  "t": 9.6,
+  "end": 14.2,
+  "text": "Watch the trade-off closely. That is the part most students forget!"
+ },
+ {
+  "id": "04",
+  "t": 14.6,
+  "end": 18.4,
+  "text": "Case one: Airbus. The strategy is: use less material."
+ },
+ {
+  "id": "05",
+  "t": 18.4,
+  "end": 23.4,
+  "text": "What they changed: a solid cabin partition panel was replaced by a printed lattice."
+ },
+ {
+  "id": "06",
+  "t": 23.4,
+  "end": 28.6,
+  "text": "Software worked out the load paths first. Then metal was placed only along those paths."
+ },
+ {
+  "id": "07",
+  "t": 28.6,
+  "end": 33.6,
+  "text": "Everything that carried no load was removed. The result: about 45 percent lighter."
+ },
+ {
+  "id": "08",
+  "t": 33.6,
+  "end": 39.6,
+  "text": "Why it works: a solid panel carries its load through only a small part of its section. The rest is dead weight."
+ },
+ {
+  "id": "09",
+  "t": 39.6,
+  "end": 45.4,
+  "text": "And on an aircraft, every kilogram removed saves fuel on every flight, for the whole life of the aircraft."
+ },
+ {
+  "id": "10",
+  "t": 45.4,
+  "end": 52,
+  "text": "The trade-off: printing is slow and expensive per part. And aircraft parts need certification before they can fly."
+ },
+ {
+  "id": "11",
+  "t": 52,
+  "end": 58.4,
+  "text": "So this strategy only pays where weight is worth a lot of money."
+ },
+ {
+  "id": "12",
+  "t": 58.4,
+  "end": 64.6,
+  "text": "Ask yourself: for a cheap bracket, made by the thousand in our lab, would it pay? Probably not."
+ },
+ {
+  "id": "13",
+  "t": 64.6,
+  "end": 69.6,
+  "text": "The same strategy can be right for one product, and wrong for another."
+ },
+ {
+  "id": "14",
+  "t": 70,
+  "end": 74,
+  "text": "Case two: Novelis and BMW. The strategy: choose a better material."
+ },
+ {
+  "id": "15",
+  "t": 74,
+  "end": 78.6,
+  "text": "What they changed: offcuts from the press shop no longer leave the site as mixed scrap."
+ },
+ {
+  "id": "16",
+  "t": 78.6,
+  "end": 85.6,
+  "text": "They are kept separated by alloy, sent straight back to the supplier, and remelted into new sheet for the same car bodies."
+ },
+ {
+  "id": "17",
+  "t": 85.6,
+  "end": 91.6,
+  "text": "Why it works: recycled aluminium needs only a small part of the energy of new metal. About 95 percent less."
+ },
+ {
+  "id": "18",
+  "t": 91.6,
+  "end": 95.6,
+  "text": "But only if the scrap is clean, sorted, and the same alloy."
+ },
+ {
+  "id": "19",
+  "t": 95.6,
+  "end": 101.6,
+  "text": "Two companies, one loop. The carmaker makes the scrap, the supplier takes it back. Neither could close the loop alone."
+ },
+ {
+  "id": "20",
+  "t": 101.6,
+  "end": 106,
+  "text": "Now, the trade-off. What happens if one worker drops the wrong alloy into a bin?"
+ },
+ {
+  "id": "21",
+  "t": 106,
+  "end": 110.6,
+  "text": "The whole batch is downgraded, and the scheme loses its value."
+ },
+ {
+  "id": "22",
+  "t": 110.6,
+  "end": 116.6,
+  "text": "So circularity depends on shop floor discipline, not on the contract!"
+ },
+ {
+  "id": "23",
+  "t": 117,
+  "end": 121,
+  "text": "Case three: Roca and Danfoss. The strategy: cut process energy."
+ },
+ {
+  "id": "24",
+  "t": 121,
+  "end": 124.6,
+  "text": "What they changed: the factory ventilation fans used to run at full speed, all day."
+ },
+ {
+  "id": "25",
+  "t": 124.6,
+  "end": 130.6,
+  "text": "Variable speed drives were fitted, so the fan speed follows what the building needs, hour by hour."
+ },
+ {
+  "id": "26",
+  "t": 130.6,
+  "end": 134.8,
+  "text": "Why it works: fan power rises roughly with the cube of speed."
+ },
+ {
+  "id": "27",
+  "t": 134.8,
+  "end": 139.8,
+  "text": "Slow the fan to 80 percent speed. 0.8 times 0.8 times 0.8 is about 0.51."
+ },
+ {
+  "id": "28",
+  "t": 139.8,
+  "end": 143.8,
+  "text": "So at 80 percent speed, the fan uses only about half the power!"
+ },
+ {
+  "id": "29",
+  "t": 143.8,
+  "end": 149.6,
+  "text": "For example, a 10 kilowatt fan would drop to about 5 kilowatts. That number is an illustration, but the physics is real."
+ },
+ {
+  "id": "30",
+  "t": 149.6,
+  "end": 153.6,
+  "text": "In this case, the result was about 30 percent less fan energy."
+ },
+ {
+  "id": "31",
+  "t": 153.6,
+  "end": 160,
+  "text": "The trade-off: if the fans really need full flow all day, a drive saves nothing, and you have wasted the money."
+ },
+ {
+  "id": "32",
+  "t": 160,
+  "end": 164.6,
+  "text": "And the drives cost money, and need someone who can set them up properly."
+ },
+ {
+  "id": "33",
+  "t": 165,
+  "end": 169,
+  "text": "Case four: Bosch. The strategy: make it last."
+ },
+ {
+  "id": "34",
+  "t": 169,
+  "end": 173.6,
+  "text": "Let me ask you first. Have you ever thrown away something that still mostly worked?"
+ },
+ {
+  "id": "35",
+  "t": 173.6,
+  "end": 177.6,
+  "text": "Why? Usually, because one small part could not be found."
+ },
+ {
+  "id": "36",
+  "t": 177.6,
+  "end": 185.6,
+  "text": "What Bosch changed: spare parts for power tools are kept in stock for around 10 years, after a model stops being sold."
+ },
+ {
+  "id": "37",
+  "t": 185.6,
+  "end": 190,
+  "text": "With exploded drawings, so a repairer can find the right part."
+ },
+ {
+  "id": "38",
+  "t": 190,
+  "end": 196.6,
+  "text": "Why it works: durability is not only strong materials. A drill with one worn brush is scrap, if the brush cannot be bought."
+ },
+ {
+  "id": "39",
+  "t": 196.6,
+  "end": 200.6,
+  "text": "So durability is a supply chain decision, as much as a materials decision."
+ },
+ {
+  "id": "40",
+  "t": 200.6,
+  "end": 207.6,
+  "text": "The trade-off: holding stock for an old model ties up warehouse space and cash, for products that no longer earn anything."
+ },
+ {
+  "id": "41",
+  "t": 207.6,
+  "end": 211.6,
+  "text": "Somebody inside the company must defend that cost, every year."
+ },
+ {
+  "id": "42",
+  "t": 212,
+  "end": 216,
+  "text": "Case five: Patagonia. The strategy: make it repairable."
+ },
+ {
+  "id": "43",
+  "t": 216,
+  "end": 220.6,
+  "text": "What they changed: repair became a service the company runs, and measures."
+ },
+ {
+  "id": "44",
+  "t": 220.6,
+  "end": 226.6,
+  "text": "They count the repairs, about one hundred thousand a year, and publish the number."
+ },
+ {
+  "id": "45",
+  "t": 226.6,
+  "end": 230.6,
+  "text": "They also share guides, so customers can do simple repairs at home."
+ },
+ {
+  "id": "46",
+  "t": 230.6,
+  "end": 236.6,
+  "text": "Why it works: what gets counted, gets managed. Once repairs are in the annual report, somebody's job depends on it."
+ },
+ {
+  "id": "47",
+  "t": 236.6,
+  "end": 241.6,
+  "text": "But let us attack the number, like engineers. Is replacing one button a repair? Is a zip?"
+ },
+ {
+  "id": "48",
+  "t": 241.6,
+  "end": 247.6,
+  "text": "The trade-off: a repair count says nothing about repair quality. And it is easy to inflate with small jobs."
+ },
+ {
+  "id": "49",
+  "t": 247.6,
+  "end": 252,
+  "text": "So the number needs a clear definition, before it means anything."
+ },
+ {
+  "id": "50",
+  "t": 252,
+  "end": 257.4,
+  "text": "Notice: the figures with a wave sign are rough teaching figures, for comparison in class only."
+ },
+ {
+  "id": "51",
+  "t": 258,
+  "end": 261.6,
+  "text": "Now, your turn. Here is question two."
+ },
+ {
+  "id": "52",
+  "t": 261.6,
+  "end": 268.6,
+  "text": "A company makes a steel hand trolley for a warehouse. They want to call it more sustainable next year, and they can change one thing only."
+ },
+ {
+  "id": "53",
+  "t": 268.6,
+  "end": 273.6,
+  "text": "Which strategy would you pick? And what single number would prove it worked? Pause now."
+ },
+ {
+  "id": "54",
+  "t": 282.2,
+  "end": 285.8,
+  "text": "There is no single correct answer. Here are three good ones."
+ },
+ {
+  "id": "55",
+  "t": 285.8,
+  "end": 292.6,
+  "text": "Make it repairable: bolt the wheel and bearing units, instead of welding them. Measure bearings replaced per year, and trolleys scrapped per year."
+ },
+ {
+  "id": "56",
+  "t": 292.6,
+  "end": 299.2,
+  "text": "Use less material: a thinner wall tube, with a gusset at the joint. Measure kilograms per trolley, and check the load test still passes."
+ },
+ {
+  "id": "57",
+  "t": 299.2,
+  "end": 304.2,
+  "text": "And careful here: a lighter trolley that bends is worse, not better."
+ },
+ {
+  "id": "58",
+  "t": 304.2,
+  "end": 310,
+  "text": "Choose a better material: more recycled content in the steel. Measure the percent of recycled content, with the cost per trolley unchanged."
+ },
+ {
+  "id": "59",
+  "t": 310,
+  "end": 314.6,
+  "text": "Now, the test for your number: could a warehouse clerk count it, without special equipment?"
+ },
+ {
+  "id": "60",
+  "t": 314.6,
+  "end": 319.2,
+  "text": "Bearings replaced? Yes. Trolleys scrapped? Yes. Carbon footprint? No!"
+ },
+ {
+  "id": "61",
+  "t": 319.6,
+  "end": 322.6,
+  "text": "So today, remember three things."
+ },
+ {
+  "id": "62",
+  "t": 322.6,
+  "end": 326,
+  "text": "Every case has a number you can measure."
+ },
+ {
+  "id": "63",
+  "t": 326,
+  "end": 329.6,
+  "text": "Every case has a cost. Nobody gets a free improvement."
+ },
+ {
+  "id": "64",
+  "t": 329.6,
+  "end": 333.2,
+  "text": "And choose a number that a clerk can count."
+ },
+ {
+  "id": "65",
+  "t": 333.4,
+  "end": 338,
+  "text": "Next, we look at numbers that lie, and how to catch them. See you there!"
+ }
+]

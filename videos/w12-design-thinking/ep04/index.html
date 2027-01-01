@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prove It With Numbers EP4 (landscape 720p)</title>
+<script src="../shared/gsap.min.js"></script>
+<script src="timing.js"></script>
+<script>window.FRAME_W=1280;window.FRAME_H=720;</script>
+<style>
+:root{--ink:#0B1F35;--hl:#E0661A;--paper:#FFF7E6;--teal:#1B8A6B;--sky:#3FA9E0;--orange:#E07B39;--grey:#8A97A8;--red:#D9534F;--violet:#7B5CD6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#FFE9C7}
+body{font-family:"Inter",sans-serif;color:var(--ink)}
+#frame{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;inset:0;opacity:0}
+#bg1{opacity:1;background:radial-gradient(ellipse 110% 90% at 30% 20%,#FFF6E5 0%,#FFE3B8 55%,#FFCF94 100%)}
+#bg2{background:radial-gradient(ellipse 110% 90% at 70% 20%,#F1FFF9 0%,#D3F5E8 55%,#AEE8D3 100%)}
+#bg3{background:radial-gradient(ellipse 110% 90% at 30% 25%,#F2F9FF 0%,#D6ECFF 55%,#AFD7FF 100%)}
+#bg4{background:radial-gradient(ellipse 110% 90% at 60% 25%,#FFFDF0 0%,#FFF3BF 55%,#FFE57F 100%)}
+#bg5{background:radial-gradient(ellipse 110% 90% at 40% 20%,#FBF8FF 0%,#E9E0FF 55%,#D2C2FF 100%)}
+.blob{position:absolute;border-radius:50%;opacity:.35;background:#fff}
+#grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;z-index:50}
+.abs{position:absolute}
+#logo{left:24px;top:18px;height:58px;padding:8px 10px;background:#fff;border-radius:16px;box-shadow:0 6px 16px rgba(11,31,53,.16);z-index:40}
+#logo img{height:42px;display:block}
+#pill{left:0;width:1280px;top:20px;text-align:center;z-index:40}
+#pill span{display:inline-block;background:var(--sky);color:#fff;font-weight:800;font-size:22px;padding:7px 22px;border-radius:999px}
+#tag{left:0;width:1280px;top:66px;text-align:center;z-index:40}
+#tag span{display:inline-block;background:#F6EBD3;color:#5A3B1C;border:3px solid #C9A06B;font-weight:700;font-size:15px;padding:3px 14px;border-radius:999px}
+#wm{right:28px;top:672px;font-family:"Inter Display","Inter";font-weight:800;font-style:italic;font-size:22px;color:rgba(11,31,53,.45);z-index:45}
+.hd{left:40px;width:1200px;top:100px;text-align:center;font-family:"Inter Display","Inter";font-weight:800;font-size:46px;letter-spacing:-.02em;line-height:1.05;opacity:0}
+.card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 10px 24px rgba(11,31,53,.14);opacity:0}
+.chip{position:absolute;font-weight:800;font-size:24px;padding:10px 22px;border-radius:999px;color:#fff;white-space:nowrap;opacity:0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:800;font-size:24px;flex:none}
+.tx{font-family:Inter;font-weight:800}
+#ttl{left:140px;width:1000px;top:180px;padding:34px 40px;text-align:center}
+#ttl .a{font-weight:800;font-size:22px;color:var(--hl);letter-spacing:.08em}
+#ttl .b{margin-top:10px;font-family:"Inter Display";font-weight:800;font-size:48px;line-height:1.1}
+#ttl .c{margin-top:14px;font-weight:700;font-size:22px;color:#5D6B7A}
+.oc{top:180px;width:282px;height:290px;padding:22px 20px}
+.oc .t{margin-top:16px;font-family:"Inter Display";font-weight:800;font-size:28px;line-height:1.1}
+.oc .d{margin-top:10px;font-weight:600;font-size:19px;line-height:1.3;color:#3B4A5C}
+#adv{left:190px;width:900px;top:490px;height:62px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:24px;text-align:center;line-height:62px;opacity:0}
+#adv b{color:#FFB37A}
+.pn{left:363px;top:162px;width:554px;height:390px;opacity:0}
+.pn svg{position:absolute;inset:0}
+.q{left:110px;width:1060px;height:78px;display:flex;align-items:center;gap:18px;padding:0 22px}
+.q .qq{font-weight:800;font-size:25px;width:480px}
+.q .ee{font-weight:600;font-size:19px;line-height:1.25;color:#3B4A5C;opacity:0;width:500px}
+.col{position:absolute;top:162px;width:560px;height:400px;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(11,31,53,.14);padding:16px 20px;opacity:0}
+.col h3{font-family:"Inter Display";font-weight:800;font-size:28px;text-align:center}
+.col .ic{position:absolute;right:22px;top:12px;width:60px;height:48px}
+.st{margin-top:14px;font-weight:700;font-size:24px;line-height:1.25;padding:12px 16px;border-radius:12px;background:#F2F5F9;opacity:0}
+.st b{color:var(--hl)}
+.ft{position:absolute;left:20px;right:20px;bottom:16px;text-align:center;font-weight:800;font-size:19px;padding:9px 10px;border-radius:999px;opacity:0}
+.ex{position:absolute;width:570px;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(11,31,53,.14);border:4px solid var(--sky);opacity:0}
+.ex .k{position:absolute;left:20px;top:-16px;background:var(--sky);color:#fff;font-weight:800;font-size:17px;padding:5px 14px;border-radius:999px}
+.ln{position:absolute;font-weight:800;font-size:21px;line-height:1.25;opacity:0}
+.ln.no{color:var(--grey)}.ln.yes{color:var(--teal)}
+.strike{position:absolute;height:4px;background:var(--red);border-radius:3px;transform-origin:left center;transform:scaleX(0)}
+#pattern{left:390px;width:500px;top:508px;height:50px;border-radius:999px;background:var(--hl);color:#fff;font-family:"Inter Display";font-weight:800;font-size:26px;text-align:center;line-height:50px;opacity:0;z-index:5}
+#key{left:190px;width:900px;top:280px;border-radius:22px;background:var(--paper);border:4px solid var(--sky);padding:26px 34px;font-weight:800;font-size:32px;line-height:1.25;text-align:center;opacity:0;box-shadow:0 10px 24px rgba(11,31,53,.16)}
+#key em{font-style:normal;color:#D2692A}
+#eq{left:40px;width:1200px;top:180px;display:flex;justify-content:center;align-items:center;gap:26px;opacity:0}
+#eq span{font-weight:800;font-size:26px;padding:10px 22px;border-radius:999px;color:#fff}
+#eq b{font-family:"Inter Display";font-size:50px;color:var(--hl)}
+#note{left:470px;width:340px;top:470px;height:50px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:50px;opacity:0}
+#modes{left:40px;width:1200px;top:168px;height:170px;opacity:0}
+.md{position:absolute;top:0;width:196px;height:166px;background:#fff;border-radius:22px;box-shadow:0 8px 20px rgba(11,31,53,.13);text-align:center;padding-top:14px;border:4px solid transparent}
+.md .n{font-weight:800;font-size:16px;color:#8A97A8}
+.md .t{margin-top:4px;font-family:"Inter Display";font-weight:800;font-size:25px}
+.md svg{display:block;margin:6px auto 0}
+#loop{left:40px;top:330px;width:1200px;height:80px;opacity:0}
+#mx{left:110px;width:1060px;top:410px;height:150px;padding:20px 28px}
+#mx .lab{font-weight:800;font-size:18px;color:var(--violet);letter-spacing:.06em}
+#mx .body{font-weight:700;font-size:25px;line-height:1.3}
+.mxt{position:absolute;left:28px;right:28px;top:52px;opacity:0}
+#warn{left:190px;width:900px;top:430px;padding:22px 30px;font-weight:800;font-size:27px;line-height:1.3;text-align:center;border:4px solid var(--red)}
+#warn em{font-style:normal;color:var(--red)}
+#qz{left:170px;width:940px;top:165px;padding:24px 34px;text-align:center}
+#qz .q1{font-weight:800;font-size:20px;color:var(--hl);letter-spacing:.06em}
+#qz .q2{margin-top:10px;font-weight:800;font-size:30px;line-height:1.25}
+.opt{position:absolute;top:340px;width:420px;height:110px;border-radius:22px;background:#fff;box-shadow:0 8px 20px rgba(11,31,53,.13);font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;border:4px solid #fff;opacity:0}
+#ring{left:590px;top:470px;width:100px;height:100px;opacity:0}
+#ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Inter Display";font-weight:800;font-size:44px}
+.tk{left:240px;width:800px;height:70px;display:flex;align-items:center;gap:18px;padding:0 24px;font-weight:800;font-size:27px}
+#nx{left:290px;width:700px;top:470px;height:58px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:58px;opacity:0}
+#nx b{color:#FFB37A}
+#cap{left:90px;width:1100px;top:574px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:30px;line-height:1.22;color:var(--ink);text-shadow:0 2px 0 rgba(255,255,255,.7)}
+#cap .hl{color:var(--hl)}
+
+.stp{left:60px;width:700px;height:64px;display:flex;align-items:center;gap:16px;padding:0 18px;font-weight:800;font-size:22px}
+.side{left:790px;width:430px;padding:20px 22px}
+.side .h{font-weight:800;font-size:17px;color:#8A97A8;letter-spacing:.06em}
+.bad{margin-top:10px;font-weight:800;font-size:23px;color:#8A97A8;position:relative;opacity:0}
+.good{margin-top:12px;font-weight:800;font-size:23px;color:var(--teal);opacity:0}
+#doc{left:290px;width:700px;top:158px;height:392px;padding:22px 30px;border:3px solid #C9A06B;background:#FFFDF6}
+#doc .ti{font-family:"Inter Display";font-weight:800;font-size:30px;text-align:center}
+.fld{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 16px;border-radius:14px;background:#F4F1E8;opacity:0}
+.fld b{width:190px;font-weight:800;font-size:22px}.fld span{font-weight:600;font-size:20px;color:#3B4A5C}
+#stamp{left:760px;top:430px;padding:10px 20px;border:5px solid var(--red);color:var(--red);border-radius:12px;font-family:"Inter Display";font-weight:800;font-size:28px;transform:rotate(-10deg);opacity:0;background:rgba(255,255,255,.85)}
+#cnc{left:40px;top:160px;width:470px;height:390px;opacity:0}
+.pnl{left:530px;width:710px;top:170px;height:370px;padding:22px 28px}
+.pnl .h{font-weight:800;font-size:19px;letter-spacing:.06em}
+.pnl .big{margin-top:16px;font-family:"Inter Display";font-weight:800;font-size:44px;line-height:1.2}
+.pnl .row{margin-top:16px;font-weight:700;font-size:26px;line-height:1.3;opacity:0}
+.pnl .row b{color:var(--hl)}
+.lim{display:inline-block;margin:10px 8px 0 0;font-weight:800;font-size:22px;padding:10px 18px;border-radius:999px;color:#fff}
+.cf{top:168px;width:560px;height:330px;padding:22px 26px}
+.cf .h{font-family:"Inter Display";font-weight:800;font-size:26px}
+.cf .tx2{margin-top:16px;font-weight:700;font-size:26px;line-height:1.35}
+.illu{position:absolute;right:18px;top:-15px;background:#7B5CD6;color:#fff;font-weight:800;font-size:15px;padding:5px 12px;border-radius:999px;letter-spacing:.05em}
+#lq{left:130px;width:1020px;top:160px;padding:22px 30px;text-align:center}
+#lq .q1{font-weight:800;font-size:19px;color:var(--hl);letter-spacing:.06em}
+#lq .q2{margin-top:8px;font-weight:800;font-size:27px;line-height:1.3}
+.ob{top:180px;width:372px;height:290px;padding:20px 20px}
+.ob .h{font-family:"Inter Display";font-weight:800;font-size:24px;margin-top:10px}
+.ob .tx2{margin-top:10px;font-weight:600;font-size:21px;line-height:1.35;color:#3B4A5C}
+.ob .rec{margin-top:12px;font-weight:800;font-size:19px;color:var(--teal)}
+#wd{left:140px;top:175px;width:1000px;height:74px;display:flex;align-items:center;justify-content:center;gap:20px;font-weight:800;font-size:26px}
+.rp{top:270px;width:330px;height:84px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:22px;padding:0 16px}
+#sol{left:190px;width:900px;top:380px;padding:20px 28px;text-align:center;border:4px solid var(--teal);font-weight:800;font-size:27px;line-height:1.3}
+#sol em{font-style:normal;color:var(--teal)}
+
+/* karaoke captions: the spoken word grows and changes colour */
+#cap .w{display:inline-block;transform-origin:50% 80%;padding:0 .1em}
+#cap>div{word-spacing:-.06em}
+.pp{top:160px;width:372px;height:330px;padding:22px 22px}
+.pp .h{font-family:"Inter Display";font-weight:800;font-size:34px;margin-top:10px}
+.pp .tx2{margin-top:10px;font-weight:600;font-size:21px;line-height:1.35;color:#3B4A5C}
+#fail{left:190px;width:900px;top:505px;height:56px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:56px;opacity:0}
+#fail b{color:#FFB37A}
+#orbit{left:30px;top:150px;width:560px;height:410px;opacity:0}
+.ms{left:610px;width:640px;height:118px;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.ms .k{width:120px;font-family:"Inter Display";font-weight:800;font-size:26px}
+.ms .q{flex:1;font-weight:700;font-size:20px;line-height:1.3}
+.ms .q small{display:block;margin-top:4px;font-weight:700;font-size:17px;color:var(--teal)}
+#claim{left:610px;width:640px;top:545px;height:0;opacity:0}
+.inc{width:560px;height:150px;padding:20px 24px}
+.inc .h{font-family:"Inter Display";font-weight:800;font-size:28px}
+.inc .a{margin-top:8px;font-weight:700;font-size:22px;color:#5D6B7A}
+.inc .b{margin-top:8px;font-weight:800;font-size:22px;color:var(--teal)}
+#ramp{left:240px;width:800px;top:500px;height:60px;border-radius:999px;background:var(--violet);color:#fff;font-weight:800;font-size:21px;text-align:center;line-height:60px;opacity:0}
+.cq{top:180px;width:372px;height:260px;padding:24px 22px;text-align:center}
+.cq .h{font-family:"Inter Display";font-weight:800;font-size:30px;margin-top:14px}
+.cq .tx2{margin-top:10px;font-weight:600;font-size:21px;line-height:1.35;color:#3B4A5C}
+#half{left:190px;width:900px;top:470px;height:60px;border-radius:999px;background:#C0392B;color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:60px;opacity:0}
+.ls{top:160px;width:290px;height:390px;padding:16px 14px;border-radius:22px;opacity:0}
+.ls .h{font-family:"Inter Display";font-weight:800;font-size:25px;text-align:center;padding-bottom:10px}
+.sg{margin-top:14px;background:#fff;border-radius:12px;padding:16px 14px;font-weight:800;font-size:22px;box-shadow:0 4px 10px rgba(11,31,53,.08);opacity:0}
+#pick{left:240px;width:800px;top:560px;height:0;opacity:0}
+
+.cs{position:absolute;opacity:0}
+.cn{left:40px;top:158px;display:flex;gap:12px;align-items:center}
+.cn .co{font-family:"Inter Display";font-weight:800;font-size:30px;background:#fff;padding:6px 18px;border-radius:14px;box-shadow:0 6px 14px rgba(11,31,53,.12)}
+.cn .st2{font-weight:800;font-size:20px;color:#fff;padding:8px 16px;border-radius:999px}
+.vis{left:40px;top:214px;width:480px;height:346px;background:#fff;border-radius:22px;box-shadow:0 10px 24px rgba(11,31,53,.14)}
+.big2{position:absolute;left:40px;bottom:14px;width:400px;text-align:center;font-family:"Inter Display";font-weight:800;font-size:34px;color:var(--teal)}
+.q3{position:absolute;left:540px;width:700px;height:108px;padding:12px 18px;background:#fff;border-radius:18px;box-shadow:0 8px 18px rgba(11,31,53,.12);opacity:0}
+.q3 .h{font-weight:800;font-size:16px;letter-spacing:.06em}
+.q3 .t{margin-top:4px;font-weight:700;font-size:20px;line-height:1.3}
+.rough{position:absolute;left:540px;top:562px;font-weight:700;font-size:13px;color:#5D6B7A;opacity:0}
+#qz2{left:110px;width:1060px;top:160px;padding:20px 28px;text-align:center}
+#qz2 .q1{font-weight:800;font-size:19px;color:var(--hl);letter-spacing:.06em}
+#qz2 .q2{margin-top:8px;font-weight:800;font-size:26px;line-height:1.3}
+.an{top:165px;width:390px;height:300px;padding:18px 18px}
+.an .h{font-family:"Inter Display";font-weight:800;font-size:24px;margin-top:8px}
+.an .tx2{margin-top:8px;font-weight:600;font-size:19px;line-height:1.35;color:#3B4A5C}
+.an .rec{margin-top:10px;font-weight:800;font-size:19px;color:var(--teal)}
+#clerk{left:140px;width:1000px;top:480px;height:64px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:64px;opacity:0}
+#clerk b{color:#FFB37A}
+</style>
+</head>
+<body>
+<div id="frame">
+  <div class="bg" id="bg1"></div><div class="bg" id="bg2"></div><div class="bg" id="bg3"></div><div class="bg" id="bg4"></div><div class="bg" id="bg5"></div>
+  <div class="blob" style="left:-80px;top:420px;width:300px;height:300px"></div>
+  <div class="blob" style="left:1060px;top:-90px;width:320px;height:320px"></div>
+  <div id="logo" class="abs"><img src="../shared/logo-unimap.png" alt="UniMAP"></div>
+  <div id="pill" class="abs"><span>Prove It With Numbers</span></div>
+  <div id="tag" class="abs"><span>MMJ46102 · Week 13 · Chapter 7 · EP 4</span></div>
+  <div id="wm" class="abs">DrFath</div>
+  <div class="hd abs" id="h0">Five real companies</div>
+  <div class="hd abs" id="hA">Case 1 · Airbus</div>
+  <div class="hd abs" id="hB">Case 2 · Novelis + BMW</div>
+  <div class="hd abs" id="hC">Case 3 · Roca + Danfoss</div>
+  <div class="hd abs" id="hD">Case 4 · Bosch</div>
+  <div class="hd abs" id="hE">Case 5 · Patagonia</div>
+  <div class="hd abs" id="hQ">Question 2: the hand trolley</div>
+  <div class="hd abs" id="hT">Three things to take away</div>
+  <div class="card cq abs" id="k1" style="left:40px"><span class="num" style="background:var(--sky)">1</span><div class="h">What they changed</div><div class="tx2">The actual design decision</div></div>
+  <div class="card cq abs" id="k2" style="left:454px"><span class="num" style="background:var(--teal)">2</span><div class="h">Why it works</div><div class="tx2">The engineering reason</div></div>
+  <div class="card cq abs" id="k3" style="left:868px;border:4px solid #C0392B"><span class="num" style="background:#C0392B">3</span><div class="h">The trade-off</div><div class="tx2">What it cost, and who pays</div></div>
+  <div class="rough" id="rough">~ rough figure, for comparison in class only</div>
+
+  <div class="cs cn" id="An"><span class="co">Airbus</span><span class="st2" style="background:#3FA9E0">Use less material</span></div>
+  <div class="cs vis" id="Av"><svg width="480" height="300" viewBox="0 0 480 300"><rect x="60" y="40" width="360" height="220" rx="10" fill="#C9D3DD" id="aSolid"/>
+  <g id="aLat" opacity="0" stroke="#3FA9E0" stroke-width="10" fill="none" stroke-linecap="round"><rect x="60" y="40" width="360" height="220" rx="10"/>
+  <path d="M60 40 L240 150 L420 40 M60 260 L240 150 L420 260 M150 40 L240 150 L330 40 M150 260 L240 150 L330 260"/></g>
+  <path id="aLoad" d="M60 150 H420" stroke="#E0661A" stroke-width="14" opacity="0"/><text x="240" y="290" text-anchor="middle" class="tx" font-size="18" fill="#5D6B7A">solid panel → metal only on the load paths</text></svg><div class="big2" id="Ab" style="opacity:0">~45% lighter</div></div>
+  <div class="q3" id="A1" style="top:214px"><div class="h" style="color:var(--sky)">WHAT THEY CHANGED</div><div class="t">A solid cabin partition became a printed lattice: metal only along the load paths.</div></div>
+  <div class="q3" id="A2" style="top:333px"><div class="h" style="color:var(--teal)">WHY IT WORKS</div><div class="t">A solid panel carries load through a small part of its section. On an aircraft, every kg saves fuel on every flight.</div></div>
+  <div class="q3" id="A3" style="top:452px;border:3px solid #C0392B"><div class="h" style="color:#C0392B">THE TRADE-OFF</div><div class="t">Printing is slow and costly, and parts need certification. Only pays where weight is worth a lot.</div></div>
+  <div class="cs cn" id="Bn"><span class="co">Novelis + BMW</span><span class="st2" style="background:#1B8A6B">Choose a better material</span></div>
+  <div class="cs vis" id="Bv"><svg width="480" height="300" viewBox="0 0 480 300">
+  <g class="tx" font-size="17"><rect x="30" y="30" width="130" height="60" rx="12" fill="#1F5A96"/><text x="95" y="66" text-anchor="middle" fill="#fff">Press shop</text>
+  <rect x="320" y="30" width="130" height="60" rx="12" fill="#1B8A6B"/><text x="385" y="66" text-anchor="middle" fill="#fff">Supplier</text>
+  <rect x="320" y="200" width="130" height="60" rx="12" fill="#5D6B7A"/><text x="385" y="236" text-anchor="middle" fill="#fff">New sheet</text>
+  <rect id="binA" x="40" y="190" width="70" height="80" rx="8" fill="#9FB3C8"/><text x="75" y="236" text-anchor="middle" fill="#0B1F35">alloy A</text>
+  <rect id="binB" x="120" y="190" width="70" height="80" rx="8" fill="#F2C14E"/><text x="155" y="236" text-anchor="middle" fill="#0B1F35">alloy B</text></g>
+  <g stroke="#E0661A" stroke-width="6" fill="none"><path d="M160 60 H320"/><path d="M385 90 V200"/><path d="M320 230 H200"/><path d="M95 90 V185"/></g>
+  <text x="240" y="50" text-anchor="middle" class="tx" font-size="15" fill="#E0661A">offcuts, sorted</text>
+  <circle id="wrong" cx="150" cy="120" r="14" fill="#9FB3C8" stroke="#D9534F" stroke-width="4" opacity="0"/></svg><div class="big2" id="Bb" style="opacity:0">~95% less energy</div></div>
+  <div class="q3" id="B1" style="top:214px"><div class="h" style="color:var(--sky)">WHAT THEY CHANGED</div><div class="t">Press-shop offcuts kept apart by alloy, sent back, remelted into new sheet for the same cars.</div></div>
+  <div class="q3" id="B2" style="top:333px"><div class="h" style="color:var(--teal)">WHY IT WORKS</div><div class="t">Recycled aluminium needs a small part of the energy of new metal, if scrap is clean and sorted.</div></div>
+  <div class="q3" id="B3" style="top:452px;border:3px solid #C0392B"><div class="h" style="color:#C0392B">THE TRADE-OFF</div><div class="t">One mixed bin and the whole batch is downgraded. It depends on shop-floor discipline.</div></div>
+  <div class="cs cn" id="Cn"><span class="co">Roca + Danfoss</span><span class="st2" style="background:#E07B39">Cut process energy</span></div>
+  <div class="cs vis" id="Cv"><svg width="480" height="300" viewBox="0 0 480 300"><circle cx="130" cy="140" r="100" fill="#13314F"/>
+  <g id="fanC"><ellipse cx="130" cy="85" rx="22" ry="50" fill="#9FB3C8"/><ellipse cx="130" cy="85" rx="22" ry="50" fill="#9FB3C8" transform="rotate(120 130 140)"/><ellipse cx="130" cy="85" rx="22" ry="50" fill="#9FB3C8" transform="rotate(240 130 140)"/></g>
+  <circle cx="130" cy="140" r="16" fill="#fff"/>
+  <text x="350" y="70" text-anchor="middle" font-family="Inter Display" font-weight="800" font-size="34" fill="#0B1F35">0.8³ ≈ 0.51</text>
+  <rect x="270" y="110" width="160" height="30" rx="8" fill="#E9EEF4"/><rect id="pw" x="270" y="110" width="160" height="30" rx="8" fill="#E0661A"/>
+  <text x="350" y="170" text-anchor="middle" class="tx" font-size="17" fill="#5D6B7A">power at 80% speed</text>
+  <text id="ill" x="340" y="215" text-anchor="middle" class="tx" font-size="15" fill="#7B5CD6" opacity="0">ILLUSTRATIVE: 10 kW → ~5 kW</text></svg><div class="big2" id="Cb" style="opacity:0">~30% less fan energy</div></div>
+  <div class="q3" id="C1" style="top:214px"><div class="h" style="color:var(--sky)">WHAT THEY CHANGED</div><div class="t">Variable speed drives fitted, so fan speed follows what the building needs, hour by hour.</div></div>
+  <div class="q3" id="C2" style="top:333px"><div class="h" style="color:var(--teal)">WHY IT WORKS</div><div class="t">Fan power rises roughly with speed cubed: 80% speed ≈ half the power.</div></div>
+  <div class="q3" id="C3" style="top:452px;border:3px solid #C0392B"><div class="h" style="color:#C0392B">THE TRADE-OFF</div><div class="t">No gain if fans truly need full flow all day. Drives cost money and need setting up.</div></div>
+  <div class="cs cn" id="Dn"><span class="co">Bosch</span><span class="st2" style="background:#7B5CD6">Make it last</span></div>
+  <div class="cs vis" id="Dv"><svg width="480" height="300" viewBox="0 0 480 300"><path d="M60 110 H280 L300 150 H200 L180 250 H120 L140 150 H60 Z" fill="#1F5A96"/>
+  <rect x="280" y="120" width="70" height="20" fill="#9FB3C8"/><rect id="brush" x="200" y="118" width="26" height="22" rx="4" fill="#F2C14E" stroke="#E0661A" stroke-width="4"/>
+  <g fill="#E9E0CC" stroke="#C9A06B" stroke-width="3"><rect x="330" y="190" width="40" height="30"/><rect x="375" y="190" width="40" height="30"/><rect x="420" y="190" width="40" height="30"/><rect x="330" y="225" width="40" height="30"/><rect x="375" y="225" width="40" height="30"/><rect x="420" y="225" width="40" height="30"/></g>
+  <text x="395" y="180" text-anchor="middle" class="tx" font-size="16" fill="#5D6B7A">spare parts stock</text></svg><div class="big2" id="Db" style="opacity:0">~10 years of parts</div></div>
+  <div class="q3" id="D1" style="top:214px"><div class="h" style="color:var(--sky)">WHAT THEY CHANGED</div><div class="t">Spare parts stocked for years after a model stops selling, with drawings to find the part.</div></div>
+  <div class="q3" id="D2" style="top:333px"><div class="h" style="color:var(--teal)">WHY IT WORKS</div><div class="t">Durability is not only strong materials. One worn brush makes a tool scrap if it cannot be bought.</div></div>
+  <div class="q3" id="D3" style="top:452px;border:3px solid #C0392B"><div class="h" style="color:#C0392B">THE TRADE-OFF</div><div class="t">Stock for old models ties up space and cash. Someone must defend that cost every year.</div></div>
+  <div class="cs cn" id="En"><span class="co">Patagonia</span><span class="st2" style="background:#C0392B">Make it repairable</span></div>
+  <div class="cs vis" id="Ev"><svg width="480" height="300" viewBox="0 0 480 300"><path d="M160 40 L210 30 Q240 60 270 30 L320 40 L370 110 L330 130 L320 100 L320 260 L160 260 L160 100 L150 130 L110 110 Z" fill="#1B8A6B"/>
+  <path d="M240 60 V250" stroke="#0F5E48" stroke-width="6" stroke-dasharray="10 8"/><circle cx="240" cy="120" r="7" fill="#F2C14E"/><circle cx="240" cy="170" r="7" fill="#F2C14E"/>
+  <g id="qq" opacity="0" class="tx" font-size="18" fill="#C0392B"><text x="385" y="140" text-anchor="middle">button =</text><text x="385" y="164" text-anchor="middle">a repair?</text><text x="385" y="200" text-anchor="middle">zip =</text><text x="385" y="224" text-anchor="middle">a repair?</text></g></svg><div class="big2" id="Eb" style="opacity:0">~100,000 repairs a year</div></div>
+  <div class="q3" id="E1" style="top:214px"><div class="h" style="color:var(--sky)">WHAT THEY CHANGED</div><div class="t">Repair became a service the company runs, counts and publishes, with home repair guides.</div></div>
+  <div class="q3" id="E2" style="top:333px"><div class="h" style="color:var(--teal)">WHY IT WORKS</div><div class="t">What gets counted gets managed. Someone inside the company is now responsible for it.</div></div>
+  <div class="q3" id="E3" style="top:452px;border:3px solid #C0392B"><div class="h" style="color:#C0392B">THE TRADE-OFF</div><div class="t">A count says nothing about quality and is easy to inflate. It needs a definition first.</div></div>
+  <div class="card abs" id="qz2"><div class="q1">QUESTION 2 · PAUSE &amp; THINK</div><div class="q2">A company makes a steel hand trolley for a warehouse. They want to call it "more sustainable" next year, and can change <span style="color:var(--hl)">one thing only</span>.<br>Which strategy would you pick, and what <span style="color:var(--hl)">single number</span> proves it worked?</div></div>
+  <div id="ring" class="abs" style="top:430px"><svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(11,31,53,.15)" stroke-width="9"/>
+    <circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#E0661A" stroke-width="9" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="263.9"/></svg><div class="n" id="cd">8</div></div>
+  <div class="card an abs" id="n1" style="left:40px"><span class="num" style="background:#C0392B">1</span><div class="h">Make it repairable</div><div class="tx2">Wheel and bearing units bolted, not welded</div><div class="rec">Bearings replaced per year · trolleys scrapped per year</div></div>
+  <div class="card an abs" id="n2" style="left:445px"><span class="num" style="background:var(--sky)">2</span><div class="h">Use less material</div><div class="tx2">Thinner wall tube, with a gusset at the joint</div><div class="rec">kg per trolley · load test still passed</div></div>
+  <div class="card an abs" id="n3" style="left:850px"><span class="num" style="background:var(--teal)">3</span><div class="h">Choose a better material</div><div class="tx2">Higher recycled content in the steel</div><div class="rec">% recycled content · cost per trolley unchanged</div></div>
+  <div id="clerk" class="abs">Test: could a <b>warehouse clerk</b> count it, with no special equipment?</div>
+  <div class="card tk abs" id="t1" style="top:170px"><span class="num" style="background:var(--sky)">1</span>Every case has a number you can measure</div>
+  <div class="card tk abs" id="t2" style="top:260px"><span class="num" style="background:#C0392B">2</span>Every case has a cost. Nobody gets it free</div>
+  <div class="card tk abs" id="t3" style="top:350px"><span class="num" style="background:var(--violet)">3</span>Pick a number a clerk can count</div>
+  <div id="nx" class="abs"><b>NEXT · EP 5</b> · Numbers That Lie</div>
+  <div id="cap" class="abs"></div>
+  <svg id="grain" width="1280" height="720"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const H=t=>'<span class=hl>'+t+'</span>';
+const CAPS=[
+ [0.4,4.0,"Today, we study five real companies."],
+ [4.0,9.6,"For every case, we ask the same three questions: what they changed, why it works, and the trade-off."],
+ [9.6,14.2,"Watch the trade-off closely. That is the part most students forget!"],
+ [14.6,18.4,"Case one: Airbus. The strategy is: "+H("use less material")+"."],
+ [18.4,23.4,"What they changed: a solid cabin partition panel was replaced by a printed lattice."],
+ [23.4,28.6,"Software worked out the load paths first. Then metal was placed only along those paths."],
+ [28.6,33.6,"Everything that carried no load was removed. The result: about "+H("45 percent lighter")+"."],
+ [33.6,39.6,"Why it works: a solid panel carries its load through only a small part of its section. The rest is dead weight."],
+ [39.6,45.4,"And on an aircraft, every kilogram removed saves fuel on every flight, for the whole life of the aircraft."],
+ [45.4,52.0,"The trade-off: printing is slow and expensive per part. And aircraft parts need certification before they can fly."],
+ [52.0,58.4,"So this strategy only pays where weight is worth a lot of money."],
+ [58.4,64.6,"Ask yourself: for a cheap bracket, made by the thousand in our lab, would it pay? Probably "+H("not")+"."],
+ [64.6,69.6,"The same strategy can be right for one product, and wrong for another."],
+ [70.0,74.0,"Case two: Novelis and BMW. The strategy: "+H("choose a better material")+"."],
+ [74.0,78.6,"What they changed: offcuts from the press shop no longer leave the site as mixed scrap."],
+ [78.6,85.6,"They are kept separated by alloy, sent straight back to the supplier, and remelted into new sheet for the same car bodies."],
+ [85.6,91.6,"Why it works: recycled aluminium needs only a small part of the energy of new metal. About "+H("95 percent less")+"."],
+ [91.6,95.6,"But only if the scrap is clean, sorted, and the same alloy."],
+ [95.6,101.6,"Two companies, one loop. The carmaker makes the scrap, the supplier takes it back. Neither could close the loop alone."],
+ [101.6,106.0,"Now, the trade-off. What happens if one worker drops the wrong alloy into a bin?"],
+ [106.0,110.6,"The whole batch is "+H("downgraded")+", and the scheme loses its value."],
+ [110.6,116.6,"So circularity depends on shop floor discipline, not on the contract!"],
+ [117.0,121.0,"Case three: Roca and Danfoss. The strategy: "+H("cut process energy")+"."],
+ [121.0,124.6,"What they changed: the factory ventilation fans used to run at full speed, all day."],
+ [124.6,130.6,"Variable speed drives were fitted, so the fan speed follows what the building needs, hour by hour."],
+ [130.6,134.8,"Why it works: fan power rises roughly with the "+H("cube of speed")+"."],
+ [134.8,139.8,"Slow the fan to 80 percent speed. 0.8 times 0.8 times 0.8 is about 0.51."],
+ [139.8,143.8,"So at 80 percent speed, the fan uses only about "+H("half the power")+"!"],
+ [143.8,149.6,"For example, a 10 kilowatt fan would drop to about 5 kilowatts. That number is an illustration, but the physics is real."],
+ [149.6,153.6,"In this case, the result was about "+H("30 percent less")+" fan energy."],
+ [153.6,160.0,"The trade-off: if the fans really need full flow all day, a drive saves nothing, and you have wasted the money."],
+ [160.0,164.6,"And the drives cost money, and need someone who can set them up properly."],
+ [165.0,169.0,"Case four: Bosch. The strategy: "+H("make it last")+"."],
+ [169.0,173.6,"Let me ask you first. Have you ever thrown away something that still mostly worked?"],
+ [173.6,177.6,"Why? Usually, because one small part could not be found."],
+ [177.6,185.6,"What Bosch changed: spare parts for power tools are kept in stock for around "+H("10 years")+", after a model stops being sold."],
+ [185.6,190.0,"With exploded drawings, so a repairer can find the right part."],
+ [190.0,196.6,"Why it works: durability is not only strong materials. A drill with one worn brush is scrap, if the brush cannot be bought."],
+ [196.6,200.6,"So durability is a supply chain decision, as much as a materials decision."],
+ [200.6,207.6,"The trade-off: holding stock for an old model ties up warehouse space and cash, for products that no longer earn anything."],
+ [207.6,211.6,"Somebody inside the company must defend that cost, every year."],
+ [212.0,216.0,"Case five: Patagonia. The strategy: "+H("make it repairable")+"."],
+ [216.0,220.6,"What they changed: repair became a service the company runs, and measures."],
+ [220.6,226.6,"They count the repairs, about "+H("100,000 a year")+", and publish the number."],
+ [226.6,230.6,"They also share guides, so customers can do simple repairs at home."],
+ [230.6,236.6,"Why it works: what gets counted, gets managed. Once repairs are in the annual report, somebody's job depends on it."],
+ [236.6,241.6,"But let us attack the number, like engineers. Is replacing one button a repair? Is a zip?"],
+ [241.6,247.6,"The trade-off: a repair count says nothing about repair quality. And it is easy to inflate with small jobs."],
+ [247.6,252.0,"So the number needs a clear "+H("definition")+", before it means anything."],
+ [252.0,257.4,"Notice: the figures with a wave sign are rough teaching figures, for comparison in class only."],
+ [258.0,261.6,"Now, your turn. Here is question two."],
+ [261.6,268.6,"A company makes a steel hand trolley for a warehouse. They want to call it more sustainable next year, and they can change one thing only."],
+ [268.6,273.6,"Which strategy would you pick? And what single number would prove it worked? Pause now."],
+ [282.2,285.8,"There is no single correct answer. Here are three good ones."],
+ [285.8,292.6,"Make it repairable: bolt the wheel and bearing units, instead of welding them. Measure bearings replaced per year, and trolleys scrapped per year."],
+ [292.6,299.2,"Use less material: a thinner wall tube, with a gusset at the joint. Measure kilograms per trolley, and check the load test still passes."],
+ [299.2,304.2,"And careful here: a lighter trolley that bends is worse, not better."],
+ [304.2,310.0,"Choose a better material: more recycled content in the steel. Measure the percent of recycled content, with the cost per trolley unchanged."],
+ [310.0,314.6,"Now, the test for your number: could a "+H("warehouse clerk")+" count it, without special equipment?"],
+ [314.6,319.2,"Bearings replaced? Yes. Trolleys scrapped? Yes. Carbon footprint? No!"],
+ [319.6,322.6,"So today, remember three things."],
+ [322.6,326.0,"Every case has a number you can measure."],
+ [326.0,329.6,"Every case has a cost. Nobody gets a free improvement."],
+ [329.6,333.2,"And choose a number that a clerk can count."],
+ [333.4,338.0,"Next, we look at numbers that lie, and how to catch them. See you there!"]
+];
+const DUR=340;
+const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out',duration:.6}});
+function hd(id,a,b){tl.fromTo(id,{opacity:0,y:24},{opacity:1,y:0,immediateRender:false},a);if(b!==undefined)tl.to(id,{opacity:0,y:-20,duration:.4,ease:'power2.in'},b);}
+function pop(id,a){tl.fromTo(id,{opacity:0,y:30,scale:.95},{opacity:1,y:0,scale:1,ease:'back.out(1.6)',immediateRender:false},a);}
+function show(id,a){tl.fromTo(id,{opacity:0,x:-20},{opacity:1,x:0,immediateRender:false},a);}
+function out(ids,t){tl.to(ids,{opacity:0,duration:.4},t);}
+function bg(id,t){['#bg1','#bg2','#bg3','#bg4','#bg5'].forEach(b=>tl.to(b,{opacity:b===id?1:0,duration:.9,ease:'power1.inOut'},t));}
+function caseTL(c,bgid,t0,tC,tW,tT,tB,t1){bg(bgid,t0);hd('#h'+c,t0,t1);pop('#'+c+'n',t0+.2);pop('#'+c+'v',t0+.4);
+  show('#'+c+'1',tC);show('#'+c+'2',tW);show('#'+c+'3',tT);tl.fromTo('#'+c+'b',{opacity:0,scale:.7},{opacity:1,scale:1,ease:'back.out(2)',immediateRender:false},tB);
+  out(['#'+c+'n','#'+c+'v','#'+c+'1','#'+c+'2','#'+c+'3'],t1);}
+function build(){
+  tl.fromTo('#logo,#pill,#tag',{opacity:0,y:-16},{opacity:1,y:0,stagger:.12,immediateRender:false},0);
+  hd('#h0',0.3,14.4);[['#k1',4.6],['#k2',6.2],['#k3',7.6]].forEach(([c,t])=>pop(c,t));tl.to('#k3',{scale:1.06,duration:.4},9.6);out('#k1,#k2,#k3',14.4);
+  tl.fromTo('#rough',{opacity:0},{opacity:1,immediateRender:false},14.8);
+  caseTL('A','#bg3',14.6,18.4,33.6,45.4,28.6,69.8);
+  tl.to('#aLoad',{opacity:1,duration:.4},23.4);tl.to('#aSolid',{opacity:.25,duration:.6},28.6);tl.to('#aLat',{opacity:1,duration:.6},28.6);
+  caseTL('B','#bg2',70.0,74.0,85.6,101.6,85.6,116.8);
+  tl.fromTo('#wrong',{opacity:0,y:-40},{opacity:1,y:60,duration:.8,immediateRender:false},101.8);tl.to('#binB',{attr:{fill:'#D9534F'},duration:.4},106.0);
+  caseTL('C','#bg1',117.0,121.0,130.6,153.6,149.6,164.8);
+  tl.to('#pw',{attr:{width:82},duration:1},139.8);tl.to('#ill',{opacity:1,duration:.4},143.8);
+  caseTL('D','#bg5',165.0,177.6,190.0,200.6,177.6,211.8);
+  tl.to('#brush',{scale:1.3,svgOrigin:'213 129',duration:.4,yoyo:true,repeat:3},190.6);
+  caseTL('E','#bg4',212.0,216.0,230.6,241.6,220.6,257.6);tl.to('#qq',{opacity:1,duration:.4},236.6);
+  out('#rough',257.6);
+  bg('#bg3',258.0);hd('#hQ',258.0,319.4);pop('#qz2',261.6);tl.fromTo('#ring',{opacity:0,scale:.6},{opacity:1,scale:1,ease:'back.out(2)',immediateRender:false},273.4);
+  out('#ring',281.9);out('#qz2',282.0);[['#n1',285.8],['#n2',292.6],['#n3',304.2]].forEach(([c,t])=>pop(c,t));pop('#clerk',310.0);
+  out('#n1,#n2,#n3,#clerk',319.4);
+  bg('#bg4',319.6);hd('#hT',319.6,339.4);[['#t1',322.6],['#t2',326.0],['#t3',329.6]].forEach(([c,t])=>show(c,t));pop('#nx',333.4);
+  tl.set({},{},DUR);
+}
+/* karaoke captions */
+const clamp=v=>Math.max(0,Math.min(1,v));
+let capKey=null,words=[],cum=[],tot=1,base=[];
+function splitWords(el,html){el.innerHTML='<div>'+html+'</div>';const ws=[];
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach((p,pi)=>{if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(document.createTextNode(p));return;}
+        if(pi===0&&/^[.,!?;:…]+$/.test(p)&&ws.length){ws[ws.length-1].textContent+=p;return;}
+        const sp=document.createElement('span');sp.className='w';sp.textContent=p;fr.appendChild(sp);ws.push(sp);});c.replaceWith(fr);}else walk(c);});};
+  walk(el.firstChild);return ws;}
+function weight(w){let x=w.replace(/[^A-Za-z0-9]/g,'').length+1;if(/[,;:]$/.test(w))x+=3;if(/[.!?…]$/.test(w))x+=5;return x;}
+const INK=[11,31,53],HL=[224,102,26],ACT=[30,99,214];
+function drawCaps(t,tn){const i=CAPS.findIndex(c=>t>=c[0]&&t<c[1]);const el=$('#cap');
+  if(i<0){el.innerHTML='';capKey=null;return;}const c=CAPS[i];
+  if(capKey!==i){words=splitWords(el,c[2]);capKey=i;cum=[];let s=0;words.forEach(w=>{s+=weight(w.textContent);cum.push(s);});tot=s||1;
+    base=words.map(w=>w.closest('.hl')?HL:INK);}
+  el.style.opacity=clamp((t-c[0])/.15)*clamp((c[1]-t)/.15);
+  let p;const V=window.VO&&window.VO[i];p=V?clamp((tn-V[0])/Math.max(.3,V[1])):clamp((t-c[0])/(c[1]-c[0]));
+  const pos=p*tot;let prev=0;
+  // only the word being spoken grows (a short pulse across its own duration) and turns blue
+  words.forEach((w,k)=>{const a0=prev,a1=cum[k];prev=a1;const inside=p<1&&pos>=a0&&pos<a1;
+    const f=inside?(pos-a0)/Math.max(1e-6,a1-a0):0;const g=inside?Math.sin(Math.PI*Math.min(1,f*1.15)):0;
+    const col=inside?ACT:base[k];
+    w.style.transform=`scale(${(1+0.10*Math.max(g,inside?0.55:0)).toFixed(3)})`;w.style.color=`rgb(${col.join(',')})`;});
+}
+
+function drawLive(t){
+  $('#fanC').setAttribute('transform',`rotate(${(t*(t<139.8?540:300))%360} 130 140)`);
+  const k=clamp((t-273.6)/8);$('#arc').setAttribute('stroke-dashoffset',String(263.9*k));$('#cd').textContent=t<273.6?'8':String(Math.max(1,8-Math.floor(t-273.6)));
+}
+const Wp=window.WARP||[[0,0],[DUR,DUR]],OUT=window.NEW_DUR||DUR;
+function unwarp(tn){for(let i=1;i<Wp.length;i++){const[o0,n0]=Wp[i-1],[o1,n1]=Wp[i];if(tn<=n1)return n1===n0?o0:o0+(tn-n0)*(o1-o0)/(n1-n0);}return Wp[Wp.length-1][0];}
+window.seek=tn=>{const t=unwarp(tn);tl.seek(t,false);drawLive(t);drawCaps(t,tn);};
+window.ready=document.fonts.ready.then(()=>{build();seek(0);return OUT;});
+</script>
+</body>
+</html>
