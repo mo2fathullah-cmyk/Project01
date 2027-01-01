@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Prove It With Numbers EP3 (landscape 720p)</title>
+<script src="../shared/gsap.min.js"></script>
+<script src="../shared/three.min.js"></script>
+<script src="../shared/orbit.js"></script>
+<script src="timing.js"></script>
+<script>window.FRAME_W=1280;window.FRAME_H=720;</script>
+<style>
+:root{--ink:#0B1F35;--hl:#E0661A;--paper:#FFF7E6;--teal:#1B8A6B;--sky:#3FA9E0;--orange:#E07B39;--grey:#8A97A8;--red:#D9534F;--violet:#7B5CD6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:#FFE9C7}
+body{font-family:"Inter",sans-serif;color:var(--ink)}
+#frame{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;inset:0;opacity:0}
+#bg1{opacity:1;background:radial-gradient(ellipse 110% 90% at 30% 20%,#FFF6E5 0%,#FFE3B8 55%,#FFCF94 100%)}
+#bg2{background:radial-gradient(ellipse 110% 90% at 70% 20%,#F1FFF9 0%,#D3F5E8 55%,#AEE8D3 100%)}
+#bg3{background:radial-gradient(ellipse 110% 90% at 30% 25%,#F2F9FF 0%,#D6ECFF 55%,#AFD7FF 100%)}
+#bg4{background:radial-gradient(ellipse 110% 90% at 60% 25%,#FFFDF0 0%,#FFF3BF 55%,#FFE57F 100%)}
+#bg5{background:radial-gradient(ellipse 110% 90% at 40% 20%,#FBF8FF 0%,#E9E0FF 55%,#D2C2FF 100%)}
+.blob{position:absolute;border-radius:50%;opacity:.35;background:#fff}
+#grain{position:absolute;inset:0;opacity:.05;mix-blend-mode:overlay;z-index:50}
+.abs{position:absolute}
+#logo{left:24px;top:18px;height:58px;padding:8px 10px;background:#fff;border-radius:16px;box-shadow:0 6px 16px rgba(11,31,53,.16);z-index:40}
+#logo img{height:42px;display:block}
+#pill{left:0;width:1280px;top:20px;text-align:center;z-index:40}
+#pill span{display:inline-block;background:var(--sky);color:#fff;font-weight:800;font-size:22px;padding:7px 22px;border-radius:999px}
+#tag{left:0;width:1280px;top:66px;text-align:center;z-index:40}
+#tag span{display:inline-block;background:#F6EBD3;color:#5A3B1C;border:3px solid #C9A06B;font-weight:700;font-size:15px;padding:3px 14px;border-radius:999px}
+#wm{right:28px;top:672px;font-family:"Inter Display","Inter";font-weight:800;font-style:italic;font-size:22px;color:rgba(11,31,53,.45);z-index:45}
+.hd{left:40px;width:1200px;top:100px;text-align:center;font-family:"Inter Display","Inter";font-weight:800;font-size:46px;letter-spacing:-.02em;line-height:1.05;opacity:0}
+.card{position:absolute;background:#fff;border-radius:22px;box-shadow:0 10px 24px rgba(11,31,53,.14);opacity:0}
+.chip{position:absolute;font-weight:800;font-size:24px;padding:10px 22px;border-radius:999px;color:#fff;white-space:nowrap;opacity:0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;color:#fff;font-weight:800;font-size:24px;flex:none}
+.tx{font-family:Inter;font-weight:800}
+#ttl{left:140px;width:1000px;top:180px;padding:34px 40px;text-align:center}
+#ttl .a{font-weight:800;font-size:22px;color:var(--hl);letter-spacing:.08em}
+#ttl .b{margin-top:10px;font-family:"Inter Display";font-weight:800;font-size:48px;line-height:1.1}
+#ttl .c{margin-top:14px;font-weight:700;font-size:22px;color:#5D6B7A}
+.oc{top:180px;width:282px;height:290px;padding:22px 20px}
+.oc .t{margin-top:16px;font-family:"Inter Display";font-weight:800;font-size:28px;line-height:1.1}
+.oc .d{margin-top:10px;font-weight:600;font-size:19px;line-height:1.3;color:#3B4A5C}
+#adv{left:190px;width:900px;top:490px;height:62px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:24px;text-align:center;line-height:62px;opacity:0}
+#adv b{color:#FFB37A}
+.pn{left:363px;top:162px;width:554px;height:390px;opacity:0}
+.pn svg{position:absolute;inset:0}
+.q{left:110px;width:1060px;height:78px;display:flex;align-items:center;gap:18px;padding:0 22px}
+.q .qq{font-weight:800;font-size:25px;width:480px}
+.q .ee{font-weight:600;font-size:19px;line-height:1.25;color:#3B4A5C;opacity:0;width:500px}
+.col{position:absolute;top:162px;width:560px;height:400px;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(11,31,53,.14);padding:16px 20px;opacity:0}
+.col h3{font-family:"Inter Display";font-weight:800;font-size:28px;text-align:center}
+.col .ic{position:absolute;right:22px;top:12px;width:60px;height:48px}
+.st{margin-top:14px;font-weight:700;font-size:24px;line-height:1.25;padding:12px 16px;border-radius:12px;background:#F2F5F9;opacity:0}
+.st b{color:var(--hl)}
+.ft{position:absolute;left:20px;right:20px;bottom:16px;text-align:center;font-weight:800;font-size:19px;padding:9px 10px;border-radius:999px;opacity:0}
+.ex{position:absolute;width:570px;border-radius:22px;background:#fff;box-shadow:0 10px 24px rgba(11,31,53,.14);border:4px solid var(--sky);opacity:0}
+.ex .k{position:absolute;left:20px;top:-16px;background:var(--sky);color:#fff;font-weight:800;font-size:17px;padding:5px 14px;border-radius:999px}
+.ln{position:absolute;font-weight:800;font-size:21px;line-height:1.25;opacity:0}
+.ln.no{color:var(--grey)}.ln.yes{color:var(--teal)}
+.strike{position:absolute;height:4px;background:var(--red);border-radius:3px;transform-origin:left center;transform:scaleX(0)}
+#pattern{left:390px;width:500px;top:508px;height:50px;border-radius:999px;background:var(--hl);color:#fff;font-family:"Inter Display";font-weight:800;font-size:26px;text-align:center;line-height:50px;opacity:0;z-index:5}
+#key{left:190px;width:900px;top:280px;border-radius:22px;background:var(--paper);border:4px solid var(--sky);padding:26px 34px;font-weight:800;font-size:32px;line-height:1.25;text-align:center;opacity:0;box-shadow:0 10px 24px rgba(11,31,53,.16)}
+#key em{font-style:normal;color:#D2692A}
+#eq{left:40px;width:1200px;top:180px;display:flex;justify-content:center;align-items:center;gap:26px;opacity:0}
+#eq span{font-weight:800;font-size:26px;padding:10px 22px;border-radius:999px;color:#fff}
+#eq b{font-family:"Inter Display";font-size:50px;color:var(--hl)}
+#note{left:470px;width:340px;top:470px;height:50px;border-radius:999px;background:var(--orange);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:50px;opacity:0}
+#modes{left:40px;width:1200px;top:168px;height:170px;opacity:0}
+.md{position:absolute;top:0;width:196px;height:166px;background:#fff;border-radius:22px;box-shadow:0 8px 20px rgba(11,31,53,.13);text-align:center;padding-top:14px;border:4px solid transparent}
+.md .n{font-weight:800;font-size:16px;color:#8A97A8}
+.md .t{margin-top:4px;font-family:"Inter Display";font-weight:800;font-size:25px}
+.md svg{display:block;margin:6px auto 0}
+#loop{left:40px;top:330px;width:1200px;height:80px;opacity:0}
+#mx{left:110px;width:1060px;top:410px;height:150px;padding:20px 28px}
+#mx .lab{font-weight:800;font-size:18px;color:var(--violet);letter-spacing:.06em}
+#mx .body{font-weight:700;font-size:25px;line-height:1.3}
+.mxt{position:absolute;left:28px;right:28px;top:52px;opacity:0}
+#warn{left:190px;width:900px;top:430px;padding:22px 30px;font-weight:800;font-size:27px;line-height:1.3;text-align:center;border:4px solid var(--red)}
+#warn em{font-style:normal;color:var(--red)}
+#qz{left:170px;width:940px;top:165px;padding:24px 34px;text-align:center}
+#qz .q1{font-weight:800;font-size:20px;color:var(--hl);letter-spacing:.06em}
+#qz .q2{margin-top:10px;font-weight:800;font-size:30px;line-height:1.25}
+.opt{position:absolute;top:340px;width:420px;height:110px;border-radius:22px;background:#fff;box-shadow:0 8px 20px rgba(11,31,53,.13);font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 20px;border:4px solid #fff;opacity:0}
+#ring{left:590px;top:470px;width:100px;height:100px;opacity:0}
+#ring .n{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Inter Display";font-weight:800;font-size:44px}
+.tk{left:240px;width:800px;height:70px;display:flex;align-items:center;gap:18px;padding:0 24px;font-weight:800;font-size:27px}
+#nx{left:290px;width:700px;top:470px;height:58px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:58px;opacity:0}
+#nx b{color:#FFB37A}
+#cap{left:90px;width:1100px;top:574px;height:96px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:30px;line-height:1.22;color:var(--ink);text-shadow:0 2px 0 rgba(255,255,255,.7)}
+#cap .hl{color:var(--hl)}
+
+.stp{left:60px;width:700px;height:64px;display:flex;align-items:center;gap:16px;padding:0 18px;font-weight:800;font-size:22px}
+.side{left:790px;width:430px;padding:20px 22px}
+.side .h{font-weight:800;font-size:17px;color:#8A97A8;letter-spacing:.06em}
+.bad{margin-top:10px;font-weight:800;font-size:23px;color:#8A97A8;position:relative;opacity:0}
+.good{margin-top:12px;font-weight:800;font-size:23px;color:var(--teal);opacity:0}
+#doc{left:290px;width:700px;top:158px;height:392px;padding:22px 30px;border:3px solid #C9A06B;background:#FFFDF6}
+#doc .ti{font-family:"Inter Display";font-weight:800;font-size:30px;text-align:center}
+.fld{display:flex;align-items:center;gap:14px;margin-top:14px;padding:12px 16px;border-radius:14px;background:#F4F1E8;opacity:0}
+.fld b{width:190px;font-weight:800;font-size:22px}.fld span{font-weight:600;font-size:20px;color:#3B4A5C}
+#stamp{left:760px;top:430px;padding:10px 20px;border:5px solid var(--red);color:var(--red);border-radius:12px;font-family:"Inter Display";font-weight:800;font-size:28px;transform:rotate(-10deg);opacity:0;background:rgba(255,255,255,.85)}
+#cnc{left:40px;top:160px;width:470px;height:390px;opacity:0}
+.pnl{left:530px;width:710px;top:170px;height:370px;padding:22px 28px}
+.pnl .h{font-weight:800;font-size:19px;letter-spacing:.06em}
+.pnl .big{margin-top:16px;font-family:"Inter Display";font-weight:800;font-size:44px;line-height:1.2}
+.pnl .row{margin-top:16px;font-weight:700;font-size:26px;line-height:1.3;opacity:0}
+.pnl .row b{color:var(--hl)}
+.lim{display:inline-block;margin:10px 8px 0 0;font-weight:800;font-size:22px;padding:10px 18px;border-radius:999px;color:#fff}
+.cf{top:168px;width:560px;height:330px;padding:22px 26px}
+.cf .h{font-family:"Inter Display";font-weight:800;font-size:26px}
+.cf .tx2{margin-top:16px;font-weight:700;font-size:26px;line-height:1.35}
+.illu{position:absolute;right:18px;top:-15px;background:#7B5CD6;color:#fff;font-weight:800;font-size:15px;padding:5px 12px;border-radius:999px;letter-spacing:.05em}
+#lq{left:130px;width:1020px;top:160px;padding:22px 30px;text-align:center}
+#lq .q1{font-weight:800;font-size:19px;color:var(--hl);letter-spacing:.06em}
+#lq .q2{margin-top:8px;font-weight:800;font-size:27px;line-height:1.3}
+.ob{top:180px;width:372px;height:290px;padding:20px 20px}
+.ob .h{font-family:"Inter Display";font-weight:800;font-size:24px;margin-top:10px}
+.ob .tx2{margin-top:10px;font-weight:600;font-size:21px;line-height:1.35;color:#3B4A5C}
+.ob .rec{margin-top:12px;font-weight:800;font-size:19px;color:var(--teal)}
+#wd{left:140px;top:175px;width:1000px;height:74px;display:flex;align-items:center;justify-content:center;gap:20px;font-weight:800;font-size:26px}
+.rp{top:270px;width:330px;height:84px;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:22px;padding:0 16px}
+#sol{left:190px;width:900px;top:380px;padding:20px 28px;text-align:center;border:4px solid var(--teal);font-weight:800;font-size:27px;line-height:1.3}
+#sol em{font-style:normal;color:var(--teal)}
+
+/* karaoke captions: the spoken word grows and changes colour */
+#cap .w{display:inline-block;transform-origin:50% 80%;padding:0 .1em}
+#cap>div{word-spacing:-.06em}
+.pp{top:160px;width:372px;height:330px;padding:22px 22px}
+.pp .h{font-family:"Inter Display";font-weight:800;font-size:34px;margin-top:10px}
+.pp .tx2{margin-top:10px;font-weight:600;font-size:21px;line-height:1.35;color:#3B4A5C}
+#fail{left:190px;width:900px;top:505px;height:56px;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:56px;opacity:0}
+#fail b{color:#FFB37A}
+#orbit{left:30px;top:150px;width:560px;height:410px;opacity:0}
+.ms{left:610px;width:640px;height:118px;padding:14px 20px;display:flex;align-items:center;gap:16px}
+.ms .k{width:120px;font-family:"Inter Display";font-weight:800;font-size:26px}
+.ms .q{flex:1;font-weight:700;font-size:20px;line-height:1.3}
+.ms .q small{display:block;margin-top:4px;font-weight:700;font-size:17px;color:var(--teal)}
+#claim{left:610px;width:640px;top:545px;height:0;opacity:0}
+.inc{width:560px;height:150px;padding:20px 24px}
+.inc .h{font-family:"Inter Display";font-weight:800;font-size:28px}
+.inc .a{margin-top:8px;font-weight:700;font-size:22px;color:#5D6B7A}
+.inc .b{margin-top:8px;font-weight:800;font-size:22px;color:var(--teal)}
+#ramp{left:240px;width:800px;top:500px;height:60px;border-radius:999px;background:var(--violet);color:#fff;font-weight:800;font-size:21px;text-align:center;line-height:60px;opacity:0}
+.cq{top:180px;width:372px;height:260px;padding:24px 22px;text-align:center}
+.cq .h{font-family:"Inter Display";font-weight:800;font-size:30px;margin-top:14px}
+.cq .tx2{margin-top:10px;font-weight:600;font-size:21px;line-height:1.35;color:#3B4A5C}
+#half{left:190px;width:900px;top:470px;height:60px;border-radius:999px;background:#C0392B;color:#fff;font-weight:800;font-size:22px;text-align:center;line-height:60px;opacity:0}
+.ls{top:160px;width:290px;height:390px;padding:16px 14px;border-radius:22px;opacity:0}
+.ls .h{font-family:"Inter Display";font-weight:800;font-size:25px;text-align:center;padding-bottom:10px}
+.sg{margin-top:14px;background:#fff;border-radius:12px;padding:16px 14px;font-weight:800;font-size:22px;box-shadow:0 4px 10px rgba(11,31,53,.08);opacity:0}
+#pick{left:240px;width:800px;top:560px;height:0;opacity:0}
+</style>
+</head>
+<body>
+<div id="frame">
+  <div class="bg" id="bg1"></div><div class="bg" id="bg2"></div><div class="bg" id="bg3"></div><div class="bg" id="bg4"></div><div class="bg" id="bg5"></div>
+  <div class="blob" style="left:-80px;top:420px;width:300px;height:300px"></div>
+  <div class="blob" style="left:1060px;top:-90px;width:320px;height:320px"></div>
+  <div id="logo" class="abs"><img src="../shared/logo-unimap.png" alt="UniMAP"></div>
+  <div id="pill" class="abs"><span>Prove It With Numbers</span></div>
+  <div id="tag" class="abs"><span>MMJ46102 · Week 13 · Chapter 7 · EP 3</span></div>
+  <div id="wm" class="abs">DrFath</div>
+
+  <div class="hd abs" id="h1">Is this design sustainable?</div>
+  <div class="hd abs" id="h2">People · Planet · Profit</div>
+  <div class="hd abs" id="h3">One bracket, judged three ways</div>
+  <div class="hd abs" id="h4">Design for the hardest user</div>
+  <div class="hd abs" id="h5">Three questions for every case</div>
+  <div class="hd abs" id="h6">Eleven strategies, four life stages</div>
+  <div class="hd abs" id="h7">Your turn.</div>
+  <div class="hd abs" id="h8">Three things to take away</div>
+
+  <!-- SC0 -->
+  <div class="chip abs" id="rc" style="left:420px;top:200px;background:var(--sky)">EP 2 · A brief needs a number</div>
+  <div class="card abs" id="q0" style="left:290px;top:300px;width:700px;padding:26px 30px;text-align:center;font-family:'Inter Display';font-weight:800;font-size:34px;line-height:1.2">Good for the planet…<br><span style="color:var(--hl)">is that enough?</span></div>
+
+  <!-- SC1 People Planet Profit -->
+  <div class="card pp abs" id="pp1" style="left:40px;border:4px solid #3FA9E0"><span class="num" style="background:var(--sky)">1</span><div class="h" style="color:#1F6FA8">People</div><div class="tx2">Who uses it, who makes it, who repairs it, and who lives near the factory?</div></div>
+  <div class="card pp abs" id="pp2" style="left:454px;border:4px solid #1B8A6B"><span class="num" style="background:var(--teal)">2</span><div class="h" style="color:var(--teal)">Planet</div><div class="tx2">What does it take out of the earth, and what does it leave behind?</div></div>
+  <div class="card pp abs" id="pp3" style="left:868px;border:4px solid #E07B39"><span class="num" style="background:var(--orange)">3</span><div class="h" style="color:#C8561B">Profit</div><div class="tx2">Can the company still afford to make it?</div></div>
+  <div id="fail" class="abs">Drop any one of the three, and the design <b>fails</b></div>
+
+  <!-- SC2 bracket orbit + measures -->
+  <div id="orbit" class="abs"></div>
+  <div class="card ms abs" id="ms1" style="top:160px;border-left:0"><div class="k" style="color:#1F6FA8">People</div><div class="q">Can one technician fit it alone, without a second pair of hands?<small>Measure: fitting time per unit, injuries reported</small></div></div>
+  <div class="card ms abs" id="ms2" style="top:290px"><div class="k" style="color:var(--teal)">Planet</div><div class="q">How much metal and energy does each one take?<small>Measure: kg per unit, MJ per unit, scrap rate</small></div></div>
+  <div class="card ms abs" id="ms3" style="top:420px"><div class="k" style="color:#C8561B">Profit</div><div class="q">What does it cost to make, and to keep in stock?<small>Measure: RM per unit, tooling cost, parts held</small></div></div>
+  <div class="chip abs" id="cl2" style="left:330px;top:505px;background:var(--ink)">If you cannot measure it, you cannot claim it.</div>
+
+  <!-- SC3 inclusive design -->
+  <div class="card inc abs" id="i1" style="left:60px;top:160px"><div class="h">Machine guard latch</div><div class="a">A lever, instead of four bolts</div><div class="b">Faster for every technician</div></div>
+  <div class="card inc abs" id="i2" style="left:660px;top:160px"><div class="h">Control labels</div><div class="a">High contrast, large text</div><div class="b">Readable in a dim workshop, by anyone</div></div>
+  <div class="card inc abs" id="i3" style="left:60px;top:330px"><div class="h">Assembly fixture</div><div class="a">The part only fits one way</div><div class="b">Removes a whole class of assembly errors</div></div>
+  <div class="card inc abs" id="i4" style="left:660px;top:330px"><div class="h">Maintenance access</div><div class="a">Reachable from the floor</div><div class="b">No ladder, no fall risk, faster job</div></div>
+  <div id="ramp" class="abs">Faculty ramp: built for wheelchairs, used by trolleys, luggage… everyone</div>
+
+  <!-- SC4 case questions -->
+  <div class="card cq abs" id="k1" style="left:40px"><span class="num" style="background:var(--sky)">1</span><div class="h">What they changed</div><div class="tx2">The actual design decision, not the slogan</div></div>
+  <div class="card cq abs" id="k2" style="left:454px"><span class="num" style="background:var(--teal)">2</span><div class="h">Why it works</div><div class="tx2">The engineering reason behind the gain</div></div>
+  <div class="card cq abs" id="k3" style="left:868px;border:4px solid #C0392B"><span class="num" style="background:#C0392B">3</span><div class="h">The trade-off</div><div class="tx2">What it cost them, and who pays</div></div>
+  <div id="half" class="abs">Only the first two = only half an answer</div>
+
+  <!-- SC5 eleven strategies -->
+  <div class="ls abs" id="L1" style="left:40px;background:#E5EEFA"><div class="h" style="color:#1F4E8C">Before making</div><div class="sg">Use less material</div><div class="sg">Choose a better material</div></div>
+  <div class="ls abs" id="L2" style="left:345px;background:#E2F5EC"><div class="h" style="color:var(--teal)">While making</div><div class="sg">Cut process energy</div><div class="sg">Cut process waste</div></div>
+  <div class="ls abs" id="L3" style="left:650px;background:#FCF1C8"><div class="h" style="color:#8A6A00">While using</div><div class="sg">Make it last</div><div class="sg">Make it repairable</div><div class="sg">Cut energy in use</div></div>
+  <div class="ls abs" id="L4" style="left:955px;background:#FDE6DC"><div class="h" style="color:#C8561B">After use</div><div class="sg">Design for disassembly</div><div class="sg">Remanufacture it</div><div class="sg">Recycle the material</div><div class="sg">Sell the service instead</div></div>
+
+  <!-- SC6 quiz -->
+  <div class="card abs" id="qz"><div class="q1">PAUSE &amp; TRY</div><div class="q2">A wheel on a steel hand trolley keeps breaking. You bolt it on instead of welding it, so it can be replaced.<br><span style="color:var(--hl)">Which life stage is that strategy?</span></div></div>
+  <div class="opt abs" id="oa" style="left:170px;top:380px;height:90px">A · Before making</div>
+  <div class="opt abs" id="ob" style="left:690px;top:380px;height:90px">B · While using</div>
+  <div id="ring" class="abs" style="top:480px"><svg width="100" height="100" viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="rgba(11,31,53,.15)" stroke-width="9"/>
+    <circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="#E0661A" stroke-width="9" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="263.9"/></svg><div class="n" id="cd">5</div></div>
+
+  <!-- SC7 -->
+  <div class="card tk abs" id="t1" style="top:170px"><span class="num" style="background:var(--sky)">1</span>People + Planet + Profit: drop one, it fails</div>
+  <div class="card tk abs" id="t2" style="top:260px"><span class="num" style="background:var(--teal)">2</span>Design for the hardest user, everyone benefits</div>
+  <div class="card tk abs" id="t3" style="top:350px"><span class="num" style="background:var(--violet)">3</span>Every case: changed · why it works · trade-off</div>
+  <div id="nx" class="abs"><b>NEXT · EP 4</b> · Strategy Cases, Part 1</div>
+
+  <div id="cap" class="abs"></div>
+  <svg id="grain" width="1280" height="720"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const H=t=>'<span class=hl>'+t+'</span>';
+const CAPS=[
+ [0.4,4.2,"In Episode 2, we turned what we saw into a brief, with a number."],
+ [4.2,8.0,"Today, a bigger question: is a design really sustainable?"],
+ [8.0,13.2,"Many students think sustainability means "+H("planet")+" only. Good for the earth, and that is enough."],
+ [13.2,16.6,"But that is only one third of the answer."],
+ [17.0,21.0,"Every design must answer three questions."],
+ [21.0,27.0,H("People")+": who uses it, who makes it, who repairs it, and who lives near the factory?"],
+ [27.0,32.6,"Notice, people is not only the buyer. It is also the worker who assembles it, and the technician who repairs it."],
+ [32.6,37.8,H("Planet")+": what does it take out of the earth, and what does it leave behind?"],
+ [37.8,41.4,H("Profit")+": can the company still afford to make it?"],
+ [41.4,46.6,"Now, drop any one of the three, and the design "+H("fails")+"."],
+ [46.6,53.6,"Imagine a product that is excellent for the planet, but so expensive that nobody buys it."],
+ [53.6,59.8,"It saves nothing! Because it never replaces the bad product it was meant to replace."],
+ [59.8,66.6,"Another example: a paper straw that goes soft in your drink. If people take two straws, or refuse it, the people side has failed."],
+ [66.6,70.4,"So always check all three. Not one, not two. "+H("All three")+"."],
+ [70.8,75.2,"Let me show you with one object you can picture: a steel bracket on a lab machine."],
+ [75.2,80.4,"We can look at the same bracket through three eyes."],
+ [80.4,86.0,"Through "+H("people")+": can one technician fit it alone, without a second pair of hands?"],
+ [86.0,91.2,"We measure that with the fitting time per unit, and the injuries reported."],
+ [91.2,96.4,"Through "+H("planet")+": how much metal and how much energy does each one take?"],
+ [96.4,101.6,"We measure kilograms per unit, megajoules per unit, and the scrap rate."],
+ [101.6,106.6,"Through "+H("profit")+": what does it cost to make, and to keep in stock?"],
+ [106.6,111.6,"We measure ringgit per unit, the tooling cost, and how many parts are held."],
+ [111.6,117.2,"See? People is not a soft column. It has fitting times and injury counts inside it."],
+ [117.2,122.2,"Every perspective has a number. If you cannot measure it, you "+H("cannot claim it")+"."],
+ [122.6,126.6,"Now, a powerful idea: design for the "+H("hardest user")+"."],
+ [126.6,133.4,"If a control can be used by someone with one hand, wearing gloves, in poor light, then everyone else can use it too."],
+ [133.4,140.0,"Example one: a machine guard latch. A lever instead of four bolts. It is faster for every technician, not only the one with a weak grip."],
+ [140.0,145.4,"Example two: control labels with high contrast and large text. Anyone can read them, even in a dim workshop."],
+ [145.4,151.6,"Example three: an assembly fixture where the part only fits one way. A whole type of assembly error simply disappears."],
+ [151.6,157.0,"Example four: maintenance access you can reach from the floor. No ladder, so no fall risk, and a faster job."],
+ [157.0,163.6,"Microsoft used this idea on a game controller for players with limited hand movement. The result was easier for everybody."],
+ [163.6,169.6,"And closer to home: the ramp at the faculty entrance. Built for wheelchairs, used by trolleys, luggage, and everyone."],
+ [169.6,175.4,"The usual argument for inclusive design is fairness. The engineering argument is: it is "+H("faster for everyone")+"."],
+ [175.4,180.6,"So here is a small task. Find a fifth example, in the lab you use every week."],
+ [181.0,185.6,"Next week, we will study ten real companies. Each case follows the same three questions."],
+ [185.6,189.6,"One: "+H("what they changed")+". The actual design decision, not the slogan."],
+ [189.6,193.6,"Two: "+H("why it works")+". The engineering reason behind the gain."],
+ [193.6,197.6,"Three: "+H("the trade-off")+". What it cost them, and who pays."],
+ [197.6,204.2,"In your project, if you give the first two and skip the third, that is only half an answer."],
+ [204.2,208.8,"A proposal with only benefits is an advertisement. We are engineers."],
+ [209.2,213.4,"Finally, the "+H("eleven strategies")+". Do not memorise them as a list."],
+ [213.4,218.0,"Group them by life stage: before making, while making, while using, and after use."],
+ [218.0,222.6,"Before making: use less material, and choose a better material."],
+ [222.6,226.8,"While making: cut process energy, and cut process waste."],
+ [226.8,232.0,"While using: make it last, make it repairable, and cut energy in use."],
+ [232.0,239.0,"After use: design for disassembly, remanufacture it, recycle the material, and sell the service instead."],
+ [239.0,245.4,"Notice, after use is the biggest group. That is where most value used to be thrown away."],
+ [245.4,252.0,"You are not expected to use all eleven. A good proposal picks "+H("one or two")+", and proves them with numbers."],
+ [252.4,258.4,"Your turn. A wheel on a steel hand trolley keeps breaking. You bolt it on, instead of welding it, so it can be replaced."],
+ [258.4,261.6,"Which life stage is that? Pause now."],
+ [266.8,272.2,H("While using")+". It is the strategy make it repairable: the trolley stays in use longer."],
+ [272.6,275.6,"So today, remember three things."],
+ [275.6,279.4,"People, planet and profit. Drop one, and the design fails."],
+ [279.4,283.0,"Design for the hardest user, and everyone benefits."],
+ [283.0,287.4,"And every case has three parts: what changed, why it works, and the trade-off."],
+ [287.6,292.0,"Next, we start the real company cases. See you there!"],
+];
+const DUR=294;
+const tl=gsap.timeline({paused:true,defaults:{ease:'power3.out',duration:.6}});
+function hd(id,a,b){tl.fromTo(id,{opacity:0,y:24},{opacity:1,y:0,immediateRender:false},a);if(b!==undefined)tl.to(id,{opacity:0,y:-20,duration:.4,ease:'power2.in'},b);}
+function pop(id,a){tl.fromTo(id,{opacity:0,y:30,scale:.95},{opacity:1,y:0,scale:1,ease:'back.out(1.6)',immediateRender:false},a);}
+function show(id,a){tl.fromTo(id,{opacity:0,x:-20},{opacity:1,x:0,immediateRender:false},a);}
+function out(ids,t){tl.to(ids,{opacity:0,duration:.4},t);}
+function bg(id,t){['#bg1','#bg2','#bg3','#bg4','#bg5'].forEach(b=>tl.to(b,{opacity:b===id?1:0,duration:.9,ease:'power1.inOut'},t));}
+function build(){
+  tl.fromTo('#logo,#pill,#tag',{opacity:0,y:-16},{opacity:1,y:0,stagger:.12,immediateRender:false},0);
+  hd('#h1',0.3,16.8);pop('#rc',0.6);pop('#q0',4.2);out('#rc,#q0',16.8);
+  bg('#bg2',17.0);hd('#h2',17.0,70.6);[['#pp1',21.0],['#pp2',32.6],['#pp3',37.8]].forEach(([c,t])=>pop(c,t));pop('#fail',41.4);
+  tl.to('#pp2',{scale:1.05,duration:.4},46.6);tl.to('#pp3',{opacity:.35,duration:.4},53.6);tl.to('#pp3',{opacity:1,duration:.3},59.8);tl.to('#pp2',{scale:1,duration:.3},59.8);
+  tl.to('#pp1',{boxShadow:'0 0 0 6px #3FA9E0, 0 10px 24px rgba(11,31,53,.14)',duration:.4},59.8);
+  out('#pp1,#pp2,#pp3,#fail',70.6);
+  bg('#bg3',70.8);hd('#h3',70.8,122.4);tl.fromTo('#orbit',{opacity:0},{opacity:1,immediateRender:false},70.8);
+  [['#ms1',80.4],['#ms2',91.2],['#ms3',101.6]].forEach(([c,t])=>show(c,t));pop('#cl2',117.2);out('#orbit,#ms1,#ms2,#ms3,#cl2',122.4);
+  bg('#bg1',122.6);hd('#h4',122.6,180.8);[['#i1',133.4],['#i2',140.0],['#i3',145.4],['#i4',151.6]].forEach(([c,t])=>pop(c,t));pop('#ramp',163.6);
+  out('#i1,#i2,#i3,#i4,#ramp',180.8);
+  bg('#bg2',181.0);hd('#h5',181.0,209.0);[['#k1',185.6],['#k2',189.6],['#k3',193.6]].forEach(([c,t])=>pop(c,t));pop('#half',197.6);out('#k1,#k2,#k3,#half',209.0);
+  bg('#bg5',209.2);hd('#h6',209.2,252.2);
+  [['#L1',213.4],['#L2',213.8],['#L3',214.2],['#L4',214.6]].forEach(([c,t])=>pop(c,t));
+  [['#L1',218.0],['#L2',222.6],['#L3',226.8],['#L4',232.0]].forEach(([c,t])=>tl.fromTo(c+' .sg',{opacity:0,y:10},{opacity:1,y:0,stagger:.5,immediateRender:false},t));
+  tl.to('#L4',{boxShadow:'0 0 0 6px #E07B39',duration:.4},239.0);out('#L1,#L2,#L3,#L4',252.2);
+  hd('#h7',252.4,272.4);pop('#qz',252.5);pop('#oa',258.6);pop('#ob',259.0);
+  tl.fromTo('#ring',{opacity:0,scale:.6},{opacity:1,scale:1,ease:'back.out(2)',immediateRender:false},261.4);out('#ring',266.6);
+  tl.to('#ob',{borderColor:'#1B8A6B',scale:1.05,duration:.4},266.8);tl.to('#oa',{opacity:.35,duration:.4},266.8);out('#qz,#oa,#ob',272.4);
+  bg('#bg4',272.6);hd('#h8',272.6,293.4);[['#t1',275.6],['#t2',279.4],['#t3',283.0]].forEach(([c,t])=>show(c,t));pop('#nx',287.6);
+  tl.set({},{},DUR);
+}
+/* 3D orbit reveal of the bracket (one orbit scene every third episode) */
+function mountOrbit(){
+  Orbit.mount('#orbit',{t0:71.2,t1:78.4,from:{r:2.4,theta:-240,phi:10},to:{r:9.5,theta:30,phi:26},target:[0,0.8,0],focusFrom:[0.9,0.3,0.6],
+    build:(T,s,k)=>{
+      s.add(k.box(3.2,0.28,2.0,'steel',0,0.14,0));
+      s.add(k.box(3.2,2.2,0.28,'steel',0,1.24,-0.86));
+      s.add(k.box(0.22,1.0,1.0,'#8FA6BD',-1.2,0.75,-0.35));s.add(k.box(0.22,1.0,1.0,'#8FA6BD',1.2,0.75,-0.35));
+      [[-0.9,0.4],[0.9,0.4],[-0.9,-0.3],[0.9,-0.3]].forEach(([x,z])=>s.add(k.cyl(0.14,0.32,'#1B2B3F',x,0.15,z)));
+      [[-0.9,1.6],[0.9,1.6]].forEach(([x,y])=>s.add(k.cyl(0.14,0.32,'#1B2B3F',x,y,-0.86,Math.PI/2)));
+      s.add(k.label('People',-1.9,2.7,0.2,'#3FA9E0'));s.add(k.label('Planet',2.1,1.9,0.4,'#1B8A6B'));s.add(k.label('Profit',0.2,-0.3,1.6,'#E07B39'));
+    }});
+}
+/* karaoke captions */
+const clamp=v=>Math.max(0,Math.min(1,v));
+let capKey=null,words=[],cum=[],tot=1,base=[];
+function splitWords(el,html){el.innerHTML='<div>'+html+'</div>';const ws=[];
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const fr=document.createDocumentFragment();
+      c.textContent.split(/(\s+)/).forEach((p,pi)=>{if(!p)return;if(/^\s+$/.test(p)){fr.appendChild(document.createTextNode(p));return;}
+        if(pi===0&&/^[.,!?;:…]+$/.test(p)&&ws.length){ws[ws.length-1].textContent+=p;return;}
+        const sp=document.createElement('span');sp.className='w';sp.textContent=p;fr.appendChild(sp);ws.push(sp);});c.replaceWith(fr);}else walk(c);});};
+  walk(el.firstChild);return ws;}
+function weight(w){let x=w.replace(/[^A-Za-z0-9]/g,'').length+1;if(/[,;:]$/.test(w))x+=3;if(/[.!?…]$/.test(w))x+=5;return x;}
+const INK=[11,31,53],HL=[224,102,26],ACT=[30,99,214];
+function drawCaps(t,tn){const i=CAPS.findIndex(c=>t>=c[0]&&t<c[1]);const el=$('#cap');
+  if(i<0){el.innerHTML='';capKey=null;return;}const c=CAPS[i];
+  if(capKey!==i){words=splitWords(el,c[2]);capKey=i;cum=[];let s=0;words.forEach(w=>{s+=weight(w.textContent);cum.push(s);});tot=s||1;
+    base=words.map(w=>w.closest('.hl')?HL:INK);}
+  el.style.opacity=clamp((t-c[0])/.15)*clamp((c[1]-t)/.15);
+  let p;const V=window.VO&&window.VO[i];p=V?clamp((tn-V[0])/Math.max(.3,V[1])):clamp((t-c[0])/(c[1]-c[0]));
+  const pos=p*tot;let prev=0;
+  // only the word being spoken grows (a short pulse across its own duration) and turns blue
+  words.forEach((w,k)=>{const a0=prev,a1=cum[k];prev=a1;const inside=p<1&&pos>=a0&&pos<a1;
+    const f=inside?(pos-a0)/Math.max(1e-6,a1-a0):0;const g=inside?Math.sin(Math.PI*Math.min(1,f*1.15)):0;
+    const col=inside?ACT:base[k];
+    w.style.transform=`scale(${(1+0.14*Math.max(g,inside?0.55:0)).toFixed(3)})`;w.style.color=`rgb(${col.join(',')})`;});
+}
+function drawLive(t){const k=clamp((t-261.6)/5);$('#arc').setAttribute('stroke-dashoffset',String(263.9*k));$('#cd').textContent=t<261.6?'5':String(Math.max(1,5-Math.floor(t-261.6)));}
+const Wp=window.WARP||[[0,0],[DUR,DUR]],OUT=window.NEW_DUR||DUR;
+function unwarp(tn){for(let i=1;i<Wp.length;i++){const[o0,n0]=Wp[i-1],[o1,n1]=Wp[i];if(tn<=n1)return n1===n0?o0:o0+(tn-n0)*(o1-o0)/(n1-n0);}return Wp[Wp.length-1][0];}
+window.seek=tn=>{const t=unwarp(tn);tl.seek(t,false);drawLive(t);drawCaps(t,tn);Orbit.render(t);};
+window.ready=document.fonts.ready.then(()=>{build();mountOrbit();seek(0);return OUT;});
+</script>
+</body>
+</html>

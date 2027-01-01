@@ -1,0 +1,338 @@
+[
+ {
+  "id": "01",
+  "t": 0.4,
+  "end": 4.2,
+  "text": "In Episode 2, we turned what we saw into a brief, with a number."
+ },
+ {
+  "id": "02",
+  "t": 4.2,
+  "end": 8,
+  "text": "Today, a bigger question: is a design really sustainable?"
+ },
+ {
+  "id": "03",
+  "t": 8,
+  "end": 13.2,
+  "text": "Many students think sustainability means planet only. Good for the earth, and that is enough."
+ },
+ {
+  "id": "04",
+  "t": 13.2,
+  "end": 16.6,
+  "text": "But that is only one third of the answer."
+ },
+ {
+  "id": "05",
+  "t": 17,
+  "end": 21,
+  "text": "Every design must answer three questions."
+ },
+ {
+  "id": "06",
+  "t": 21,
+  "end": 27,
+  "text": "People: who uses it, who makes it, who repairs it, and who lives near the factory?"
+ },
+ {
+  "id": "07",
+  "t": 27,
+  "end": 32.6,
+  "text": "Notice, people is not only the buyer. It is also the worker who assembles it, and the technician who repairs it."
+ },
+ {
+  "id": "08",
+  "t": 32.6,
+  "end": 37.8,
+  "text": "Planet: what does it take out of the earth, and what does it leave behind?"
+ },
+ {
+  "id": "09",
+  "t": 37.8,
+  "end": 41.4,
+  "text": "Profit: can the company still afford to make it?"
+ },
+ {
+  "id": "10",
+  "t": 41.4,
+  "end": 46.6,
+  "text": "Now, drop any one of the three, and the design fails."
+ },
+ {
+  "id": "11",
+  "t": 46.6,
+  "end": 53.6,
+  "text": "Imagine a product that is excellent for the planet, but so expensive that nobody buys it."
+ },
+ {
+  "id": "12",
+  "t": 53.6,
+  "end": 59.8,
+  "text": "It saves nothing! Because it never replaces the bad product it was meant to replace."
+ },
+ {
+  "id": "13",
+  "t": 59.8,
+  "end": 66.6,
+  "text": "Another example: a paper straw that goes soft in your drink. If people take two straws, or refuse it, the people side has failed."
+ },
+ {
+  "id": "14",
+  "t": 66.6,
+  "end": 70.4,
+  "text": "So always check all three. Not one, not two. All three."
+ },
+ {
+  "id": "15",
+  "t": 70.8,
+  "end": 75.2,
+  "text": "Let me show you with one object you can picture: a steel bracket on a lab machine."
+ },
+ {
+  "id": "16",
+  "t": 75.2,
+  "end": 80.4,
+  "text": "We can look at the same bracket through three eyes."
+ },
+ {
+  "id": "17",
+  "t": 80.4,
+  "end": 86,
+  "text": "Through people: can one technician fit it alone, without a second pair of hands?"
+ },
+ {
+  "id": "18",
+  "t": 86,
+  "end": 91.2,
+  "text": "We measure that with the fitting time per unit, and the injuries reported."
+ },
+ {
+  "id": "19",
+  "t": 91.2,
+  "end": 96.4,
+  "text": "Through planet: how much metal and how much energy does each one take?"
+ },
+ {
+  "id": "20",
+  "t": 96.4,
+  "end": 101.6,
+  "text": "We measure kilograms per unit, megajoules per unit, and the scrap rate."
+ },
+ {
+  "id": "21",
+  "t": 101.6,
+  "end": 106.6,
+  "text": "Through profit: what does it cost to make, and to keep in stock?"
+ },
+ {
+  "id": "22",
+  "t": 106.6,
+  "end": 111.6,
+  "text": "We measure ringgit per unit, the tooling cost, and how many parts are held."
+ },
+ {
+  "id": "23",
+  "t": 111.6,
+  "end": 117.2,
+  "text": "See? People is not a soft column. It has fitting times and injury counts inside it."
+ },
+ {
+  "id": "24",
+  "t": 117.2,
+  "end": 122.2,
+  "text": "Every perspective has a number. If you cannot measure it, you cannot claim it."
+ },
+ {
+  "id": "25",
+  "t": 122.6,
+  "end": 126.6,
+  "text": "Now, a powerful idea: design for the hardest user."
+ },
+ {
+  "id": "26",
+  "t": 126.6,
+  "end": 133.4,
+  "text": "If a control can be used by someone with one hand, wearing gloves, in poor light, then everyone else can use it too."
+ },
+ {
+  "id": "27",
+  "t": 133.4,
+  "end": 140,
+  "text": "Example one: a machine guard latch. A lever instead of four bolts. It is faster for every technician, not only the one with a weak grip."
+ },
+ {
+  "id": "28",
+  "t": 140,
+  "end": 145.4,
+  "text": "Example two: control labels with high contrast and large text. Anyone can read them, even in a dim workshop."
+ },
+ {
+  "id": "29",
+  "t": 145.4,
+  "end": 151.6,
+  "text": "Example three: an assembly fixture where the part only fits one way. A whole type of assembly error simply disappears."
+ },
+ {
+  "id": "30",
+  "t": 151.6,
+  "end": 157,
+  "text": "Example four: maintenance access you can reach from the floor. No ladder, so no fall risk, and a faster job."
+ },
+ {
+  "id": "31",
+  "t": 157,
+  "end": 163.6,
+  "text": "Microsoft used this idea on a game controller for players with limited hand movement. The result was easier for everybody."
+ },
+ {
+  "id": "32",
+  "t": 163.6,
+  "end": 169.6,
+  "text": "And closer to home: the ramp at the faculty entrance. Built for wheelchairs, used by trolleys, luggage, and everyone."
+ },
+ {
+  "id": "33",
+  "t": 169.6,
+  "end": 175.4,
+  "text": "The usual argument for inclusive design is fairness. The engineering argument is: it is faster for everyone."
+ },
+ {
+  "id": "34",
+  "t": 175.4,
+  "end": 180.6,
+  "text": "So here is a small task. Find a fifth example, in the lab you use every week."
+ },
+ {
+  "id": "35",
+  "t": 181,
+  "end": 185.6,
+  "text": "Next week, we will study ten real companies. Each case follows the same three questions."
+ },
+ {
+  "id": "36",
+  "t": 185.6,
+  "end": 189.6,
+  "text": "One: what they changed. The actual design decision, not the slogan."
+ },
+ {
+  "id": "37",
+  "t": 189.6,
+  "end": 193.6,
+  "text": "Two: why it works. The engineering reason behind the gain."
+ },
+ {
+  "id": "38",
+  "t": 193.6,
+  "end": 197.6,
+  "text": "Three: the trade-off. What it cost them, and who pays."
+ },
+ {
+  "id": "39",
+  "t": 197.6,
+  "end": 204.2,
+  "text": "In your project, if you give the first two and skip the third, that is only half an answer."
+ },
+ {
+  "id": "40",
+  "t": 204.2,
+  "end": 208.8,
+  "text": "A proposal with only benefits is an advertisement. We are engineers."
+ },
+ {
+  "id": "41",
+  "t": 209.2,
+  "end": 213.4,
+  "text": "Finally, the eleven strategies. Do not memorise them as a list."
+ },
+ {
+  "id": "42",
+  "t": 213.4,
+  "end": 218,
+  "text": "Group them by life stage: before making, while making, while using, and after use."
+ },
+ {
+  "id": "43",
+  "t": 218,
+  "end": 222.6,
+  "text": "Before making: use less material, and choose a better material."
+ },
+ {
+  "id": "44",
+  "t": 222.6,
+  "end": 226.8,
+  "text": "While making: cut process energy, and cut process waste."
+ },
+ {
+  "id": "45",
+  "t": 226.8,
+  "end": 232,
+  "text": "While using: make it last, make it repairable, and cut energy in use."
+ },
+ {
+  "id": "46",
+  "t": 232,
+  "end": 239,
+  "text": "After use: design for disassembly, remanufacture it, recycle the material, and sell the service instead."
+ },
+ {
+  "id": "47",
+  "t": 239,
+  "end": 245.4,
+  "text": "Notice, after use is the biggest group. That is where most value used to be thrown away."
+ },
+ {
+  "id": "48",
+  "t": 245.4,
+  "end": 252,
+  "text": "You are not expected to use all eleven. A good proposal picks one or two, and proves them with numbers."
+ },
+ {
+  "id": "49",
+  "t": 252.4,
+  "end": 258.4,
+  "text": "Your turn. A wheel on a steel hand trolley keeps breaking. You bolt it on, instead of welding it, so it can be replaced."
+ },
+ {
+  "id": "50",
+  "t": 258.4,
+  "end": 261.6,
+  "text": "Which life stage is that? Pause now."
+ },
+ {
+  "id": "51",
+  "t": 266.8,
+  "end": 272.2,
+  "text": "While using. It is the strategy make it repairable: the trolley stays in use longer."
+ },
+ {
+  "id": "52",
+  "t": 272.6,
+  "end": 275.6,
+  "text": "So today, remember three things."
+ },
+ {
+  "id": "53",
+  "t": 275.6,
+  "end": 279.4,
+  "text": "People, planet and profit. Drop one, and the design fails."
+ },
+ {
+  "id": "54",
+  "t": 279.4,
+  "end": 283,
+  "text": "Design for the hardest user, and everyone benefits."
+ },
+ {
+  "id": "55",
+  "t": 283,
+  "end": 287.4,
+  "text": "And every case has three parts: what changed, why it works, and the trade-off."
+ },
+ {
+  "id": "56",
+  "t": 287.6,
+  "end": 292,
+  "text": "Next, we start the real company cases. See you there!"
+ }
+]

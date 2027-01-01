@@ -23,6 +23,10 @@ sentences); he does not read code, so describe results in plain words and send t
 - **Illustrative numbers (approved 1 Jan 2027)**: extra examples beyond the slides may use simple made-up
   numbers, always with an "ILLUSTRATIVE EXAMPLE" label on screen and a spoken reminder that students
   must measure their own. Numbers from the slides stay exact.
+- **Karaoke captions (from Design Thinking EP3)**: the word being spoken pulses ~14% larger and turns blue,
+  one word at a time, timed from `window.VO` (written by build_vo.py: per-line voice start + length);
+  words are weighted by length with extra weight on , and . so the highlight pauses naturally.
+  Copy drawCaps/splitWords from `videos/w12-design-thinking/ep03/index.html`.
 - **No self-introduction** ("I'm Dr Fathullah") - go straight to teaching. Outro shows
   "<course code> · <course name> · UniMAP".
 - **Voice: his own cloned voice, always** (see Voice). Earlier experiments with Kokoro voices are history.
